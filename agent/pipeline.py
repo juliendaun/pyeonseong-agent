@@ -241,7 +241,7 @@ def main():
     keep.sort(key=lambda x: (x["key_date"] or "9999", -x["total"]))
     save(DATA / "items.json", {
         "generated_at": now.isoformat(timespec="minutes"),
-        "content_type": SCORING["content_type"],
+        "content_type": "취재·소재",
         "scoring": {k: {"key": v["key"]} for k, v in SCORING["axes"].items()},
         "axis_pass": SCORING["selection"]["hot_new_pass"],
         "scale_max": SCORING["scale"]["max"],
