@@ -147,3 +147,9 @@ function prune_(store) {
     if (!hist.length || hist[hist.length - 1].at < cutoff) store.deleteProperty(k);
   });
 }
+
+/** 처음 한 번 편집기에서 '실행' → 드라이브 권한 허용 → 「콘텐츠 에이전트 직접 자료」 폴더 생성 */
+function setup() {
+  const f = root_();
+  Logger.log('준비 완료: ' + f.getName() + ' 폴더');
+}
