@@ -21,7 +21,7 @@ OUT=$(
     git pull --rebase --autostash -q || { echo "git pull 실패"; exit 1; }
     .venv/bin/python -W ignore agent/pipeline.py
     rc=$?
-    git add data/items.json data/scored.json; [ -d data/drafts ] && git add data/drafts
+    git add data/items.json data/scored.json data/rules.json; [ -d data/drafts ] && git add data/drafts
     if ! git diff --cached --quiet; then
       git commit -q -m "편성 평가 업데이트 $(date '+%m/%d %H:%M')"
       git pull --rebase -q && git push -q && echo "페이지에 반영 완료"

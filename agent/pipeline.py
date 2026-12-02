@@ -284,6 +284,10 @@ def main():
         "hold_reasons": SCORING["feedback"]["hold_reasons"],
         "items": keep,
     }
+    # 채점 기준 탭용: config/scoring.yaml 을 그대로 내보낸다 (바뀌었을 때만)
+    rules = {k: SCORING[k] for k in ("version", "categories", "scale", "axes", "bonus", "total_factor", "selection")}
+    if load(DATA / "rules.json", None) != json.loads(json.dumps(rules, ensure_ascii=False)):
+        save(DATA / "rules.json", rules)
     if json.dumps(out, ensure_ascii=False, sort_keys=True) != before:
         save(DATA / "items.json", dict({"generated_at": now.isoformat(timespec="minutes")}, **out))
         print(f"완료: 소재 {len(keep)}개, 평가 대기 {len(pending) - len([x for x in pending if x in done])}통, 실패 {failed}통")
