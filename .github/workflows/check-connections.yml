@@ -15,7 +15,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q anthropic
+      - uses: actions/checkout@v4
+      - run: pip install -q anthropic google-api-python-client google-auth pyyaml pillow pypdf
       - name: Claude API 키 확인 (모델 조회만, 요금 없음)
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -25,3 +26,19 @@ jobs:
           m = anthropic.Anthropic().models.retrieve("claude-opus-5-5")
           print("Claude API 키 정상:", m.id, m.display_name)
           EOF
+      - name: Gmail 읽기 권한 확인 (건수만 출력, 메일 내용과 주소는 출력하지 않음)
+        env:
+          GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
+          GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
+          GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys, yaml
+          sys.path.insert(0, "agent")
+          import gmail_fetch
+          q = yaml.safe_load(open("config/settings.yaml"))["gmail"]["query"]
+          users = gmail_fetch.service().users()
+          total = users.getProfile(userId="me").execute().get("messagesTotal")
+          found = users.messages().list(userId="me", q=q, maxResults=50).execute().get("messages", [])
+          print(f"Gmail 연결 정상: 전체 메일 {total}통, 최근 3일 보도자료 검색 결과 {len(found)}통")
+          PY
