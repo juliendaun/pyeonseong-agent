@@ -6,11 +6,8 @@
 """
 import json
 import os
-import re
 import sys
 import traceback
-import urllib.parse
-import urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -36,42 +33,31 @@ def save(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-# ── 구글 시트(승인·보류·발행 기록) ─────────────────────────────────
-def sheet_decisions():
-    url, secret = os.environ.get("SHEET_WEBAPP_URL"), os.environ.get("SHEET_SECRET", "")
-    if not url:   # 맥에서 돌 때는 페이지 설정(site-config.js)의 시트 주소를 쓴다
-        m = re.search(r"window\.SITE\s*=\s*(\{.*\})", (ROOT / "site-config.js").read_text(encoding="utf-8"), re.S)
-        cfg = json.loads(m.group(1)) if m else {}
-        url, secret = cfg.get("sheetUrl"), cfg.get("sheetSecret", "")
-    if not url:
-        return []
-    q = urllib.parse.urlencode({"action": "list", "secret": secret})
-    with urllib.request.urlopen(f"{url}?{q}", timeout=30) as r:
-        return json.loads(r.read().decode()).get("decisions", [])
-
-
-def latest_state(decisions):
-    """항목별 마지막 결정. undo 는 그 이전 결정을 지운다."""
-    state = {}
-    for d in sorted(decisions, key=lambda x: x.get("at", "")):
-        if d["action"] == "undo":
-            state.pop(d["id"], None)
-        else:
-            state[d["id"]] = d
-    return state
-
-
 # ── 판정 (코드에서 결정적으로) ─────────────────────────────────────
-def judge(scores):
+def judge(scores, category, bonus, dday):
+    """채점 규칙 v0.2 → (총점, 상태, 형식, HOT & NEW 발행 후보 여부, 부족한 축)."""
+    sel = SCORING["selection"]
+    raw = sum(v["score"] for v in scores.values())
+    total = round(raw * SCORING["total_factor"] + sum(b["points"] for b in bonus))
+    total = max(0, min(100, total))
     t, s = scores["timeliness"]["score"], scores["save_share"]["score"]
-    p = SCORING["selection"]["pass_score"]
-    total = (t + s) * 5
-    if t >= p and s >= p:
-        return total, "후보", None
-    if t >= p or s >= p:
-        miss = "저장/공유 부족" if t >= p else "시의성 부족"
-        return total, "검토", miss
-    return total, "제외", "시의성, 저장/공유 모두 부족"
+    hot_new = category in ("프리뷰", "알림") and t >= sel["hot_new_pass"] and s >= sel["hot_new_pass"]
+    miss = None
+    if category in ("프리뷰", "알림") and not hot_new:
+        miss = "시의성 부족" if t < sel["hot_new_pass"] else "저장/공유 부족"
+    if category in ("회신", "제외"):
+        status = "보류"
+    else:
+        status = "후보" if (total >= sel["candidate_total"] or hot_new) else "보류"
+    if category in ("회신", "제외"):
+        fmt = ""
+    elif total >= sel["post_and_story"] or (category == "현장" and dday is not None and 0 <= dday <= 3):
+        fmt = "게시물+스토리"
+    elif category == "알림" and dday is not None and dday <= 1:
+        fmt = "스토리"
+    else:
+        fmt = "게시물"
+    return total, status, fmt, hot_new, miss
 
 
 def d_day(key_date, today):
@@ -138,6 +124,7 @@ def make_card(llm, item, feedback=None):
         "slides": [str(Path("data") / p.relative_to(DATA)) for p in slides],
         "caption": d["caption"], "hashtags": d["hashtags"],
         "outside_facts": d["outside_facts"],
+        "checks": d["checks"],
         "warnings": check_lengths(d),
         "created_at": datetime.now(TZ).isoformat(timespec="minutes"),
     }
@@ -157,10 +144,13 @@ def main():
     items = {it["id"]: it for it in db["items"]}
     inbox = load(DATA / "inbox.json", {"pending": []})
 
-    decisions = sheet_decisions()
-    latest = latest_state(decisions)
-    holds = [{"title": d.get("title", ""), "reason": f"{d.get('category')} - {d.get('reason')}"}
-             for d in decisions if d["action"] == "hold"]
+    import sheet
+    use_sheet = sheet.configured()
+    src_state = sheet.read_sources() if use_sheet else {}
+    prod_state = sheet.read_production() if use_sheet else {}
+    holds = [{"title": items.get(i, {}).get("title", i), "reason": v["기획자 사유"]}
+             for i, v in src_state.items() if v["상태"] == "보류" and v["기획자 사유"]]
+    new_items = []
 
     # 02~03) 수집된 메일(inbox) → AI 1차 평가 → 롱리스트
     pending = list(inbox["pending"])
@@ -188,38 +178,54 @@ def main():
             if not s["is_culture_news"]:
                 continue
             for v in s["scores"].values():
-                v["score"] = max(0, min(10, int(v["score"])))
-            total, verdict, miss = judge(s["scores"])
+                v["score"] = max(0, min(25, int(v["score"])))
+            dd = d_day(s["key_date"], today)
+            total, status, fmt, hot_new, miss = judge(s["scores"], s["category"], s["bonus"], dd)
             items[m["id"]] = {
                 "id": m["id"], "source": "gmail", "subject": m["subject"], "sender": m["sender"],
                 "received_at": m["received_at"] or now.isoformat(),
-                "kind": s["kind"], "title": s["title"], "publisher": s["publisher"],
-                "is_partner": s["is_partner"], "key_date": s["key_date"], "key_date_type": s["key_date_type"],
-                "end_date": s["end_date"], "venue": s["venue"], "summary": s["summary"],
-                "scores": s["scores"], "total": total, "verdict": verdict, "miss": miss,
+                "category": s["category"], "kind": s["kind"], "title": s["title"], "publisher": s["publisher"],
+                "key_date": s["key_date"], "key_date_type": s["key_date_type"], "end_date": s["end_date"],
+                "deadline": s["deadline"], "venue": s["venue"], "summary": s["summary"], "reason": s["reason"],
+                "scores": s["scores"], "bonus": s["bonus"], "total": total, "ai_status": status,
+                "status": status, "format": fmt, "hot_new": hot_new, "miss": miss,
                 "n_images": len(m["images"]), "scored_at": now.isoformat(timespec="minutes"),
             }
+            new_items.append(items[m["id"]])
         print(f"  평가 {min(i + BATCH, len(pending))}/{len(pending)}")
         save(DATA / "inbox.json", inbox)              # 중간에 멈춰도 진행분은 남긴다
 
-    # 05) 사람이 승인한 것만 카드 제작 (다시 만들기 요청 포함)
+    # 시트에 새 행 추가, 사람이 바꾼 상태를 가져온다
+    if use_sheet and new_items:
+        print(f"시트 소재 탭에 {sheet.append_sources(new_items)}행 추가")
+    for it in items.values():
+        if it["id"] in src_state and src_state[it["id"]]["상태"]:
+            it["status"] = src_state[it["id"]]["상태"]
+            it["owner"] = src_state[it["id"]]["담당"]
+            it["planner_note"] = src_state[it["id"]]["기획자 사유"]
+        if it["id"] in prod_state:
+            it["prod"] = {k: prod_state[it["id"]].get(k, "") for k in ("상태", "발행 예정일", "발행일", "게시물 링크", "메모")}
+
+    # 05) 시트에서 상태를 '제작'으로 바꾼 것만 카드 제작 / 제작 탭 '수정 요청'이면 메모 반영해 다시 제작
+    page_url = SETTINGS.get("page_url", "")
     for it in items.values():
         if stop:
             break
-        d = latest.get(it["id"])
-        if not d:
-            continue
-        made = it.get("card", {}).get("created_at", "")
-        if d["action"] == "approve" and not it.get("card") and not it.get("card_error"):
+        prod = it.get("prod", {})
+        if it.get("status") == "제작" and not it.get("card") and not it.get("card_error"):
             fb = None
-        elif d["action"] == "redo" and d.get("at", "") > made:
-            fb = d.get("reason")
+        elif prod.get("상태") == "수정 요청":
+            fb = prod.get("메모") or "전체적으로 다시 써 주세요"
             it.pop("card_error", None)
         else:
             continue
         print("카드 제작:", it["title"])
         try:
             make_card(llm, it, fb)
+            if use_sheet and it.get("card"):
+                sheet.upsert_production(it, f"{page_url}#{it['id']}")
+                it["status"] = "검수"
+                it["prod"] = dict(prod, **{"상태": "검수"})
         except llm.UsageLimit:
             print("Claude 사용량 한도: 카드는 다음 실행 때 만듭니다.")
             break
@@ -237,7 +243,8 @@ def main():
         "generated_at": now.isoformat(timespec="minutes"),
         "content_type": SCORING["content_type"],
         "scoring": {k: {"key": v["key"]} for k, v in SCORING["axes"].items()},
-        "pass_score": SCORING["selection"]["pass_score"],
+        "axis_pass": SCORING["selection"]["hot_new_pass"],
+        "scale_max": SCORING["scale"]["max"],
         "same_publisher_gap_days": SCORING["selection"]["same_publisher_gap_days"],
         "hold_reasons": SCORING["feedback"]["hold_reasons"],
         "items": keep,
