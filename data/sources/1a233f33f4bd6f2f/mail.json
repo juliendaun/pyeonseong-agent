@@ -7,5 +7,9 @@
  "images": [
   "data/sources/1a233f33f4bd6f2f/img_01.jpg",
   "data/sources/1a233f33f4bd6f2f/img_02.jpg"
- ]
+ ],
+ "image_urls": [
+  "https://confirm.mail.daum.net/confirmapi/v1/users/ggcfpress%40hanmail%2Enet/cmails/20261202083013%2E0tMWBL-DRjOMmpsUmgjfuw%40ggcfpress%2Ehanmail%2Enet/recipients/master%2Elpbucket%40gmail%2Ecom"
+ ],
+ "links": []
 }
