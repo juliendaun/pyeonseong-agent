@@ -1,0 +1,27 @@
+name: 연결 확인
+
+# Actions 탭에서 수동 실행. 등록된 키가 작동하는지만 확인하고, 아무것도 저장하지 않는다.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q anthropic
+      - name: Claude API 키 확인 (모델 조회만, 요금 없음)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python - <<'EOF'
+          import anthropic
+          m = anthropic.Anthropic().models.retrieve("claude-opus-5-5")
+          print("Claude API 키 정상:", m.id, m.display_name)
+          EOF
