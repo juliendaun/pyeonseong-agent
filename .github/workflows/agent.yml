@@ -50,6 +50,7 @@ jobs:
         run: python agent/pipeline.py
 
       - name: 결과 저장
+        if: always()                 # 일부 평가가 실패해도 성공한 결과는 저장
         run: |
           git config user.name "pyeonseong-agent"
           git config user.email "actions@users.noreply.github.com"

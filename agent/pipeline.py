@@ -162,15 +162,21 @@ def main():
     mails = gmail_fetch.fetch(SETTINGS["gmail"]["query"], SETTINGS["gmail"]["max_messages"],
                               set(state["processed"]), DATA / "sources")
     print(f"새 메일 {len(mails)}건")
+    failed = 0
     for m in mails:
-        state["processed"].append(m["id"])
         try:
             m["images"] = sorted(str(Path(p).relative_to(ROOT)) for p in m["images"])
             save(DATA / "sources" / m["id"] / "mail.json", m)
             s = llm.score(SETTINGS["model"], SCORING, today.isoformat(), m, len(m["images"]), holds)
-        except Exception:
+        except Exception as e:
+            # 평가에 실패한 메일은 '처리됨'으로 표시하지 않는다 → 다음 실행 때 다시 시도
             traceback.print_exc()
+            failed += 1
+            if "credit balance" in str(e) or "authentication" in str(e).lower():
+                print("API 크레딧 부족 또는 키 오류: 이번 실행의 평가를 중단합니다.")
+                break
             continue
+        state["processed"].append(m["id"])
         if not s["is_culture_news"]:
             continue
         for v in s["scores"].values():
@@ -223,7 +229,9 @@ def main():
     })
     state["processed"] = state["processed"][-2000:]
     save(DATA / "state.json", state)
-    print(f"완료: 항목 {len(keep)}개")
+    print(f"완료: 항목 {len(keep)}개, 평가 실패 {failed}건")
+    if failed:
+        sys.exit(1)   # 실패가 있으면 Actions 에서 빨간불로 보이게 (저장은 이미 끝남)
 
 
 if __name__ == "__main__":
