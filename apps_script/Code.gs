@@ -35,20 +35,37 @@ function who_(key) {
   return null;
 }
 
-function root_() {
-  // drive.file 권한: 이 스크립트가 만든 폴더만 열 수 있으므로, 만들 때 받은 폴더 ID를 기억해 둔다
-  const store = PropertiesService.getScriptProperties();
-  const id = store.getProperty('_folder');
-  if (id) {
-    try { return DriveApp.getFolderById(id); } catch (err) { /* 지워졌으면 새로 만든다 */ }
-  }
-  const f = DriveApp.createFolder(FOLDER);
-  store.setProperty('_folder', f.getId());
-  return f;
+// ── 드라이브: drive.file 권한(이 스크립트가 만든 파일만)으로 쓰려고 Drive API 를 직접 부른다 ──
+function api_(method, url, payload, contentType) {
+  const opt = { method: method, headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true };
+  if (payload !== undefined) { opt.payload = payload; opt.contentType = contentType; }
+  const r = UrlFetchApp.fetch(url, opt);
+  if (r.getResponseCode() >= 300) throw new Error('Drive ' + r.getResponseCode() + ': ' + r.getContentText().slice(0, 200));
+  return r;
 }
 
-function entryFolder_(id) {
-  return root_();   // 한 폴더에 '<id>_파일이름' 으로 모아 둔다
+function root_() {
+  const store = PropertiesService.getScriptProperties();
+  const id = store.getProperty('_folder');
+  if (id) return id;
+  const r = api_('post', 'https://www.googleapis.com/drive/v3/files',
+    JSON.stringify({ name: FOLDER, mimeType: 'application/vnd.google-apps.folder' }), 'application/json');
+  const fid = JSON.parse(r.getContentText()).id;
+  store.setProperty('_folder', fid);
+  return fid;
+}
+
+function createFile_(name, mime, bytes) {
+  const b = 'agentboundary' + Date.now();
+  const head = '--' + b + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' +
+    JSON.stringify({ name: name, parents: [root_()] }) + '\r\n--' + b + '\r\nContent-Type: ' + mime + '\r\n\r\n';
+  const body = Utilities.newBlob(head).getBytes().concat(bytes).concat(Utilities.newBlob('\r\n--' + b + '--').getBytes());
+  const r = api_('post', 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', body, 'multipart/related; boundary=' + b);
+  return JSON.parse(r.getContentText()).id;
+}
+
+function readFile_(id) {
+  return api_('get', 'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(id) + '?alt=media').getBlob().getBytes();
 }
 
 function doGet(e) {
@@ -62,8 +79,7 @@ function doGet(e) {
     const fid = e.parameter.file;
     const known = Object.keys(props).some(k => k.startsWith('_m_') && props[k].indexOf(fid) >= 0);
     if (!known) return json_({ ok: false, error: 'file' });
-    const f = DriveApp.getFileById(fid);
-    return json_({ ok: true, name: f.getName(), mime: f.getMimeType(), data: Utilities.base64Encode(f.getBlob().getBytes()) });
+    return json_({ ok: true, data: Utilities.base64Encode(readFile_(fid)) });
   }
 
   const decisions = {}, manual = {};
@@ -99,16 +115,15 @@ function doPost(e) {
   // 직접 만들기 1단계: 사진 한 장 올리기 → 드라이브 파일 ID
   if (d.action === 'upload') {
     if (!validId || !d.data) return json_({ ok: false, error: 'upload' });
-    const blob = Utilities.newBlob(Utilities.base64Decode(d.data), d.mime || 'image/jpeg', d.id + '_' + String(d.name || 'photo.jpg').slice(0, 80));
-    const f = entryFolder_(d.id).createFile(blob);
-    return json_({ ok: true, file: f.getId() });
+    const fid = createFile_(d.id + '_' + String(d.name || 'photo.jpg').slice(0, 80), d.mime || 'image/jpeg', Utilities.base64Decode(d.data));
+    return json_({ ok: true, file: fid });
   }
 
   // 직접 만들기 2단계: 글·링크·정보 저장 + '시안 만들기' 기록
   if (d.action === 'manual') {
     if (!validId || !String(d.title || '').trim()) return json_({ ok: false, error: '제목을 적어 주세요' });
     const text = String(d.text || '');
-    const textFile = text ? entryFolder_(d.id).createFile(d.id + '_내용.txt', text, MimeType.PLAIN_TEXT).getId() : '';
+    const textFile = text ? createFile_(d.id + '_내용.txt', 'text/plain', Utilities.newBlob(text).getBytes()) : '';
     const meta = {
       id: d.id, at: now, title: String(d.title).slice(0, 100), kind: String(d.kind || '기타').slice(0, 10),
       date: String(d.date || '').slice(0, 10), date_type: String(d.date_type || '').slice(0, 10),
@@ -155,6 +170,5 @@ function prune_(store) {
 
 /** 처음 한 번 편집기에서 '실행' → 드라이브 권한 허용 → 「콘텐츠 에이전트 직접 자료」 폴더 생성 */
 function setup() {
-  const f = root_();
-  Logger.log('준비 완료: ' + f.getName() + ' 폴더');
+  Logger.log('준비 완료: ' + FOLDER + ' 폴더 (' + root_() + ')');
 }
