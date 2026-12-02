@@ -86,6 +86,11 @@ def check_lengths(d):
             problems.append(f"pages[{i}].heading 이 한 줄을 넘습니다. 20자 이내로.")
         if lines(p["body"], L["body"]) > 5:
             problems.append(f"pages[{i}].body 가 5줄을 넘습니다. 120자 안팎으로 줄이세요.")
+    used = [p["image"] for p in d["pages"]]
+    if d["cover_image"] in used:
+        problems.append(f"커버 사진({d['cover_image']}번)을 내지에 다시 썼습니다. 내지에는 다른 사진을 쓰세요.")
+    if len(set(used)) < len(used):
+        problems.append("내지 여러 장에 같은 사진을 썼습니다. 장마다 다른 사진을 쓰세요.")
     if not 4 <= len(d["pages"]) <= 6:
         problems.append(f"pages 는 4~6개여야 합니다 (현재 {len(d['pages'])}개, 커버 포함 5~7장).")
     return problems
@@ -231,9 +236,13 @@ def main():
 
     # 01~02) 수집된 메일 → AI 채점
     pending = [x for x in inbox["pending"] if x not in done]
+    # 채점 기준이 바뀌면 이미 채점한 소재도 새 기준으로 다시 채점한다 (시안·버튼 기록은 그대로)
+    redo = [i for i, it in items.items() if it.get("rules_version") != SCORING["version"]
+            and (DATA / "sources" / i / "mail.json").exists() and i not in pending]
+    pending += redo
     if pending:
         print(f"평가 대기 {len(pending)}통")
-        decisions.heartbeat(f"새 메일 {len(pending)}통 채점 중")
+        decisions.heartbeat(f"메일 {len(pending)}통 채점 중")
     failed, stop = 0, False
     for i in range(0, len(pending), BATCH):
         ids = pending[i:i + BATCH]
@@ -254,9 +263,12 @@ def main():
                 failed += 1
                 continue
             done.add(m["id"])
+            prev = items.get(m["id"], {})
             base = {"id": m["id"], "source": "gmail", "subject": m["subject"], "sender": m["sender"],
                     "received_at": m["received_at"] or now.isoformat(), "n_images": len(m["images"]),
-                    "scored_at": now.isoformat(timespec="minutes")}
+                    "n_web": len(m.get("image_urls", [])) + len(m.get("links", [])),
+                    "scored_at": now.isoformat(timespec="minutes"), "rules_version": SCORING["version"],
+                    **{k: prev[k] for k in ("card", "card_error", "card_error_at", "decision") if k in prev}}
             if not s["is_culture_news"]:      # 보도자료가 아닌 메일도 '제외'로 남겨 메일함과 맞춰 본다
                 items[m["id"]] = dict(base, category="제외", kind="기타", title=m["subject"][:60],
                                       publisher=s["publisher"], key_date="", key_date_type="없음", end_date="",
