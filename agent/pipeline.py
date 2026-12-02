@@ -1,0 +1,230 @@
+"""편성 에이전트 1회 실행 (HOT & NEW, 12/2 피드백 반영)
+
+  01 Gmail 보도자료 수집 → 02 롱리스트 → 03 AI 1차 평가(시의성, 저장/공유)
+  → 04 사람 확인(승인/보류, 페이지에서) → 05 승인된 것만 카드 제작
+  → 06 발행 대기열(날짜 빠른 순, 같은 발행처 2일 연속 X) → 07 담당자가 발행
+
+GitHub Actions 가 2시간마다 실행한다 (.github/workflows/agent.yml).
+로컬 실행:  python agent/pipeline.py
+"""
+import json
+import os
+import sys
+import traceback
+import urllib.parse
+import urllib.request
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import render_cards  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+SETTINGS = yaml.safe_load((ROOT / "config/settings.yaml").read_text(encoding="utf-8"))
+SCORING = yaml.safe_load((ROOT / "config/scoring.yaml").read_text(encoding="utf-8"))
+TZ = ZoneInfo(SETTINGS["timezone"])
+
+
+def load(path, default):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def save(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+# ── 구글 시트(승인·보류·발행 기록) ─────────────────────────────────
+def sheet_decisions():
+    url, secret = os.environ.get("SHEET_WEBAPP_URL"), os.environ.get("SHEET_SECRET", "")
+    if not url:
+        return []
+    q = urllib.parse.urlencode({"action": "list", "secret": secret})
+    with urllib.request.urlopen(f"{url}?{q}", timeout=30) as r:
+        return json.loads(r.read().decode()).get("decisions", [])
+
+
+def latest_state(decisions):
+    """항목별 마지막 결정. undo 는 그 이전 결정을 지운다."""
+    state = {}
+    for d in sorted(decisions, key=lambda x: x.get("at", "")):
+        if d["action"] == "undo":
+            state.pop(d["id"], None)
+        else:
+            state[d["id"]] = d
+    return state
+
+
+# ── 판정 (코드에서 결정적으로) ─────────────────────────────────────
+def judge(scores):
+    t, s = scores["timeliness"]["score"], scores["save_share"]["score"]
+    p = SCORING["selection"]["pass_score"]
+    total = (t + s) * 5
+    if t >= p and s >= p:
+        return total, "후보", None
+    if t >= p or s >= p:
+        miss = "저장/공유 부족" if t >= p else "시의성 부족"
+        return total, "검토", miss
+    return total, "제외", "시의성, 저장/공유 모두 부족"
+
+
+def d_day(key_date, today):
+    try:
+        return (date.fromisoformat(key_date) - today).days
+    except (TypeError, ValueError):
+        return None
+
+
+# ── 카드 제작 ─────────────────────────────────────────────────
+def check_lengths(d):
+    L, problems = render_cards.L, []
+    def lines(text, spec):
+        f = render_cards.font(spec["font"], spec["size"])
+        return len(render_cards.wrap(text, f, spec["track"], spec.get("width", render_cards.W)))
+    if lines(d["cover_title"], L["cover_title"]) > 2:
+        problems.append(f"cover_title '{d['cover_title']}' 이 2줄을 넘습니다. 더 짧게.")
+    if len(d["badge"]) > 16:
+        problems.append("badge 가 너무 깁니다. 14자 이내로.")
+    for i, p in enumerate(d["pages"]):
+        if lines(p["heading"], dict(L["heading"], width=990)) > 1:
+            problems.append(f"pages[{i}].heading 이 한 줄을 넘습니다. 20자 이내로.")
+        if lines(p["body"], L["body"]) > 6:
+            problems.append(f"pages[{i}].body 가 6줄을 넘습니다. 110자 안팎으로 줄이세요.")
+    if not 4 <= len(d["pages"]) <= 6:
+        problems.append(f"pages 는 4~6개여야 합니다 (현재 {len(d['pages'])}개, 전체 6~8장).")
+    return problems
+
+
+def to_render_content(d, images):
+    def img(i, focus):
+        f = (list(focus) + [0.5, 0.4])[:2]
+        return {"file": images[i % len(images)], "focus": [min(max(v, 0), 1) for v in f], "zoom": 1.0}
+    return {
+        "badge": d["badge"], "work_title": d["work_title"], "cover_title": d["cover_title"],
+        "credit": d["credit"], "cover_image": img(d["cover_image"], d["cover_focus"]),
+        "info": [[x["label"], x["value"]] for x in d["info"]],
+        "pages": [{"heading": p["heading"], "body": p["body"],
+                   "style": "dark" if p["dark"] else "paper",
+                   "image": img(p["image"], p["focus"])} for p in d["pages"]],
+        "info_page": {"heading": d["info_page"]["heading"], "rows": d["info_page"]["rows"],
+                      "image": img(d["info_page"]["image"], d["info_page"]["focus"])},
+    }
+
+
+def make_card(llm, item, feedback=None):
+    mail = load(DATA / "sources" / item["id"] / "mail.json", None)
+    images = sorted(mail["images"])               # 파일명 번호 순 = 장 순서
+    if not images:
+        item["card_error"] = "첨부 이미지가 없어 카드를 만들 수 없습니다"
+        return
+    paths = [ROOT / p for p in images]
+    d = llm.draft(SETTINGS["model"], mail, item, paths, feedback)
+    problems = check_lengths(d)
+    if problems:   # 넘치는 글은 한 번 고쳐 쓰게 한다
+        d = llm.draft(SETTINGS["model"], mail, item, paths,
+                      "\n".join(([feedback] if feedback else []) + problems))
+    out = DATA / "drafts" / item["id"]
+    for old in out.glob("slide_*.jpg"):
+        old.unlink()
+    save(out / "content.json", to_render_content(d, images))
+    slides = render_cards.render(out / "content.json", out)
+    item["card"] = {
+        "slides": [str(Path("data") / p.relative_to(DATA)) for p in slides],
+        "caption": d["caption"], "hashtags": d["hashtags"],
+        "outside_facts": d["outside_facts"],
+        "warnings": check_lengths(d),
+        "created_at": datetime.now(TZ).isoformat(timespec="minutes"),
+    }
+    item.pop("card_error", None)
+
+
+# ── 메인 ───────────────────────────────────────────────────────
+def main():
+    import gmail_fetch
+    import llm
+
+    now = datetime.now(TZ)
+    today = now.date()
+    db = load(DATA / "items.json", {"items": []})
+    items = {it["id"]: it for it in db["items"]}
+    state = load(DATA / "state.json", {"processed": []})
+
+    decisions = sheet_decisions()
+    latest = latest_state(decisions)
+    holds = [{"title": d.get("title", ""), "reason": f"{d.get('category')} - {d.get('reason')}"}
+             for d in decisions if d["action"] == "hold"]
+
+    # 01~03) 수집 → 롱리스트 → AI 1차 평가
+    mails = gmail_fetch.fetch(SETTINGS["gmail"]["query"], SETTINGS["gmail"]["max_messages"],
+                              set(state["processed"]), DATA / "sources")
+    print(f"새 메일 {len(mails)}건")
+    for m in mails:
+        state["processed"].append(m["id"])
+        try:
+            m["images"] = sorted(str(Path(p).relative_to(ROOT)) for p in m["images"])
+            save(DATA / "sources" / m["id"] / "mail.json", m)
+            s = llm.score(SETTINGS["model"], SCORING, today.isoformat(), m, len(m["images"]), holds)
+        except Exception:
+            traceback.print_exc()
+            continue
+        if not s["is_culture_news"]:
+            continue
+        for v in s["scores"].values():
+            v["score"] = max(0, min(10, int(v["score"])))
+        total, verdict, miss = judge(s["scores"])
+        items[m["id"]] = {
+            "id": m["id"], "source": "gmail", "subject": m["subject"], "sender": m["sender"],
+            "received_at": m["received_at"] or now.isoformat(),
+            "kind": s["kind"], "title": s["title"], "publisher": s["publisher"],
+            "is_partner": s["is_partner"], "key_date": s["key_date"], "key_date_type": s["key_date_type"],
+            "end_date": s["end_date"], "venue": s["venue"], "summary": s["summary"],
+            "scores": s["scores"], "total": total, "verdict": verdict, "miss": miss,
+            "n_images": len(m["images"]), "scored_at": now.isoformat(timespec="minutes"),
+        }
+
+    # 05) 사람이 승인한 것만 카드 제작 (다시 만들기 요청 포함)
+    for it in items.values():
+        d = latest.get(it["id"])
+        if not d:
+            continue
+        made = it.get("card", {}).get("created_at", "")
+        if d["action"] == "approve" and not it.get("card") and not it.get("card_error"):
+            todo, fb = True, None
+        elif d["action"] == "redo" and d.get("at", "") > made:
+            todo, fb = True, d.get("reason")
+            it.pop("card_error", None)
+        else:
+            continue
+        print("카드 제작:", it["title"])
+        try:
+            make_card(llm, it, fb)
+        except Exception as e:
+            traceback.print_exc()
+            it["card_error"] = f"카드 제작 실패: {e}"
+
+    # 저장 (오래된 항목 정리, 날짜 빠른 순)
+    cutoff = (now - timedelta(days=SETTINGS["keep_days"])).isoformat()
+    keep = [it for it in items.values() if it["received_at"] >= cutoff]
+    for it in keep:
+        it["d_day"] = d_day(it["key_date"], today)
+    keep.sort(key=lambda x: (x["key_date"] or "9999", -x["total"]))
+    save(DATA / "items.json", {
+        "generated_at": now.isoformat(timespec="minutes"),
+        "content_type": SCORING["content_type"],
+        "scoring": {k: {"key": v["key"]} for k, v in SCORING["axes"].items()},
+        "pass_score": SCORING["selection"]["pass_score"],
+        "same_publisher_gap_days": SCORING["selection"]["same_publisher_gap_days"],
+        "hold_reasons": SCORING["feedback"]["hold_reasons"],
+        "items": keep,
+    })
+    state["processed"] = state["processed"][-2000:]
+    save(DATA / "state.json", state)
+    print(f"완료: 항목 {len(keep)}개")
+
+
+if __name__ == "__main__":
+    main()

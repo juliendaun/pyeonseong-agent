@@ -1,0 +1,206 @@
+{
+ "generated_at": "2026-12-02T10:00+09:00",
+ "content_type": "HOT & NEW",
+ "scoring": {
+  "시의성": {
+   "key": "timeliness"
+  },
+  "저장/공유": {
+   "key": "save_share"
+  }
+ },
+ "pass_score": 6,
+ "same_publisher_gap_days": 1,
+ "hold_reasons": [
+  "시의성 부족",
+  "저장/공유 부족",
+  "소재 중복",
+  "발행처 연속",
+  "이미지 부족",
+  "기타"
+ ],
+ "items": [
+  {
+   "id": "demo-ex1",
+   "source": "demo",
+   "subject": "[보도자료] [예시] 서울 미술관 겨울 기획전",
+   "sender": "예시",
+   "received_at": "2026-12-01T10:00:00+09:00",
+   "kind": "전시",
+   "title": "[예시] 서울 미술관 겨울 기획전",
+   "publisher": "예시 미술관",
+   "is_partner": false,
+   "key_date": "2026-11-20",
+   "key_date_type": "오픈",
+   "end_date": "2026-12-14",
+   "venue": "서울",
+   "summary": "예시 데이터입니다. 실제 보도자료가 들어오면 이 자리에 표시됩니다.",
+   "scores": {
+    "timeliness": {
+     "score": 9,
+     "reason": "종료 12/14, D-12"
+    },
+    "save_share": {
+     "score": 8,
+     "reason": "서울 주요 미술관, 주말 나들이 리스트용"
+    }
+   },
+   "total": 85,
+   "verdict": "후보",
+   "miss": null,
+   "n_images": 6,
+   "d_day": -12,
+   "card": null
+  },
+  {
+   "id": "demo-hex",
+   "source": "demo",
+   "subject": "[보도자료] 헥스: 마녀왕국",
+   "sender": "예시",
+   "received_at": "2026-12-01T10:00:00+09:00",
+   "kind": "영화",
+   "title": "헥스: 마녀왕국",
+   "publisher": "디즈니",
+   "is_partner": true,
+   "key_date": "2026-11-25",
+   "key_date_type": "공개",
+   "end_date": "",
+   "venue": "",
+   "summary": "마법을 발견한 소녀 빌리와 그 힘을 숨겨온 엄마의 이야기. 성장 서사를 부모 세대로 옮긴 디즈니 애니메이션. (데모: vol.36 원고로 만든 카드)",
+   "scores": {
+    "timeliness": {
+     "score": 8,
+     "reason": "11/25 공개, 공개 후 2주 이내라 지금 볼 수 있음"
+    },
+    "save_share": {
+     "score": 9,
+     "reason": "디즈니 대형 IP, 가족 관람 추천 리스트로 묶기 좋음"
+    }
+   },
+   "total": 85,
+   "verdict": "후보",
+   "miss": null,
+   "n_images": 6,
+   "d_day": -7,
+   "card": {
+    "slides": [
+     "data/drafts/demo-hex/slide_01.jpg",
+     "data/drafts/demo-hex/slide_02.jpg",
+     "data/drafts/demo-hex/slide_03.jpg",
+     "data/drafts/demo-hex/slide_04.jpg",
+     "data/drafts/demo-hex/slide_05.jpg",
+     "data/drafts/demo-hex/slide_06.jpg",
+     "data/drafts/demo-hex/slide_07.jpg"
+    ],
+    "caption": "디즈니 애니메이션 〈헥스: 마녀왕국〉은 마법을 발견한 소녀의 성장기이면서, 딸의 가능성을 억눌러온 엄마가 자신의 과거를 다시 읽어내는 이야기입니다.\n\n공개일 2026년 11월 25일",
+    "hashtags": [
+     "헥스마녀왕국",
+     "디즈니",
+     "애니메이션",
+     "HOTNEW",
+     "라이프플러스TV",
+     "영화추천"
+    ],
+    "outside_facts": [],
+    "warnings": [],
+    "created_at": "2026-12-02T10:00+09:00"
+   }
+  },
+  {
+   "id": "demo-ex3",
+   "source": "demo",
+   "subject": "[보도자료] [예시] 독립영화 개봉 소식",
+   "sender": "예시",
+   "received_at": "2026-12-01T10:00:00+09:00",
+   "kind": "영화",
+   "title": "[예시] 독립영화 개봉 소식",
+   "publisher": "예시 독립배급사",
+   "is_partner": false,
+   "key_date": "2026-12-05",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "venue": "",
+   "summary": "예시 데이터입니다. 소규모 개봉이라 저장/공유가 부족한 경우입니다.",
+   "scores": {
+    "timeliness": {
+     "score": 10,
+     "reason": "12/5 개봉, D-3"
+    },
+    "save_share": {
+     "score": 3,
+     "reason": "단관 개봉, 직접 보기 어려움"
+    }
+   },
+   "total": 65,
+   "verdict": "검토",
+   "miss": "저장/공유 부족",
+   "n_images": 1,
+   "d_day": 3,
+   "card": null
+  },
+  {
+   "id": "demo-ex4",
+   "source": "demo",
+   "subject": "[보도자료] [예시] 디즈니 애니메이션 4K 재개봉",
+   "sender": "예시",
+   "received_at": "2026-12-01T10:00:00+09:00",
+   "kind": "영화",
+   "title": "[예시] 디즈니 애니메이션 4K 재개봉",
+   "publisher": "디즈니",
+   "is_partner": true,
+   "key_date": "2026-12-09",
+   "key_date_type": "재개봉",
+   "end_date": "",
+   "venue": "",
+   "summary": "예시 데이터입니다. 헥스와 발행처가 같아 대기열에서 연속 발행 경고가 뜨는 경우입니다.",
+   "scores": {
+    "timeliness": {
+     "score": 10,
+     "reason": "12/9 재개봉, D-7"
+    },
+    "save_share": {
+     "score": 7,
+     "reason": "CGV 일부 상영관, 팬층 중심"
+    }
+   },
+   "total": 85,
+   "verdict": "후보",
+   "miss": null,
+   "n_images": 6,
+   "d_day": 7,
+   "card": null
+  },
+  {
+   "id": "demo-ex2",
+   "source": "demo",
+   "subject": "[보도자료] [예시] 대형 시리즈 속편",
+   "sender": "예시",
+   "received_at": "2026-12-01T10:00:00+09:00",
+   "kind": "영화",
+   "title": "[예시] 대형 시리즈 속편",
+   "publisher": "예시 배급사",
+   "is_partner": false,
+   "key_date": "2027-01-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "venue": "",
+   "summary": "예시 데이터입니다. 개봉이 멀어 시의성이 부족한 경우입니다.",
+   "scores": {
+    "timeliness": {
+     "score": 3,
+     "reason": "1/16 개봉, D-45"
+    },
+    "save_share": {
+     "score": 9,
+     "reason": "대형 프랜차이즈, 전국 개봉"
+    }
+   },
+   "total": 60,
+   "verdict": "검토",
+   "miss": "시의성 부족",
+   "n_images": 6,
+   "d_day": 45,
+   "card": null
+  }
+ ]
+}

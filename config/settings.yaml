@@ -1,0 +1,28 @@
+# 편성 에이전트 실행 설정 (개발자 관리용)
+
+timezone: Asia/Seoul
+model: claude-opus-5-5          # 채점·초안 작성 모델
+
+gmail:
+  # 보도자료를 찾는 Gmail 검색식. 팀 메일함에 라벨을 쓰면 'label:보도자료 newer_than:3d' 처럼 바꾸세요.
+  query: 'newer_than:3d (보도자료 OR 개봉 OR 전시 OR 공연 OR 시사회 OR 공개)'
+  max_messages: 40              # 1회 실행당 최대 처리 메일 수
+
+keep_days: 60                   # 이 기간이 지난 항목은 목록에서 정리
+
+curator:                        # 카드 마지막 장(Curated by)
+  name: 이자연 기자
+  photo: template/assets/curators/default.png
+  bio: |-
+    장면에 담긴 대중문화를 탐구하는
+    영화 저널리스트
+
+    - 前 《씨네21》 영화 기자
+    - 한겨레신문 칼럼니스트 공모전 당선 및 칼럼 연재
+    - 『어제 그거 봤어?』 저자
+    - 영화·시리즈·애니메이션 및 대중문화
+       전문 저널리스트
+  notice: |-
+    사전 동의 없이 무단 전재, 복제, 배포, 재가공 및 상업적 이용을 금합니다.
+    콘텐츠 일부를 인용할 경우 출처를 명확히 표기해야 하며,
+    영리 목적의 이용은 별도 사전 동의를 받아야 합니다.

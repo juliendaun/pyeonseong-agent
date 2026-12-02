@@ -1,0 +1,7 @@
+template/fonts/
+__pycache__/
+*.pyc
+client_secret*.json
+.env
+samples/hex/stills/
+.claude/

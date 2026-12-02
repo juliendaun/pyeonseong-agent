@@ -1,0 +1,7 @@
+anthropic
+google-api-python-client>=2.150
+google-auth>=2.35
+google-auth-oauthlib>=1.2
+pypdf>=5.0
+Pillow>=10.4
+PyYAML>=6.0
