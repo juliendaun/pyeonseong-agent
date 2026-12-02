@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T15:43+09:00",
+ "generated_at": "2026-12-02T16:04+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -2690,11 +2690,11 @@
     "caption_v": "2026-12-02"
    },
    "decision": {
-    "at": "2026-12-02T06:27:25.485Z",
-    "action": "make",
-    "note": "",
+    "at": "2026-12-02T07:02:03.304Z",
+    "action": "redo",
+    "note": "이미지가 너무 어두워",
     "link": "",
-    "who": "Claude(샘플 제작)"
+    "who": ""
    },
    "category": "프리뷰",
    "kind": "영화",
@@ -2732,7 +2732,7 @@
    "bonus": [],
    "total": 96,
    "ai_status": "후보",
-   "status": "검수",
+   "status": "제작",
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
