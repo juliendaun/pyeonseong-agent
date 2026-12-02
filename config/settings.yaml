@@ -4,9 +4,10 @@ timezone: Asia/Seoul
 model: claude-opus-5-5          # 채점·초안 작성 모델
 
 gmail:
-  # 보도자료를 찾는 Gmail 검색식. 팀 메일함에 라벨을 쓰면 'label:보도자료 newer_than:3d' 처럼 바꾸세요.
-  query: 'newer_than:3d (보도자료 OR 개봉 OR 전시 OR 공연 OR 시사회 OR 공개)'
-  max_messages: 40              # 1회 실행당 최대 처리 메일 수
+  # 받은 메일 전부를 본다 (낱말로 거르지 않음). 보도자료가 아닌 메일은 AI가 '제외'로 표시한다.
+  # 특정 라벨만 보려면 예: 'newer_than:3d label:2-소재'
+  query: 'newer_than:3d -in:sent -in:drafts -in:chats'
+  max_messages: 300             # 1회 수집 최대 (넘치면 다음 수집 때 이어서)
 
 keep_days: 60                   # 이 기간이 지난 항목은 목록에서 정리
 

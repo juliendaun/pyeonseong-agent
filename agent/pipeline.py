@@ -1,8 +1,9 @@
 """편성 에이전트 평가·카드 제작 (맥에서 run_agent.sh 가 실행, Claude 구독 사용)
 
-  01 Gmail 수집 (GitHub, collect.py) → 02 롱리스트 → 03 AI 1차 평가(시의성, 저장/공유)
-  → 04 사람 확인(승인/보류, 페이지에서) → 05 승인된 것만 카드 제작
-  → 06 발행 대기열(날짜 빠른 순, 같은 발행처 2일 연속 X) → 07 담당자가 발행
+  01 Gmail 수집 (GitHub, collect.py, 15분마다) → 02 AI 채점(채점 규칙 v0.2)
+  → 03 사람 확인: 페이지 버튼(시안 만들기·보류) → 04 '시안 만들기' 누른 것만 카드 제작
+  → 05 수정 요청이면 메모 반영해 다시 제작 → 06 담당자가 발행 후 '발행 완료'
+맥에서 5분마다 자동 실행된다 (run_agent.sh, launchd). 할 일이 없으면 아무것도 바꾸지 않는다.
 """
 import json
 import os
@@ -126,35 +127,77 @@ def make_card(llm, item, feedback=None):
         "outside_facts": d["outside_facts"],
         "checks": d["checks"],
         "warnings": check_lengths(d),
-        "created_at": datetime.now(TZ).isoformat(timespec="minutes"),
+        "created_at": datetime.now(TZ).isoformat(timespec="seconds"),
     }
     item.pop("card_error", None)
+    item.pop("card_error_at", None)
 
 
 # ── 메인 ───────────────────────────────────────────────────────
 BATCH = 5   # 한 번의 Claude 호출로 평가할 메일 수 (구독 사용량 절약)
 
 
+def ts(s):
+    """ISO 시각 문자열 → 비교 가능한 datetime (버튼 기록은 UTC 'Z', 카드는 한국 시각)."""
+    try:
+        return datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except (AttributeError, ValueError):
+        return datetime.min.replace(tzinfo=TZ)
+
+
+def apply_decision(it, hist):
+    """페이지 버튼 기록 → 상태. 카드를 (다시) 만들어야 하면 (True, 피드백) 을 돌려준다."""
+    last = hist[-1] if hist else None
+    a = last["action"] if last else None
+    card = it.get("card")
+    it["decision"] = last
+    it.pop("planner_note", None)
+    it.pop("prod", None)
+    if a in ("make", "redo"):
+        it["status"] = "검수" if card else "제작"
+        retry_ok = not it.get("card_error") or ts(it.get("card_error_at")) < ts(last["at"])
+        if a == "make" and not card and retry_ok:
+            return True, None
+        if a == "redo" and (not card or ts(card["created_at"]) < ts(last["at"])) and retry_ok:
+            it["status"] = "제작"
+            return True, last["note"] or "전체적으로 다시 써 주세요"
+    elif a == "hold":
+        it["status"] = "보류"
+        it["planner_note"] = last["note"]
+    elif a == "published":
+        it["status"] = "발행"
+        it["prod"] = {"발행일": ts(last["at"]).astimezone(TZ).date().isoformat(), "게시물 링크": last["link"]}
+    else:
+        it["status"] = it["ai_status"]
+    return False, None
+
+
 def main():
+    import decisions
     import llm
 
     now = datetime.now(TZ)
     today = now.date()
     db = load(DATA / "items.json", {"items": []})
+    before = json.dumps({k: v for k, v in db.items() if k != "generated_at"}, ensure_ascii=False, sort_keys=True)
     items = {it["id"]: it for it in db["items"]}
-    inbox = load(DATA / "inbox.json", {"pending": []})
+    inbox = load(DATA / "inbox.json", {"pending": []})      # GitHub(수집)만 쓰는 파일
+    scored = load(DATA / "scored.json", {"ids": []})         # 맥(채점)만 쓰는 파일
+    done = set(scored["ids"])
 
-    import sheet
-    use_sheet = sheet.configured()
-    src_state = sheet.read_sources() if use_sheet else {}
-    prod_state = sheet.read_production() if use_sheet else {}
-    holds = [{"title": items.get(i, {}).get("title", i), "reason": v["기획자 사유"]}
-             for i, v in src_state.items() if v["상태"] == "보류" and v["기획자 사유"]]
-    new_items = []
+    try:
+        dec = decisions.fetch()
+    except Exception as e:
+        print("버튼 기록을 읽지 못함(이번에는 건너뜀):", e)
+        dec = None
+    holds = [{"title": items[i]["title"], "reason": h[-1]["note"]}
+             for i, h in (dec or {}).items() if i in items and h and h[-1]["action"] == "hold" and h[-1]["note"]]
 
-    # 02~03) 수집된 메일(inbox) → AI 1차 평가 → 롱리스트
-    pending = list(inbox["pending"])
-    print(f"평가 대기 {len(pending)}통")
+    # 01~02) 수집된 메일 → AI 채점
+    pending = [x for x in inbox["pending"] if x not in done]
+    if pending:
+        print(f"평가 대기 {len(pending)}통")
+        decisions.heartbeat(f"새 메일 {len(pending)}통 채점 중")
     failed, stop = 0, False
     for i in range(0, len(pending), BATCH):
         ids = pending[i:i + BATCH]
@@ -174,73 +217,65 @@ def main():
             if s is None:
                 failed += 1
                 continue
-            inbox["pending"].remove(m["id"])          # 평가가 끝난 것만 대기열에서 뺀다
-            if not s["is_culture_news"]:
+            done.add(m["id"])
+            base = {"id": m["id"], "source": "gmail", "subject": m["subject"], "sender": m["sender"],
+                    "received_at": m["received_at"] or now.isoformat(), "n_images": len(m["images"]),
+                    "scored_at": now.isoformat(timespec="minutes")}
+            if not s["is_culture_news"]:      # 보도자료가 아닌 메일도 '제외'로 남겨 메일함과 맞춰 본다
+                items[m["id"]] = dict(base, category="제외", kind="기타", title=m["subject"][:60],
+                                      publisher=s["publisher"], key_date="", key_date_type="없음", end_date="",
+                                      deadline="", venue="", summary=s["summary"],
+                                      reason=s["reason"] or "보도자료가 아닌 메일",
+                                      scores={}, bonus=[], total=0, ai_status="보류", status="보류",
+                                      format="", hot_new=False, miss=None, not_news=True)
                 continue
             for v in s["scores"].values():
                 v["score"] = max(0, min(25, int(v["score"])))
             dd = d_day(s["key_date"], today)
             total, status, fmt, hot_new, miss = judge(s["scores"], s["category"], s["bonus"], dd)
-            items[m["id"]] = {
-                "id": m["id"], "source": "gmail", "subject": m["subject"], "sender": m["sender"],
-                "received_at": m["received_at"] or now.isoformat(),
-                "category": s["category"], "kind": s["kind"], "title": s["title"], "publisher": s["publisher"],
-                "key_date": s["key_date"], "key_date_type": s["key_date_type"], "end_date": s["end_date"],
-                "deadline": s["deadline"], "venue": s["venue"], "summary": s["summary"], "reason": s["reason"],
-                "scores": s["scores"], "bonus": s["bonus"], "total": total, "ai_status": status,
-                "status": status, "format": fmt, "hot_new": hot_new, "miss": miss,
-                "n_images": len(m["images"]), "scored_at": now.isoformat(timespec="minutes"),
-            }
-            new_items.append(items[m["id"]])
+            items[m["id"]] = dict(base,
+                category=s["category"], kind=s["kind"], title=s["title"], publisher=s["publisher"],
+                key_date=s["key_date"], key_date_type=s["key_date_type"], end_date=s["end_date"],
+                deadline=s["deadline"], venue=s["venue"], summary=s["summary"], reason=s["reason"],
+                scores=s["scores"], bonus=s["bonus"], total=total, ai_status=status,
+                status=status, format=fmt, hot_new=hot_new, miss=miss)
         print(f"  평가 {min(i + BATCH, len(pending))}/{len(pending)}")
-        save(DATA / "inbox.json", inbox)              # 중간에 멈춰도 진행분은 남긴다
+        scored["ids"] = sorted(done)
+        save(DATA / "scored.json", scored)            # 중간에 멈춰도 진행분은 남긴다
 
-    # 시트에 새 행 추가, 사람이 바꾼 상태를 가져온다
-    if use_sheet and new_items:
-        print(f"시트 소재 탭에 {sheet.append_sources(new_items)}행 추가")
-    for it in items.values():
-        if it["id"] in src_state and src_state[it["id"]]["상태"]:
-            it["status"] = src_state[it["id"]]["상태"]
-            it["owner"] = src_state[it["id"]]["담당"]
-            it["planner_note"] = src_state[it["id"]]["기획자 사유"]
-        if it["id"] in prod_state:
-            it["prod"] = {k: prod_state[it["id"]].get(k, "") for k in ("상태", "발행 예정일", "발행일", "게시물 링크", "메모")}
+    # 03~05) 페이지 버튼 → 상태, '시안 만들기'·'수정 요청'이면 카드 제작
+    if dec is not None:
+        todo = []
+        for it in items.values():
+            need, fb = apply_decision(it, dec.get(it["id"], []))
+            if need:
+                todo.append((it, fb))
+        for it, fb in todo:
+            if stop:
+                break
+            print("카드 제작:", it["title"], "(수정 요청 반영)" if fb else "")
+            decisions.heartbeat(f"카드 시안 만드는 중: {it['title']}")
+            try:
+                make_card(llm, it, fb)
+                if it.get("card"):
+                    it["status"] = "검수"
+                else:
+                    it["card_error_at"] = now.isoformat(timespec="seconds")
+            except llm.UsageLimit:
+                print("Claude 사용량 한도: 카드는 다음 실행 때 만듭니다.")
+                break
+            except Exception as e:
+                traceback.print_exc()
+                it["card_error"] = f"카드 제작 실패: {e}"
+                it["card_error_at"] = datetime.now(TZ).isoformat(timespec="seconds")
 
-    # 05) 시트에서 상태를 '제작'으로 바꾼 것만 카드 제작 / 제작 탭 '수정 요청'이면 메모 반영해 다시 제작
-    page_url = SETTINGS.get("page_url", "")
-    for it in items.values():
-        if stop:
-            break
-        prod = it.get("prod", {})
-        if it.get("status") == "제작" and not it.get("card") and not it.get("card_error"):
-            fb = None
-        elif prod.get("상태") == "수정 요청":
-            fb = prod.get("메모") or "전체적으로 다시 써 주세요"
-            it.pop("card_error", None)
-        else:
-            continue
-        print("카드 제작:", it["title"])
-        try:
-            make_card(llm, it, fb)
-            if use_sheet and it.get("card"):
-                sheet.upsert_production(it, f"{page_url}#{it['id']}")
-                it["status"] = "검수"
-                it["prod"] = dict(prod, **{"상태": "검수"})
-        except llm.UsageLimit:
-            print("Claude 사용량 한도: 카드는 다음 실행 때 만듭니다.")
-            break
-        except Exception as e:
-            traceback.print_exc()
-            it["card_error"] = f"카드 제작 실패: {e}"
-
-    # 저장 (오래된 항목 정리, 날짜 빠른 순)
+    # 저장 (오래된 항목 정리, 날짜 빠른 순). 내용이 그대로면 파일을 건드리지 않는다.
     cutoff = (now - timedelta(days=SETTINGS["keep_days"])).isoformat()
     keep = [it for it in items.values() if it["received_at"] >= cutoff]
     for it in keep:
         it["d_day"] = d_day(it["key_date"], today)
     keep.sort(key=lambda x: (x["key_date"] or "9999", -x["total"]))
-    save(DATA / "items.json", {
-        "generated_at": now.isoformat(timespec="minutes"),
+    out = {
         "content_type": "취재·소재",
         "scoring": {k: {"key": v["key"]} for k, v in SCORING["axes"].items()},
         "axis_pass": SCORING["selection"]["hot_new_pass"],
@@ -248,9 +283,11 @@ def main():
         "same_publisher_gap_days": SCORING["selection"]["same_publisher_gap_days"],
         "hold_reasons": SCORING["feedback"]["hold_reasons"],
         "items": keep,
-    })
-    save(DATA / "inbox.json", inbox)
-    print(f"완료: 롱리스트 {len(keep)}개, 평가 대기 {len(inbox['pending'])}통, 실패 {failed}통")
+    }
+    if json.dumps(out, ensure_ascii=False, sort_keys=True) != before:
+        save(DATA / "items.json", dict({"generated_at": now.isoformat(timespec="minutes")}, **out))
+        print(f"완료: 소재 {len(keep)}개, 평가 대기 {len(pending) - len([x for x in pending if x in done])}통, 실패 {failed}통")
+    decisions.heartbeat("대기 중" if not failed else f"대기 중 (채점 실패 {failed}통은 다음에 다시)")
     return 1 if failed else 0
 
 

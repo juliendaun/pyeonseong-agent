@@ -112,6 +112,17 @@ tr.more td{background:#fbfaf8;color:#444;font-size:13.5px}
 .howto ol{margin:6px 0 0 18px;padding:0}
 [hidden]{display:none!important}
 @media (max-width:760px){ .lcard{grid-template-columns:1fr} }
+.live{display:flex;align-items:center;gap:8px;font-size:13px;color:#ccc}
+.live i{width:9px;height:9px;border-radius:50%;background:#777;display:inline-block}
+.live.on i{background:#34c759;box-shadow:0 0 0 3px rgba(52,199,89,.25)}
+.live.late i{background:#ff9f0a}.live.off i{background:#ff453a}
+.decided{font-size:13px;color:var(--sub);margin-top:8px}
+.chip.수정{background:#ece6ff;color:#5b3fc4}
+.reasons{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.reasons button{border:1px solid var(--line);background:#faf9f7;border-radius:999px;padding:3px 10px;font-size:13px}
+.box input[type=text]{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;z-index:40;display:none}
+.toast.on{display:block}
 </style>
 </head>
 <body>
@@ -127,16 +138,19 @@ tr.more td{background:#fbfaf8;color:#444;font-size:13.5px}
 
 <header><div class="wrap">
   <h1>LIFEPLUS <b>편성 에이전트</b> · 취재·소재</h1>
+  <span class="live" id="live"><i></i><span id="liveTxt">연결 확인 중</span></span>
   <span class="meta" id="gen"></span>
+  <span class="who">이름 <input id="who" placeholder="누가 눌렀는지"></span>
 </div></header>
 
 <main class="wrap">
+  <div class="banner" id="noDecisions" hidden>버튼 기록 장치가 아직 연결되지 않아 버튼을 누를 수 없습니다. 채점 결과와 시안 보기는 됩니다.</div>
   <div class="howto">
-    <b>상태는 구글 시트 「LIFEPLUS TV 취재·소재」에서 바꿉니다.</b> 이 페이지는 채점 결과와 카드 시안을 보여 주는 화면입니다.
+    메일함(master.lpbucket@)에 들어온 메일을 AI가 <b>15분마다</b> 가져와 채점합니다. 이 페이지는 열어 두면 저절로 새로고침됩니다.
     <ol>
-      <li><b>소재 탭</b>에서 상태를 <b>제작</b>으로 바꾸면 → 다음 실행 때 카드가 만들어지고 상태가 <b>검수</b>로 바뀝니다.</li>
-      <li>고칠 게 있으면 <b>제작 탭</b> 상태를 <b>수정 요청</b>으로 바꾸고 메모에 고칠 내용을 적습니다.</li>
-      <li>올린 뒤에는 상태를 <b>발행</b>으로, 게시물 링크를 적습니다.</li>
+      <li><b>소재</b> 탭에서 만들 것은 <b>시안 만들기</b>, 안 할 것은 <b>보류</b>를 누릅니다.</li>
+      <li>몇 분 뒤 <b>카드 시안</b> 탭에 카드와 검수 5개가 올라옵니다. 고칠 게 있으면 <b>수정 요청</b>에 고칠 내용을 적습니다.</li>
+      <li>인스타에 올린 뒤 <b>발행 완료</b>를 누르고 게시물 링크를 적습니다.</li>
     </ol>
   </div>
   <nav class="tabs">
@@ -146,38 +160,51 @@ tr.more td{background:#fbfaf8;color:#444;font-size:13.5px}
   </nav>
   <div class="filters" id="longFilters">
     <select id="fStatus">
-      <option value="후보">상태: 후보</option>
+      <option value="후보">상태: 후보 (AI 추천)</option>
       <option value="hot">HOT &amp; NEW 발행 후보만</option>
-      <option value="">전체 상태</option>
+      <option value="보류">보류·제외</option>
+      <option value="">전체 (받은 메일 전부)</option>
     </select>
     <select id="fCat"><option value="">전체 분류</option></select>
+    <span class="note" id="pendingNote"></span>
   </div>
   <section id="long"></section>
   <section id="queue" hidden></section>
   <section id="done" hidden></section>
 </main>
 
+<div class="modal" id="modal"><div class="box">
+  <h3 id="mTitle"></h3>
+  <div class="note" id="mHelp"></div>
+  <div class="reasons" id="mReasons"></div>
+  <textarea id="mNote" hidden></textarea>
+  <input type="text" id="mLink" hidden placeholder="https://www.instagram.com/p/...">
+  <div class="actions"><button class="btn ghost" data-close>취소</button><button class="btn ok" id="mOk">확인</button></div>
+</div></div>
+
 <div class="light" id="light">
   <button class="prev" aria-label="이전">‹</button><img alt=""><button class="next" aria-label="다음">›</button>
   <div class="cnt"></div>
 </div>
+<div class="toast" id="toast"></div>
 
 <script>
 const SITE = window.SITE || {};
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let DB = {items:[], scoring:{}};
+let DB = {items:[], scoring:{}}, DEC = {}, BEAT = null, PENDING = 0, PW = "";
+const decOn = () => !!SITE.decisionsUrl;
 
-/* ── 비밀번호 화면 ── */
+/* ── 비밀번호 화면 (입력한 비밀번호는 버튼 기록의 열쇠로도 쓴다) ── */
 async function sha256(s){
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join("");
 }
-function unlocked(){ try{ return sessionStorage.getItem("pyeonseong_ok") === SITE.passwordHash }catch{ return false } }
 $("#gateForm").onsubmit = async e => {
   e.preventDefault();
   if (await sha256($("#pw").value) === SITE.passwordHash){
-    try{ sessionStorage.setItem("pyeonseong_ok", SITE.passwordHash) }catch{}
+    PW = $("#pw").value;
+    try{ sessionStorage.setItem("pyeonseong_pw", PW) }catch{}
     $("#gate").remove(); boot();
   } else $("#pwErr").textContent = "비밀번호가 맞지 않습니다.";
 };
@@ -185,10 +212,14 @@ $("#gateForm").onsubmit = async e => {
 /* ── 표시 도우미 ── */
 const dday = n => n == null ? "" : n === 0 ? "D-DAY" : n > 0 ? `D-${n}` : `D+${-n}`;
 const fmt = iso => iso ? new Date(iso).toLocaleString("ko-KR", {month:"numeric", day:"numeric", hour:"2-digit", minute:"2-digit"}) : "";
+const ago = iso => { const m = Math.round((Date.now() - new Date(iso)) / 6e4); return m < 1 ? "방금" : m < 60 ? `${m}분 전` : `${Math.floor(m/60)}시간 전` };
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 3500) }
+
 function axesHTML(it){
+  if (it.not_news) return "";
   const max = DB.scale_max || 25, pass = DB.axis_pass || 15;
   return `<div class="axes">${Object.entries(DB.scoring).map(([name, a]) => {
-    const s = it.scores[a.key] || {score:0, reason:""};
+    const s = (it.scores || {})[a.key] || {score:0, reason:""};
     const hot = a.key === "timeliness" || a.key === "save_share";
     return `<div class="axis"><span class="nm">${esc(name)}</span>
       <span class="bar"><i style="width:${s.score / max * 100}%;background:${hot && s.score < pass ? "#b9b9b9" : "var(--accent)"}"></i></span>
@@ -199,13 +230,33 @@ function dateChips(it){
     : `<span class="chip">날짜 정보 없음</span>`;
 }
 
+/* ── 상태: 에이전트가 만든 결과 + 방금 누른 버튼을 바로 합쳐서 보여 준다 ── */
+function lastDec(it){ const h = DEC[it.id]; return h && h.length ? h[h.length - 1] : (it.decision || null) }
+function eff(it){
+  const d = lastDec(it), card = it.card;
+  if (!d || d.action === "undo") return it.ai_status || it.status;
+  if (d.action === "make") return card ? "검수" : "제작";
+  if (d.action === "redo") return card && new Date(card.created_at) >= new Date(d.at) ? "검수" : "수정 중";
+  if (d.action === "hold") return "보류";
+  if (d.action === "published") return "발행";
+  return it.status;
+}
+const ACT = {make:"시안 만들기", hold:"보류", redo:"수정 요청", published:"발행 완료", undo:"되돌리기"};
+function decidedLine(it){
+  const d = lastDec(it);
+  if (!d || d.action === "undo") return "";
+  return `<div class="decided">${esc(d.who || "누군가")} · ${ACT[d.action]} · ${fmt(d.at)}${d.note ? ` · "${esc(d.note)}"` : ""}
+    ${decOn() ? `<button class="btn ghost" style="padding:2px 8px;font-size:12px" data-act="undo" data-id="${it.id}">되돌리기</button>` : ""}</div>`;
+}
+const btn = (act, id, label, cls="") => `<button class="btn ${cls}" data-act="${act}" data-id="${id}" ${decOn() ? "" : "disabled"}>${label}</button>`;
+
 /* 같은 발행처 2일 연속 금지: 발행 대기열 순서와 최근 발행을 보고 경고 */
 function publisherWarnings(queue){
   const gap = DB.same_publisher_gap_days ?? 1, warn = {};
-  const published = DB.items.filter(it => it.status === "발행" && it.prod?.["발행일"]);
+  const published = DB.items.filter(it => eff(it) === "발행");
   queue.forEach((it, i) => {
-    const recent = published.find(p => p.publisher === it.publisher && (Date.now() - new Date(p.prod["발행일"])) / 864e5 < gap + 1);
-    if (recent) warn[it.id] = `같은 발행처(${it.publisher})를 ${esc(recent.prod["발행일"])}에 발행함. 하루 띄우기`;
+    const recent = published.find(p => p.publisher === it.publisher && (Date.now() - new Date(lastDec(p).at)) / 864e5 < gap + 1);
+    if (recent) warn[it.id] = `같은 발행처(${it.publisher})를 ${fmt(lastDec(recent).at)}에 발행함. 하루 띄우기`;
     else if (i > 0 && queue[i-1].publisher === it.publisher) warn[it.id] = `바로 앞 순서와 발행처가 같음(${it.publisher}). 연달아 올리지 않기`;
   });
   return warn;
@@ -213,78 +264,169 @@ function publisherWarnings(queue){
 
 /* ── 소재 (채점) ── */
 function longHTML(it){
+  const st = eff(it);
   const bonus = (it.bonus || []).map(b => `<span class="chip ${b.points < 0 ? "warn" : ""}">${b.points > 0 ? "+" : ""}${b.points} ${esc(b.rule)}</span>`).join("");
+  const acts = ["후보", "보류"].includes(st) && !it.not_news
+    ? `<div class="actions">${btn("make", it.id, "시안 만들기", "ok")}${st !== "보류" ? btn("hold", it.id, "보류", "bad") : ""}</div>` : "";
   return `<article class="lcard" id="${esc(it.id)}">
     <div>
       <div class="top"><div><h2>${esc(it.title)}</h2>
         <div class="sub">${esc(it.category)} · ${esc(it.kind)} · ${esc(it.publisher)}${it.venue ? " · " + esc(it.venue) : ""}</div></div>
         <div class="total"><div class="num">${it.total}</div><div class="of">/ 100</div></div></div>
-      <div class="chips"><span class="chip ${esc(it.status)}">${esc(it.status)}</span>${it.hot_new ? `<span class="chip hot">HOT &amp; NEW 발행 후보</span>` : ""}
-        ${dateChips(it)}<span class="chip">${esc(it.format)}</span>${it.miss ? `<span class="chip warn">${esc(it.miss)}</span>` : ""}${bonus}</div>
+      <div class="chips"><span class="chip ${esc(st)}">${esc(st)}</span>${it.hot_new ? `<span class="chip hot">HOT &amp; NEW 발행 후보</span>` : ""}
+        ${it.not_news ? "" : dateChips(it)}${it.format ? `<span class="chip">${esc(it.format)}</span>` : ""}${it.miss ? `<span class="chip warn">${esc(it.miss)}</span>` : ""}${bonus}</div>
       <div class="summary">${esc(it.summary)}</div>
       ${axesHTML(it)}
+      ${acts}${decidedLine(it)}
     </div>
     <div class="side">
       <div><b>AI 사유</b><br>${esc(it.reason)}</div>
       ${it.deadline ? `<div><b>마감(RSVP·엠바고)</b> ${esc(it.deadline)}</div>` : ""}
-      ${it.owner ? `<div><b>담당</b> ${esc(it.owner)}</div>` : ""}
-      ${it.planner_note ? `<div><b>기획자 사유</b><br>${esc(it.planner_note)}</div>` : ""}
-      <div>받은 메일: ${esc(it.subject)}<br>이미지 ${it.n_images}장 · 채점 ${fmt(it.scored_at)}</div>
+      <div>받은 메일: ${esc(it.subject)}<br>${esc(it.sender)}<br>이미지 ${it.n_images}장 · 채점 ${fmt(it.scored_at)}</div>
+      <div><a href="https://mail.google.com/mail/u/0/#all/${esc(it.id)}" target="_blank" rel="noopener">메일함에서 원문 보기</a></div>
     </div></article>`;
 }
 
 /* ── 카드 시안 · 발행 대기 / 발행 완료 ── */
 function queueHTML(it, warn){
-  const c = it.card, prod = it.prod || {};
-  const slides = c ? `<div class="slides">${c.slides.map((s,i) => `<img loading="lazy" src="${esc(s)}?v=${esc(c.created_at)}" data-id="${it.id}" data-i="${i}" alt="${i+1}번째 장">`).join("")}</div>`
-    : `<div class="noslide">${it.card_error ? esc(it.card_error) : prod["상태"] === "수정 요청" ? "수정 요청을 반영해 다시 만드는 중" : "카드 제작 대기 중<br><small>다음 실행 때 만들어집니다</small>"}</div>`;
+  const c = it.card, st = eff(it), d = lastDec(it), prod = it.prod || {};
+  const waiting = st === "수정 중" ? "수정 요청을 반영해 다시 만드는 중<br><small>보통 5~10분 걸립니다</small>"
+    : "카드 시안 만드는 중<br><small>보통 5~10분 걸립니다</small>";
+  const slides = c && st !== "수정 중" ? `<div class="slides">${c.slides.map((s,i) => `<img loading="lazy" src="${esc(s)}?v=${esc(c.created_at)}" data-id="${it.id}" data-i="${i}" alt="${i+1}번째 장">`).join("")}</div>`
+    : `<div class="noslide">${it.card_error && !(d && new Date(d.at) > new Date(it.card_error_at || 0)) ? esc(it.card_error) : waiting}</div>`;
   const checks = c?.checks?.length ? `<table class="checks">${c.checks.map(k => `<tr><td>${k.result === "통과" ? "✅" : "⚠️"} <b>${esc(k.item)}</b></td><td>${esc(k.note)}</td></tr>`).join("")}</table>` : "";
   const facts = c?.outside_facts?.length ? `<div class="facts">보도자료에 없는 내용이 들어갔습니다. 발행 전에 확인하세요: ${c.outside_facts.map(esc).join(" / ")}</div>` : "";
   const over = c?.warnings?.length ? `<div class="facts">글자 수 초과 가능: ${c.warnings.map(esc).join(" / ")}</div>` : "";
   const cap = c ? `<details class="cap"><summary>인스타 본문 · 해시태그 <button class="btn ghost" style="padding:2px 8px;font-size:12px" data-copy="${it.id}">복사</button></summary><pre>${esc(c.caption)}\n\n${esc(c.hashtags.map(h => "#"+h).join(" "))}</pre></details>
     <div class="note">${c.slides.map((s,i) => `<a href="${esc(s)}" download>${i+1}장</a>`).join(" · ")} 내려받기 · 만든 시각 ${fmt(c.created_at)}</div>` : "";
+  const acts = st === "검수" ? `<div class="actions">${btn("redo", it.id, "수정 요청")}${btn("published", it.id, "발행 완료", "ok")}</div>` : "";
+  const link = st === "발행" && (d?.link || prod["게시물 링크"]) ? `<div class="note"><a href="${esc(d?.link || prod["게시물 링크"])}" target="_blank" rel="noopener">게시물 보기</a></div>` : "";
   return `<article class="card" id="${esc(it.id)}">
     <div>${slides}</div>
     <div>
       <div class="top"><div><h2>${esc(it.title)}</h2>
-        <div class="sub">${esc(it.category)} · 발행처 ${esc(it.publisher)}${it.owner ? " · 담당 " + esc(it.owner) : ""}</div></div></div>
-      <div class="chips"><span class="chip ${esc(it.status)}">${esc(it.status)}</span>${prod["상태"] ? `<span class="chip">제작 탭: ${esc(prod["상태"])}</span>` : ""}
-        ${dateChips(it)}${prod["발행 예정일"] ? `<span class="chip">발행 예정 ${esc(prod["발행 예정일"])}</span>` : ""}${warn ? `<span class="chip warn">⚠ ${esc(warn)}</span>` : ""}</div>
-      ${checks}${facts}${over}${cap}
-      ${prod["게시물 링크"] ? `<div class="note"><a href="${esc(prod["게시물 링크"])}" target="_blank" rel="noopener">게시물 보기</a></div>` : ""}
+        <div class="sub">${esc(it.category)} · 발행처 ${esc(it.publisher)}</div></div></div>
+      <div class="chips"><span class="chip ${esc(st)}">${esc(st)}</span>${dateChips(it)}${warn ? `<span class="chip warn">⚠ ${esc(warn)}</span>` : ""}</div>
+      ${checks}${facts}${over}${cap}${acts}${link}${decidedLine(it)}
     </div></article>`;
 }
 
+let LAST_HTML = "";
 function render(){
   const v = $("#fStatus").value, cat = $("#fCat").value;
-  const longList = DB.items.filter(it => (!cat || it.category === cat) && (!v || (v === "hot" ? it.hot_new : it.status === v)))
+  const longList = DB.items.filter(it => (!cat || it.category === cat) &&
+      (!v || (v === "hot" ? it.hot_new : v === "보류" ? eff(it) === "보류" : eff(it) === v)))
     .sort((a,b) => b.total - a.total);
-  const queue = DB.items.filter(it => ["제작", "검수"].includes(it.status))
+  const queue = DB.items.filter(it => ["제작", "검수", "수정 중"].includes(eff(it)))
     .sort((a,b) => (a.key_date || "9999") < (b.key_date || "9999") ? -1 : 1);     // 날짜 빠른 순
-  const done = DB.items.filter(it => it.status === "발행");
+  const done = DB.items.filter(it => eff(it) === "발행");
   const warn = publisherWarnings(queue);
+  const html = [
+    longList.map(longHTML).join("") || `<div class="empty">조건에 맞는 소재가 없습니다.</div>`,
+    queue.length ? `<p class="note">행사·개봉 날짜가 빠른 순입니다. 같은 발행처는 이틀 연속 올리지 않습니다.</p>` + queue.map(it => queueHTML(it, warn[it.id])).join("")
+      : `<div class="empty">아직 시안이 없습니다. 소재 탭에서 '시안 만들기'를 누르면 여기로 옵니다.</div>`,
+    done.map(it => queueHTML(it)).join("") || `<div class="empty">아직 발행한 콘텐츠가 없습니다.</div>`];
   $("#nLong").textContent = longList.length; $("#nQueue").textContent = queue.length; $("#nDone").textContent = done.length;
-  $("#long").innerHTML = longList.map(longHTML).join("") || `<div class="empty">조건에 맞는 소재가 없습니다.</div>`;
-  $("#queue").innerHTML = queue.length ? `<p class="note">행사·개봉 날짜가 빠른 순입니다. 같은 발행처는 이틀 연속 올리지 않습니다.</p>` + queue.map(it => queueHTML(it, warn[it.id])).join("")
-    : `<div class="empty">시트에서 상태를 '제작'으로 바꾼 소재가 없습니다.</div>`;
-  $("#done").innerHTML = done.map(it => queueHTML(it)).join("") || `<div class="empty">아직 발행한 콘텐츠가 없습니다.</div>`;
+  $("#pendingNote").textContent = PENDING ? `AI 채점 대기 ${PENDING}통` : "";
+  const key = html.join("\u0000");
+  if (key === LAST_HTML) return;                     // 바뀐 게 없으면 화면을 건드리지 않는다
+  LAST_HTML = key;
+  const open = [...document.querySelectorAll("details[open]")].map(d => d.closest("article")?.id);
+  const y = scrollY;
+  ["long","queue","done"].forEach((s, i) => $("#"+s).innerHTML = html[i]);
+  open.forEach(id => document.querySelector(`[id="${id}"] details`)?.setAttribute("open", ""));
+  scrollTo(0, y);
 }
 
-/* ── 이벤트 ── */
+function renderLive(){
+  const el = $("#live"), t = $("#liveTxt");
+  el.className = "live";
+  if (!decOn()){ t.textContent = ""; return }
+  if (!BEAT){ el.classList.add("off"); t.textContent = "에이전트 신호 없음"; return }
+  const m = (Date.now() - new Date(BEAT.at)) / 6e4;
+  el.classList.add(m < 12 ? "on" : m < 40 ? "late" : "off");
+  t.textContent = m < 40 ? `에이전트 ${BEAT.msg || "작동 중"} · ${ago(BEAT.at)} 확인` : `에이전트 멈춤 (${ago(BEAT.at)} 마지막 확인, 맥이 꺼졌거나 잠자기)`;
+}
+
+/* ── 데이터 불러오기 (자동 새로고침) ── */
+async function loadItems(){
+  try{
+    const [db, inbox, scored] = await Promise.all(["items", "inbox", "scored"].map(f =>
+      fetch(`data/${f}.json?t=${Date.now()}`).then(r => r.ok ? r.json() : null).catch(() => null)));
+    if (!db) throw 0;
+    DB = db;
+    const done = new Set(scored?.ids || []);
+    PENDING = (inbox?.pending || []).filter(x => !done.has(x)).length;
+    $("#gen").textContent = `채점 결과 ${fmt(DB.generated_at)} 반영`;
+    const cats = [...new Set(DB.items.map(it => it.category))], cur = $("#fCat").value;
+    $("#fCat").innerHTML = `<option value="">전체 분류</option>` + cats.map(k => `<option ${k === cur ? "selected" : ""}>${esc(k)}</option>`).join("");
+  }catch{ if (!DB.items.length) $("#long").innerHTML = `<div class="empty">아직 데이터가 없습니다.</div>` }
+}
+async function loadDecisions(){
+  if (!decOn()) return;
+  try{
+    const r = await (await fetch(`${SITE.decisionsUrl}?key=${encodeURIComponent(PW)}`)).json();
+    if (r.ok){ DEC = r.decisions || {}; BEAT = r.heartbeat }
+  }catch{}
+}
+async function refresh(full){ if (full) await loadItems(); await loadDecisions(); render(); renderLive() }
+
+/* ── 버튼 ── */
+async function record(d){
+  const who = $("#who").value.trim();
+  try{
+    const r = await (await fetch(SITE.decisionsUrl, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify({...d, who, key: PW})})).json();
+    if (!r.ok) throw new Error(r.error);
+    (DEC[d.id] = DEC[d.id] || []).push({at: r.at, action: d.action, note: d.note || "", link: d.link || "", who});
+    LAST_HTML = ""; render();
+    toast(d.action === "make" ? "시안 만들기 요청됨. 보통 5~10분 뒤 '카드 시안' 탭에 올라옵니다."
+        : d.action === "redo" ? "수정 요청됨. 다시 만들어 올라옵니다." : `${ACT[d.action]} 기록됨`);
+  }catch(e){ toast("기록하지 못했습니다: " + (e.message || "연결 오류")) }
+}
+let PEND = null;
+function ask(act, id){
+  const it = DB.items.find(x => x.id === id);
+  PEND = {action: act, id};
+  $("#mTitle").textContent = `${ACT[act]} · ${it.title}`;
+  $("#mNote").hidden = act === "published"; $("#mLink").hidden = act !== "published";
+  $("#mNote").value = ""; $("#mLink").value = "";
+  $("#mHelp").textContent = act === "hold" ? "사유를 남기면 AI가 다음 채점 때 참고합니다 (선택)."
+    : act === "redo" ? "무엇을 고칠지 적어 주세요. 예: 커버 제목을 더 짧게, 3장 사진 바꾸기" : "올린 게시물 링크 (선택)";
+  $("#mReasons").innerHTML = act === "hold" ? (DB.hold_reasons || []).map(r => `<button type="button" data-reason="${esc(r)}">${esc(r)}</button>`).join("") : "";
+  $("#modal").classList.add("on");
+  (act === "published" ? $("#mLink") : $("#mNote")).focus();
+}
+$("#mOk").onclick = () => {
+  const note = $("#mNote").value.trim();
+  if (PEND.action === "redo" && !note) return toast("고칠 내용을 적어 주세요");
+  record({...PEND, note, link: $("#mLink").value.trim()});
+  $("#modal").classList.remove("on");
+};
+
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-tab],[data-copy],img[data-id]");
+  const t = e.target.closest("[data-tab],[data-copy],[data-act],[data-close],[data-reason],img[data-id]");
   if (!t) return;
   if (t.dataset.tab){
     document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b === t));
     ["long","queue","done"].forEach(s => $("#"+s).hidden = s !== t.dataset.tab);
     $("#longFilters").hidden = t.dataset.tab !== "long";
   }
+  if (t.dataset.act){
+    const a = t.dataset.act, id = t.dataset.id;
+    if (!$("#who").value.trim()){ $("#who").focus(); return toast("오른쪽 위에 이름을 먼저 적어 주세요") }
+    if (a === "make" || a === "undo") record({action: a, id}); else ask(a, id);
+  }
+  if (t.dataset.close !== undefined) $("#modal").classList.remove("on");
+  if (t.dataset.reason) $("#mNote").value = t.dataset.reason;
   if (t.dataset.copy){ e.preventDefault();
     const c = DB.items.find(it => it.id === t.dataset.copy).card;
     navigator.clipboard?.writeText(`${c.caption}\n\n${c.hashtags.map(h => "#"+h).join(" ")}`).then(() => t.textContent = "복사됨"); }
   if (t.matches("img[data-id]")) openLight(DB.items.find(it => it.id === t.dataset.id).card.slides, +t.dataset.i);
 });
-["#fStatus","#fCat"].forEach(s => $(s).onchange = render);
+["#fStatus","#fCat"].forEach(s => $(s).onchange = () => { LAST_HTML = ""; render() });
+$("#who").value = localStorage.getItem("pyeonseong_who") || "";
+$("#who").onchange = () => localStorage.setItem("pyeonseong_who", $("#who").value.trim());
 
 let LS = [], LI = 0;
 function openLight(slides, i){ LS = slides; LI = i; showLight(); $("#light").classList.add("on") }
@@ -296,6 +438,7 @@ $("#light").onclick = e => {
   else $("#light").classList.remove("on");
 };
 document.addEventListener("keydown", e => {
+  if (e.key === "Escape") $("#modal").classList.remove("on");
   if (!$("#light").classList.contains("on")) return;
   if (e.key === "ArrowLeft") step(-1);
   if (e.key === "ArrowRight") step(1);
@@ -303,16 +446,19 @@ document.addEventListener("keydown", e => {
 });
 
 async function boot(){
-  try{ DB = await (await fetch("data/items.json?t=" + Date.now())).json() }
-  catch{ $("#long").innerHTML = `<div class="empty">아직 데이터가 없습니다.</div>`; return }
-  $("#gen").textContent = `마지막 업데이트 ${new Date(DB.generated_at).toLocaleString("ko-KR")}`;
-  const cats = [...new Set(DB.items.map(it => it.category))];
-  $("#fCat").innerHTML = `<option value="">전체 분류</option>` + cats.map(k => `<option>${esc(k)}</option>`).join("");
-  render();
+  $("#noDecisions").hidden = decOn();
+  await refresh(true);
   if (location.hash){ const el = document.getElementById(location.hash.slice(1));
     if (el){ if (el.closest("#queue")) document.querySelector('[data-tab="queue"]').click(); el.scrollIntoView() } }
+  let n = 0;
+  setInterval(() => { if (!document.hidden) refresh(++n % 4 === 0) }, 15000);   // 버튼 15초, 채점 결과 1분마다
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(true) });
+  setInterval(renderLive, 30000);
 }
-if (!SITE.passwordHash || unlocked()){ $("#gate").remove(); boot() }
+(async () => {
+  let saved = ""; try{ saved = sessionStorage.getItem("pyeonseong_pw") || "" }catch{}
+  if (!SITE.passwordHash || (saved && await sha256(saved) === SITE.passwordHash)){ PW = saved; $("#gate").remove(); boot() }
+})();
 </script>
 </body>
 </html>

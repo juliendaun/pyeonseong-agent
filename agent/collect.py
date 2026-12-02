@@ -29,6 +29,9 @@ def save(path, obj):
 def main():
     state = load(DATA / "state.json", {"processed": []})
     inbox = load(DATA / "inbox.json", {"pending": []})
+    # 파일 나눠 쓰기: inbox.json·state.json 은 여기(GitHub)만, scored.json·items.json 은 맥만 쓴다
+    scored = set(load(DATA / "scored.json", {"ids": []})["ids"])     # 맥이 채점을 끝낸 메일
+    inbox["pending"] = [x for x in inbox["pending"] if x not in scored]
     mails = gmail_fetch.fetch(SETTINGS["gmail"]["query"], SETTINGS["gmail"]["max_messages"],
                               set(state["processed"]) | set(inbox["pending"]), DATA / "sources")
     for m in mails:

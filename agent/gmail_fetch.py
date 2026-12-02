@@ -77,12 +77,15 @@ def fetch(query, max_messages, skip_ids, image_root: Path):
     """새 메일을 [{id, subject, sender, received_at, text, images:[path]}] 로 반환."""
     svc = service()
     users = svc.users()
-    res = users.messages().list(userId="me", q=query, maxResults=max_messages).execute()
+    refs, token = [], None
+    while True:   # 검색 결과를 끝까지 (여러 쪽) 가져온다
+        res = users.messages().list(userId="me", q=query, maxResults=100, pageToken=token).execute()
+        refs += [r["id"] for r in res.get("messages", []) if r["id"] not in skip_ids]
+        token = res.get("nextPageToken")
+        if not token or len(refs) >= max_messages:
+            break
     out = []
-    for ref in res.get("messages", []):
-        mid = ref["id"]
-        if mid in skip_ids:
-            continue
+    for mid in reversed(refs[:max_messages]):      # 오래된 메일부터
         msg = users.messages().get(userId="me", id=mid, format="full").execute()
         headers = {h["name"].lower(): h["value"] for h in msg["payload"].get("headers", [])}
         plain, html, pdf_texts, images = [], [], [], []

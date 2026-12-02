@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T14:24+09:00",
+ "generated_at": "2026-12-02T14:48+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -84,8 +84,8 @@
    "n_images": 2,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": -25
+   "d_day": -25,
+   "decision": null
   },
   {
    "id": "1a233d9ce00bd729",
@@ -141,8 +141,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": -7
+   "d_day": -7,
+   "decision": null
   },
   {
    "id": "1a22fc3becc3962d",
@@ -198,8 +198,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": -7
+   "d_day": -7,
+   "decision": null
   },
   {
    "id": "1a234eb1e0131f53",
@@ -255,8 +255,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": -7
+   "d_day": -7,
+   "decision": null
   },
   {
    "id": "1a22fd0f49d3aef8",
@@ -312,8 +312,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 0
+   "d_day": 0,
+   "decision": null
   },
   {
    "id": "1a22fc39fce9a935",
@@ -369,8 +369,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 0
+   "d_day": 0,
+   "decision": null
   },
   {
    "id": "1a233d9eb80b829f",
@@ -426,8 +426,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 0
+   "d_day": 0,
+   "decision": null
   },
   {
    "id": "1a234eb0f8731558",
@@ -483,8 +483,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 0
+   "d_day": 0,
+   "decision": null
   },
   {
    "id": "1a234f8136d1b1bb",
@@ -540,8 +540,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 0
+   "d_day": 0,
+   "decision": null
   },
   {
    "id": "1a233bbb15df26a4",
@@ -592,8 +592,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 0
+   "d_day": 0,
+   "decision": null
   },
   {
    "id": "1a22fd144a907b68",
@@ -644,8 +644,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 0
+   "d_day": 0,
+   "decision": null
   },
   {
    "id": "1a233e263df2bd4f",
@@ -696,8 +696,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 0
+   "d_day": 0,
+   "decision": null
   },
   {
    "id": "1a234f74ba7e2cf5",
@@ -748,8 +748,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 0
+   "d_day": 0,
+   "decision": null
   },
   {
    "id": "1a22fd153b5ad5f2",
@@ -805,8 +805,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 1
+   "d_day": 1,
+   "decision": null
   },
   {
    "id": "1a233f2451d65b21",
@@ -862,8 +862,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 1
+   "d_day": 1,
+   "decision": null
   },
   {
    "id": "1a22fd1d33845d00",
@@ -914,8 +914,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 1
+   "d_day": 1,
+   "decision": null
   },
   {
    "id": "1a22fc68ff774185",
@@ -966,8 +966,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 7
+   "d_day": 7,
+   "decision": null
   },
   {
    "id": "1a234ebced9a1def",
@@ -1018,8 +1018,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 7
+   "d_day": 7,
+   "decision": null
   },
   {
    "id": "1a233da55688f923",
@@ -1070,8 +1070,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 7
+   "d_day": 7,
+   "decision": null
   },
   {
    "id": "1a233fb3e9a532cc",
@@ -1122,8 +1122,8 @@
    "n_images": 1,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 9
+   "d_day": 9,
+   "decision": null
   },
   {
    "id": "1a234f825462c806",
@@ -1179,8 +1179,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 14
+   "d_day": 14,
+   "decision": null
   },
   {
    "id": "1a234a980ce992d2",
@@ -1236,8 +1236,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 14
+   "d_day": 14,
+   "decision": null
   },
   {
    "id": "1a22fc3b4e6178e9",
@@ -1293,8 +1293,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 14
+   "d_day": 14,
+   "decision": null
   },
   {
    "id": "1a233d9b90d48647",
@@ -1350,8 +1350,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 14
+   "d_day": 14,
+   "decision": null
   },
   {
    "id": "1a234eb39fc02b5b",
@@ -1407,8 +1407,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 14
+   "d_day": 14,
+   "decision": null
   },
   {
    "id": "1a233e2cd5a3d5ff",
@@ -1459,8 +1459,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 14
+   "d_day": 14,
+   "decision": null
   },
   {
    "id": "1a233f7988fd047d",
@@ -1511,8 +1511,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 16
+   "d_day": 16,
+   "decision": null
   },
   {
    "id": "1a22fc762c3df879",
@@ -1563,8 +1563,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 22
+   "d_day": 22,
+   "decision": null
   },
   {
    "id": "1a233dac090c4c10",
@@ -1615,8 +1615,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 22
+   "d_day": 22,
+   "decision": null
   },
   {
    "id": "1a234ec2f5200d20",
@@ -1667,8 +1667,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 22
+   "d_day": 22,
+   "decision": null
   },
   {
    "id": "1a234ec27e745640",
@@ -1719,8 +1719,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 35
+   "d_day": 35,
+   "decision": null
   },
   {
    "id": "1a233dad03645a3b",
@@ -1771,8 +1771,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 35
+   "d_day": 35,
+   "decision": null
   },
   {
    "id": "1a233d6544c2dfd6",
@@ -1823,8 +1823,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 105
+   "d_day": 105,
+   "decision": null
   },
   {
    "id": "1a234e8fadf34e03",
@@ -1875,8 +1875,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": 105
+   "d_day": 105,
+   "decision": null
   },
   {
    "id": "1a22fc29ba259d62",
@@ -1927,8 +1927,8 @@
    "n_images": 0,
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
-   "planner_note": "",
-   "d_day": null
+   "d_day": null,
+   "decision": null
   }
  ]
 }

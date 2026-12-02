@@ -4,9 +4,11 @@ name: 편성 에이전트 - 수집
 # 평가와 카드 제작은 맥에서 run_agent.sh 가 Claude 구독으로 처리한다.
 on:
   schedule:
-    # 한국 시간 07, 09, 11, 13, 15, 17, 19, 21시 (UTC 기준으로 적음)
-    - cron: "0 22,0,2,4,6,8,10,12 * * *"
+    - cron: "*/15 * * * *"       # 15분마다 (GitHub 사정으로 몇 분 늦을 수 있음)
   workflow_dispatch: {}          # Actions 탭에서 수동 실행 가능
+  push:                          # 수집 설정을 바꿔 올리면 바로 한 번 돈다
+    branches: [main]
+    paths: [".github/workflows/agent.yml", "agent/collect.py", "agent/gmail_fetch.py", "config/settings.yaml"]
 
 permissions:
   contents: write                # data/ 결과를 저장소에 커밋
@@ -18,7 +20,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
