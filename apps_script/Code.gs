@@ -36,14 +36,19 @@ function who_(key) {
 }
 
 function root_() {
-  const it = DriveApp.getFoldersByName(FOLDER);
-  return it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER);
+  // drive.file 권한: 이 스크립트가 만든 폴더만 열 수 있으므로, 만들 때 받은 폴더 ID를 기억해 둔다
+  const store = PropertiesService.getScriptProperties();
+  const id = store.getProperty('_folder');
+  if (id) {
+    try { return DriveApp.getFolderById(id); } catch (err) { /* 지워졌으면 새로 만든다 */ }
+  }
+  const f = DriveApp.createFolder(FOLDER);
+  store.setProperty('_folder', f.getId());
+  return f;
 }
 
 function entryFolder_(id) {
-  const root = root_();
-  const it = root.getFoldersByName(id);
-  return it.hasNext() ? it.next() : root.createFolder(id);
+  return root_();   // 한 폴더에 '<id>_파일이름' 으로 모아 둔다
 }
 
 function doGet(e) {
@@ -94,7 +99,7 @@ function doPost(e) {
   // 직접 만들기 1단계: 사진 한 장 올리기 → 드라이브 파일 ID
   if (d.action === 'upload') {
     if (!validId || !d.data) return json_({ ok: false, error: 'upload' });
-    const blob = Utilities.newBlob(Utilities.base64Decode(d.data), d.mime || 'image/jpeg', String(d.name || 'photo.jpg').slice(0, 80));
+    const blob = Utilities.newBlob(Utilities.base64Decode(d.data), d.mime || 'image/jpeg', d.id + '_' + String(d.name || 'photo.jpg').slice(0, 80));
     const f = entryFolder_(d.id).createFile(blob);
     return json_({ ok: true, file: f.getId() });
   }
@@ -103,7 +108,7 @@ function doPost(e) {
   if (d.action === 'manual') {
     if (!validId || !String(d.title || '').trim()) return json_({ ok: false, error: '제목을 적어 주세요' });
     const text = String(d.text || '');
-    const textFile = text ? entryFolder_(d.id).createFile('내용.txt', text, MimeType.PLAIN_TEXT).getId() : '';
+    const textFile = text ? entryFolder_(d.id).createFile(d.id + '_내용.txt', text, MimeType.PLAIN_TEXT).getId() : '';
     const meta = {
       id: d.id, at: now, title: String(d.title).slice(0, 100), kind: String(d.kind || '기타').slice(0, 10),
       date: String(d.date || '').slice(0, 10), date_type: String(d.date_type || '').slice(0, 10),
