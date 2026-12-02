@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <script src="site-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
 <style>
 :root{
   --bg:#f5f4f1; --panel:#fff; --ink:#141414; --sub:#707070; --faint:#9a9a9a; --line:#e6e3de;
@@ -118,7 +119,15 @@ details.more[open]>summary::before{content:"▾ ";}
 @keyframes sp{to{transform:rotate(360deg)}}
 .checks{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .facts{background:var(--amber-bg);border-radius:10px;padding:9px 12px;font-size:13.5px;color:var(--amber);margin-top:10px}
-pre.cap{white-space:pre-wrap;font-family:inherit;background:#faf9f7;border-radius:10px;padding:12px;margin:8px 0 0;font-size:14px}
+pre.cap{white-space:pre-wrap;font-family:inherit;background:#faf9f7;border-radius:0 10px 10px 10px;padding:14px 16px;margin:0;font-size:14.5px;line-height:1.65}
+.texttabs{margin-top:14px}
+.texttabs .tt{display:flex;gap:2px}
+.texttabs .tt button{border:1px solid var(--line);border-bottom:0;background:#f3f1ed;color:var(--sub);border-radius:10px 10px 0 0;padding:7px 16px;font-weight:700;font-size:13.5px}
+.texttabs .tt button.on{background:#faf9f7;color:var(--ink)}
+.texttabs .pane{border:1px solid var(--line);border-radius:0 10px 10px 10px;background:#faf9f7}
+.texttabs .pane pre.cap{border-radius:0 10px 0 0}
+.texttabs .pane .row{margin:0;padding:10px 14px;border-top:1px solid var(--line)}
+.dl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}
 
 /* 채점 기준 */
 .rules h3{font-size:16px;margin:26px 0 10px}
@@ -398,12 +407,41 @@ function draftHTML(g, warn){
     <div class="meta">${esc(it.category)}<span class="dot">·</span>발행처 ${esc(it.publisher)}${c ? `<span class="dot">·</span>만든 시각 ${fmt(c.created_at)}` : ""}</div>
     ${body}${checks}
     ${facts.length ? `<div class="facts"><b>발행 전에 확인하세요</b><br>${facts.join("<br>")}</div>` : ""}
-    ${c ? `<details class="more"><summary>인스타 본문 · 해시태그 · 내려받기</summary>
-      <pre class="cap">${esc(c.caption)}\n\n${esc(c.hashtags.map(h => "#"+h).join(" "))}</pre>
-      <div class="row"><button class="btn sm" data-copy="${it.id}">본문 복사</button>
-      <span class="decided">${c.slides.map((s,i) => `<a href="${esc(s)}" download>${i+1}장</a>`).join(" · ")}</span></div></details>` : ""}
+    ${c ? `<div class="dl"><button class="btn ok sm" data-zip="${it.id}">⬇ 전체 내려받기 (${c.slides.length}장)</button>
+        ${c.slides.map((s,i) => `<a class="btn sm" href="${esc(s)}?v=${esc(c.created_at)}" download="${esc(it.title)}_${i+1}.jpg">${i ? i + "장" : "커버"}</a>`).join("")}</div>
+      <div class="texttabs" data-tt="${it.id}">
+        <div class="tt"><button class="on" data-tt-show="post">인스타 본문</button><button data-tt-show="comment">댓글</button></div>
+        <div class="pane" data-pane="post"><pre class="cap">${esc(postText(c))}</pre>
+          <div class="row"><button class="btn sm" data-copy="${it.id}" data-what="post">본문 복사</button><span class="decided">게시물 본문에 그대로 붙여 넣으세요.</span></div></div>
+        <div class="pane" data-pane="comment" hidden><pre class="cap">${esc(c.comment || "아직 댓글이 없습니다. 다음 실행 때 만들어집니다.")}</pre>
+          <div class="row"><button class="btn sm" data-copy="${it.id}" data-what="comment" ${c.comment ? "" : "disabled"}>댓글 복사</button><span class="decided">게시한 뒤 첫 댓글로 다세요.</span></div></div>
+      </div>` : ""}
     <div class="row">${acts}${link}${decidedLine(it)}</div>
   </article>`;
+}
+
+/* 인스타 본문 완성본 (예전 시안은 본문·해시태그만 있음) */
+function postText(c){ return c.post_text || `${c.caption}\n\n${(c.hashtags || []).map(h => "#" + h).join(" ")}` }
+
+/* 전체 내려받기: 시안 장들을 zip 하나로 */
+async function downloadZip(it, btnEl){
+  const c = it.card, old = btnEl.textContent;
+  btnEl.disabled = true; btnEl.textContent = "묶는 중…";
+  try{
+    if (!window.JSZip) throw new Error("zip");
+    const zip = new JSZip();
+    await Promise.all(c.slides.map(async (s, i) => {
+      const b = await (await fetch(`${s}?v=${encodeURIComponent(c.created_at)}`)).blob();
+      zip.file(`${String(i + 1).padStart(2, "0")}_${i ? "내지" + i : "커버"}.jpg`, b);
+    }));
+    zip.file("인스타_본문.txt", postText(c));
+    if (c.comment) zip.file("댓글.txt", c.comment);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(await zip.generateAsync({type: "blob"}));
+    a.download = `${it.title.replace(/[\\/:*?"<>|]/g, "")}_시안.zip`;
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }catch{ toast("한 번에 내려받지 못했습니다. 장별 버튼으로 받아 주세요.") }
+  btnEl.disabled = false; btnEl.textContent = old;
 }
 
 /* 같은 발행처 2일 연속 금지 */
@@ -571,7 +609,7 @@ $("#mOk").onclick = () => {
 
 document.addEventListener("click", e => {
   if (e.target.id === "dmodal") $("#dmodal").classList.remove("on");
-  const t = e.target.closest("[data-tab],[data-cat],[data-hot],[data-copy],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],img[data-id]");
+  const t = e.target.closest("[data-tab],[data-cat],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],img[data-id]");
   if (!t) return;
   if (t.dataset.detail) openDetail(t.dataset.detail);
   if (t.dataset.dclose !== undefined) $("#dmodal").classList.remove("on");
@@ -587,7 +625,13 @@ document.addEventListener("click", e => {
   if (t.dataset.reason) $("#mNote").value = t.dataset.reason;
   if (t.dataset.copy){
     const c = DB.items.find(it => it.id === t.dataset.copy).card;
-    navigator.clipboard?.writeText(`${c.caption}\n\n${c.hashtags.map(h => "#"+h).join(" ")}`).then(() => t.textContent = "복사됨"); }
+    navigator.clipboard?.writeText(t.dataset.what === "comment" ? c.comment : postText(c)).then(() => { t.textContent = "복사됨 ✓"; toast("복사했습니다") }); }
+  if (t.dataset.zip) downloadZip(DB.items.find(it => it.id === t.dataset.zip), t);
+  if (t.dataset.ttShow){
+    const box = t.closest(".texttabs");
+    box.querySelectorAll(".tt button").forEach(b => b.classList.toggle("on", b === t));
+    box.querySelectorAll(".pane").forEach(p => p.hidden = p.dataset.pane !== t.dataset.ttShow);
+  }
   if (t.matches("img[data-id]")) openLight(DB.items.find(it => it.id === t.dataset.id).card.slides, +t.dataset.i);
 });
 $("#who").value = localStorage.getItem("pyeonseong_who") || "";
