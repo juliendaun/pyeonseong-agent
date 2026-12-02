@@ -126,6 +126,12 @@ def draw_block(d, s, spec, fill, align="left", x=None):
     return lines
 
 
+def credit_text(c):
+    """모든 장 오른쪽 아래: '자료 · 이미지 제공: ㈜마노엔터테인먼트' (샘플 기준)."""
+    who = c["credit"].replace("©", "").strip()
+    return who if who.startswith("자료") else f"자료 · 이미지 제공: {who}"
+
+
 def credit(d, s, fill):
     c = L["credit"]
     f = font(c["font"], c["size"])
@@ -160,16 +166,28 @@ def render_cover(c):
     place(cv, c["cover_image"], (0, 0, W, H))
     overlay(cv, "overlay_cover.png")
     d = ImageDraw.Draw(cv)
-    draw_block(d, c["cover_title"], L["cover_title"], L["cover_title"]["color"], align="center")
+    draw_block(d, split_title(c["cover_title"]), L["cover_title"], L["cover_title"]["color"], align="center")
     sub = dict(L["cover_sub"], width=W)
-    draw_block(d, f"<{c['work_title']}>", sub, sub["color"], align="center")
+    line = f"{c['cover_sub']} 《{c['work_title']}》" if c.get("cover_sub") else f"《{c['work_title']}》"
+    draw_block(d, line, sub, sub["color"], align="center")
     logo = Image.open(ASSETS / "lifeplus_tv_logo.png").convert("RGBA")
     cv.alpha_composite(logo, ((W - logo.width) // 2, L["cover_logo_y"]))
-    cred = c["credit"] if c["credit"].startswith("© ") else c["credit"].replace("©", "© ", 1)
-    credit(d, cred, (255, 255, 255))
+    credit(d, credit_text(c), (165, 165, 165))
     if c.get("badge"):
         badge(cv, c["badge"])
     return cv
+
+
+def split_title(t):
+    """커버 제목은 쉼표에서 줄을 나눈다 (샘플: '멈춰 선 여행, / 시작된 마음'). 한 줄에 안 들어가면 그대로."""
+    spec = L["cover_title"]
+    f = font(spec["font"], spec["size"])
+    if "\n" in t or ", " not in t:
+        return t
+    a, b = t.split(", ", 1)
+    if text_width(a + ",", f, spec["track"]) <= spec["width"] and text_width(b, f, spec["track"]) <= spec["width"]:
+        return a + ",\n" + b
+    return t
 
 
 def badge(cv, text):
@@ -223,12 +241,41 @@ def dark_gradient(cv, color):
     cv.alpha_composite(grad.resize((W, H)))
 
 
-def render_page(c, page, with_info=False):
-    dark = page.get("style") == "dark"
-    if dark:
+DARK_PHOTO_H = 780          # 어두운 장: 사진이 차지하는 높이 (아래 260px 동안 검정으로 녹아든다)
+
+
+def fade_to_black(cv, y0, y1):
+    grad = Image.new("RGBA", (1, H))
+    for y in range(H):
+        a = 0 if y < y0 else 1 if y >= y1 else ((y - y0) / (y1 - y0)) ** 1.3
+        grad.putpixel((0, y), (0, 0, 0, round(a * 255)))
+    cv.alpha_composite(grad.resize((W, H)))
+
+
+def render_collage(page):
+    """사진 두 장을 겹쳐 놓는 어두운 장 (샘플 3번): 오른쪽 위 1장 + 왼쪽 아래 1장."""
+    cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    bg = Image.new("RGBA", (1, H))
+    for y in range(H):                     # 위는 아주 짙은 회색, 아래는 검정
+        v = round(22 * (1 - y / H))
+        bg.putpixel((0, y), (v, v - 2 if v > 2 else 0, v - 4 if v > 4 else 0, 255))
+    cv.alpha_composite(bg.resize((W, H)))
+    place(cv, page["image2"], (518, 0, W, 466))
+    x0, y0, x1, y1 = 45, 340, 653, 778
+    place(cv, page["image"], (x0, y0, x1, y1))
+    ImageDraw.Draw(cv).rectangle((x0, y0, x1 - 1, y1 - 1), outline=(70, 70, 70), width=1)
+    return cv
+
+
+def render_page(c, page):
+    style = page.get("style", "paper")
+    if style == "collage" and page.get("image2"):
+        cv = render_collage(page)
+        fg = (255, 255, 255)
+    elif style == "dark":
         cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
-        place(cv, page["image"], (0, 0, W, H))
-        dark_gradient(cv, tone(page["image"]))
+        place(cv, page["image"], (0, 0, W, DARK_PHOTO_H))
+        fade_to_black(cv, DARK_PHOTO_H - 300, DARK_PHOTO_H - 40)
         fg = (255, 255, 255)
     else:
         cv = paper()
@@ -237,9 +284,7 @@ def render_page(c, page, with_info=False):
     d = ImageDraw.Draw(cv)
     draw_block(d, page["heading"], L["heading"], fg)
     draw_block(d, page["body"], L["body"], fg)
-    credit(d, c["credit"].replace("© ", "©"), (175, 175, 175) if dark else (101, 101, 101))
-    if with_info and c.get("info"):
-        info_box(cv, c["info"])
+    credit(d, credit_text(c), (150, 150, 150) if fg[0] > 128 else (120, 120, 120))
     return cv
 
 
@@ -334,8 +379,8 @@ def render(content_path, out_dir):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     slides = [render_cover(c)]
-    for i, page in enumerate(c["pages"]):
-        slides.append(render_page(c, page, with_info=(i == 0)))
+    for page in c["pages"]:                # 커버 1장 + 내지 4~6장 (샘플 기준, 정보 장 없음)
+        slides.append(render_page(c, page))
     if c.get("curator"):            # 큐레이터가 있으면 Curated by 장
         slides.append(render_curator(c["curator"]))
     elif c.get("info_page"):        # 없으면 정보 장 (HOT & NEW)

@@ -7,6 +7,7 @@
 """
 import json
 import os
+import re
 import sys
 import traceback
 from datetime import date, datetime, timedelta
@@ -76,15 +77,17 @@ def check_lengths(d):
         return len(render_cards.wrap(text, f, spec["track"], spec.get("width", render_cards.W)))
     if lines(d["cover_title"], L["cover_title"]) > 2:
         problems.append(f"cover_title '{d['cover_title']}' 이 2줄을 넘습니다. 더 짧게.")
+    if lines(f"{d['cover_sub']} 《{d['work_title']}》", dict(L["cover_sub"], width=1000)) > 1:
+        problems.append("cover_sub 와 작품명을 합친 커버 아랫줄이 한 줄을 넘습니다. cover_sub 를 더 짧게.")
     if len(d["badge"]) > 16:
         problems.append("badge 가 너무 깁니다. 14자 이내로.")
     for i, p in enumerate(d["pages"]):
         if lines(p["heading"], dict(L["heading"], width=990)) > 1:
             problems.append(f"pages[{i}].heading 이 한 줄을 넘습니다. 20자 이내로.")
-        if lines(p["body"], L["body"]) > 6:
-            problems.append(f"pages[{i}].body 가 6줄을 넘습니다. 110자 안팎으로 줄이세요.")
+        if lines(p["body"], L["body"]) > 5:
+            problems.append(f"pages[{i}].body 가 5줄을 넘습니다. 120자 안팎으로 줄이세요.")
     if not 4 <= len(d["pages"]) <= 6:
-        problems.append(f"pages 는 4~6개여야 합니다 (현재 {len(d['pages'])}개, 전체 6~8장).")
+        problems.append(f"pages 는 4~6개여야 합니다 (현재 {len(d['pages'])}개, 커버 포함 5~7장).")
     return problems
 
 
@@ -92,30 +95,53 @@ def to_render_content(d, images):
     def img(i, focus):
         f = (list(focus) + [0.5, 0.4])[:2]
         return {"file": images[i % len(images)], "focus": [min(max(v, 0), 1) for v in f], "zoom": 1.0}
+    pages = []
+    for p in d["pages"]:
+        pg = {"heading": p["heading"], "body": p["body"], "style": p["style"], "image": img(p["image"], p["focus"])}
+        if p["style"] == "collage":
+            if p["image2"] >= 0 and len(images) > 1 and p["image2"] % len(images) != p["image"] % len(images):
+                pg["image2"] = img(p["image2"], p["focus2"])
+            else:
+                pg["style"] = "dark"              # 두 번째 사진이 없으면 어두운 장으로
+        pages.append(pg)
     return {
         "badge": d["badge"], "work_title": d["work_title"], "cover_title": d["cover_title"],
-        "credit": d["credit"], "cover_image": img(d["cover_image"], d["cover_focus"]),
-        "info": [[x["label"], x["value"]] for x in d["info"]],
-        "pages": [{"heading": p["heading"], "body": p["body"],
-                   "style": "dark" if p["dark"] else "paper",
-                   "image": img(p["image"], p["focus"])} for p in d["pages"]],
-        "info_page": {"heading": d["info_page"]["heading"], "rows": d["info_page"]["rows"],
-                      "image": img(d["info_page"]["image"], d["info_page"]["focus"])},
+        "cover_sub": d["cover_sub"], "credit": d["credit"],
+        "cover_image": img(d["cover_image"], d["cover_focus"]), "pages": pages,
     }
 
 
-def make_card(llm, item, feedback=None):
+def gather(item, siblings):
+    """카드 재료: 이 메일과 같은 작품으로 온 다른 메일의 첨부·본문 이미지·링크를 모두 모은다."""
+    import web_assets
     mail = load(DATA / "sources" / item["id"] / "mail.json", None)
-    images = sorted(mail["images"])               # 파일명 번호 순 = 장 순서
+    mails = [mail] + [m for m in (load(DATA / "sources" / x / "mail.json", None) for x in siblings) if m]
+    images = [p for m in mails for p in sorted(m["images"])]           # 1) 첨부 사진
+    link_texts = []
+    for m in mails:                                                     # 2) 본문 이미지·링크
+        if len(images) >= 12:
+            break
+        got, text = web_assets.collect(m, DATA / "sources" / m["id"], have=len(images), want=12)
+        images += [str(Path(p).resolve().relative_to(ROOT)) for p in got]
+        if text:
+            link_texts.append(text)
+    if len(mails) > 1:   # 같은 작품의 다른 보도자료 글도 참고로
+        link_texts += [f"[같은 작품 다른 메일: {m['subject']}]\n{m['text'][:3000]}" for m in mails[1:3]]
+    return mail, images, "\n\n".join(link_texts)
+
+
+def make_card(llm, item, feedback=None, siblings=()):
+    mail, images, link_text = gather(item, siblings)
     if not images:
-        item["card_error"] = "첨부 이미지가 없어 카드를 만들 수 없습니다"
+        item["card_error"] = ("메일 첨부, 본문 이미지, 링크된 페이지 어디에서도 쓸 수 있는 사진(가로·세로 600px 이상)을 찾지 못했습니다. "
+                              "사진이 로그인해야 받는 다운로드 사이트에만 있으면 받아서 메일함에 다시 보내 주세요.")
         return
     paths = [ROOT / p for p in images]
-    d = llm.draft(SETTINGS["model"], mail, item, paths, feedback)
+    d = llm.draft(SETTINGS["model"], mail, item, paths, feedback, link_text)
     problems = check_lengths(d)
     if problems:   # 넘치는 글은 한 번 고쳐 쓰게 한다
         d = llm.draft(SETTINGS["model"], mail, item, paths,
-                      "\n".join(([feedback] if feedback else []) + problems))
+                      "\n".join(([feedback] if feedback else []) + problems), link_text)
     out = DATA / "drafts" / item["id"]
     for old in out.glob("slide_*.jpg"):
         old.unlink()
@@ -127,6 +153,7 @@ def make_card(llm, item, feedback=None):
         "outside_facts": d["outside_facts"],
         "checks": d["checks"],
         "warnings": check_lengths(d),
+        "n_photos": len(images),
         "created_at": datetime.now(TZ).isoformat(timespec="seconds"),
     }
     item.pop("card_error", None)
@@ -255,8 +282,11 @@ def main():
                 break
             print("카드 제작:", it["title"], "(수정 요청 반영)" if fb else "")
             decisions.heartbeat(f"카드 시안 만드는 중: {it['title']}")
+            key = (re.sub(r"[\W_]+", "", it["title"]).lower(), it["kind"])
+            sibs = [x["id"] for x in items.values() if x["id"] != it["id"] and not x.get("not_news")
+                    and (re.sub(r"[\W_]+", "", x["title"]).lower(), x["kind"]) == key]
             try:
-                make_card(llm, it, fb)
+                make_card(llm, it, fb, sibs)
                 if it.get("card"):
                     it["status"] = "검수"
                 else:

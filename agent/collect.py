@@ -39,6 +39,21 @@ def main():
         save(DATA / "sources" / m["id"] / "mail.json", m)
         inbox["pending"].append(m["id"])
         state["processed"].append(m["id"])
+    # 예전에 받은 메일은 본문 이미지 주소·링크가 없으니 채워 넣는다 (한 번에 80통씩)
+    filled = 0
+    for f in sorted((DATA / "sources").glob("*/mail.json"), reverse=True):
+        m = load(f, None)
+        if not m or "links" in m or filled >= 80:
+            continue
+        try:
+            m.update(gmail_fetch.refs_only(m["id"]))
+        except Exception as e:
+            print("링크 보충 실패:", m["id"], e)
+            m.update({"image_urls": [], "links": []})
+        save(f, m)
+        filled += 1
+    if filled:
+        print(f"예전 메일 {filled}통에 본문 이미지·링크 보충")
     state["processed"] = state["processed"][-3000:]
     save(DATA / "inbox.json", inbox)
     save(DATA / "state.json", state)
