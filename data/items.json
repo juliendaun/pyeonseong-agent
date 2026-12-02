@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T08:26+09:00",
+ "generated_at": "2026-12-03T08:49+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -435,6 +435,64 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
+   "d_day": -8
+  },
+  {
+   "id": "1a239019ac389ce0",
+   "source": "gmail",
+   "subject": "<헥스: 마녀왕국> 관객 울리는 마녀 모녀의 명장면 공개 & <알라딘><인어공주><미녀와 야수> 오마주가 숨겨져 있다?! 디즈니 팬들 설레게 할 이스터에그까지!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-03T08:05:35+09:00",
+   "n_images": 0,
+   "n_web": 73,
+   "scored_at": "2026-12-03T08:49+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "헥스: 마녀왕국",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-11-25",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "상영 2주차 디즈니 애니. 마녀 모녀 명장면 3개와 알라딘·인어공주 등 이스터에그 공개",
+   "reason": "상영 중 디즈니 애니, 이스터에그 카드 소재",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "11/25 개봉 후 현재 상영 중"
+    },
+    "buzz": {
+     "score": 18,
+     "reason": "디즈니 신작, 리센느 OST 협업 화제"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 상영 중"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "스틸·포스터 다운로드 다수, 사용조건 불명확"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "이스터에그·모녀 관람 포인트로 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 87,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "decision": null,
    "d_day": -8
   },
   {
@@ -1441,6 +1499,59 @@
    "d_day": -1
   },
   {
+   "id": "1a238e2e387573c6",
+   "source": "gmail",
+   "subject": "<머지않아, 이별입니다>, 영화 <오.세.이.사> 미키 타카히로 감독 사단 총출동! 짙은 감동 견인!",
+   "sender": "\"(주)미디어캐슬\" <press@ziness.com>",
+   "received_at": "2026-12-03T07:32:05+09:00",
+   "n_images": 0,
+   "n_web": 60,
+   "scored_at": "2026-12-03T08:49+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "머지않아, 이별입니다",
+   "publisher": "(주)미디어캐슬",
+   "key_date": "2026-12-02",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "'오세이사' 미키 타카히로 감독 신작, 키타무라 타쿠미·후루카와 코토네·나츠키 마리 출연진 공개, 상영 중",
+   "reason": "오세이사 감독 신작 개봉 D+1, 스틸 다운로드 가능",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/2 개봉, 공개 직후 D+1"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "오세이사 127만 감독 신작, 팬층 뚜렷"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 상영 중"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "일본 감성영화 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 76,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "decision": null,
+   "d_day": -1
+  },
+  {
    "id": "1a22fd144a907b68",
    "source": "gmail",
    "subject": "<머지않아, 이별입니다> 어메이징 그레이스 MV 공개! 아름다운 선율 위로 흐르는 애틋한 작별의 순간",
@@ -1952,6 +2063,64 @@
    "d_day": 0
   },
   {
+   "id": "1a239189b35cef00",
+   "source": "gmail",
+   "subject": "[바로오늘] <어벤져스: 둠스데이> 12월 3일(목) 오후 2시 CGV용산아이파크몰 풋티지 시사회에 초대합니다!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-03T08:30:43+09:00",
+   "n_images": 0,
+   "n_web": 10,
+   "scored_at": "2026-12-03T08:49+09:00",
+   "rules_version": "0.3",
+   "category": "현장",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이 풋티지 시사회",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-03",
+   "key_date_type": "행사",
+   "end_date": "",
+   "deadline": "2026-12-02",
+   "venue": "CGV 용산아이파크몰 4관",
+   "summary": "12/16 개봉 <어벤져스: 둠스데이> 오늘 오후 2시 풋티지 시사회, 리뷰 엠바고 12/4 18:40",
+   "reason": "초대형 IP지만 신청 12/2 마감·KFMA 매체만 입장",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "행사 오늘, 개봉 D-13"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "어벤져스·RDJ·크리스 에반스 대형 IP"
+    },
+    "experience": {
+     "score": 5,
+     "reason": "신청 마감 지남, KFMA 등록 매체만 입장"
+    },
+    "assets": {
+     "score": 5,
+     "reason": "스틸 다운로드 없음, 상영 중 보안 점검"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "시사회 자체는 독자 참여 불가, 관심층 공유"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 65,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물+스토리",
+   "hot_new": false,
+   "miss": null,
+   "decision": null,
+   "d_day": 0
+  },
+  {
    "id": "1a22fd1d33845d00",
    "source": "gmail",
    "subject": "숏드라마 플랫폼 [레진스낵] 12월 라인업 공개! 스테이씨 윤, 크래비티 민희, 조병규&감각적 연출진 만난 기대작 6편 출격",
@@ -2008,6 +2177,59 @@
    "hot_new": false,
    "miss": "저장/공유 부족",
    "d_day": 0
+  },
+  {
+   "id": "1a23900fe1620c0e",
+   "source": "gmail",
+   "subject": "<유 캔 씨 에브리씽> 프리미어 상영회 개최! 실리콘밸리 뒤흔든 엘리자베스 홈즈의 이야기를 가장 먼저 만나는 기회!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-03T07:45:27+09:00",
+   "n_images": 0,
+   "n_web": 46,
+   "scored_at": "2026-12-03T08:49+09:00",
+   "rules_version": "0.3",
+   "category": "알림",
+   "kind": "영화",
+   "title": "유 캔 씨 에브리씽",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2026-12-05",
+   "key_date_type": "행사",
+   "end_date": "2026-12-06",
+   "deadline": "",
+   "venue": "CGV 용산아이파크몰, 롯데시네마 월드타워, 메가박스 코엑스(12/5), 씨네큐브(12/6)",
+   "summary": "A24·네이선 필더의 엘리자베스 홈즈 다큐. 12/5~6 서울 프리미어 상영회 예매 오픈, 핀뱃지 증정, 12/9 개봉",
+   "reason": "이틀 남은 프리미어 예매 오픈, A24·외신 호평",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/5 프리미어 D-2, 12/9 개봉"
+    },
+    "buzz": {
+     "score": 18,
+     "reason": "A24·네이선 필더·테라노스 사건, 외신 호평"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "서울 4개관 프리미어 예매, 이후 극장 개봉"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터·스틸 다운로드 있음, 사용조건 명시 약함"
+    },
+    "save_share": {
+     "score": 18,
+     "reason": "핀뱃지 증정 프리미어, 관심층 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 81,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "decision": null,
+   "d_day": 2
   },
   {
    "id": "1a229a57db04c272",
@@ -2118,6 +2340,64 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
+   "d_day": 4
+  },
+  {
+   "id": "1a238ef300f8a953",
+   "source": "gmail",
+   "subject": "[신청필수] <어벤져스: 둠스데이> 12/7(월) 오전 10시 30분 내한 기자간담회 & 12/8(화) 오후 7시 30분 그린카펫에 초대합니다!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-03T07:45:29+09:00",
+   "n_images": 0,
+   "n_web": 11,
+   "scored_at": "2026-12-03T08:49+09:00",
+   "rules_version": "0.3",
+   "category": "현장",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이 내한 기자간담회 & 레드카펫",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-07",
+   "key_date_type": "행사",
+   "end_date": "2026-12-08",
+   "deadline": "2026-12-04",
+   "venue": "콘래드 서울 3F 그랜드볼룸 / 장충체육관",
+   "summary": "12/16 개봉 앞두고 크리스 에반스·크리스 헴스워스·케빈 파이기 내한 간담회(12/7)·레드카펫(12/8), 12/4 정오 신청 마감",
+   "reason": "초대형 IP 내한 행사 D-4, KFMA 등록 매체만 입장",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "행사 D-4, 개봉 D-13"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "어벤져스 대형 IP, 톱스타 내한"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "사전 신청·KFMA 등록 필요, 개봉 후 전국 극장"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸 링크 없음, 현장 촬영은 카메라만 가능"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "이번 달 꼭 볼 영화로 저장·공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 89,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": false,
+   "miss": null,
+   "decision": null,
    "d_day": 4
   },
   {
@@ -2509,6 +2789,117 @@
    "hot_new": true,
    "miss": null,
    "d_day": 6
+  },
+  {
+   "id": "1a239185e62ed341",
+   "source": "gmail",
+   "subject": "[보도자료 / 12월 3일(목) 보도] 경기문화재단, ‘2026 경기 대학생 뮤지컬 페스티벌(GUMF)’ 본선 공연 개최",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-03T08:30:16+09:00",
+   "n_images": 1,
+   "n_web": 2,
+   "scored_at": "2026-12-03T08:49+09:00",
+   "rules_version": "0.3",
+   "category": "알림",
+   "kind": "공연",
+   "title": "2026 제3회 경기 대학생 뮤지컬 페스티벌(GUMF)",
+   "publisher": "경기문화재단",
+   "key_date": "2026-12-10",
+   "key_date_type": "행사",
+   "end_date": "2026-12-23",
+   "deadline": "",
+   "venue": "광명극장, 수원 빛누리아트홀, 연천 수레울아트홀",
+   "summary": "12/10~23 경기 3개 공연장서 대학생 뮤지컬 6편 무료 공연, 12/3부터 언스픽 사전 예매",
+   "reason": "무료 예매 오픈이나 대학생 공연·경기 지역 한정",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "D-7 개막, 예매 오늘 오픈"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "대학생 공연, 홍보대사 이재환 정도"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "경기 3곳, 6회 한정·사전 예매 필요"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "첨부 이미지 1장, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 10,
+     "reason": "경기 지역 관심층에 무료 공연 공유 정도"
+    }
+   },
+   "bonus": [],
+   "total": 56,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "저장/공유 부족",
+   "decision": null,
+   "d_day": 7
+  },
+  {
+   "id": "1a23901a19eff432",
+   "source": "gmail",
+   "subject": "<어벤져스: 둠스데이> 드디어 오늘(3일)부터 예매 오픈! 인피니티 비전부터, 4DX, SCREENX, 돌비 시네마까지 특별관에 대한 관심 집중!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-03T08:05:37+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-03T08:49+09:00",
+   "rules_version": "0.3",
+   "category": "알림",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장(인피니티 비전·4DX·SCREENX·돌비 시네마)",
+   "summary": "12/16 전 세계 최초 개봉 어벤져스: 둠스데이, 12/3 극장 3사 예매 오픈·특별관 상영 안내",
+   "reason": "오늘 예매 오픈한 최대 기대작, D-13 개봉",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "오늘 예매 오픈, 개봉 D-13"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "마블 대형 IP, 톱 배우 총출동·내한 예정"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장·특별관 개봉"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터·스틸·예고편 다운로드 다수, 사용조건 불명확"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "특별관 예매 정보, 같이 가자 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 100,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "decision": null,
+   "d_day": 13
   },
   {
    "id": "1a22fc3b4e6178e9",
@@ -2953,6 +3344,59 @@
    "d_day": 13
   },
   {
+   "id": "1a23904a3ee60c7b",
+   "source": "gmail",
+   "subject": "<듄: 파트 3>X유튜브 [존박이 밥사마] 특급 콜라보! 존박-넉살-티노, 내일(4일) 출격!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-03T08:08:57+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-03T08:49+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장 / 유튜브 [TEO 테오 - 존박이 밥사마]",
+   "summary": "12/16 개봉 <듄: 파트 3>, 4일 오후 6시 유튜브 존박이 밥사마 콜라보 영상 공개(넉살·티노 출연)",
+   "reason": "D-13 개봉, 사전예매 15만 대형 IP, 스틸 링크 있음",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 D-13, 영상 공개 내일"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "빌뇌브·샬라메 대형 IP, 사전예매 15만 장"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉, 유튜브 영상"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말 꼭 볼 영화로 저장·같이 가자 공유"
+    }
+   },
+   "bonus": [],
+   "total": 92,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "decision": null,
+   "d_day": 13
+  },
+  {
    "id": "1a233d9b90d48647",
    "source": "gmail",
    "subject": "<어벤져스: 둠스데이> 크리스 헴스워스, 친딸과 또 한 번 부녀 호흡! “가장 설레고 감격스러운 순간” 뜻깊은 소감 화제!",
@@ -3240,6 +3684,59 @@
    "hot_new": true,
    "miss": null,
    "d_day": 15
+  },
+  {
+   "id": "1a23900a8180729b",
+   "source": "gmail",
+   "subject": "<앵그리버드 3: 버드 아일랜드를 지켜라!> 크리스마스, 기'새'등등한 극장가 출격! <어벤져스>, <듄>에 이어 초대형 미션이 펼쳐진다!",
+   "sender": "\"롯데엔터테인먼트\" <press@lotteent.co.kr>",
+   "received_at": "2026-12-03T07:45:04+09:00",
+   "n_images": 0,
+   "n_web": 46,
+   "scored_at": "2026-12-03T08:49+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "앵그리버드 3: 버드 아일랜드를 지켜라!",
+   "publisher": "롯데엔터테인먼트",
+   "key_date": "2026-12-24",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "12/24 개봉 패밀리 애니 앵그리버드 3, 앵그리 패밀리 스틸 3종·2차 예고편 공개",
+   "reason": "D-21 크리스마스 개봉 가족 애니, 자료 풍부",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/24 개봉, D-21"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "알려진 IP 속편이나 대형 화제작은 아님"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉, 전체관람가"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터·스틸 다운로드 있음, 사용조건은 DB 업데이트 요청 수준"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "크리스마스 가족 관람 후보로 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 80,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "decision": null,
+   "d_day": 21
   },
   {
    "id": "1a233dac090c4c10",
@@ -4578,6 +5075,138 @@
    "hot_new": false,
    "miss": null,
    "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a235d33d6d9897c",
+   "source": "gmail",
+   "subject": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 02 – 레픽 아나돌 x 궤도 Talk Session",
+   "sender": "nant help <help@nant.app>",
+   "received_at": "2026-12-02T17:15:52+09:00",
+   "n_images": 0,
+   "n_web": 3,
+   "scored_at": "2026-12-03T08:49+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 02 – 레픽 아나돌 x 궤도 Ta",
+   "publisher": "난트매거진",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "자체 주최 행사 초청에 난트매거진이 현장 취재 참석(1명, 전지성) 회신",
+   "reason": "자체 행사 초청에 대한 매체 참석 회신(업무 메일)",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "decision": null,
+   "d_day": null
+  },
+  {
+   "id": "1a235dffb572630e",
+   "source": "gmail",
+   "subject": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 02 – 레픽 아나돌 x 궤도 Talk Session",
+   "sender": "\"정형주\" <hj@eyesmag.com>",
+   "received_at": "2026-12-02T17:29:49+09:00",
+   "n_images": 0,
+   "n_web": 2,
+   "scored_at": "2026-12-03T08:49+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 02 – 레픽 아나돌 x 궤도 Ta",
+   "publisher": "아이즈매거진",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "자체 주최 행사 초청에 아이즈매거진 정형주가 취재 희망 회신",
+   "reason": "자체 행사 초청에 대한 매체 참석 회신(업무 메일)",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "decision": null,
+   "d_day": null
+  },
+  {
+   "id": "1a235e5bfff86eda",
+   "source": "gmail",
+   "subject": "Google 계정 데이터 일부를 GitHub에 공유하셨습니다",
+   "sender": "Google <noreply-accounts@google.com>",
+   "received_at": "2026-12-02T00:36:18-08:00",
+   "n_images": 0,
+   "n_web": 0,
+   "scored_at": "2026-12-03T08:49+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Google 계정 데이터 일부를 GitHub에 공유하셨습니다",
+   "publisher": "Google",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "GitHub에 Google 계정으로 로그인했다는 계정 보안 알림",
+   "reason": "계정 보안 알림 메일, 보도자료 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "decision": null,
+   "d_day": null
+  },
+  {
+   "id": "1a2390097e5a4699",
+   "source": "gmail",
+   "subject": "여러분 연말 평가 하셨나요?",
+   "sender": "\"폴인 fol:in\" <folin@folin.co>",
+   "received_at": "2026-12-03T08:04:27+09:00",
+   "n_images": 0,
+   "n_web": 35,
+   "scored_at": "2026-12-03T08:49+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "여러분 연말 평가 하셨나요?",
+   "publisher": "폴인 fol:in",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "폴인 구독 뉴스레터. 연말 평가·승진 누락 커리어 콘텐츠와 연간 구독 할인·세미나 홍보",
+   "reason": "구독 뉴스레터·자사 광고로, 문화 보도자료 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "decision": null,
    "d_day": null
   }
  ]
