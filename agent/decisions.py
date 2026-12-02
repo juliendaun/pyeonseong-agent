@@ -22,17 +22,33 @@ def configured():
     return _cfg() is not None
 
 
-def fetch():
-    """{id: [{at, action, note, link, who}, ...]} (오래된 것부터). 연결 전이면 빈 dict."""
+def fetch_all():
+    """(버튼 기록 {id: [{at, action, note, link, who}, ...]}, 직접 만들기 자료 {id: meta}). 연결 전이면 빈 dict 둘."""
     c = _cfg()
     if not c:
-        return {}
+        return {}, {}
     url = c["url"] + "?" + urllib.parse.urlencode({"key": c["token"]})
     with urllib.request.urlopen(url, timeout=30) as r:
         res = json.loads(r.read().decode())
     if not res.get("ok"):
         raise RuntimeError(f"버튼 기록을 읽지 못함: {res.get('error')}")
-    return res["decisions"]
+    return res["decisions"], res.get("manual", {})
+
+
+def fetch():
+    return fetch_all()[0]
+
+
+def file(file_id):
+    """직접 만들기로 올린 파일(사진·글) 내용 bytes."""
+    import base64
+    c = _cfg()
+    url = c["url"] + "?" + urllib.parse.urlencode({"key": c["token"], "file": file_id})
+    with urllib.request.urlopen(url, timeout=120) as r:
+        res = json.loads(r.read().decode())
+    if not res.get("ok"):
+        raise RuntimeError(f"파일을 받지 못함: {res.get('error')}")
+    return base64.b64decode(res["data"])
 
 
 def heartbeat(msg):

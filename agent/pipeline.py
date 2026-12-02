@@ -238,6 +238,38 @@ def apply_decision(it, hist):
     return False, None
 
 
+def ingest_manual(decisions, meta, now):
+    """직접 만들기 자료 → data/sources/<id>/mail.json (뉴스레터 메일과 같은 모양) + 소재 한 건."""
+    import web_assets
+    mid = meta["id"]
+    src = DATA / "sources" / mid
+    images, seen = [], set()
+    for fid in meta.get("files", []):
+        p = web_assets._save(decisions.file(fid), src, len(images) + 1, seen)
+        if p:
+            p = p.rename(src / f"img_{len(images) + 1:02d}.jpg")
+            images.append(str(p.relative_to(ROOT)))
+    text = decisions.file(meta["text_file"]).decode("utf-8", "ignore") if meta.get("text_file") else ""
+    if meta.get("note"):
+        text = f"[담당자 요청] {meta['note']}\n\n{text}"
+    save(src / "mail.json", {
+        "id": mid, "subject": meta["title"], "sender": "직접 만들기" + (f" ({meta['who']})" if meta.get("who") else ""),
+        "received_at": meta["at"], "text": text[:30000], "images": images, "image_urls": [],
+        "links": [{"url": u, "text": "직접 넣은 자료 링크"} for u in meta.get("links", []) if u.startswith("http")],
+    })
+    return {
+        "id": mid, "source": "manual", "subject": meta["title"], "sender": "직접 만들기",
+        "received_at": meta["at"], "n_images": len(images), "n_web": len(meta.get("links", [])),
+        "scored_at": now.isoformat(timespec="minutes"), "rules_version": SCORING["version"],
+        "category": "직접", "kind": meta.get("kind") or "기타", "title": meta["title"],
+        "publisher": meta.get("credit") or "", "key_date": meta.get("date") or "",
+        "key_date_type": meta.get("date_type") or ("행사" if meta.get("date") else "없음"),
+        "end_date": "", "deadline": "", "venue": "", "summary": meta.get("note") or "",
+        "reason": "직접 넣은 자료", "scores": {}, "bonus": [], "total": 0,
+        "ai_status": "직접", "status": "제작", "format": "", "hot_new": False, "miss": None,
+    }
+
+
 def main():
     import decisions
     import llm
@@ -252,10 +284,18 @@ def main():
     done = set(scored["ids"])
 
     try:
-        dec = decisions.fetch()
+        dec, manual = decisions.fetch_all()
     except Exception as e:
         print("버튼 기록을 읽지 못함(이번에는 건너뜀):", e)
-        dec = None
+        dec, manual = None, {}
+    # 직접 만들기: 페이지에서 넣은 글·사진·링크를 소재로 만든다 (채점 없이 바로 시안)
+    for mid, meta in manual.items():
+        if mid not in items:
+            try:
+                items[mid] = ingest_manual(decisions, meta, now)
+                print("직접 자료 받음:", meta["title"])
+            except Exception:
+                traceback.print_exc()
     holds = [{"title": items[i]["title"], "reason": h[-1]["note"]}
              for i, h in (dec or {}).items() if i in items and h and h[-1]["action"] == "hold" and h[-1]["note"]]
 
@@ -263,6 +303,7 @@ def main():
     pending = [x for x in inbox["pending"] if x not in done]
     # 채점 기준이 바뀌면 이미 채점한 소재도 새 기준으로 다시 채점한다 (시안·버튼 기록은 그대로)
     redo = [i for i, it in items.items() if it.get("rules_version") != SCORING["version"]
+            and it.get("source") != "manual"
             and (DATA / "sources" / i / "mail.json").exists() and i not in pending]
     pending += redo
     if pending:

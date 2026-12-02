@@ -149,6 +149,23 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#faf9f7;border-radiu
 .simple div:first-child{border-top:0}
 .simple b{font-weight:700}
 
+.mform{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.mgrid label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:700;color:#333}
+.mgrid label.full{grid-column:1/-1}
+.mgrid .hint{font-weight:500;color:var(--sub);font-size:12.5px}
+.mgrid input,.mgrid select,.mgrid textarea{font:inherit;font-weight:400;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+.mgrid .pair{display:flex;gap:6px}.mgrid .pair select{flex:none}.mgrid .pair input{flex:1}
+.drop{position:relative;border:1.5px dashed #cfcac3;border-radius:12px;padding:22px;text-align:center;color:var(--sub);font-weight:500;background:#faf9f7}
+.drop.over{border-color:var(--blue);background:var(--blue-bg)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}
+.thumbs div{position:relative}
+.thumbs img{width:74px;height:74px;object-fit:cover;border-radius:8px}
+.thumbs span{position:absolute;top:3px;left:3px;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;font-size:11px;padding:0 5px}
+.thumbs button{position:absolute;top:2px;right:2px;border:0;background:rgba(0,0,0,.6);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;line-height:1;padding:0}
+.mlist-h{font-size:16px;margin:26px 0 10px}
+@media (max-width:760px){ .mgrid{grid-template-columns:1fr} }
 .empty{padding:48px 20px;text-align:center;color:var(--sub);background:#fff;border:1px dashed var(--line);border-radius:16px}
 .banner{background:var(--amber-bg);color:var(--amber);padding:10px 14px;border-radius:10px;margin-top:16px;font-size:14px}
 
@@ -200,7 +217,6 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#faf9f7;border-radiu
 <header><div class="wrap">
   <h1>LIFEPLUS TV 인스타그램 콘텐츠 에이전트<small id="gen">불러오는 중</small></h1>
   <span class="live" id="live"><i></i><span id="liveTxt">연결 확인 중</span></span>
-  <span class="who">내 이름 <input id="who" placeholder="버튼 누른 사람"></span>
 </div></header>
 
 <main class="wrap">
@@ -209,9 +225,10 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#faf9f7;border-radiu
   <div class="summary-bar" id="flow"></div>
 
   <nav class="tabs" id="tabs">
-    <button data-tab="pick" class="on">① 추천 소재 <span class="n" id="n-pick"></span></button>
-    <button data-tab="draft">② 시안 · 발행 대기 <span class="n" id="n-draft"></span></button>
-    <button data-tab="done">③ 발행 완료 <span class="n" id="n-done"></span></button>
+    <button data-tab="pick" class="on">📬 뉴스레터 추천 <span class="n" id="n-pick"></span></button>
+    <button data-tab="manual">✍️ 직접 만들기 <span class="n" id="n-manual"></span></button>
+    <button data-tab="draft">🎨 시안 · 발행 대기 <span class="n" id="n-draft"></span></button>
+    <button data-tab="done">✅ 발행 완료 <span class="n" id="n-done"></span></button>
     <button data-tab="hold">보류 · 제외 <span class="n" id="n-hold"></span></button>
     <span class="sep"></span>
     <button data-tab="rules">채점 기준</button>
@@ -220,6 +237,25 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#faf9f7;border-radiu
   <div class="filters" id="filters"></div>
 
   <section id="pick"></section>
+  <section id="manual" hidden>
+    <form class="mform" id="mform">
+      <div class="mgrid">
+        <label class="full">제목 <b>*</b><input name="title" required placeholder="작품·전시·행사 이름 (예: 레이오버 호텔)"></label>
+        <label>종류<select name="kind"><option>영화</option><option>시리즈</option><option>전시</option><option>공연</option><option>서적</option><option>애니</option><option>행사</option><option>기타</option></select></label>
+        <label>날짜 (선택)<span class="pair"><select name="date_type"><option>개봉</option><option>공개</option><option>오픈</option><option>행사</option><option>출간</option></select><input type="date" name="date"></span></label>
+        <label class="full">자료 링크 <span class="hint">트라이브 등, 한 줄에 하나. 링크 속 글과 사진을 가져옵니다</span><textarea name="links" rows="2" placeholder="https://..."></textarea></label>
+        <label class="full">글 <span class="hint">소개 글·보도자료를 붙여 넣으세요</span><textarea name="text" rows="6"></textarea></label>
+        <label class="full">사진 <span class="hint">여러 장 한꺼번에. 스틸 컷 위주로 5장 이상이면 좋아요</span>
+          <div class="drop" id="drop"><input type="file" id="files" accept="image/*" multiple><span>여기를 눌러 고르거나 사진을 끌어다 놓으세요</span></div>
+          <div class="thumbs" id="thumbs"></div></label>
+        <label>자료 · 이미지 제공 (크레딧)<input name="credit" placeholder="예: ㈜마노엔터테인먼트"></label>
+        <label>요청 사항 (선택)<input name="note" placeholder="예: 커버는 2번 사진, 따뜻한 톤으로"></label>
+      </div>
+      <div class="row"><button class="btn ok" id="mSubmit">시안 만들기</button><span class="decided" id="mStatus">링크·글·사진 중 하나 이상 넣어 주세요.</span></div>
+    </form>
+    <h3 class="mlist-h">직접 만든 시안</h3>
+    <div id="mlist"></div>
+  </section>
   <section id="draft" hidden></section>
   <section id="done" hidden></section>
   <section id="hold" hidden></section>
@@ -250,7 +286,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#faf9f7;border-radiu
 const SITE = window.SITE || {};
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let DB = {items:[], scoring:{}}, RULES = null, DEC = {}, BEAT = null, PENDING = 0, PW = "";
+let DB = {items:[], scoring:{}}, RULES = null, DEC = {}, MANUAL = {}, BEAT = null, PENDING = 0, PW = "";
 let TAB = "pick", CAT = "", HOT = false;
 const decOn = () => !!SITE.decisionsUrl;
 let AX = [["timeliness","시의성"],["buzz","화제성"],["experience","경험 가능"],["assets","자료 확보"],["save_share","저장/공유"]];
@@ -288,7 +324,7 @@ function eff(it){
   if (d.action === "published") return "발행";
   return it.status;
 }
-const tabOf = st => ({"후보":"pick","제작":"draft","검수":"draft","수정 중":"draft","발행":"done"})[st] || "hold";
+const tabOf = st => ({"후보":"pick","직접":"manual","제작":"draft","검수":"draft","수정 중":"draft","발행":"done"})[st] || "hold";
 const ACT = {make:"시안 만들기", hold:"보류", redo:"수정 요청", published:"발행 완료", undo:"되돌리기"};
 
 /* 같은 작품 메일은 하나로 묶는다 (대표: 버튼을 누른 것 → 점수 높은 것) */
@@ -296,7 +332,7 @@ function groups(){
   const norm = s => String(s || "").replace(/[\s<>《》「」『』\[\]()·:,.!?'"‘’“”-]/g, "").toLowerCase();
   const map = new Map();
   for (const it of DB.items){
-    const k = it.not_news ? "mail:" + it.id : norm(it.title) + "|" + it.kind;
+    const k = it.not_news || it.source === "manual" ? "one:" + it.id : norm(it.title) + "|" + it.kind;
     (map.get(k) || map.set(k, []).get(k)).push(it);
   }
   return [...map.values()].map(list => {
@@ -328,7 +364,7 @@ function bars(it){
 function decidedLine(it){
   const d = lastDec(it);
   if (!d || d.action === "undo") return "";
-  return `<span class="decided">${esc(d.who || "누군가")}님이 ${fmt(d.at)}에 '${ACT[d.action]}'${d.note ? ` — ${esc(d.note)}` : ""}</span>
+  return `<span class="decided">${fmt(d.at)} '${ACT[d.action]}'${d.note ? ` — ${esc(d.note)}` : ""}</span>
     ${decOn() ? `<button class="btn ghost sm" data-act="undo" data-id="${it.id}">되돌리기</button>` : ""}`;
 }
 const btn = (act, id, label, cls="") => `<button class="btn ${cls}" data-act="${act}" data-id="${id}" ${decOn() ? "" : "disabled"}>${label}</button>`;
@@ -489,7 +525,8 @@ function rulesHTML(){
 
 /* ── 그리기 ── */
 const HELP = {
-  pick: "AI가 추천한 소재입니다. 만들 것은 <b>시안 만들기</b>, 안 할 것은 <b>보류</b>를 누르세요.",
+  pick: "메일함에 온 뉴스레터를 AI가 채점해 추천한 소재입니다. 만들 것은 <b>시안 만들기</b>, 안 할 것은 <b>보류</b>를 누르세요.",
+  manual: "뉴스레터가 아닌 자료(트라이브 콘텐츠 등)로 시안을 만듭니다. 링크·글·사진을 넣고 <b>시안 만들기</b>를 누르면 같은 형식(커버 1장 + 내지 4~6장, 본문·댓글)으로 만들어집니다.",
   draft: "시안 만들기를 누른 소재입니다. 행사 날짜가 빠른 순이에요. 시안을 확인하고 <b>수정 요청</b> 또는 <b>발행 완료</b>를 누르세요.",
   done: "인스타그램에 올린 콘텐츠입니다.",
   hold: "점수가 낮거나 보류한 소재, 보도자료가 아닌 메일입니다. 필요하면 여기서도 시안을 만들 수 있어요.",
@@ -498,12 +535,17 @@ const HELP = {
 let LAST_HTML = "";
 function render(){
   const G = groups();
-  const by = {pick:[], draft:[], done:[], hold:[]};
+  const by = {pick:[], manual:[], draft:[], done:[], hold:[]};
   G.forEach(g => by[tabOf(g.st)].push(g));
+  // 직접 만들기: 맥이 아직 받지 않은 자료도 바로 보여 준다
+  const mine = [...G.filter(g => g.rep.source === "manual").map(g => ({title: g.rep.title, at: g.rep.received_at, st: g.st, id: g.rep.id})),
+    ...Object.values(MANUAL).filter(m => !DB.items.some(it => it.id === m.id)).map(m => ({title: m.title, at: m.at, st: "받는 중", id: m.id}))]
+    .sort((a,b) => a.at < b.at ? 1 : -1);
   by.pick.sort((a,b) => b.rep.total - a.rep.total);
   by.hold.sort((a,b) => (a.rep.not_news ? 1 : 0) - (b.rep.not_news ? 1 : 0) || b.rep.total - a.rep.total);
   by.draft.sort((a,b) => (a.rep.key_date || "9999") < (b.rep.key_date || "9999") ? -1 : 1);
   ["pick","draft","done","hold"].forEach(k => $("#n-" + k).textContent = by[k].length);
+  $("#n-manual").textContent = mine.length || "";
 
   const mails = DB.items.length, works = G.filter(g => !g.rep.not_news).length;
   $("#flow").innerHTML = `받은 메일 <b>${mails}통</b><span class="arrow">→</span>작품·행사 <b>${works}건</b><span class="arrow">→</span>추천 <b>${by.pick.length}건</b>`
@@ -524,8 +566,15 @@ function render(){
     draft: by.draft.map(g => draftHTML(g, warn[g.rep.id])).join("") || `<div class="empty">아직 시안이 없습니다. ① 추천 소재에서 <b>시안 만들기</b>를 누르면 여기로 옵니다.</div>`,
     done: pub.map(g => draftHTML(g)).join("") || `<div class="empty">아직 발행한 콘텐츠가 없습니다.</div>`,
     hold: filt(by.hold).map(itemHTML).join("") || `<div class="empty">보류한 소재가 없습니다.</div>`,
+    manual: mine.map(m => `<div class="item" style="grid-template-columns:1fr auto;align-items:center;padding:14px 18px">
+        <div><div class="ttl"><h2 style="font-size:17px">${esc(m.title)}</h2><span class="tag ${m.st === "검수" ? "green" : m.st === "발행" ? "dday" : "blue"}">${
+          {"받는 중":"자료 받는 중", "제작":"시안 만드는 중", "수정 중":"수정 중", "검수":"시안 완성", "발행":"발행 완료"}[m.st] || esc(m.st)}</span></div>
+        <div class="meta">${fmt(m.at)} 요청</div></div>
+        ${["검수","제작","수정 중","발행"].includes(m.st) ? `<button class="btn sm" data-goto="${m.id}">시안 보기 →</button>` : ""}</div>`).join("")
+      || `<div class="empty">아직 직접 만든 시안이 없습니다.</div>`,
     rules: rulesHTML(),
   };
+  if (TAB === "manual"){ const h = html.manual; if ($("#mlist").dataset.h !== h){ $("#mlist").innerHTML = h; $("#mlist").dataset.h = h } return }
   const key = TAB + "\u0000" + html[TAB];
   if (key === LAST_HTML) return;                       // 바뀐 게 없으면 화면을 건드리지 않는다
   LAST_HTML = key;
@@ -538,7 +587,7 @@ function render(){
 function showTab(t){
   TAB = t; CAT = ""; HOT = false; LAST_HTML = "";
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  ["pick","draft","done","hold","rules"].forEach(s => $("#" + s).hidden = s !== t);
+  ["pick","manual","draft","done","hold","rules"].forEach(s => $("#" + s).hidden = s !== t);
   render();
 }
 
@@ -567,14 +616,14 @@ async function loadDecisions(){
   if (!decOn()) return;
   try{
     const r = await (await fetch(`${SITE.decisionsUrl}?key=${encodeURIComponent(PW)}`)).json();
-    if (r.ok){ DEC = r.decisions || {}; BEAT = r.heartbeat }
+    if (r.ok){ DEC = r.decisions || {}; MANUAL = r.manual || {}; BEAT = r.heartbeat }
   }catch{}
 }
 async function refresh(full){ if (full) await loadItems(); await loadDecisions(); render(); renderLive() }
 
 /* ── 버튼 ── */
 async function record(d){
-  const who = $("#who").value.trim();
+  const who = "";
   try{
     const r = await (await fetch(SITE.decisionsUrl, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
       body: JSON.stringify({...d, who, key: PW})})).json();
@@ -609,16 +658,16 @@ $("#mOk").onclick = () => {
 
 document.addEventListener("click", e => {
   if (e.target.id === "dmodal") $("#dmodal").classList.remove("on");
-  const t = e.target.closest("[data-tab],[data-cat],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],img[data-id]");
+  const t = e.target.closest("[data-tab],[data-goto],[data-cat],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],img[data-id]");
   if (!t) return;
   if (t.dataset.detail) openDetail(t.dataset.detail);
+  if (t.dataset.goto){ const it = DB.items.find(x => x.id === t.dataset.goto); showTab(tabOf(eff(it))); document.getElementById(it.id)?.scrollIntoView({block:"center"}) }
   if (t.dataset.dclose !== undefined) $("#dmodal").classList.remove("on");
   if (t.dataset.tab) showTab(t.dataset.tab);
   if (t.dataset.cat !== undefined){ CAT = t.dataset.cat; LAST_HTML = ""; render() }
   if (t.dataset.hot !== undefined){ HOT = !HOT; LAST_HTML = ""; render() }
   if (t.dataset.act){
     const a = t.dataset.act, id = t.dataset.id;
-    if (!$("#who").value.trim()){ $("#who").focus(); return toast("오른쪽 위 '내 이름' 칸에 이름을 먼저 적어 주세요") }
     if (a === "make" || a === "undo") record({action: a, id}); else ask(a, id);
   }
   if (t.dataset.close !== undefined) $("#modal").classList.remove("on");
@@ -634,8 +683,68 @@ document.addEventListener("click", e => {
   }
   if (t.matches("img[data-id]")) openLight(DB.items.find(it => it.id === t.dataset.id).card.slides, +t.dataset.i);
 });
-$("#who").value = localStorage.getItem("pyeonseong_who") || "";
-$("#who").onchange = () => localStorage.setItem("pyeonseong_who", $("#who").value.trim());
+
+/* ── 직접 만들기 ── */
+let PHOTOS = [];
+function showThumbs(){
+  $("#thumbs").innerHTML = PHOTOS.map((f, i) => `<div><img src="${URL.createObjectURL(f)}"><span>${i + 1}</span><button type="button" data-rm="${i}">✕</button></div>`).join("");
+}
+function addPhotos(list){ PHOTOS.push(...[...list].filter(f => f.type.startsWith("image/"))); PHOTOS = PHOTOS.slice(0, 20); showThumbs() }
+$("#files").onchange = e => { addPhotos(e.target.files); e.target.value = "" };
+$("#thumbs").onclick = e => { const b = e.target.closest("[data-rm]"); if (b){ PHOTOS.splice(+b.dataset.rm, 1); showThumbs() } };
+["dragenter","dragover"].forEach(ev => $("#drop").addEventListener(ev, e => { e.preventDefault(); $("#drop").classList.add("over") }));
+["dragleave","drop"].forEach(ev => $("#drop").addEventListener(ev, e => { e.preventDefault(); $("#drop").classList.remove("over") }));
+$("#drop").addEventListener("drop", e => addPhotos(e.dataTransfer.files));
+
+/* 사진은 긴 변 1800px JPEG 로 줄여서 올린다 */
+function shrink(file){
+  return new Promise((ok, bad) => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1800 / Math.max(img.width, img.height));
+      const cv = document.createElement("canvas");
+      cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+      ok(cv.toDataURL("image/jpeg", 0.9).split(",")[1]);
+    };
+    img.onerror = bad;
+    img.src = URL.createObjectURL(file);
+  });
+}
+async function post(body){
+  const r = await (await fetch(SITE.decisionsUrl, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body: JSON.stringify({...body, key: PW})})).json();
+  if (!r.ok) throw new Error(r.error);
+  return r;
+}
+$("#mform").onsubmit = async e => {
+  e.preventDefault();
+  if (!decOn()) return toast("버튼 기록 장치가 연결되지 않았습니다");
+  const f = Object.fromEntries(new FormData(e.target));
+  const links = f.links.split(/\s+/).filter(u => /^https?:\/\//.test(u));
+  if (!f.title.trim()) return toast("제목을 적어 주세요");
+  if (!links.length && !f.text.trim() && !PHOTOS.length) return toast("링크·글·사진 중 하나 이상 넣어 주세요");
+  const id = [...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2, "0")).join("");
+  const btnEl = $("#mSubmit"), st = $("#mStatus");
+  btnEl.disabled = true;
+  try{
+    const files = [];
+    for (const [i, p] of PHOTOS.entries()){
+      st.textContent = `사진 올리는 중 ${i + 1} / ${PHOTOS.length}`;
+      files.push((await post({action: "upload", id, name: p.name, mime: "image/jpeg", data: await shrink(p)})).file);
+    }
+    st.textContent = "자료 저장 중…";
+    const r = await post({action: "manual", id, title: f.title.trim(), kind: f.kind, date: f.date, date_type: f.date ? f.date_type : "",
+      links, text: f.text, credit: f.credit.trim(), note: f.note.trim(), files});
+    MANUAL[id] = {id, title: f.title.trim(), at: r.at};
+    (DEC[id] = DEC[id] || []).push({at: r.at, action: "make", note: "", link: "", who: ""});
+    e.target.reset(); PHOTOS = []; showThumbs();
+    st.textContent = "링크·글·사진 중 하나 이상 넣어 주세요.";
+    LAST_HTML = ""; render();
+    toast("시안 만들기 요청됨. 보통 5~10분 뒤 '시안 · 발행 대기' 탭에 올라옵니다.");
+  }catch(err){ st.textContent = "올리지 못했습니다: " + (err.message || "연결 오류"); toast(st.textContent) }
+  btnEl.disabled = false;
+};
 
 let LS = [], LI = 0;
 function openLight(slides, i){ LS = slides; LI = i; showLight(); $("#light").classList.add("on") }

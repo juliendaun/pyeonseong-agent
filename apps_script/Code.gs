@@ -1,13 +1,14 @@
 /**
- * 편성 에이전트 — 페이지 버튼 기록 (구글 시트 없음)
+ * LIFEPLUS TV 인스타그램 콘텐츠 에이전트 — 페이지 버튼 기록 + 직접 자료 받기 (구글 시트 없음)
  *
- * 페이지에서 누른 버튼(시안 만들기·보류·수정 요청·발행 완료·되돌리기)을
- * 이 스크립트 안(스크립트 속성)에 저장한다. 맥의 에이전트가 5분마다 읽어 카드를 만든다.
+ * - 버튼 기록(시안 만들기·보류·수정 요청·발행 완료·되돌리기): 스크립트 속성에 저장
+ * - 직접 만들기 자료(글·사진): 이 계정 드라이브의 「콘텐츠 에이전트 직접 자료」 폴더에 저장
+ * 맥의 에이전트가 5분마다 읽어 카드를 만든다.
  *
- * 설치 (마스터 계정으로 한 번)
- * 1. script.google.com → 새 프로젝트 → 이 내용 붙여넣기 → 저장
- * 2. 배포 → 새 배포 → 유형 '웹 앱' / 실행 사용자: 나 / 액세스 권한: 모든 사용자 → 배포
- * 3. 나오는 웹 앱 URL 을 에이전트에 알려 준다.
+ * 설치·교체 (마스터 계정으로)
+ * 1. script.google.com → 프로젝트 → 이 내용 붙여넣기 → 저장
+ * 2. 처음: 배포 → 새 배포 → 웹 앱 / 실행 사용자: 나 / 액세스 권한: 모든 사용자
+ *    교체: 배포 → 배포 관리 → 연필(수정) → 버전: 새 버전 → 배포   (주소가 그대로 유지된다)
  *
  * PAGE_HASH  : 페이지 비밀번호의 SHA-256 (site-config.js 와 같은 값)
  * AGENT_TOKEN: 맥 에이전트 전용 열쇠 (저장소에 올리지 않는다)
@@ -17,6 +18,7 @@ const AGENT_TOKEN = '__AGENT_TOKEN__';
 const ACTIONS = ['make', 'hold', 'redo', 'published', 'undo'];
 const KEEP_PER_ITEM = 10;
 const KEEP_DAYS = 180;
+const FOLDER = '콘텐츠 에이전트 직접 자료';
 
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
@@ -33,12 +35,44 @@ function who_(key) {
   return null;
 }
 
+function root_() {
+  const it = DriveApp.getFoldersByName(FOLDER);
+  return it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER);
+}
+
+function entryFolder_(id) {
+  const root = root_();
+  const it = root.getFoldersByName(id);
+  return it.hasNext() ? it.next() : root.createFolder(id);
+}
+
 function doGet(e) {
-  if (!who_(e.parameter.key)) return json_({ ok: false, error: 'key' });
+  const role = who_(e.parameter.key);
+  if (!role) return json_({ ok: false, error: 'key' });
   const props = PropertiesService.getScriptProperties().getProperties();
-  const decisions = {};
-  Object.keys(props).forEach(k => { if (!k.startsWith('_')) decisions[k] = JSON.parse(props[k]); });
-  return json_({ ok: true, decisions, heartbeat: props._heartbeat ? JSON.parse(props._heartbeat) : null });
+
+  // 맥 에이전트: 직접 자료 파일 내려받기 (등록된 파일만)
+  if (e.parameter.file) {
+    if (role !== 'agent') return json_({ ok: false, error: 'key' });
+    const fid = e.parameter.file;
+    const known = Object.keys(props).some(k => k.startsWith('_m_') && props[k].indexOf(fid) >= 0);
+    if (!known) return json_({ ok: false, error: 'file' });
+    const f = DriveApp.getFileById(fid);
+    return json_({ ok: true, name: f.getName(), mime: f.getMimeType(), data: Utilities.base64Encode(f.getBlob().getBytes()) });
+  }
+
+  const decisions = {}, manual = {};
+  Object.keys(props).forEach(k => {
+    if (k.startsWith('_m_')) manual[k.slice(3)] = JSON.parse(props[k]);
+    else if (!k.startsWith('_')) decisions[k] = JSON.parse(props[k]);
+  });
+  return json_({ ok: true, decisions, manual, heartbeat: props._heartbeat ? JSON.parse(props._heartbeat) : null });
+}
+
+function addDecision_(store, id, entry) {
+  const hist = JSON.parse(store.getProperty(id) || '[]');
+  hist.push(entry);
+  store.setProperty(id, JSON.stringify(hist.slice(-KEEP_PER_ITEM)));
 }
 
 function doPost(e) {
@@ -47,6 +81,7 @@ function doPost(e) {
   if (!role) return json_({ ok: false, error: 'key' });
   const store = PropertiesService.getScriptProperties();
   const now = new Date().toISOString();
+  const validId = /^[0-9a-f]{6,32}$/.test(String(d.id || ''));
 
   // 맥 에이전트: 살아 있다는 신호와 지금 하는 일
   if (d.action === 'heartbeat') {
@@ -56,18 +91,47 @@ function doPost(e) {
     return json_({ ok: true });
   }
 
-  if (!ACTIONS.includes(d.action) || !/^[0-9a-f]{6,32}$/.test(String(d.id || ''))) return json_({ ok: false, error: 'action' });
+  // 직접 만들기 1단계: 사진 한 장 올리기 → 드라이브 파일 ID
+  if (d.action === 'upload') {
+    if (!validId || !d.data) return json_({ ok: false, error: 'upload' });
+    const blob = Utilities.newBlob(Utilities.base64Decode(d.data), d.mime || 'image/jpeg', String(d.name || 'photo.jpg').slice(0, 80));
+    const f = entryFolder_(d.id).createFile(blob);
+    return json_({ ok: true, file: f.getId() });
+  }
+
+  // 직접 만들기 2단계: 글·링크·정보 저장 + '시안 만들기' 기록
+  if (d.action === 'manual') {
+    if (!validId || !String(d.title || '').trim()) return json_({ ok: false, error: '제목을 적어 주세요' });
+    const text = String(d.text || '');
+    const textFile = text ? entryFolder_(d.id).createFile('내용.txt', text, MimeType.PLAIN_TEXT).getId() : '';
+    const meta = {
+      id: d.id, at: now, title: String(d.title).slice(0, 100), kind: String(d.kind || '기타').slice(0, 10),
+      date: String(d.date || '').slice(0, 10), date_type: String(d.date_type || '').slice(0, 10),
+      credit: String(d.credit || '').slice(0, 60), note: String(d.note || '').slice(0, 500),
+      links: (d.links || []).map(String).slice(0, 10).map(u => u.slice(0, 500)),
+      files: (d.files || []).map(String).slice(0, 20), text_file: textFile, who: String(d.who || '').slice(0, 30),
+    };
+    const lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      store.setProperty('_m_' + d.id, JSON.stringify(meta));
+      addDecision_(store, d.id, { at: now, action: 'make', note: '', link: '', who: meta.who });
+    } finally {
+      lock.releaseLock();
+    }
+    return json_({ ok: true, at: now });
+  }
+
+  if (!ACTIONS.includes(d.action) || !validId) return json_({ ok: false, error: 'action' });
   if (d.action === 'redo' && !String(d.note || '').trim()) return json_({ ok: false, error: '수정할 내용을 적어 주세요' });
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const hist = JSON.parse(store.getProperty(d.id) || '[]');
-    hist.push({
+    addDecision_(store, d.id, {
       at: now, action: d.action,
       note: String(d.note || '').slice(0, 800), link: String(d.link || '').slice(0, 300),
       who: String(d.who || '').slice(0, 30),
     });
-    store.setProperty(d.id, JSON.stringify(hist.slice(-KEEP_PER_ITEM)));
   } finally {
     lock.releaseLock();
   }
