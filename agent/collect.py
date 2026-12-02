@@ -32,8 +32,11 @@ def main():
     # 파일 나눠 쓰기: inbox.json·state.json 은 여기(GitHub)만, scored.json·items.json 은 맥만 쓴다
     scored = set(load(DATA / "scored.json", {"ids": []})["ids"])     # 맥이 채점을 끝낸 메일
     inbox["pending"] = [x for x in inbox["pending"] if x not in scored]
-    mails = gmail_fetch.fetch(SETTINGS["gmail"]["query"], SETTINGS["gmail"]["max_messages"],
-                              set(state["processed"]) | set(inbox["pending"]), DATA / "sources")
+    skip = set(state["processed"]) | set(inbox["pending"])
+    mails = gmail_fetch.fetch(SETTINGS["gmail"]["query"], SETTINGS["gmail"]["max_messages"], skip, DATA / "sources")
+    for q in SETTINGS["gmail"].get("extra_queries") or []:      # 오래된 메일 따로 찾기
+        skip |= {m["id"] for m in mails}
+        mails += gmail_fetch.fetch(q, 20, skip, DATA / "sources")
     for m in mails:
         m["images"] = sorted(str(Path(p).relative_to(ROOT)) for p in m["images"])
         save(DATA / "sources" / m["id"] / "mail.json", m)
