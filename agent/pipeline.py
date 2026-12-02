@@ -144,6 +144,31 @@ def gather(item, siblings):
     return mail, images, "\n\n".join(link_texts)
 
 
+FIXED_TAGS = ["라이프플러스TV", "plus"]
+
+
+def post_text(caption, hashtags):
+    """인스타 본문 완성본: 본문 + Curated by + 해시태그 (샘플 형식)."""
+    tags = [t.lstrip("#").replace(" ", "") for t in hashtags if t.strip()]
+    tags = [t for t in tags if t not in FIXED_TAGS][:5] + FIXED_TAGS
+    cur = SETTINGS.get("curator", {}).get("name", "")
+    return (caption.strip() + (f"\n\n🖋️ Curated by {cur}" if cur else "") +
+            "\n\n" + " ".join("#" + t for t in tags))
+
+
+def set_caption(card, d, llm):
+    card.update({"caption": d["caption"], "hashtags": d["hashtags"], "comment": d["comment"],
+                 "post_text": post_text(d["caption"], d["hashtags"]), "caption_v": llm.CAPTION_VERSION})
+
+
+def refresh_caption(llm, item):
+    """본문 가이드가 바뀌면 시안 사진은 그대로 두고 본문·댓글만 다시 쓴다."""
+    mail = load(DATA / "sources" / item["id"] / "mail.json", None)
+    content = load(DATA / "drafts" / item["id"] / "content.json", {})
+    slides = "\n".join([content.get("cover_title", "")] + [f"{p['heading']}: {p['body']}" for p in content.get("pages", [])])
+    set_caption(item["card"], llm.caption_only(SETTINGS["model"], mail, item, slides), llm)
+
+
 def make_card(llm, item, feedback=None, siblings=()):
     mail, images, link_text = gather(item, siblings)
     if not images:
@@ -163,13 +188,13 @@ def make_card(llm, item, feedback=None, siblings=()):
     slides = render_cards.render(out / "content.json", out)
     item["card"] = {
         "slides": [str(Path("data") / p.relative_to(DATA)) for p in slides],
-        "caption": d["caption"], "hashtags": d["hashtags"],
         "outside_facts": d["outside_facts"],
         "checks": d["checks"],
         "warnings": check_lengths(d),
         "n_photos": len(images),
         "created_at": datetime.now(TZ).isoformat(timespec="seconds"),
     }
+    set_caption(item["card"], d, llm)
     item.pop("card_error", None)
     item.pop("card_error_at", None)
 
@@ -319,6 +344,19 @@ def main():
                 traceback.print_exc()
                 it["card_error"] = f"카드 제작 실패: {e}"
                 it["card_error_at"] = datetime.now(TZ).isoformat(timespec="seconds")
+
+    # 본문 가이드가 바뀐 시안은 본문·댓글만 다시 쓴다
+    for it in items.values():
+        if stop:
+            break
+        if it.get("card") and it["card"].get("caption_v") != llm.CAPTION_VERSION:
+            print("본문·댓글 다시 쓰기:", it["title"])
+            try:
+                refresh_caption(llm, it)
+            except llm.UsageLimit:
+                break
+            except Exception:
+                traceback.print_exc()
 
     # 저장 (오래된 항목 정리, 날짜 빠른 순). 내용이 그대로면 파일을 건드리지 않는다.
     cutoff = (now - timedelta(days=SETTINGS["keep_days"])).isoformat()
