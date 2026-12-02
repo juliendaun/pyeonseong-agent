@@ -21,6 +21,9 @@ OUT=$(
     git pull --rebase --autostash -q || { echo "git pull 실패"; exit 1; }
     .venv/bin/python -W ignore agent/pipeline.py
     rc=$?
+    # GitHub 예약 수집이 자주 빠지므로 15분마다 수집을 요청한다 (이 파일이 올라가면 수집이 돈다)
+    REQ=data/collect_request.txt
+    if [ ! -f "$REQ" ] || [ -n "$(find "$REQ" -mmin +14)" ]; then date '+%Y-%m-%d %H:%M' > "$REQ"; git add "$REQ"; fi
     git add data/items.json data/scored.json data/rules.json; [ -d data/drafts ] && git add data/drafts
     if ! git diff --cached --quiet; then
       git commit -q -m "편성 평가 업데이트 $(date '+%m/%d %H:%M')"

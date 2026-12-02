@@ -2,7 +2,7 @@
  * LIFEPLUS TV 인스타그램 콘텐츠 에이전트 — 페이지 버튼 기록 + 직접 자료 받기 (구글 시트 없음)
  *
  * - 버튼 기록(시안 만들기·보류·수정 요청·발행 완료·되돌리기): 스크립트 속성에 저장
- * - 직접 만들기 자료(글·사진): 이 계정 드라이브의 「콘텐츠 에이전트 직접 자료」 폴더에 저장
+ * - 직접 만들기 자료(글·사진): 스크립트 임시 보관함에 6시간 (맥 에이전트가 5분마다 가져가 저장)
  * 맥의 에이전트가 5분마다 읽어 카드를 만든다.
  *
  * 설치·교체 (마스터 계정으로)
@@ -18,7 +18,6 @@ const AGENT_TOKEN = '__AGENT_TOKEN__';
 const ACTIONS = ['make', 'hold', 'redo', 'published', 'undo'];
 const KEEP_PER_ITEM = 10;
 const KEEP_DAYS = 180;
-const FOLDER = '콘텐츠 에이전트 직접 자료';
 
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
@@ -35,37 +34,28 @@ function who_(key) {
   return null;
 }
 
-// ── 드라이브: drive.file 권한(이 스크립트가 만든 파일만)으로 쓰려고 Drive API 를 직접 부른다 ──
-function api_(method, url, payload, contentType) {
-  const opt = { method: method, headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true };
-  if (payload !== undefined) { opt.payload = payload; opt.contentType = contentType; }
-  const r = UrlFetchApp.fetch(url, opt);
-  if (r.getResponseCode() >= 300) throw new Error('Drive ' + r.getResponseCode() + ': ' + r.getContentText().slice(0, 200));
-  return r;
+// ── 직접 만들기 자료: 드라이브 대신 스크립트 임시 보관함(최대 6시간)에 나눠 담는다 (추가 권한 필요 없음) ──
+// 맥 에이전트가 5분마다 가져가서 맥에 저장한다.
+const CHUNK = 90000;      // 보관함 한 칸 최대 100KB
+const KEEP_SEC = 21600;   // 6시간
+
+function putData_(key, b64) {
+  const cache = CacheService.getScriptCache(), parts = {};
+  let n = 0;
+  for (let i = 0; i < b64.length; i += CHUNK) parts[key + '_' + (n++)] = b64.slice(i, i + CHUNK);
+  parts[key + '_n'] = String(n);
+  cache.putAll(parts, KEEP_SEC);
 }
 
-function root_() {
-  const store = PropertiesService.getScriptProperties();
-  const id = store.getProperty('_folder');
-  if (id) return id;
-  const r = api_('post', 'https://www.googleapis.com/drive/v3/files',
-    JSON.stringify({ name: FOLDER, mimeType: 'application/vnd.google-apps.folder' }), 'application/json');
-  const fid = JSON.parse(r.getContentText()).id;
-  store.setProperty('_folder', fid);
-  return fid;
-}
-
-function createFile_(name, mime, bytes) {
-  const b = 'agentboundary' + Date.now();
-  const head = '--' + b + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' +
-    JSON.stringify({ name: name, parents: [root_()] }) + '\r\n--' + b + '\r\nContent-Type: ' + mime + '\r\n\r\n';
-  const body = Utilities.newBlob(head).getBytes().concat(bytes).concat(Utilities.newBlob('\r\n--' + b + '--').getBytes());
-  const r = api_('post', 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', body, 'multipart/related; boundary=' + b);
-  return JSON.parse(r.getContentText()).id;
-}
-
-function readFile_(id) {
-  return api_('get', 'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(id) + '?alt=media').getBlob().getBytes();
+function getData_(key) {
+  const cache = CacheService.getScriptCache();
+  const n = Number(cache.get(key + '_n') || 0);
+  if (!n) return null;
+  const keys = [];
+  for (let i = 0; i < n; i++) keys.push(key + '_' + i);
+  const got = cache.getAll(keys);
+  if (Object.keys(got).length < n) return null;
+  return keys.map(k => got[k]).join('');
 }
 
 function doGet(e) {
@@ -79,7 +69,9 @@ function doGet(e) {
     const fid = e.parameter.file;
     const known = Object.keys(props).some(k => k.startsWith('_m_') && props[k].indexOf(fid) >= 0);
     if (!known) return json_({ ok: false, error: 'file' });
-    return json_({ ok: true, data: Utilities.base64Encode(readFile_(fid)) });
+    const data = getData_(fid);
+    if (data === null) return json_({ ok: false, error: '보관 시간(6시간)이 지나 자료가 사라졌습니다' });
+    return json_({ ok: true, data: data });
   }
 
   const decisions = {}, manual = {};
@@ -115,7 +107,8 @@ function doPost(e) {
   // 직접 만들기 1단계: 사진 한 장 올리기 → 드라이브 파일 ID
   if (d.action === 'upload') {
     if (!validId || !d.data) return json_({ ok: false, error: 'upload' });
-    const fid = createFile_(d.id + '_' + String(d.name || 'photo.jpg').slice(0, 80), d.mime || 'image/jpeg', Utilities.base64Decode(d.data));
+    const fid = d.id + '_' + Utilities.getUuid().slice(0, 8);
+    putData_(fid, String(d.data));
     return json_({ ok: true, file: fid });
   }
 
@@ -123,7 +116,8 @@ function doPost(e) {
   if (d.action === 'manual') {
     if (!validId || !String(d.title || '').trim()) return json_({ ok: false, error: '제목을 적어 주세요' });
     const text = String(d.text || '');
-    const textFile = text ? createFile_(d.id + '_내용.txt', 'text/plain', Utilities.newBlob(text).getBytes()) : '';
+    let textFile = '';
+    if (text) { textFile = d.id + '_text'; putData_(textFile, Utilities.base64Encode(text, Utilities.Charset.UTF_8)); }
     const meta = {
       id: d.id, at: now, title: String(d.title).slice(0, 100), kind: String(d.kind || '기타').slice(0, 10),
       date: String(d.date || '').slice(0, 10), date_type: String(d.date_type || '').slice(0, 10),
@@ -168,7 +162,3 @@ function prune_(store) {
   });
 }
 
-/** 처음 한 번 편집기에서 '실행' → 드라이브 권한 허용 → 「콘텐츠 에이전트 직접 자료」 폴더 생성 */
-function setup() {
-  Logger.log('준비 완료: ' + FOLDER + ' 폴더 (' + root_() + ')');
-}

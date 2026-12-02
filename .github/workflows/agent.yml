@@ -8,7 +8,8 @@ on:
   workflow_dispatch: {}          # Actions 탭에서 수동 실행 가능
   push:                          # 수집 설정을 바꿔 올리면 바로 한 번 돈다
     branches: [main]
-    paths: [".github/workflows/agent.yml", "agent/collect.py", "agent/gmail_fetch.py", "config/settings.yaml"]
+    paths: [".github/workflows/agent.yml", "agent/collect.py", "agent/gmail_fetch.py", "config/settings.yaml",
+            "data/collect_request.txt"]   # 맥이 15분마다 이 파일을 올려 수집을 요청한다 (GitHub 예약 실행이 자주 빠져서)
 
 permissions:
   contents: write                # data/ 결과를 저장소에 커밋
