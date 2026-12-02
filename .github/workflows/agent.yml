@@ -27,6 +27,7 @@ jobs:
           cache-dependency-path: agent/requirements.txt
 
       - name: 폰트 설치 (Pretendard + 한자·기호 대체 폰트)
+        continue-on-error: true      # 폰트 받기가 실패해도 수집·평가는 진행 (카드 제작만 영향)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
           mkdir -p template/fonts /tmp/pretendard
