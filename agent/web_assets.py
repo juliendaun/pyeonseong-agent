@@ -30,6 +30,33 @@ def _get(url, timeout=20):
         return data, ctype, r.geturl()
 
 
+JS_REDIRECT = re.compile(r"""(?is)(?:location(?:\.href)?\s*=\s*|location\.replace\(\s*|http-equiv=["']?refresh["']?[^>]*?url=)["']?([^"'>\s);]+)""")
+
+
+def _fetch(url, timeout=20):
+    """주소를 따라가 (데이터, 종류, 최종 주소). 메일 발송 서비스의 자바스크립트·meta 이동도 따라간다."""
+    for _ in range(4):
+        data, ctype, final = _get(_direct(url), timeout)
+        if "html" in ctype and len(data) < 6000:
+            m = JS_REDIRECT.search(data.decode("utf-8", "ignore"))
+            if m:
+                url = urllib.parse.urljoin(final, unescape(m.group(1)))
+                continue
+        return data, ctype, final
+    return data, ctype, final
+
+
+def _zip_images(data):
+    """압축 파일(사진자료.zip 등) 안의 사진들."""
+    import zipfile
+    try:
+        z = zipfile.ZipFile(io.BytesIO(data))
+    except Exception:
+        return []
+    names = sorted(n for n in z.namelist() if IMG_EXT.search(n) and not n.startswith("__MACOSX"))
+    return [z.read(n) for n in names[:30]]
+
+
 def _direct(url):
     """공유 링크를 바로 내려받는 주소로 바꾼다."""
     m = re.search(r"drive\.google\.com/(?:file/d/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)", url)
@@ -87,38 +114,48 @@ def collect(mail, out_dir, have=0, want=12, log=print):
     paths, texts, seen, tried = [], [], set(), set()
     budget = max(0, want - have)
 
+    def keep(data, ctype, url):
+        if data[:2] == b"PK" or "zip" in ctype:
+            for d in _zip_images(data):
+                if len(paths) >= budget:
+                    break
+                p = _save(d, out_dir, len(paths) + 1, seen)
+                if p:
+                    paths.append(p)
+            return True
+        if ctype.startswith("image/") or IMG_EXT.search(url):
+            p = _save(data, out_dir, len(paths) + 1, seen)
+            if p:
+                paths.append(p)
+            return True
+        return False
+
     def grab(url):
         if len(paths) >= budget or url in tried:
             return
         tried.add(url)
         try:
-            data, ctype, _ = _get(_direct(url))
+            data, ctype, final = _fetch(url)
         except Exception:
             return
-        if ctype.startswith("image/") or IMG_EXT.search(url):
-            p = _save(data, out_dir, len(paths) + 1, seen)
-            if p:
-                paths.append(p)
+        keep(data, ctype, final)
 
     for u in mail.get("image_urls", []):                       # 1) 본문에 들어 있는 이미지
         grab(u)
-    for ln in mail.get("links", [])[:15]:                       # 2) 링크
+    # 2) 링크: '사진·스틸·이미지·다운로드'라고 적힌 링크부터
+    links = sorted(mail.get("links", []), key=lambda l: not re.search(r"스틸|사진|이미지|포스터|다운|download|still|photo|zip", (l.get("text") or "") + l["url"], re.I))
+    for ln in links[:30]:
         if len(paths) >= budget:
             break
         url = ln["url"]
-        if IMG_EXT.search(url) or "drive.google.com" in url or "dropbox.com" in url:
-            grab(url)
+        if url in tried:
             continue
+        tried.add(url)
         try:
-            data, ctype, final = _get(url, timeout=15)
+            data, ctype, final = _fetch(url, timeout=20)
         except Exception:
             continue
-        if ctype.startswith("image/"):
-            p = _save(data, out_dir, len(paths) + 1, seen)
-            if p:
-                paths.append(p)
-            continue
-        if "html" not in ctype:
+        if keep(data, ctype, final) or "html" not in ctype:
             continue
         html = data.decode("utf-8", "ignore")
         imgs, text = _page(html, final)
