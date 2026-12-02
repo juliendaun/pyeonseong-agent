@@ -7,3 +7,4 @@ samples/hex/stills/
 .claude/
 .venv/
 logs/
+private/
