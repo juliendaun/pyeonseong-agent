@@ -119,12 +119,21 @@ def gather(item, siblings):
     images = [p for m in mails for p in sorted(m["images"])]           # 1) 첨부 사진
     link_texts = []
     for m in mails:                                                     # 2) 본문 이미지·링크
-        if len(images) >= 12:
+        if len(images) >= 20:
             break
-        got, text = web_assets.collect(m, DATA / "sources" / m["id"], have=len(images), want=12)
+        got, text = web_assets.collect(m, DATA / "sources" / m["id"], have=len(images), want=20)
         images += [str(Path(p).resolve().relative_to(ROOT)) for p in got]
         if text:
             link_texts.append(text)
+    # 가로 사진(스틸 컷)을 앞에, 세로 사진(포스터)을 뒤에 둔다. AI에게는 앞의 12장을 보여 준다.
+    from PIL import Image
+    def landscape(p):
+        try:
+            w, h = Image.open(ROOT / p).size
+            return w >= h
+        except Exception:
+            return False
+    images = sorted(images, key=lambda p: not landscape(p))[:12]
     if len(mails) > 1:   # 같은 작품의 다른 보도자료 글도 참고로
         link_texts += [f"[같은 작품 다른 메일: {m['subject']}]\n{m['text'][:3000]}" for m in mails[1:3]]
     return mail, images, "\n\n".join(link_texts)

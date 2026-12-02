@@ -13,7 +13,7 @@ import urllib.request
 from html import unescape
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageStat
 
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36"
 MIN_SIDE = 600
@@ -51,8 +51,10 @@ def _save(data, out_dir, n, seen):
         return None
     if min(im.size) < MIN_SIDE:
         return None
-    seen.add(h)
     im = im.convert("RGB")
+    if max(ImageStat.Stat(im.resize((64, 64))).stddev) < 10:     # 한 가지 색뿐인 빈 이미지
+        return None
+    seen.add(h)
     im.thumbnail((MAX_SIDE, MAX_SIDE))
     p = out_dir / f"web_{n:02d}.jpg"
     p.parent.mkdir(parents=True, exist_ok=True)
