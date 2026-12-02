@@ -1,14 +1,12 @@
-"""편성 에이전트 1회 실행 (HOT & NEW, 12/2 피드백 반영)
+"""편성 에이전트 평가·카드 제작 (맥에서 run_agent.sh 가 실행, Claude 구독 사용)
 
-  01 Gmail 보도자료 수집 → 02 롱리스트 → 03 AI 1차 평가(시의성, 저장/공유)
+  01 Gmail 수집 (GitHub, collect.py) → 02 롱리스트 → 03 AI 1차 평가(시의성, 저장/공유)
   → 04 사람 확인(승인/보류, 페이지에서) → 05 승인된 것만 카드 제작
   → 06 발행 대기열(날짜 빠른 순, 같은 발행처 2일 연속 X) → 07 담당자가 발행
-
-GitHub Actions 가 2시간마다 실행한다 (.github/workflows/agent.yml).
-로컬 실행:  python agent/pipeline.py
 """
 import json
 import os
+import re
 import sys
 import traceback
 import urllib.parse
@@ -41,6 +39,10 @@ def save(path, obj):
 # ── 구글 시트(승인·보류·발행 기록) ─────────────────────────────────
 def sheet_decisions():
     url, secret = os.environ.get("SHEET_WEBAPP_URL"), os.environ.get("SHEET_SECRET", "")
+    if not url:   # 맥에서 돌 때는 페이지 설정(site-config.js)의 시트 주소를 쓴다
+        m = re.search(r"window\.SITE\s*=\s*(\{.*\})", (ROOT / "site-config.js").read_text(encoding="utf-8"), re.S)
+        cfg = json.loads(m.group(1)) if m else {}
+        url, secret = cfg.get("sheetUrl"), cfg.get("sheetSecret", "")
     if not url:
         return []
     q = urllib.parse.urlencode({"action": "list", "secret": secret})
@@ -143,71 +145,84 @@ def make_card(llm, item, feedback=None):
 
 
 # ── 메인 ───────────────────────────────────────────────────────
+BATCH = 5   # 한 번의 Claude 호출로 평가할 메일 수 (구독 사용량 절약)
+
+
 def main():
-    import gmail_fetch
     import llm
 
     now = datetime.now(TZ)
     today = now.date()
     db = load(DATA / "items.json", {"items": []})
     items = {it["id"]: it for it in db["items"]}
-    state = load(DATA / "state.json", {"processed": []})
+    inbox = load(DATA / "inbox.json", {"pending": []})
 
     decisions = sheet_decisions()
     latest = latest_state(decisions)
     holds = [{"title": d.get("title", ""), "reason": f"{d.get('category')} - {d.get('reason')}"}
              for d in decisions if d["action"] == "hold"]
 
-    # 01~03) 수집 → 롱리스트 → AI 1차 평가
-    mails = gmail_fetch.fetch(SETTINGS["gmail"]["query"], SETTINGS["gmail"]["max_messages"],
-                              set(state["processed"]), DATA / "sources")
-    print(f"새 메일 {len(mails)}건")
-    failed = 0
-    for m in mails:
+    # 02~03) 수집된 메일(inbox) → AI 1차 평가 → 롱리스트
+    pending = list(inbox["pending"])
+    print(f"평가 대기 {len(pending)}통")
+    failed, stop = 0, False
+    for i in range(0, len(pending), BATCH):
+        ids = pending[i:i + BATCH]
+        mails = [m for m in (load(DATA / "sources" / x / "mail.json", None) for x in ids) if m]
         try:
-            m["images"] = sorted(str(Path(p).relative_to(ROOT)) for p in m["images"])
-            save(DATA / "sources" / m["id"] / "mail.json", m)
-            s = llm.score(SETTINGS["model"], SCORING, today.isoformat(), m, len(m["images"]), holds)
-        except Exception as e:
-            # 평가에 실패한 메일은 '처리됨'으로 표시하지 않는다 → 다음 실행 때 다시 시도
+            results = llm.score_batch(SETTINGS["model"], SCORING, today.isoformat(), mails, holds)
+        except llm.UsageLimit as e:
+            print("Claude 사용량 한도: 남은 메일은 다음 실행 때 평가합니다.", str(e)[:200])
+            stop = True
+            break
+        except Exception:
             traceback.print_exc()
-            failed += 1
-            if "credit balance" in str(e) or "authentication" in str(e).lower():
-                print("API 크레딧 부족 또는 키 오류: 이번 실행의 평가를 중단합니다.")
-                break
+            failed += len(ids)
             continue
-        state["processed"].append(m["id"])
-        if not s["is_culture_news"]:
-            continue
-        for v in s["scores"].values():
-            v["score"] = max(0, min(10, int(v["score"])))
-        total, verdict, miss = judge(s["scores"])
-        items[m["id"]] = {
-            "id": m["id"], "source": "gmail", "subject": m["subject"], "sender": m["sender"],
-            "received_at": m["received_at"] or now.isoformat(),
-            "kind": s["kind"], "title": s["title"], "publisher": s["publisher"],
-            "is_partner": s["is_partner"], "key_date": s["key_date"], "key_date_type": s["key_date_type"],
-            "end_date": s["end_date"], "venue": s["venue"], "summary": s["summary"],
-            "scores": s["scores"], "total": total, "verdict": verdict, "miss": miss,
-            "n_images": len(m["images"]), "scored_at": now.isoformat(timespec="minutes"),
-        }
+        for m in mails:
+            s = results.get(m["id"])
+            if s is None:
+                failed += 1
+                continue
+            inbox["pending"].remove(m["id"])          # 평가가 끝난 것만 대기열에서 뺀다
+            if not s["is_culture_news"]:
+                continue
+            for v in s["scores"].values():
+                v["score"] = max(0, min(10, int(v["score"])))
+            total, verdict, miss = judge(s["scores"])
+            items[m["id"]] = {
+                "id": m["id"], "source": "gmail", "subject": m["subject"], "sender": m["sender"],
+                "received_at": m["received_at"] or now.isoformat(),
+                "kind": s["kind"], "title": s["title"], "publisher": s["publisher"],
+                "is_partner": s["is_partner"], "key_date": s["key_date"], "key_date_type": s["key_date_type"],
+                "end_date": s["end_date"], "venue": s["venue"], "summary": s["summary"],
+                "scores": s["scores"], "total": total, "verdict": verdict, "miss": miss,
+                "n_images": len(m["images"]), "scored_at": now.isoformat(timespec="minutes"),
+            }
+        print(f"  평가 {min(i + BATCH, len(pending))}/{len(pending)}")
+        save(DATA / "inbox.json", inbox)              # 중간에 멈춰도 진행분은 남긴다
 
     # 05) 사람이 승인한 것만 카드 제작 (다시 만들기 요청 포함)
     for it in items.values():
+        if stop:
+            break
         d = latest.get(it["id"])
         if not d:
             continue
         made = it.get("card", {}).get("created_at", "")
         if d["action"] == "approve" and not it.get("card") and not it.get("card_error"):
-            todo, fb = True, None
+            fb = None
         elif d["action"] == "redo" and d.get("at", "") > made:
-            todo, fb = True, d.get("reason")
+            fb = d.get("reason")
             it.pop("card_error", None)
         else:
             continue
         print("카드 제작:", it["title"])
         try:
             make_card(llm, it, fb)
+        except llm.UsageLimit:
+            print("Claude 사용량 한도: 카드는 다음 실행 때 만듭니다.")
+            break
         except Exception as e:
             traceback.print_exc()
             it["card_error"] = f"카드 제작 실패: {e}"
@@ -227,12 +242,10 @@ def main():
         "hold_reasons": SCORING["feedback"]["hold_reasons"],
         "items": keep,
     })
-    state["processed"] = state["processed"][-2000:]
-    save(DATA / "state.json", state)
-    print(f"완료: 항목 {len(keep)}개, 평가 실패 {failed}건")
-    if failed:
-        sys.exit(1)   # 실패가 있으면 Actions 에서 빨간불로 보이게 (저장은 이미 끝남)
+    save(DATA / "inbox.json", inbox)
+    print(f"완료: 롱리스트 {len(keep)}개, 평가 대기 {len(inbox['pending'])}통, 실패 {failed}통")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

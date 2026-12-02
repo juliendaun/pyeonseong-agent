@@ -5,3 +5,5 @@ client_secret*.json
 .env
 samples/hex/stills/
 .claude/
+.venv/
+logs/
