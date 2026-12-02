@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T14:54+09:00",
+ "generated_at": "2026-12-02T15:10+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -2446,7 +2446,7 @@
    ],
    "total": 100,
    "ai_status": "후보",
-   "status": "후보",
+   "status": "제작",
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
@@ -2454,7 +2454,15 @@
    "scored_at": "2026-12-02T14:24+09:00",
    "owner": "",
    "d_day": 14,
-   "decision": null
+   "decision": {
+    "at": "2026-12-02T06:08:53.062Z",
+    "action": "make",
+    "note": "",
+    "link": "",
+    "who": "이다은"
+   },
+   "card_error": "첨부 이미지가 없어 카드를 만들 수 없습니다",
+   "card_error_at": "2026-12-02T15:10:15+09:00"
   },
   {
    "id": "1a234a980ce992d2",
