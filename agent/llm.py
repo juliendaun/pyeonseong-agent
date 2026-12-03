@@ -289,6 +289,7 @@ _IMAGE_RULES = _DESIGN_GUIDE + """
 
 이미지
 - 먼저 Read 도구로 아래 이미지 파일을 모두 열어 봅니다. 번호는 0부터 목록 순서입니다.
+- 파일 이름이 attach_ 로 시작하는 사진은 담당자가 수정 요청에 첨부한 사진입니다. 요청한 자리에 반드시 그 사진을 씁니다.
 - 로고·배너·광고, 글자가 너무 많은 이미지는 쓰지 않습니다. 장마다 가능한 한 다른 사진을 씁니다.
 - focus 는 [x, y] (0~1). 잘라낼 때 남길 중심점. 인물 얼굴이 잘리거나 글자에 가리지 않게.
   x=0 이면 사진의 왼쪽 끝, 1 이면 오른쪽 끝을 남깁니다. y=0 이면 사진의 위쪽 끝, 1 이면 아래쪽 끝을 남깁니다.
@@ -354,7 +355,8 @@ NEW_RULES = f"""템플릿: 신작 소개 (여러 작품을 한 장씩 소개하�
 
 
 def draft(model, mail, item, images, feedback=None, link_text="", template="person", previous=None):
-    images = [str(Path(p).resolve()) for p in images[:16]]
+    att = [p for p in images if Path(p).name.startswith("attach_")]           # 수정 요청 첨부 사진은 빠짐없이
+    images = [str(Path(p).resolve()) for p in [p for p in images if p not in att][:16] + att]
     rules, schema = (NEW_RULES, NEW_SCHEMA) if template == "new" else (PERSON_RULES, PERSON_SCHEMA)
     system = "당신은 LIFEPLUS TV 인스타그램(@lifeplus_h) 캐러셀(1080×1350)을 쓰는 문화 에디터입니다.\n\n" + rules
     listing = "\n".join(f"{i}: {p}" for i, p in enumerate(images))

@@ -175,6 +175,8 @@ def gather(item, siblings):
         images = images[:16]
     else:
         images = sorted(images, key=lambda p: not landscape(p))[:12]
+    # 수정 요청에 첨부한 사진(attach_01.jpg ...)은 항상 맨 뒤에 붙인다 (앞 번호가 바뀌지 않게)
+    images += [str(p.relative_to(ROOT)) for p in sorted((DATA / "sources" / item["id"]).glob("attach_*.jpg"))]
     if len(mails) > 1:   # 같은 작품의 다른 보도자료 글도 참고로
         link_texts += [f"[같은 작품 다른 메일: {m['subject']}]\n{m['text'][:3000]}" for m in mails[1:3]]
     return mail, images, "\n\n".join(link_texts)
@@ -205,7 +207,33 @@ def refresh_caption(llm, item):
                                                content.get("template", "person")), llm)
 
 
-def make_card(llm, item, feedback=None, siblings=()):
+def save_attachments(item, files):
+    """수정 요청에 첨부한 사진을 받아 data/sources/<id>/attach_NN.jpg 로 저장. 이번 요청의 첨부 번호 목록을 돌려준다."""
+    import decisions
+    from io import BytesIO
+    from PIL import Image
+    src = DATA / "sources" / item["id"]
+    src.mkdir(parents=True, exist_ok=True)
+    n = len(list(src.glob("attach_*.jpg")))
+    got = []
+    for fid in files:
+        try:
+            im = Image.open(BytesIO(decisions.file(fid))).convert("RGB")
+        except Exception as e:
+            print("  첨부 사진을 받지 못함:", e)
+            continue
+        n += 1
+        im.save(src / f"attach_{n:02d}.jpg", quality=95)
+        got.append(f"attach_{n:02d}.jpg")
+    return got
+
+
+def make_card(llm, item, feedback=None, siblings=(), files=()):
+    if feedback and files:
+        got = save_attachments(item, files)
+        if got:
+            feedback += ("\n[이번 요청에 첨부한 사진 파일] " + ", ".join(got)
+                         + " (요청 글의 '첨부 1번'이 맨 앞 파일. 요청한 자리에 반드시 이 사진을 쓰세요)")
     mail, images, link_text = gather(item, siblings)
     if not images:
         item["card_error"] = ("메일 첨부, 본문 이미지, 링크된 페이지 어디에서도 쓸 수 있는 사진(가로·세로 600px 이상)을 찾지 못했습니다. "
@@ -409,7 +437,8 @@ def main():
             sibs = [x["id"] for x in items.values() if x["id"] != it["id"] and not x.get("not_news")
                     and (re.sub(r"[\W_]+", "", x["title"]).lower(), x["kind"]) == key]
             try:
-                make_card(llm, it, fb, sibs)
+                files = ((it.get("decision") or {}).get("files") or []) if fb else []
+                make_card(llm, it, fb, sibs, files)
                 made += 1
                 if it.get("card"):
                     it["status"] = "검수"

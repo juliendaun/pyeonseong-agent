@@ -68,7 +68,8 @@ function doGet(e) {
   if (e.parameter.file) {
     if (role !== 'agent') return json_({ ok: false, error: 'key' });
     const fid = e.parameter.file;
-    const known = Object.keys(props).some(k => k.startsWith('_m_') && props[k].indexOf(fid) >= 0);
+    // 직접 만들기 자료, 또는 수정 요청에 첨부한 사진만 내려준다
+    const known = Object.keys(props).some(k => (k.startsWith('_m_') || !k.startsWith('_')) && props[k].indexOf(fid) >= 0);
     if (!known) return json_({ ok: false, error: 'file' });
     const data = getData_(fid);
     if (data === null) return json_({ ok: false, error: '보관 시간(6시간)이 지나 자료가 사라졌습니다' });
@@ -166,6 +167,7 @@ function doPost(e) {
       at: now, action: d.action,
       note: String(d.note || '').slice(0, 800), link: String(d.link || '').slice(0, 300),
       who: String(d.who || '').slice(0, 30),
+      files: (d.files || []).map(String).slice(0, 10),   // 수정 요청에 첨부한 사진
     });
   } finally {
     lock.releaseLock();

@@ -252,6 +252,8 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .drop.over{border-color:var(--blue);background:var(--blue-bg)}
 .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.rimg{margin-top:10px}.rimg .thumbs{margin-top:8px}
+.drop.sm{padding:12px;font-size:13px}
 .thumbs div{position:relative}
 .thumbs img{width:78px;height:78px;object-fit:cover;border-radius:10px}
 .thumbs span{position:absolute;top:4px;left:4px;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;font-size:11px;padding:0 5px}
@@ -380,6 +382,10 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
   <div class="reasons" id="mReasons"></div>
   <textarea id="mNote" hidden></textarea>
   <input type="text" id="mLink" hidden placeholder="https://www.instagram.com/p/...">
+  <div class="rimg" id="mImgs" hidden>
+    <div class="drop sm" id="rdrop"><input type="file" id="rfiles" accept="image/*" multiple><span>📎 바꿔 넣을 사진 첨부 (선택), 눌러서 고르거나 끌어다 놓기</span></div>
+    <div class="thumbs" id="rthumbs"></div>
+  </div>
   <div class="row"><button class="btn ghost" data-close>취소</button><button class="btn ok" id="mOk">확인</button></div>
 </div></div>
 
@@ -874,7 +880,7 @@ async function record(d){
     const r = await (await fetch(SITE.decisionsUrl, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
       body: JSON.stringify({...d, who, key: PW})})).json();
     if (!r.ok) throw new Error(r.error);
-    (DEC[d.id] = DEC[d.id] || []).push({at: r.at, action: d.action, note: d.note || "", link: d.link || "", who});
+    (DEC[d.id] = DEC[d.id] || []).push({at: r.at, action: d.action, note: d.note || "", link: d.link || "", who, files: d.files || []});
     LAST_HTML = "";
     if (d.action === "make" || d.action === "redo"){ const it = DB.items.find(x => x.id === d.id); if (it) setSrc(srcOf(it)); showTab("draft"); document.getElementById(d.id)?.scrollIntoView({block:"center"}) }
     else render();
@@ -889,19 +895,44 @@ function ask(act, id){
   PEND = {action: act, id};
   $("#mTitle").textContent = `${ACT[act]} (${undot(it.title)})`;
   $("#mNote").hidden = act === "published"; $("#mLink").hidden = act !== "published";
+  $("#mImgs").hidden = act !== "redo"; RPHOTOS = []; showRThumbs();
   $("#mNote").value = ""; $("#mLink").value = "";
   $("#mHelp").textContent = act === "hold" ? "사유를 고르거나 적어 주세요. AI가 다음 채점 때 참고합니다 (선택)."
-    : act === "redo" ? "무엇을 고칠지 적어 주세요. 예: 커버 제목을 더 짧게, 3장 사진 바꾸기" : "올린 게시물 링크를 붙여 주세요 (선택).";
+    : act === "redo" ? "무엇을 고칠지 적어 주세요. 사진을 바꾸려면 아래에 새 사진을 첨부하고 어디에 넣을지 적어 주세요. 예: 첨부 1번 사진을 커버로, 첨부 2번을 4장 위쪽 사진으로" : "올린 게시물 링크를 붙여 주세요 (선택).";
   $("#mReasons").innerHTML = act === "hold" ? (DB.hold_reasons || []).map(r => `<button type="button" data-reason="${esc(r)}">${esc(r)}</button>`).join("") : "";
   $("#modal").classList.add("on");
   (act === "published" ? $("#mLink") : $("#mNote")).focus();
 }
-$("#mOk").onclick = () => {
-  const note = $("#mNote").value.trim();
-  if (PEND.action === "redo" && !note) return toast("고칠 내용을 적어 주세요");
-  record({...PEND, note, link: $("#mLink").value.trim()});
+$("#mOk").onclick = async () => {
+  let note = $("#mNote").value.trim();
+  if (PEND.action === "redo" && !note && !RPHOTOS.length) return toast("고칠 내용을 적어 주세요");
+  if (PEND.action === "redo" && !note) note = "첨부한 사진으로 알맞은 장의 사진을 바꿔 주세요";
+  const okBtn = $("#mOk"), files = [];
+  if (PEND.action === "redo" && RPHOTOS.length){
+    okBtn.disabled = true;
+    try{
+      for (const [i, f] of RPHOTOS.entries()){
+        okBtn.textContent = `사진 올리는 중 ${i + 1}/${RPHOTOS.length}`;
+        files.push((await post({action: "upload", id: PEND.id, name: f.name, mime: "image/jpeg", data: await shrink(f)})).file);
+      }
+    }catch(e){ okBtn.disabled = false; okBtn.textContent = "확인"; return toast("사진을 올리지 못했습니다: " + (e.message || "연결 오류")) }
+    okBtn.disabled = false; okBtn.textContent = "확인";
+    note += `\n[첨부 사진 ${files.length}장: 첨부 1번부터 차례대로]`;
+  }
+  record({...PEND, note, link: $("#mLink").value.trim(), files});
   $("#modal").classList.remove("on");
 };
+/* 수정 요청에 사진 첨부 */
+let RPHOTOS = [];
+function showRThumbs(){
+  $("#rthumbs").innerHTML = RPHOTOS.map((f, i) => `<div><img src="${URL.createObjectURL(f)}" alt=""><span>첨부 ${i + 1}</span><button type="button" data-rdel="${i}">✕</button></div>`).join("");
+}
+$("#rfiles").onchange = e => { RPHOTOS = [...RPHOTOS, ...[...e.target.files].filter(f => f.type.startsWith("image/"))].slice(0, 10); e.target.value = ""; showRThumbs() };
+$("#rthumbs").onclick = e => { const b = e.target.closest("[data-rdel]"); if (b){ RPHOTOS.splice(+b.dataset.rdel, 1); showRThumbs() } };
+$("#rdrop").ondragover = e => { e.preventDefault(); $("#rdrop").classList.add("over") };
+$("#rdrop").ondragleave = () => $("#rdrop").classList.remove("over");
+$("#rdrop").ondrop = e => { e.preventDefault(); $("#rdrop").classList.remove("over");
+  RPHOTOS = [...RPHOTOS, ...[...e.dataTransfer.files].filter(f => f.type.startsWith("image/"))].slice(0, 10); showRThumbs() };
 
 document.addEventListener("click", e => {
   document.querySelectorAll("details.opt[open]").forEach(d => { if (!d.contains(e.target)) d.removeAttribute("open") });
