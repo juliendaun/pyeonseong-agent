@@ -340,6 +340,44 @@ def main():
     holds = [{"title": items[i]["title"], "reason": h[-1]["note"]}
              for i, h in (dec or {}).items() if i in items and h and h[-1]["action"] == "hold" and h[-1]["note"]]
 
+    # 03~05) 페이지 버튼 → 상태, '시안 만들기'·'수정 요청'이면 카드 제작 (사람이 기다리므로 채점보다 먼저)
+    failed, stop, made = 0, False, 0
+    if dec is not None:
+        todo = []
+        for it in items.values():
+            need, fb = apply_decision(it, dec.get(it["id"], []))
+            if need:
+                todo.append((it, fb))
+            elif (it.get("card") and it["status"] == "검수" and not it.get("card_error")
+                  and it["card"].get("template_v") != llm.TEMPLATE_VERSION):
+                todo.append((it, None))      # 템플릿이 바뀌었으면 발행 전 시안을 새 템플릿으로 다시 만든다
+        todo.sort(key=lambda x: x[0].get("card") is not None and x[1] is None and
+                  x[0]["status"] == "검수")      # 사람이 누른 요청(시안 만들기·수정 요청)을 먼저
+        for it, fb in todo:
+            if stop:
+                break
+            print("카드 제작:", it["title"], "(수정 요청 반영)" if fb else "")
+            decisions.heartbeat(f"카드 시안 만드는 중: {it['title']}")
+            key = (re.sub(r"[\W_]+", "", it["title"]).lower(), it["kind"])
+            sibs = [x["id"] for x in items.values() if x["id"] != it["id"] and not x.get("not_news")
+                    and (re.sub(r"[\W_]+", "", x["title"]).lower(), x["kind"]) == key]
+            try:
+                make_card(llm, it, fb, sibs)
+                made += 1
+                if it.get("card"):
+                    it["status"] = "검수"
+                else:
+                    it["card_error_at"] = now.isoformat(timespec="seconds")
+            except llm.UsageLimit:
+                print("Claude 사용량 한도: 카드는 다음 실행 때 만듭니다.")
+                stop = True
+                break
+            except Exception as e:
+                traceback.print_exc()
+                it["card_error"] = f"카드 제작 실패: {e}"
+                it["card_error_at"] = datetime.now(TZ).isoformat(timespec="seconds")
+
+
     # 01~02) 수집된 메일 → AI 채점
     pending = [x for x in inbox["pending"] if x not in done]
     # 채점 기준이 바뀌면 이미 채점한 소재도 새 기준으로 다시 채점한다 (시안·버튼 기록은 그대로)
@@ -347,10 +385,11 @@ def main():
             and it.get("source") != "manual"
             and (DATA / "sources" / i / "mail.json").exists() and i not in pending]
     pending += redo
+    if made or stop:     # 사람이 기다리는 시안을 먼저 페이지에 올리고, 채점은 다음 실행(1분 뒤)에 한다
+        pending = []
     if pending:
         print(f"평가 대기 {len(pending)}통")
         decisions.heartbeat(f"메일 {len(pending)}통 채점 중")
-    failed, stop = 0, False
     for i in range(0, len(pending), BATCH):
         ids = pending[i:i + BATCH]
         mails = [m for m in (load(DATA / "sources" / x / "mail.json", None) for x in ids) if m]
@@ -397,38 +436,6 @@ def main():
         print(f"  평가 {min(i + BATCH, len(pending))}/{len(pending)}")
         scored["ids"] = sorted(done)
         save(DATA / "scored.json", scored)            # 중간에 멈춰도 진행분은 남긴다
-
-    # 03~05) 페이지 버튼 → 상태, '시안 만들기'·'수정 요청'이면 카드 제작
-    if dec is not None:
-        todo = []
-        for it in items.values():
-            need, fb = apply_decision(it, dec.get(it["id"], []))
-            if need:
-                todo.append((it, fb))
-            elif (it.get("card") and it["status"] == "검수" and not it.get("card_error")
-                  and it["card"].get("template_v") != llm.TEMPLATE_VERSION):
-                todo.append((it, None))      # 템플릿이 바뀌었으면 발행 전 시안을 새 템플릿으로 다시 만든다
-        for it, fb in todo:
-            if stop:
-                break
-            print("카드 제작:", it["title"], "(수정 요청 반영)" if fb else "")
-            decisions.heartbeat(f"카드 시안 만드는 중: {it['title']}")
-            key = (re.sub(r"[\W_]+", "", it["title"]).lower(), it["kind"])
-            sibs = [x["id"] for x in items.values() if x["id"] != it["id"] and not x.get("not_news")
-                    and (re.sub(r"[\W_]+", "", x["title"]).lower(), x["kind"]) == key]
-            try:
-                make_card(llm, it, fb, sibs)
-                if it.get("card"):
-                    it["status"] = "검수"
-                else:
-                    it["card_error_at"] = now.isoformat(timespec="seconds")
-            except llm.UsageLimit:
-                print("Claude 사용량 한도: 카드는 다음 실행 때 만듭니다.")
-                break
-            except Exception as e:
-                traceback.print_exc()
-                it["card_error"] = f"카드 제작 실패: {e}"
-                it["card_error_at"] = datetime.now(TZ).isoformat(timespec="seconds")
 
     # 본문 가이드가 바뀐 시안은 본문·댓글만 다시 쓴다
     for it in items.values():

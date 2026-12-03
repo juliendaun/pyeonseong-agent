@@ -488,7 +488,7 @@ function draftHTML(g, warn){
   const failed = it.card_error && !(d && new Date(d.at) > new Date(it.card_error_at || 0));
   const body = c && st !== "수정 중"
     ? `<div class="slides">${c.slides.map((s,i) => `<img loading="lazy" src="${esc(s)}?v=${esc(c.created_at)}" data-id="${it.id}" data-i="${i}" alt="${i+1}번째 장">`).join("")}</div>`
-    : `<div class="wait">${failed ? `⚠️ ${esc(it.card_error)}` : `<span class="spin"></span>${st === "수정 중" ? "수정 요청을 반영해 다시 만드는 중" : "카드 시안 만드는 중"} · 보통 5~10분`}</div>`;
+    : `<div class="wait">${failed ? `⚠️ ${esc(it.card_error)}` : `<span class="spin"></span>${st === "수정 중" ? "수정 요청을 반영해 다시 만드는 중" : "카드 시안 만드는 중"} · 보통 2~4분 · 다 되면 새로고침 없이 바로 바뀝니다`}</div>`;
   const tplName = {new: "🎬 신작 소개", person: "🔎 화제작 · 화제인물"}[c?.template];
   const checks = c?.checks?.length ? `<div class="checks">${tplName ? `<span class="tag blue">${tplName}</span>` : ""}${c.checks.map(k => `<span class="tag ${k.result === "통과" ? "green" : "amber"}" title="${esc(k.note)}">${k.result === "통과" ? "✓" : "!"} ${esc(k.item)}</span>`).join("")}</div>` : "";
   const warnChecks = (c?.checks || []).filter(k => k.result !== "통과");
@@ -617,7 +617,7 @@ function render(){
   const cnt = {all: mail.length}; mail.forEach(g => { const v = viewOf(g); cnt[v] = (cnt[v] || 0) + 1 });
   // 직접 만들기: 맥이 아직 받지 않은 자료는 '시안' 탭의 직접 만든 시안 칸에 '자료 받는 중'으로 보여 준다
   const waiting = Object.values(MANUAL).filter(m => !DB.items.some(it => it.id === m.id))
-    .map(m => `<div class="item" style="display:flex;align-items:center;gap:10px;padding:14px 18px"><h2 style="font-size:16px;margin:0">${esc(m.title)}</h2><span class="tag blue">자료 받는 중</span><span class="meta" style="margin:0">${fmt(m.at)} 요청 · 5~10분 뒤 시안이 올라옵니다</span></div>`).join("");
+    .map(m => `<div class="item" style="display:flex;align-items:center;gap:10px;padding:14px 18px"><h2 style="font-size:16px;margin:0">${esc(m.title)}</h2><span class="tag blue">자료 받는 중</span><span class="meta" style="margin:0">${fmt(m.at)} 요청 · 3~5분 뒤 시안이 저절로 올라옵니다</span></div>`).join("");
   by.draft.sort((a,b) => (a.rep.key_date || "9999") < (b.rep.key_date || "9999") ? -1 : 1);
   ["draft","done"].forEach(k => $("#n-" + k).textContent = by[k].length);
   $("#n-pick").textContent = cnt.rec ? "추천 " + cnt.rec : "";
@@ -694,8 +694,8 @@ async function record(d){
     LAST_HTML = "";
     if (d.action === "make" || d.action === "redo"){ showTab("draft"); document.getElementById(d.id)?.scrollIntoView({block:"center"}) }
     else render();
-    toast(d.action === "make" ? "시안 만들기 요청됨. 보통 5~10분 뒤 시안이 올라옵니다."
-        : d.action === "redo" ? "수정 요청됨. 다시 만들어 올라옵니다." : `'${ACT[d.action]}' 기록됨`);
+    toast(d.action === "make" ? "시안 만들기 요청됨. 보통 2~4분 뒤 시안이 저절로 올라옵니다."
+        : d.action === "redo" ? "수정 요청됨. 2~4분 뒤 미리보기와 내려받기 파일이 저절로 바뀝니다." : `'${ACT[d.action]}' 기록됨`);
   }catch(e){ toast("기록하지 못했습니다: " + (e.message || "연결 오류")) }
 }
 let PEND = null;
@@ -818,7 +818,7 @@ $("#mform").onsubmit = async e => {
     e.target.reset(); PHOTOS = []; showThumbs(); tplChanged();
     st.textContent = "링크·글·사진 중 하나 이상 넣어 주세요.";
     LAST_HTML = ""; render();
-    toast("시안 만들기 요청됨. 보통 5~10분 뒤 '시안 · 발행 대기' 탭에 올라옵니다.");
+    toast("시안 만들기 요청됨. 보통 3~5분 뒤 '시안 · 발행 대기' 탭에 저절로 올라옵니다.");
   }catch(err){ st.textContent = "올리지 못했습니다: " + (err.message || "연결 오류"); toast(st.textContent) }
   btnEl.disabled = false;
 };
@@ -848,7 +848,10 @@ async function boot(){
     if (it){ showTab(tabOf(eff(it))); document.getElementById(id)?.scrollIntoView() }
   }
   let n = 0;
-  setInterval(() => { if (!document.hidden) refresh(++n % 4 === 0) }, 15000);   // 버튼 15초, 채점 결과 1분마다
+  // 버튼 15초, 채점 결과 1분마다. 만드는 중·수정 중인 시안이 있으면 결과도 10초마다 확인해 바로 바꿔 보여 준다
+  const busy = () => DB.items.some(it => ["제작", "수정 중"].includes(eff(it)))
+    || Object.values(MANUAL).some(m => !DB.items.some(it => it.id === m.id));
+  setInterval(() => { if (!document.hidden){ n++; refresh(busy() || n % 6 === 0) } }, 10000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(true) });
   setInterval(renderLive, 30000);
 }

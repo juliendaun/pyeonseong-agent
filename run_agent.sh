@@ -1,6 +1,6 @@
 #!/bin/bash
 # 편성 에이전트 - 채점과 카드 제작 (이 맥에서 실행, Claude 구독 사용)
-#   자동: launchd 가 5분마다 실행 (~/Library/LaunchAgents/com.lifeplus.pyeonseong-agent.plist)
+#   자동: launchd 가 1분마다 실행 (할 일 없으면 바로 끝남) (~/Library/LaunchAgents/com.lifeplus.pyeonseong-agent.plist)
 #   수동: ~/pyeonseong-agent/run_agent.sh
 # 1) 최신 수집분 받기  2) 새 메일 채점, 페이지 버튼('시안 만들기'·'수정 요청') 처리  3) 페이지에 반영
 # 할 일이 없으면 아무것도 바꾸지 않고, 로그에도 남기지 않는다.
