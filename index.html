@@ -26,7 +26,7 @@ a{color:var(--blue)}
 ::selection{background:#111;color:#fff}
 
 /* 머리 */
-header{background:#0c0c0c;color:#fff;position:sticky;top:0;z-index:5}
+header{background:#0c0c0c;color:#fff}
 header .wrap{display:flex;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .brand{display:flex;align-items:center;gap:14px}
 .brand img{height:17px;display:block}
@@ -50,7 +50,7 @@ header h1 small{display:block;font-size:12px;color:#8d8d8d;font-weight:500;lette
 .stat .busy{font-size:11.5px;color:var(--blue);font-weight:700}
 
 /* 탭 */
-.tabsbar{position:sticky;top:68px;z-index:4;background:linear-gradient(var(--bg) 78%,rgba(244,244,242,0));padding:14px 0 10px;margin:0 -2px}
+.tabsbar{padding:22px 0 8px}
 nav.tabs{display:flex;gap:4px;overflow-x:auto;background:#e9e8e4;border-radius:14px;padding:4px;scrollbar-width:none}
 nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs button{flex:none;display:flex;align-items:center;gap:7px;background:transparent;border:0;border-radius:10px;padding:9px 15px;font-weight:700;font-size:14px;color:#5b5b5b;transition:background .15s,color .15s}
@@ -68,6 +68,7 @@ nav.tabs .sep{flex:1}
 .filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600;color:var(--sub);transition:all .15s}
 .filters button:hover{border-color:#cfccc6;color:var(--ink)}
 .filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.filters button .c{font-size:12px;opacity:.65;margin-left:2px;font-variant-numeric:tabular-nums}
 
 /* 소재 카드 */
 .item{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:28px;box-shadow:var(--shadow);transition:box-shadow .18s,transform .18s}
@@ -277,14 +278,12 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 <main class="wrap">
   <div class="banner" id="noDecisions" hidden>버튼 기록 장치가 연결되지 않아 지금은 보기만 할 수 있습니다.</div>
 
-  <div class="summary-bar" id="flow"></div>
 
   <div class="tabsbar"><nav class="tabs" id="tabs">
-    <button data-tab="pick" class="on">📬 뉴스레터 추천 <span class="n" id="n-pick"></span></button>
+    <button data-tab="pick" class="on">📬 뉴스레터 <span class="n" id="n-pick"></span></button>
     <button data-tab="manual">✍️ 직접 만들기 <span class="n" id="n-manual"></span></button>
     <button data-tab="draft">🎨 시안 · 발행 대기 <span class="n" id="n-draft"></span></button>
     <button data-tab="done">✅ 발행 완료 <span class="n" id="n-done"></span></button>
-    <button data-tab="hold">보류 · 제외 <span class="n" id="n-hold"></span></button>
     <span class="sep"></span>
     <button data-tab="rules">📐 채점 기준</button>
   </nav></div>
@@ -319,7 +318,6 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
   </section>
   <section id="draft" hidden></section>
   <section id="done" hidden></section>
-  <section id="hold" hidden></section>
   <section id="rules" class="rules" hidden></section>
 </main>
 
@@ -385,7 +383,7 @@ function eff(it){
   if (d.action === "published") return "발행";
   return it.status;
 }
-const tabOf = st => ({"후보":"pick","직접":"manual","제작":"draft","검수":"draft","수정 중":"draft","발행":"done"})[st] || "hold";
+const tabOf = st => ({"직접":"manual","제작":"draft","검수":"draft","수정 중":"draft","발행":"done"})[st] || "pick";
 const ACT = {make:"시안 만들기", hold:"보류", redo:"수정 요청", published:"발행 완료", undo:"되돌리기"};
 
 /* 같은 작품 메일은 하나로 묶는다 (대표: 버튼을 누른 것 → 점수 높은 것) */
@@ -458,13 +456,15 @@ function itemHTML(g){
   const tags = [
     dateTag(it),
     st === "보류" && lastDec(it)?.action === "hold" ? `<span class="tag red">보류함</span>` : "",
-    it.miss ? `<span class="tag amber">${esc(it.miss)}</span>` : "",
+    {"제작":`<span class="tag blue">시안 만드는 중</span>`, "수정 중":`<span class="tag blue">수정 중</span>`, "검수":`<span class="tag green">시안 완성</span>`, "발행":`<span class="tag dday">발행 완료</span>`}[st] || "",
+    st === "후보" ? "" : it.miss ? `<span class="tag amber">${esc(it.miss)}</span>` : "",
     it.deadline ? `<span class="tag red">마감 ${md(it.deadline)}</span>` : "",
     g.sibs.length ? `<span class="tag">같은 작품 메일 ${g.sibs.length + 1}통</span>` : "",
   ].join("");
   const meta = [esc(it.category), esc(it.kind), esc(it.publisher), it.venue ? esc(it.venue) : ""].filter(Boolean).join(`<span class="dot">·</span>`);
   const acts = it.not_news ? "" : st === "후보" ? btn("make", it.id, "시안 만들기", "ok") + btn("hold", it.id, "보류", "bad")
-    : st === "보류" && !lastDec(it) ? btn("make", it.id, "그래도 시안 만들기") : "";
+    : st === "보류" && !lastDec(it) ? btn("make", it.id, "그래도 시안 만들기")
+    : ["제작","수정 중","검수","발행"].includes(st) ? `<button class="btn" data-goto="${it.id}">시안 보기 →</button>` : "";
   return `<article class="item" id="${esc(it.id)}">
     <div>
       <div class="ttl"><h2>${esc(it.title)}</h2></div>
@@ -587,52 +587,46 @@ function rulesHTML(){
 
 /* ── 그리기 ── */
 const HELP = {
-  pick: "메일함에 온 뉴스레터를 AI가 채점해 추천한 소재입니다. 만들 것은 <b>시안 만들기</b>, 안 할 것은 <b>보류</b>를 누르세요.",
+  pick: "메일함에 받은 뉴스레터입니다. 가장 최근에 받은 순이에요. <b>⭐ 추천</b>을 누르면 AI가 추천한 것만 보여요. 만들 것은 <b>시안 만들기</b>, 안 할 것은 <b>보류</b>를 누르세요.",
   manual: "뉴스레터가 아닌 자료(트라이브 콘텐츠 등)로 시안을 만듭니다. 링크·글·사진을 넣고 <b>시안 만들기</b>를 누르면 같은 형식(커버 1장 + 내지 4~6장, 본문·댓글)으로 만들어집니다.",
   draft: "시안 만들기를 누른 소재입니다. 행사 날짜가 빠른 순이에요. 시안을 확인하고 <b>수정 요청</b> 또는 <b>발행 완료</b>를 누르세요.",
   done: "인스타그램에 올린 콘텐츠입니다.",
-  hold: "점수가 낮거나 보류한 소재, 보도자료가 아닌 메일입니다. 필요하면 여기서도 시안을 만들 수 있어요.",
   rules: "AI가 소재 점수를 매기는 기준입니다.",
 };
-let LAST_HTML = "";
+let LAST_HTML = "", VIEW = "all";
+const VIEWS = [["all", "전체 받은 메일"], ["rec", "⭐ 추천"], ["hold", "보류"], ["made", "시안 · 발행"], ["out", "제외 (보도자료 아님)"]];
+function viewOf(g){
+  if (g.rep.not_news) return "out";
+  const t = tabOf(g.st);
+  return t === "draft" || t === "done" ? "made" : g.st === "후보" ? "rec" : "hold";
+}
 function render(){
   const G = groups();
-  const by = {pick:[], manual:[], draft:[], done:[], hold:[]};
+  const by = {pick:[], manual:[], draft:[], done:[]};
   G.forEach(g => by[tabOf(g.st)].push(g));
+  // 뉴스레터 탭: 받은 메일 전부 (직접 만들기 제외), 가장 최근에 받은 순
+  const latest = g => [g.rep, ...g.sibs].reduce((m, x) => x.received_at > m ? x.received_at : m, "");
+  const mail = G.filter(g => g.rep.source !== "manual").sort((a,b) => latest(a) < latest(b) ? 1 : -1);
+  const cnt = {all: mail.length}; mail.forEach(g => { const v = viewOf(g); cnt[v] = (cnt[v] || 0) + 1 });
   // 직접 만들기: 맥이 아직 받지 않은 자료도 바로 보여 준다
   const mine = [...G.filter(g => g.rep.source === "manual").map(g => ({title: g.rep.title, at: g.rep.received_at, st: g.st, id: g.rep.id})),
     ...Object.values(MANUAL).filter(m => !DB.items.some(it => it.id === m.id)).map(m => ({title: m.title, at: m.at, st: "받는 중", id: m.id}))]
     .sort((a,b) => a.at < b.at ? 1 : -1);
-  by.pick.sort((a,b) => b.rep.total - a.rep.total);
-  by.hold.sort((a,b) => (a.rep.not_news ? 1 : 0) - (b.rep.not_news ? 1 : 0) || b.rep.total - a.rep.total);
   by.draft.sort((a,b) => (a.rep.key_date || "9999") < (b.rep.key_date || "9999") ? -1 : 1);
-  ["pick","draft","done","hold"].forEach(k => $("#n-" + k).textContent = by[k].length);
+  ["draft","done"].forEach(k => $("#n-" + k).textContent = by[k].length);
+  $("#n-pick").textContent = cnt.rec ? "추천 " + cnt.rec : "";
   $("#n-manual").textContent = mine.length || "";
 
-  const mails = DB.items.length, works = G.filter(g => !g.rep.not_news).length;
-  const stat = (tab, k, v, unit, cls = "", extra = "") =>
-    `<button class="stat ${cls}" data-tab="${tab}"><div class="k">${k}${extra}</div><div class="v">${v}<small>${unit}</small></div></button>`;
-  $("#flow").innerHTML =
-    stat("hold", "📥 받은 메일", mails, "통", "", PENDING ? ` <span class="busy">· 채점 중 ${PENDING}</span>` : "") +
-    stat("pick", "🎞 작품 · 행사", works, "건") +
-    stat("pick", "⭐ 추천", by.pick.length, "건", "hi") +
-    stat("draft", "🎨 시안 · 발행 대기", by.draft.length, "건") +
-    stat("done", "✅ 발행 완료", by.done.length, "건");
-
   $("#tabhelp").innerHTML = HELP[TAB];
-  const showFilters = TAB === "pick" || TAB === "hold";
-  const cats = [...new Set((by[TAB] || []).map(g => g.rep.category))];
-  $("#filters").hidden = !showFilters;
-  $("#filters").innerHTML = showFilters ? [`<button data-cat="" class="${!CAT ? "on" : ""}">전체</button>`,
-    ...cats.map(c => `<button data-cat="${esc(c)}" class="${CAT === c ? "on" : ""}">${esc(c)}</button>`)].join("") : "";
-
-  const filt = list => list.filter(g => (!CAT || g.rep.category === CAT) && (!HOT || TAB !== "pick" || g.rep.hot_new));
+  $("#filters").hidden = TAB !== "pick";
+  $("#filters").innerHTML = TAB === "pick" ? VIEWS.map(([v, name]) =>
+    `<button data-view="${v}" class="${VIEW === v ? "on" : ""}">${name} <span class="c">${cnt[v] || 0}</span></button>`).join("") : "";
+  const shown = mail.filter(g => VIEW === "all" ? true : viewOf(g) === VIEW);
   const pub = by.done, warn = publisherWarnings(by.draft, pub);
   const html = {
-    pick: filt(by.pick).map(itemHTML).join("") || `<div class="empty">추천 소재가 없습니다.</div>`,
-    draft: by.draft.map(g => draftHTML(g, warn[g.rep.id])).join("") || `<div class="empty">아직 시안이 없습니다. ① 추천 소재에서 <b>시안 만들기</b>를 누르면 여기로 옵니다.</div>`,
+    pick: shown.map(itemHTML).join("") || `<div class="empty">${VIEW === "rec" ? "추천 소재가 없습니다." : "해당하는 메일이 없습니다."}</div>`,
+    draft: by.draft.map(g => draftHTML(g, warn[g.rep.id])).join("") || `<div class="empty">아직 시안이 없습니다. 뉴스레터에서 <b>시안 만들기</b>를 누르면 여기로 옵니다.</div>`,
     done: pub.map(g => draftHTML(g)).join("") || `<div class="empty">아직 발행한 콘텐츠가 없습니다.</div>`,
-    hold: filt(by.hold).map(itemHTML).join("") || `<div class="empty">보류한 소재가 없습니다.</div>`,
     manual: mine.map(m => `<div class="item" style="grid-template-columns:1fr auto;align-items:center;padding:14px 18px">
         <div><div class="ttl"><h2 style="font-size:17px">${esc(m.title)}</h2><span class="tag ${m.st === "검수" ? "green" : m.st === "발행" ? "dday" : "blue"}">${
           {"받는 중":"자료 받는 중", "제작":"시안 만드는 중", "수정 중":"수정 중", "검수":"시안 완성", "발행":"발행 완료"}[m.st] || esc(m.st)}</span></div>
@@ -652,9 +646,10 @@ function render(){
   scrollTo(0, y);
 }
 function showTab(t){
+  if (t !== TAB) VIEW = "all";
   TAB = t; CAT = ""; HOT = false; LAST_HTML = "";
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  ["pick","manual","draft","done","hold","rules"].forEach(s => $("#" + s).hidden = s !== t);
+  ["pick","manual","draft","done","rules"].forEach(s => $("#" + s).hidden = s !== t);
   render();
 }
 
@@ -725,13 +720,14 @@ $("#mOk").onclick = () => {
 
 document.addEventListener("click", e => {
   if (e.target.id === "dmodal") $("#dmodal").classList.remove("on");
-  const t = e.target.closest("[data-tab],[data-goto],[data-cat],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],img[data-id]");
+  const t = e.target.closest("[data-tab],[data-goto],[data-cat],[data-view],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],img[data-id]");
   if (!t) return;
   if (t.dataset.detail) openDetail(t.dataset.detail);
   if (t.dataset.goto){ const it = DB.items.find(x => x.id === t.dataset.goto); showTab(tabOf(eff(it))); document.getElementById(it.id)?.scrollIntoView({block:"center"}) }
   if (t.dataset.dclose !== undefined) $("#dmodal").classList.remove("on");
   if (t.dataset.tab) showTab(t.dataset.tab);
   if (t.dataset.cat !== undefined){ CAT = t.dataset.cat; LAST_HTML = ""; render() }
+  if (t.dataset.view){ VIEW = t.dataset.view; LAST_HTML = ""; render(); scrollTo(0, 0) }
   if (t.dataset.hot !== undefined){ HOT = !HOT; LAST_HTML = ""; render() }
   if (t.dataset.act){
     const a = t.dataset.act, id = t.dataset.id;
