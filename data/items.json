@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T04:21+09:00",
+ "generated_at": "2026-12-04T08:25+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -1778,6 +1778,67 @@
    "d_day": -2
   },
   {
+   "id": "1a23e23b919057f1",
+   "source": "gmail",
+   "subject": "<베헤모스!> 골든에그 94%! 원소윤·최다은 PD도 반했다! “거대한 야심, 다양한 장르 담은 괴수 같은 영화” 유쾌·유익·귀호강 GV 성료",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-04T08:00:58+09:00",
+   "n_images": 0,
+   "n_web": 67,
+   "scored_at": "2026-12-04T08:25+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "베헤모스!",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-02",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "토니 길로이 연출, 페드로 파스칼 주연의 음악 영화. 12/2 개봉 후 골든에그 94%이고, 원소윤·최다은 PD가 함께한 GV를 마쳤다는 보도.",
+   "reason": "상영 중인 화제작이나 메일은 끝난 GV 결과 보도",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 D+2, 상영 중"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "토니 길로이·페드로 파스칼, 골든에그 94%"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 상영 중"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터·스틸 다운로드, 사용 조건 미명시"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "음악 영화 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    },
+    {
+     "points": -20,
+     "rule": "이미 끝난 행사의 결과 보도"
+    }
+   ],
+   "total": 69,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -2
+  },
+  {
    "id": "1a229706e9dee425",
    "source": "gmail",
    "subject": "<머지않아, 이별입니다> 현직 장례지도사부터 언론 매체까지 사로잡았다! 입소문 열풍 시작!",
@@ -2684,6 +2745,63 @@
    "d_day": 3
   },
   {
+   "id": "1a23e15be51104e1",
+   "source": "gmail",
+   "subject": "[오늘신청마감] <어벤져스: 둠스데이> 12/7(월) 오전 10시 30분 내한 기자간담회 & 12/8(화) 오후 7시 30분 그린카펫에 초대합니다!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-04T07:45:42+09:00",
+   "n_images": 0,
+   "n_web": 11,
+   "scored_at": "2026-12-04T08:25+09:00",
+   "rules_version": "0.3",
+   "category": "현장",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이 내한 기자간담회·레드카펫",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-07",
+   "key_date_type": "행사",
+   "end_date": "2026-12-08",
+   "deadline": "2026-12-04",
+   "venue": "콘래드 서울 3F 그랜드볼룸(12/7) / 장충체육관(12/8)",
+   "summary": "크리스 에반스·크리스 헴스워스·케빈 파이기 내한 기자간담회(12/7)와 레드카펫(12/8) 취재 초대. 신청 마감은 오늘 정오이고 KFMA 등록 매체만 들어갈 수 있음.",
+   "reason": "톱스타 내한 D-3, 단 KFMA 등록·오늘 정오 마감",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "행사 D-3·D-4"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "어벤져스 대형 IP, 톱스타 내한"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "KFMA 미등록 매체 입장 불가, 사전 신청 필수"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸 링크 없음, 현장 촬영은 카메라만 허용"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "팬에게 공유할 만하나 일반 관람 행사 아님"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 81,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": false,
+   "miss": null,
+   "d_day": 3
+  },
+  {
    "id": "1a2298dd4355e763",
    "source": "gmail",
    "subject": "<유 캔 씨 에브리씽> 실리콘밸리 뒤흔든 희대의 사기 사건 주인공의 초대에서 시작! 진실과 의심 넘나드는 일상 포착!",
@@ -2729,6 +2847,58 @@
    },
    "bonus": [],
    "total": 78,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 5
+  },
+  {
+   "id": "1a23e248fb6896dd",
+   "source": "gmail",
+   "subject": "<유 캔 씨 에브리씽> 뉴욕영화비평가협회상&애틀랜타영화비평가협회상 연속 수상 쾌거! 미국 아카데미 시상식 청신호 켰다!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-04T07:42:19+09:00",
+   "n_images": 0,
+   "n_web": 51,
+   "scored_at": "2026-12-04T08:25+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "유 캔 씨 에브리씽",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2026-12-09",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "극장",
+   "summary": "엘리자베스 홈즈를 다룬 A24·네이선 필더 다큐멘터리. 뉴욕비평가협회상 작품상 등을 받았고 12/9 국내 개봉. 티저 포스터 공개.",
+   "reason": "개봉 D-5, 비평가상 연속 수상 다큐",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 D-5"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "뉴욕비평가협회상 작품상, A24·네이선 필더"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "극장 개봉, 상영 규모 미기재"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터·스틸·다운로드 있음, 사용 조건 미명시"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "다큐·A24 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 76,
    "ai_status": "후보",
    "status": "후보",
    "format": "게시물",
@@ -3178,6 +3348,63 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
+   "d_day": 12
+  },
+  {
+   "id": "1a23e1608ea5d6c8",
+   "source": "gmail",
+   "subject": "<어벤져스: 둠스데이> 전체 예매율 1위! 하루 만에 사전 예매량 25만 장 돌파 육박! 올해 개봉작 중 가장 빠른 예매 속도! ",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-04T07:46:00+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-04T08:25+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "12/16 전 세계 최초 개봉. 예매 오픈 15시간 만에 사전 예매 24.5만 장, 전체 예매율 1위, 극장 매진 행렬.",
+   "reason": "개봉 D-12, 예매율 1위·매진, 자료 풍부",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 D-12"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "예매율 1위·매진, 올해 최고 예매 속도"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터·스틸 다운로드 다수, 사용 조건 미명시"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말 같이 볼 영화로 저장·공유각"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 100,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
    "d_day": 12
   },
   {
@@ -3791,6 +4018,58 @@
    "d_day": 12
   },
   {
+   "id": "1a23e2cc3e1a5672",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> \"한마디로 '걸작'!\" 월드 프리미어 직후 역대급 극찬 세례! SNS 최초 반응 공개!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-04T08:10:53+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-04T08:25+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "드니 빌뇌브 〈듄: 파트 3〉 월드 프리미어 해외 SNS 극찬 공개, 사전 예매 17만 장 돌파, 12월 16일 국내 세계 최초 개봉",
+   "reason": "D-12 대형 IP 블록버스터, 예매 열기 화제",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/16 개봉, D-12"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "대형 IP·톱 배우, 사전 예매 17만 장·SNS 극찬"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말 꼭 볼 영화로 저장·같이 가자 공유감"
+    }
+   },
+   "bonus": [],
+   "total": 92,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 12
+  },
+  {
    "id": "1a233d9b90d48647",
    "source": "gmail",
    "subject": "<어벤져스: 둠스데이> 크리스 헴스워스, 친딸과 또 한 번 부녀 호흡! “가장 설레고 감격스러운 순간” 뜻깊은 소감 화제!",
@@ -4072,6 +4351,58 @@
    },
    "bonus": [],
    "total": 96,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 14
+  },
+  {
+   "id": "1a23e2d7d3a18fa3",
+   "source": "gmail",
+   "subject": "<가족계획> 시즌2, 공개 전부터 높은 화제성! 광인시 뒤흔들 새로운 인물 스틸 전격 공개!",
+   "sender": "\"쿠팡플레이\" <press@ziness.com>",
+   "received_at": "2026-12-04T08:11:40+09:00",
+   "n_images": 0,
+   "n_web": 55,
+   "scored_at": "2026-12-04T08:25+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "가족계획 시즌2",
+   "publisher": "쿠팡플레이",
+   "key_date": "2026-12-18",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "쿠팡플레이",
+   "summary": "쿠팡플레이 〈가족계획〉 시즌2, 12월 18일 저녁 8시 공개 앞두고 새로운 인물 9인 캐릭터 스틸 공개",
+   "reason": "D-14 배두나 주연 시즌2, OTT로 누구나 시청",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/18 공개, D-14"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "배두나 주연 후속 시즌, 론칭 예정작 상위권"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "쿠팡플레이 OTT, 일반회원도 시청 가능"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "스틸·포스터 다운로드 링크, 출처 표기만 명시"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "12월 볼 시리즈로 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 88,
    "ai_status": "후보",
    "status": "후보",
    "format": "게시물+스토리",
@@ -4835,6 +5166,58 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": 103
+  },
+  {
+   "id": "1a23e2341e55e203",
+   "source": "gmail",
+   "subject": "제니퍼 애니스톤 X 리즈 위더스푼 '더 모닝 쇼' 시즌 5, 2027년 3월 31일(수) 공개 확정 & 첫 스틸 공개!",
+   "sender": "Apple TV <press@eye-scream.co.kr>",
+   "received_at": "2026-12-04T08:00:14+09:00",
+   "n_images": 0,
+   "n_web": 18,
+   "scored_at": "2026-12-04T08:25+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "더 모닝 쇼 시즌 5",
+   "publisher": "Apple TV",
+   "key_date": "2027-03-31",
+   "key_date_type": "공개",
+   "end_date": "2027-05-26",
+   "deadline": "",
+   "venue": "Apple TV",
+   "summary": "제니퍼 애니스톤·리즈 위더스푼 주연 '더 모닝 쇼' 마지막 시즌 5가 2027/3/31 공개 확정, 첫 스틸 공개. 5/26까지 매주 1편씩 공개.",
+   "reason": "스타 시리즈 피날레지만 공개까지 D-117",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "공개 D-117"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "애니스톤·위더스푼, 에미상 수상 시리즈"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "OTT지만 공개 전, 시즌1~4는 시청 가능"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "스틸 다운로드 링크, 사용 조건 미명시"
+    },
+    "save_share": {
+     "score": 10,
+     "reason": "팬 대상 정보, 공개가 먼 미래"
+    }
+   },
+   "bonus": [],
+   "total": 56,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": 117
   },
   {
    "id": "1a23a92c7d8497f3",
