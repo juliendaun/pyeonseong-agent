@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T08:27+09:00",
+ "generated_at": "2026-12-04T08:41+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -614,6 +614,63 @@
    "hot_new": true,
    "miss": null,
    "d_day": -9
+  },
+  {
+   "id": "1a23e3f9f036dc9a",
+   "source": "gmail",
+   "subject": "[보도자료 / 12월 4일(금) 보도] 경기도어린이박물관, 2026년 어린이·학부모자문단 정규 활동 마무리",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-04T08:30:14+09:00",
+   "n_images": 2,
+   "n_web": 1,
+   "scored_at": "2026-12-04T08:41+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "경기도어린이박물관 2026 어린이·학부모자문단 정규 활동",
+   "publisher": "경기문화재단 경기도어린이박물관",
+   "key_date": "2026-11-29",
+   "key_date_type": "종료",
+   "end_date": "2026-11-29",
+   "deadline": "",
+   "venue": "경기도어린이박물관",
+   "summary": "11/29 어린이자문단 '생각하는 키즈'와 학부모자문단 'G이음단'의 2026년 정규 활동을 마무리. 12/18 개막하는 신규 상설전 <깔깔예술행성> 연계 활동 예정.",
+   "reason": "자문단 활동 마무리 성과 보도, 소재성 없음",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "11/29에 끝난 활동의 결과 보도"
+    },
+    "buzz": {
+     "score": 0,
+     "reason": "화제 요소 없음"
+    },
+    "experience": {
+     "score": 0,
+     "reason": "자문단 내부 활동이라 독자가 경험할 수 없음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "첨부 사진 2장, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 0,
+     "reason": "저장·공유할 이유 없음"
+    }
+   },
+   "bonus": [
+    {
+     "points": -20,
+     "rule": "이미 끝난 행사의 결과 보도"
+    }
+   ],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": -5
   },
   {
    "id": "1a22ecbfc79ad60f",
@@ -3236,6 +3293,63 @@
    "miss": "저장/공유 부족",
    "decision": null,
    "d_day": 6
+  },
+  {
+   "id": "1a23e3ed4bcce8bf",
+   "source": "gmail",
+   "subject": "[신청필수] <어벤져스: 둠스데이> 12/15(화) 오후 3시 CGV용산아이파크몰 13관 언론배급 시사회에 초대합니다!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-04T08:30:34+09:00",
+   "n_images": 0,
+   "n_web": 10,
+   "scored_at": "2026-12-04T08:41+09:00",
+   "rules_version": "0.3",
+   "category": "현장",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-15",
+   "key_date_type": "행사",
+   "end_date": "",
+   "deadline": "2026-12-14",
+   "venue": "CGV 용산아이파크몰 13관",
+   "summary": "루소 형제 연출 <어벤져스: 둠스데이> 언론배급 시사회가 12/15 15시 CGV용산에서 열리고, 12/16 전 세계 최초 개봉. 신청 마감 12/14 14시, 리뷰 엠바고 12/16 8시.",
+   "reason": "연말 최대 마블 IP 시사회, D-11 디즈니 후속",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "시사회 D-11, 개봉 D-12"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "어벤져스 대형 IP, 예고편 디즈니 역대 최고 조회"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "언론 시사 초대 + 전국 극장 개봉(KFMA 등록 매체만 입장)"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "본문 이미지 5개, 스틸 링크·사용 조건 불명, 상영 중 촬영 불가"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말 같이 볼 영화 1순위로 저장·공유"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 97,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": false,
+   "miss": null,
+   "d_day": 11
   },
   {
    "id": "1a23901a19eff432",
