@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T01:58+09:00",
+ "generated_at": "2026-12-04T02:15+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -3409,7 +3409,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 12
+   "d_day": 12,
+   "decision": null
   },
   {
    "id": "1a234f825462c806",
@@ -6141,6 +6142,38 @@
     "post_text": "12월 첫 주 뭐 볼지 고민이라면? 👀\n극장 개봉작부터 티빙 시리즈, 유튜브 토크쇼까지 이번 주에 만날 수 있는 신작 7편을 모았습니다.\n🎬 〈뉘른베르크〉 (영화 | 12.2 개봉) 나치 전범 재판을 앞둔 정신과의사와 헤르만 괴링의 심리전\n🎬 〈가방을 든 남자〉 (영화 | 12.2 공개) 도둑맞은 산타의 빨간 가방을 둘러싼 크리스마스 도둑질\n▶️ 〈라플위클리 TALK〉 (토크쇼 | 12.4 공개) 이동진·궤도·안현모가 나누는 '사람은 변할 수 있을까'에 대한 이야기\n🎬 〈레이 건〉 (영화 | 12.2 개봉) 대체 미래 도시 메트로피아의 인간 탐정이 쫓는 의문의 살인 사건\n🎬 〈완벽한 초대〉 (영화 | 12.2 개봉) 침묵에 무뎌진 부부와 윗집 커플의 아찔한 저녁 식사\n📺 〈기프트〉 (시리즈 | 12.5 공개) 특별한 능력을 얻은 전직 코치와 꼴찌 고교 야구부의 성장 드라마\n🎬 〈극장판 짱구는 못말려: 기기괴괴! 나의 요괴 바캉스〉 (영화 | 12.3 개봉) 요괴가 된 엄마, 아빠를 구하려는 짱구의 모험\n여러분의 이번 주 선택은 무엇인가요?\n🖋️ Curated by 이자연 기자\n#이번주볼만한 #신작추천 #12월개봉영화 #라플위클리 #티빙추천 #라이프플러스TV #plus",
     "caption_v": "2026-12-02"
    },
+   "d_day": null
+  },
+  {
+   "id": "1a23c6dc70960dab",
+   "source": "gmail",
+   "subject": "Stay ahead of the story",
+   "sender": "The New Yorker <newyorker@newsletter.newyorker.com>",
+   "received_at": "2026-12-03T15:02:36+00:00",
+   "n_images": 0,
+   "n_web": 36,
+   "scored_at": "2026-12-04T02:15+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Stay ahead of the story",
+   "publisher": "The New Yorker (Condé Nast)",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "뉴요커 1년 구독 주 $1 할인 프로모션 광고 메일",
+   "reason": "보도자료 아닌 잡지 구독 광고 메일",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
    "d_day": null
   }
  ]
