@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T10:05+09:00",
+ "generated_at": "2026-12-03T11:17+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -2179,6 +2179,59 @@
    "hot_new": false,
    "miss": "저장/공유 부족",
    "d_day": 0
+  },
+  {
+   "id": "1a239a64370919e8",
+   "source": "gmail",
+   "subject": "<호프>를 극장에서 즐길 수 있는 마지막 기회! 4DX·IMAX·CGV 40개관 재상영 확정!",
+   "sender": "\"플러스엠 엔터테인먼트/포지드필름스\" <press@two-rabbit.co.kr>",
+   "received_at": "2026-12-03T11:05:26+09:00",
+   "n_images": 0,
+   "n_web": 75,
+   "scored_at": "2026-12-03T11:17+09:00",
+   "rules_version": "0.3",
+   "category": "알림",
+   "kind": "영화",
+   "title": "호프 (HOPE)",
+   "publisher": "플러스엠 엔터테인먼트",
+   "key_date": "2026-12-04",
+   "key_date_type": "재개봉",
+   "end_date": "2026-12-08",
+   "deadline": "",
+   "venue": "CGV 40개 극장(4DX 전국 38개 극장, IMAX CGV 용산아이파크몰)",
+   "summary": "나홍진 감독 <호프>가 4DX 특가(12/2~), CGV 올해의 영화 기획상영(12/4~8, 40개관), IMAX(12/6~8 용산)로 극장 재상영. 극장 관람 마지막 기회.",
+   "reason": "청룡 작품상 화제작의 마지막 극장 재상영, 기한 임박",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "4DX 상영 진행 중, 기획상영 D-1, 12/8 종료"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "나홍진 신작, 칸 경쟁 초청·청룡 최우수작품상"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 CGV 40개관·4DX 38개 극장 상영"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 22,
+     "reason": "'마지막 기회' 특가 상영, 같이 보러 가자고 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 90,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "decision": null,
+   "d_day": 1
   },
   {
    "id": "1a23900fe1620c0e",
