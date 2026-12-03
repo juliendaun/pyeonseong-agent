@@ -1,0 +1,23 @@
+{
+ "id": "1a23930b46f6d129",
+ "subject": "👋 Welcome to TranscribeNext!",
+ "sender": "hello@notifications.transcribenext.com",
+ "received_at": "2026-12-02T23:57:02+00:00",
+ "text": "Upload a file or paste a link — we'll email you when it's ready.\r\nTranscribeNext\r\nWelcome, Bucket Life Plus 👋\r\nThe fastest way to see TranscribeNext work is to create one transcript today — then you can search it, highlight key lines, and export in the format you need.\r\nYour 60-second start:\r\n1) Upload an audio/video file or paste a link\r\n2) Wait a couple minutes\r\n3) Search the transcript and export\r\n\nTranscribe your first file https://transcribenext.com/dashboard?utm_source=email&utm_medium=transactional&utm_campaign=welcome&utm_content=dashboard_cta\r\n\nIf the button doesn't work, use this link: open your dashboard https://transcribenext.com/dashboard?utm_source=email&utm_medium=transactional&utm_campaign=welcome&utm_content=dashboard_cta.\r\nTwo quick tips for best results:\r\n * For meetings/interviews, clearer audio = cleaner text.\r\n * Need subtitles? Export SRT/VTT right after the transcript is ready.\r\n\nWhat's included on Free:\r\n * Up to 3 transcriptions/day\r\n * First 5 minutes of each file (quick quality check)\r\n * Upload files, paste links, or record from your microphone\r\n * Export preview to TXT, SRT, VTT, JSON\r\n * 100+ languages supported\r\n\nNeed the whole file + speaker labels? Plus unlocks full transcripts (up to 5 hours/file), 20/day, diarization (who said what), meeting recording, and DOCX.\r\nSee Plus features https://transcribenext.com/upgrade?utm_source=email&utm_medium=transactional&utm_campaign=welcome&utm_content=pro_features\r\nReply to this email and tell us what you're transcribing (calls, lectures, interviews, YouTube, etc.) — we'll suggest the best workflow + export format.\r\n— The TranscribeNext Team\r\nYou're receiving this email because you signed up for TranscribeNext.\r\nTranscribeNext · transcribenext.com\r\nManage email preferences https://transcribenext.com/dashboard/settings?tab=notifications&utm_source=email&utm_medium=transactional&utm_campaign=welcome&utm_content=email_preferences\r\n\ntranscribenext.com",
+ "images": [],
+ "image_urls": [],
+ "links": [
+  {
+   "url": "https://transcribenext.com/dashboard?utm_source=email&utm_medium=transactional&utm_campaign=welcome&utm_content=dashboard_cta",
+   "text": "Transcribe your first file"
+  },
+  {
+   "url": "https://transcribenext.com/upgrade?utm_source=email&utm_medium=transactional&utm_campaign=welcome&utm_content=pro_features",
+   "text": "See Plus features"
+  },
+  {
+   "url": "https://transcribenext.com/dashboard/settings?tab=notifications&utm_source=email&utm_medium=transactional&utm_campaign=welcome&utm_content=email_preferences",
+   "text": "Manage email preferences"
+  }
+ ]
+}
