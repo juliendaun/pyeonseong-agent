@@ -342,7 +342,8 @@ def main():
         if it.get("scores") and not it.get("not_news") and it.get("category") not in ("회신", "제외", "직접"):
             it["ai_status"] = "후보" if it["total"] >= SCORING["selection"]["candidate_total"] else "보류"
     holds = [{"title": items[i]["title"], "reason": h[-1]["note"]}
-             for i, h in (dec or {}).items() if i in items and h and h[-1]["action"] == "hold" and h[-1]["note"]]
+             for i, h in (dec or {}).items() if i in items and h and h[-1]["action"] == "hold" and h[-1]["note"]
+             and h[-1]["note"] != "[삭제]"]       # 페이지의 '시안 삭제'는 보류 사유가 아니다
 
     # 03~05) 페이지 버튼 → 상태, '시안 만들기'·'수정 요청'이면 카드 제작 (사람이 기다리므로 채점보다 먼저)
     failed, stop, made = 0, False, 0

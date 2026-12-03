@@ -137,6 +137,8 @@ details.more[open]>summary::before{content:"▾ ";}
 .draft .head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
 .draft .head .ttl{flex:1}
 .fbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600;color:var(--sub);cursor:pointer;white-space:nowrap}
+.btn.del{margin-left:auto;color:#b42318}
+.draft.folded .btn.del{margin-left:0}
 .fbtn:hover{color:var(--ink);border-color:#cfccc6}
 .draft.folded{display:flex;align-items:center;gap:14px;padding:12px 16px;cursor:pointer;margin-bottom:8px}
 .draft.folded:hover{border-color:#cfccc6}
@@ -382,13 +384,15 @@ function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add(
 const passLine = () => DB.axis_pass || 15;
 
 /* ── 상태: 에이전트 결과 + 방금 누른 버튼 ── */
+// 시안 삭제: 따로 버튼 기록을 만들지 않고 '보류 + [삭제]' 로 남긴다 (앱스 스크립트 다시 배포할 필요 없음)
+const DEL = "[삭제]";
 function lastDec(it){ const h = DEC[it.id]; return h && h.length ? h[h.length - 1] : (it.decision || null) }
 function eff(it){
   const d = lastDec(it), card = it.card;
   if (!d || d.action === "undo") return it.ai_status || it.status;
   if (d.action === "make") return card ? "검수" : "제작";
   if (d.action === "redo") return card && new Date(card.created_at) >= new Date(d.at) ? "검수" : "수정 중";
-  if (d.action === "hold") return "보류";
+  if (d.action === "hold") return d.note === DEL ? "삭제" : "보류";
   if (d.action === "published") return "발행";
   return it.status;
 }
@@ -432,7 +436,7 @@ function bars(it){
 function decidedLine(it){
   const d = lastDec(it);
   if (!d || d.action === "undo") return "";
-  return `<span class="decided">${fmt(d.at)} '${ACT[d.action]}'${d.note ? ` — ${esc(d.note)}` : ""}</span>
+  return `<span class="decided">${fmt(d.at)} ${d.note === DEL ? "'시안 삭제'" : `'${ACT[d.action]}'${d.note ? ` — ${esc(d.note)}` : ""}`}</span>
     ${decOn() ? `<button class="btn ghost sm" data-act="undo" data-id="${it.id}">되돌리기</button>` : ""}`;
 }
 const btn = (act, id, label, cls="") => `<button class="btn ${cls}" data-act="${act}" data-id="${id}" ${decOn() ? "" : "disabled"}>${label}</button>`;
@@ -465,6 +469,7 @@ function itemHTML(g){
   const tags = [
     dateTag(it),
     st === "보류" && lastDec(it)?.action === "hold" ? `<span class="tag red">보류함</span>` : "",
+    st === "삭제" ? `<span class="tag red">시안 삭제함</span>` : "",
     {"제작":`<span class="tag blue">시안 만드는 중</span>`, "수정 중":`<span class="tag blue">수정 중</span>`, "검수":`<span class="tag green">시안 완성</span>`, "발행":`<span class="tag dday">발행 완료</span>`}[st] || "",
     st === "후보" ? "" : it.miss ? `<span class="tag amber">${esc(it.miss)}</span>` : "",
     it.deadline ? `<span class="tag red">마감 ${md(it.deadline)}</span>` : "",
@@ -512,7 +517,7 @@ function draftHTML(g, warn){
     <img class="fthumb" loading="lazy" src="${esc(c.slides[0])}?v=${esc(c.created_at)}" alt="">
     <div class="ttl"><h2>${esc(it.title)}</h2>${stTag}${link}</div>
     <span class="meta">${tplName || ""}${c ? ` / ${c.slides.length}장 / ${fmt(c.created_at)}` : ""}</span>
-    <span class="fbtn">펼치기 ▾</span></article>`;
+    ${delBtn(it, st)}<span class="fbtn">펼치기 ▾</span></article>`;
   return `<article class="draft" id="${esc(it.id)}">
     <div class="head">
       <div class="ttl"><h2>${esc(it.title)}</h2>${dateTag(it)}${stTag}${warn ? `<span class="tag amber">⚠ ${esc(warn)}</span>` : ""}</div>
@@ -530,9 +535,13 @@ function draftHTML(g, warn){
         <div class="pane" data-pane="comment" hidden><pre class="cap">${esc(c.comment || "아직 댓글이 없습니다. 다음 실행 때 만들어집니다.")}</pre>
           <div class="row"><button class="btn sm" data-copy="${it.id}" data-what="comment" ${c.comment ? "" : "disabled"}>댓글 복사</button><span class="decided">게시한 뒤 첫 댓글로 다세요.</span></div></div>
       </div>` : ""}
-    <div class="row">${acts}${link}${decidedLine(it)}</div>
+    <div class="row">${acts}${link}${decidedLine(it)}${delBtn(it, st)}</div>
   </article>`;
 }
+
+/* 완성된 시안(시안 완성, 발행 완료)은 목록에서 지울 수 있다 */
+const delBtn = (it, st) => ["검수", "발행"].includes(st) && decOn()
+  ? `<button class="btn ghost sm del" data-del="${esc(it.id)}" title="목록에서 삭제">🗑 삭제</button>` : "";
 
 /* 인스타 본문 완성본 (예전 시안은 본문, 해시태그만 있음) */
 // 문단 사이 빈 줄 없이 줄바꿈 한 번만 (12/3 요청)
@@ -721,7 +730,8 @@ async function record(d){
     if (d.action === "make" || d.action === "redo"){ const it = DB.items.find(x => x.id === d.id); if (it) setSrc(srcOf(it)); showTab("draft"); document.getElementById(d.id)?.scrollIntoView({block:"center"}) }
     else render();
     toast(d.action === "make" ? "시안 만들기 요청됨. 보통 2~4분 뒤 시안이 저절로 올라옵니다."
-        : d.action === "redo" ? "수정 요청됨. 2~4분 뒤 미리보기와 내려받기 파일이 저절로 바뀝니다." : `'${ACT[d.action]}' 기록됨`);
+        : d.action === "redo" ? "수정 요청됨. 2~4분 뒤 미리보기와 내려받기 파일이 저절로 바뀝니다."
+        : d.note === DEL ? "목록에서 삭제했습니다." : `'${ACT[d.action]}' 기록됨`);
   }catch(e){ toast("기록하지 못했습니다: " + (e.message || "연결 오류")) }
 }
 let PEND = null;
@@ -746,8 +756,14 @@ $("#mOk").onclick = () => {
 
 document.addEventListener("click", e => {
   if (e.target.id === "dmodal") $("#dmodal").classList.remove("on");
-  const t = e.target.closest("[data-fold],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],img[data-id]");
+  const t = e.target.closest("[data-del],[data-fold],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],img[data-id]");
   if (!t) return;
+  if (t.dataset.del){
+    const it = DB.items.find(x => x.id === t.dataset.del);
+    if (confirm(`'${it.title}' 시안을 목록에서 삭제할까요?` + (it.source === "manual" ? "" : "\n(뉴스레터 탭의 보류 목록에서 되돌릴 수 있어요)")))
+      record({action: "hold", id: it.id, note: DEL});
+    return;
+  }
   if (t.dataset.fold){
     if (e.target.closest("a")) return;                 // 접힌 카드 안 '게시물 보기' 링크는 그대로 연다
     const it = DB.items.find(x => x.id === t.dataset.fold);
