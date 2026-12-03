@@ -71,7 +71,7 @@ bonus:                        # 가점·감점 (기준 탭에서 가져옴), 합
 total_factor: 0.8
 
 selection:
-  hot_new_pass: 15            # 프리뷰·알림: 시의성 15↑ 그리고 저장/공유 15↑ → 'HOT & NEW 발행 후보' (12/2 피드백)
+  hot_new_pass: 15            # 참고 표시만 (12/3부터 추천은 총점 70↑ 만 본다)
   candidate_total: 70         # 총점 70↑ 이면 상태 '후보', 미만은 '보류'
   post_and_story: 85          # 85↑ 또는 현장 D-3 이내 → 형식: 게시물+스토리 (당일 알림 대상)
   same_publisher_gap_days: 1  # 같은 발행처는 2일 연속 발행하지 않는다

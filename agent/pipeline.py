@@ -50,7 +50,7 @@ def judge(scores, category, bonus, dday):
     if category in ("회신", "제외"):
         status = "보류"
     else:
-        status = "후보" if (total >= sel["candidate_total"] or hot_new) else "보류"
+        status = "후보" if total >= sel["candidate_total"] else "보류"   # 12/3: 총점 70점 이상만 추천 (화제성만 높은 예외 없음)
     if category in ("회신", "제외"):
         fmt = ""
     elif total >= sel["post_and_story"] or (category == "현장" and dday is not None and 0 <= dday <= 3):
@@ -337,6 +337,10 @@ def main():
                 print("직접 자료 받음:", meta["title"])
             except Exception:
                 traceback.print_exc()
+    # 12/3 기준: 추천은 총점만 본다. 이미 채점한 소재도 저장된 총점으로 다시 판정 (AI 재채점 없음)
+    for it in items.values():
+        if it.get("scores") and not it.get("not_news") and it.get("category") not in ("회신", "제외", "직접"):
+            it["ai_status"] = "후보" if it["total"] >= SCORING["selection"]["candidate_total"] else "보류"
     holds = [{"title": items[i]["title"], "reason": h[-1]["note"]}
              for i, h in (dec or {}).items() if i in items and h and h[-1]["action"] == "hold" and h[-1]["note"]]
 
