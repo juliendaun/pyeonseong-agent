@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T08:25+09:00",
+ "generated_at": "2026-12-04T08:27+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -1836,7 +1836,8 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -2
+   "d_day": -2,
+   "decision": null
   },
   {
    "id": "1a229706e9dee425",
@@ -2799,7 +2800,8 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": 3
+   "d_day": 3,
+   "decision": null
   },
   {
    "id": "1a2298dd4355e763",
@@ -2904,7 +2906,8 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 5
+   "d_day": 5,
+   "decision": null
   },
   {
    "id": "1a234ebced9a1def",
@@ -3405,7 +3408,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 12
+   "d_day": 12,
+   "decision": null
   },
   {
    "id": "1a22fc3b4e6178e9",
@@ -4067,7 +4071,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 12
+   "d_day": 12,
+   "decision": null
   },
   {
    "id": "1a233d9b90d48647",
@@ -4408,7 +4413,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 14
+   "d_day": 14,
+   "decision": null
   },
   {
    "id": "1a23a32168849692",
@@ -5217,7 +5223,8 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 117
+   "d_day": 117,
+   "decision": null
   },
   {
    "id": "1a23a92c7d8497f3",
