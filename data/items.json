@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T11:17+09:00",
+ "generated_at": "2026-12-03T11:48+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -2939,6 +2939,64 @@
     "save_share": {
      "score": 25,
      "reason": "특별관 예매 정보, 같이 가자 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 100,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "decision": null,
+   "d_day": 13
+  },
+  {
+   "id": "1a239c35161a6cd0",
+   "source": "gmail",
+   "subject": "<어벤져스: 둠스데이> 크리스 헴스워스, K-POP 히로인과의 만남 깜짝 발표! \"쇠맛 나는 음악\" 초강력 스포일러에 관심 폭발!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-03T11:37:10+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-03T11:48+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "12/16 전 세계 최초 개봉 앞두고 크리스 헴스워스 12/7 내한, '쇠맛' K-POP 아티스트와 콜라보 예고 그리팅 영상 공개",
+   "reason": "D-13 개봉 초대형 IP, 내한·K-POP 콜라보 화제",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/16 개봉까지 D-13"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "어벤져스 대형 IP, 헴스워스 내한·K-POP 콜라보"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉으로 누구나 관람 가능"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터·스틸 다운로드 링크 있으나 사용 조건 미명시"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말 '같이 보러 가자' 공유할 만한 기대작"
     }
    },
    "bonus": [
