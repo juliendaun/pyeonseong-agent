@@ -136,6 +136,15 @@ details.more[open]>summary::before{content:"▾ ";}
 .draft{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:14px;box-shadow:var(--shadow)}
 .draft .head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
 .draft .head .ttl{flex:1}
+.fbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600;color:var(--sub);cursor:pointer;white-space:nowrap}
+.fbtn:hover{color:var(--ink);border-color:#cfccc6}
+.draft.folded{display:flex;align-items:center;gap:14px;padding:12px 16px;cursor:pointer;margin-bottom:8px}
+.draft.folded:hover{border-color:#cfccc6}
+.draft.folded .fthumb{width:44px;height:55px;object-fit:cover;border-radius:6px;flex:none}
+.draft.folded .ttl{flex:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.draft.folded h2{font-size:15.5px;margin:0}
+.draft.folded .meta{margin:0;font-size:12.5px;white-space:nowrap}
+@media (max-width:700px){.draft.folded .meta{display:none}}
 .slides{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 2px 8px;margin:0 -2px}
 .slides img{width:184px;aspect-ratio:4/5;object-fit:cover;border-radius:10px;scroll-snap-align:start;cursor:zoom-in;flex:none;background:#e5e3df;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:transform .15s,box-shadow .15s}
 .slides img:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.18)}
@@ -204,10 +213,6 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .thumbs span{position:absolute;top:4px;left:4px;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;font-size:11px;padding:0 5px}
 .thumbs button{position:absolute;top:3px;right:3px;border:0;background:rgba(0,0,0,.65);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;line-height:1;padding:0}
 .mform .row{border-top:1px solid var(--line2);padding-top:18px;margin-top:22px}
-.src-h{font-size:16px;margin:34px 0 12px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:2px solid var(--ink,#111)}
-.src-h:first-child{margin-top:4px}
-.src-h .c{font-size:12px;font-weight:700;background:#eef0f3;color:var(--sub);border-radius:20px;padding:1px 9px}
-.empty.sm{padding:22px 16px;font-size:13px}
 .empty{padding:56px 20px;text-align:center;color:var(--sub);background:#fff;border:1.5px dashed var(--line);border-radius:var(--r)}
 .banner{background:var(--amber-bg);color:var(--amber);padding:11px 15px;border-radius:12px;margin-top:18px;font-size:14px}
 
@@ -499,9 +504,16 @@ function draftHTML(g, warn){
   ];
   const link = d?.action === "published" && d.link ? `<a href="${esc(d.link)}" target="_blank" rel="noopener">게시물 보기</a>` : "";
   const acts = st === "검수" ? btn("redo", it.id, "수정 요청") + btn("published", it.id, "발행 완료", "ok") : "";
+  const stTag = st === "검수" ? `<span class="tag green">시안 완성</span>` : st === "발행" ? `<span class="tag dday">발행 완료</span>` : "";
+  if (c && isFolded(it, st)) return `<article class="draft folded" id="${esc(it.id)}" data-fold="${esc(it.id)}">
+    <img class="fthumb" loading="lazy" src="${esc(c.slides[0])}?v=${esc(c.created_at)}" alt="">
+    <div class="ttl"><h2>${esc(it.title)}</h2>${stTag}${link}</div>
+    <span class="meta">${tplName || ""}${c ? ` · ${c.slides.length}장 · ${fmt(c.created_at)}` : ""}</span>
+    <span class="fbtn">펼치기 ▾</span></article>`;
   return `<article class="draft" id="${esc(it.id)}">
     <div class="head">
-      <div class="ttl"><h2>${esc(it.title)}</h2>${dateTag(it)}${st === "검수" ? `<span class="tag green">시안 완성</span>` : ""}${warn ? `<span class="tag amber">⚠ ${esc(warn)}</span>` : ""}</div>
+      <div class="ttl"><h2>${esc(it.title)}</h2>${dateTag(it)}${stTag}${warn ? `<span class="tag amber">⚠ ${esc(warn)}</span>` : ""}</div>
+      ${c ? `<button class="fbtn" data-fold="${esc(it.id)}">접기 ▴</button>` : ""}
     </div>
     <div class="meta">${esc(it.category)}<span class="dot">·</span>발행처 ${esc(it.publisher)}${c ? `<span class="dot">·</span>만든 시각 ${fmt(c.created_at)}` : ""}</div>
     ${body}${checks}
@@ -589,8 +601,8 @@ function rulesHTML(){
 const HELP = {
   pick: "메일함에 받은 뉴스레터입니다. 가장 최근에 받은 순이에요. <b>⭐ 추천</b>을 누르면 AI가 추천한 것만 보여요. 만들 것은 <b>시안 만들기</b>, 안 할 것은 <b>보류</b>를 누르세요.",
   manual: "뉴스레터가 아닌 자료(트라이브 콘텐츠 등)로 시안을 만듭니다. 링크·글·사진을 넣고 <b>시안 만들기</b>를 누르면 같은 형식(커버 1장 + 내지 4~6장, 본문·댓글)으로 만들어집니다.",
-  draft: "시안 만들기를 누른 소재입니다. 행사 날짜가 빠른 순이에요. 시안을 확인하고 <b>수정 요청</b> 또는 <b>발행 완료</b>를 누르세요.",
-  done: "인스타그램에 올린 콘텐츠입니다.",
+  draft: "위에서 <b>뉴스레터 시안</b> / <b>직접 만든 시안</b>을 골라 보세요. 시안을 확인하고 <b>수정 요청</b> 또는 <b>발행 완료</b>를 누르세요. 카드 오른쪽 위 <b>접기</b>로 접어 둘 수 있어요.",
+  done: "인스타그램에 올린 콘텐츠입니다. 접혀 있으니 필요할 때 눌러서 펼쳐 보세요.",
   rules: "AI가 소재 점수를 매기는 기준입니다.",
 };
 let LAST_HTML = "", VIEW = "all";
@@ -600,13 +612,19 @@ function viewOf(g){
   const t = tabOf(g.st);
   return t === "draft" || t === "done" ? "made" : g.st === "후보" ? "rec" : "hold";
 }
-// 시안·발행 탭: 뉴스레터에서 온 것과 직접 만든 것을 나눠 보여 준다
+// 시안·발행 탭: 위쪽 칩으로 뉴스레터 시안 / 직접 만든 시안을 골라 본다
+let SRC = "mail";
+try{ SRC = localStorage.getItem("pyeonseong_src") || "mail" }catch{}
+const srcOf = it => it.source === "manual" ? "manual" : "mail";
+function setSrc(v){ SRC = v; try{ localStorage.setItem("pyeonseong_src", v) }catch{} }
 function split(list, fn, waiting, empty){
-  const parts = [["📬 뉴스레터 시안", list.filter(g => g.rep.source !== "manual")],
-                 ["✍️ 직접 만든 시안", list.filter(g => g.rep.source === "manual")]];
-  return parts.map(([name, gs], i) => `<h3 class="src-h">${name} <span class="c">${gs.length}</span></h3>` +
-    ((i ? waiting : "") + gs.map(fn).join("") || `<div class="empty sm">${empty[i]}</div>`)).join("");
+  const gs = list.filter(g => srcOf(g.rep) === SRC);
+  return ((SRC === "manual" ? waiting : "") + gs.map(fn).join("")) || `<div class="empty">${empty[SRC === "manual" ? 1 : 0]}</div>`;
 }
+// 접어 두기: 카드마다 접고 펼칠 수 있다. 발행 완료한 것은 처음에 접혀 있다.
+let FOLD = {};
+try{ FOLD = JSON.parse(localStorage.getItem("pyeonseong_fold") || "{}") }catch{}
+const isFolded = (it, st) => it.id in FOLD ? FOLD[it.id] : st === "발행";
 function render(){
   const G = groups();
   const by = {pick:[], manual:[], draft:[], done:[]};
@@ -623,15 +641,20 @@ function render(){
   $("#n-pick").textContent = cnt.rec ? "추천 " + cnt.rec : "";
 
   $("#tabhelp").innerHTML = HELP[TAB];
-  $("#filters").hidden = TAB !== "pick";
+  $("#filters").hidden = !["pick", "draft", "done"].includes(TAB);
+  const srcList = TAB === "done" ? by.done : by.draft;
+  const nWait = TAB === "draft" ? Object.values(MANUAL).filter(m => !DB.items.some(it => it.id === m.id)).length : 0;
+  const srcCnt = {mail: srcList.filter(g => srcOf(g.rep) === "mail").length, manual: srcList.filter(g => srcOf(g.rep) === "manual").length + nWait};
   $("#filters").innerHTML = TAB === "pick" ? VIEWS.map(([v, name]) =>
-    `<button data-view="${v}" class="${VIEW === v ? "on" : ""}">${name} <span class="c">${cnt[v] || 0}</span></button>`).join("") : "";
+    `<button data-view="${v}" class="${VIEW === v ? "on" : ""}">${name} <span class="c">${cnt[v] || 0}</span></button>`).join("")
+    : TAB === "draft" || TAB === "done" ? [["mail", "📬 뉴스레터 시안"], ["manual", "✍️ 직접 만든 시안"]].map(([v, name]) =>
+    `<button data-src="${v}" class="${SRC === v ? "on" : ""}">${name} <span class="c">${srcCnt[v]}</span></button>`).join("") : "";
   const shown = mail.filter(g => VIEW === "all" ? true : viewOf(g) === VIEW);
   const pub = by.done, warn = publisherWarnings(by.draft, pub);
   const html = {
     pick: shown.map(itemHTML).join("") || `<div class="empty">${VIEW === "rec" ? "추천 소재가 없습니다." : "해당하는 메일이 없습니다."}</div>`,
     draft: split(by.draft, g => draftHTML(g, warn[g.rep.id]), waiting,
-      ["뉴스레터에서 <b>시안 만들기</b>를 누르면 여기로 옵니다.", "<b>직접 만들기</b> 탭에서 자료를 올리면 여기로 옵니다."]),
+      ["아직 뉴스레터 시안이 없습니다. 뉴스레터에서 <b>시안 만들기</b>를 누르면 여기로 옵니다.", "아직 직접 만든 시안이 없습니다. <b>직접 만들기</b> 탭에서 자료를 올리면 여기로 옵니다."]),
     done: split(pub, g => draftHTML(g), "", ["아직 발행한 뉴스레터 콘텐츠가 없습니다.", "아직 발행한 직접 만들기 콘텐츠가 없습니다."]),
     rules: rulesHTML(),
   };
@@ -692,7 +715,7 @@ async function record(d){
     if (!r.ok) throw new Error(r.error);
     (DEC[d.id] = DEC[d.id] || []).push({at: r.at, action: d.action, note: d.note || "", link: d.link || "", who});
     LAST_HTML = "";
-    if (d.action === "make" || d.action === "redo"){ showTab("draft"); document.getElementById(d.id)?.scrollIntoView({block:"center"}) }
+    if (d.action === "make" || d.action === "redo"){ const it = DB.items.find(x => x.id === d.id); if (it) setSrc(srcOf(it)); showTab("draft"); document.getElementById(d.id)?.scrollIntoView({block:"center"}) }
     else render();
     toast(d.action === "make" ? "시안 만들기 요청됨. 보통 2~4분 뒤 시안이 저절로 올라옵니다."
         : d.action === "redo" ? "수정 요청됨. 2~4분 뒤 미리보기와 내려받기 파일이 저절로 바뀝니다." : `'${ACT[d.action]}' 기록됨`);
@@ -720,10 +743,17 @@ $("#mOk").onclick = () => {
 
 document.addEventListener("click", e => {
   if (e.target.id === "dmodal") $("#dmodal").classList.remove("on");
-  const t = e.target.closest("[data-tab],[data-goto],[data-cat],[data-view],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],img[data-id]");
+  const t = e.target.closest("[data-fold],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],img[data-id]");
   if (!t) return;
+  if (t.dataset.fold){
+    if (e.target.closest("a")) return;                 // 접힌 카드 안 '게시물 보기' 링크는 그대로 연다
+    const it = DB.items.find(x => x.id === t.dataset.fold);
+    FOLD[it.id] = !isFolded(it, eff(it)); try{ localStorage.setItem("pyeonseong_fold", JSON.stringify(FOLD)) }catch{}
+    LAST_HTML = ""; render(); return;
+  }
+  if (t.dataset.src){ setSrc(t.dataset.src); LAST_HTML = ""; render(); return }
   if (t.dataset.detail) openDetail(t.dataset.detail);
-  if (t.dataset.goto){ const it = DB.items.find(x => x.id === t.dataset.goto); showTab(tabOf(eff(it))); document.getElementById(it.id)?.scrollIntoView({block:"center"}) }
+  if (t.dataset.goto){ const it = DB.items.find(x => x.id === t.dataset.goto); setSrc(srcOf(it)); delete FOLD[it.id]; showTab(tabOf(eff(it))); document.getElementById(it.id)?.scrollIntoView({block:"center"}) }
   if (t.dataset.dclose !== undefined) $("#dmodal").classList.remove("on");
   if (t.dataset.tab) showTab(t.dataset.tab);
   if (t.dataset.cat !== undefined){ CAT = t.dataset.cat; LAST_HTML = ""; render() }
@@ -813,7 +843,7 @@ $("#mform").onsubmit = async e => {
     st.textContent = "자료 저장 중…";
     const r = await post({action: "manual", id, template: f.template, title: f.title.trim(), kind: f.template === "new" ? "신작" : f.kind, date: f.date, date_type: f.date ? f.date_type : "",
       links, text: f.text, credit: f.credit.trim(), note: f.note.trim(), files});
-    MANUAL[id] = {id, title: f.title.trim(), at: r.at};
+    MANUAL[id] = {id, title: f.title.trim(), at: r.at}; setSrc("manual");
     (DEC[id] = DEC[id] || []).push({at: r.at, action: "make", note: "", link: "", who: ""});
     e.target.reset(); PHOTOS = []; showThumbs(); tplChanged();
     st.textContent = "링크·글·사진 중 하나 이상 넣어 주세요.";
