@@ -807,7 +807,10 @@ document.addEventListener("click", e => {
     box.querySelectorAll(".tt button").forEach(b => b.classList.toggle("on", b === t));
     box.querySelectorAll(".pane").forEach(p => p.hidden = p.dataset.pane !== t.dataset.ttShow);
   }
-  if (t.matches("img[data-id]")) openLight(DB.items.find(it => it.id === t.dataset.id).card.slides, +t.dataset.i);
+  if (t.matches("img[data-id]")){                     // 크게 보기도 최신 시안으로 (주소에 만든 시각을 붙여 예전 그림을 쓰지 않게)
+    const c = DB.items.find(it => it.id === t.dataset.id).card;
+    openLight(c.slides.map(s => `${s}?v=${encodeURIComponent(c.created_at)}`), +t.dataset.i);
+  }
 });
 
 /* ── 직접 만들기 ── */
