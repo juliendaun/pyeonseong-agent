@@ -147,7 +147,7 @@ details.more[open]>summary::before{content:"▾ ";}
 .facts summary{cursor:pointer;font-weight:700;list-style:none}
 .facts summary::-webkit-details-marker{display:none}
 .facts ul{margin:3px 0 2px;padding-left:14px}.facts li{margin:1px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radius:0 12px 12px 12px;padding:16px 18px;margin:0;font-size:14.5px;line-height:1.7}
+pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radius:0 12px 12px 12px;padding:16px 18px;margin:0;font-size:14px;line-height:1.55}
 .texttabs{margin-top:16px}
 .texttabs .tt{display:flex;gap:2px}
 .texttabs .tt button{border:1px solid var(--line);border-bottom:0;background:#f1efeb;color:var(--sub);border-radius:10px 10px 0 0;padding:7px 16px;font-weight:700;font-size:13.5px}
@@ -520,7 +520,8 @@ function draftHTML(g, warn){
 }
 
 /* 인스타 본문 완성본 (예전 시안은 본문·해시태그만 있음) */
-function postText(c){ return c.post_text || `${c.caption}\n\n${(c.hashtags || []).map(h => "#" + h).join(" ")}` }
+// 문단 사이 빈 줄 없이 줄바꿈 한 번만 (12/3 요청)
+function postText(c){ return (c.post_text || `${c.caption}\n${(c.hashtags || []).map(h => "#" + h).join(" ")}`).replace(/\n\s*\n+/g, "\n") }
 
 /* 전체 내려받기: 시안 장들을 zip 하나로 */
 async function downloadZip(it, btnEl){

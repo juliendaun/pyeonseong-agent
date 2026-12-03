@@ -187,8 +187,8 @@ def post_text(caption, hashtags):
     tags = [t.lstrip("#").replace(" ", "") for t in hashtags if t.strip()]
     tags = [t for t in tags if t not in FIXED_TAGS][:5] + FIXED_TAGS
     cur = SETTINGS.get("curator", {}).get("name", "")
-    return (caption.strip() + (f"\n\n🖋️ Curated by {cur}" if cur else "") +
-            "\n\n" + " ".join("#" + t for t in tags))
+    body = re.sub(r"\n\s*\n+", "\n", caption.strip())     # 문단 사이 빈 줄 없이 줄바꿈 한 번만
+    return body + (f"\n🖋️ Curated by {cur}" if cur else "") + "\n" + " ".join("#" + t for t in tags)
 
 
 def set_caption(card, d, llm):
