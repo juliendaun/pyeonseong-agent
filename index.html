@@ -139,6 +139,41 @@ details.more[open]>summary::before{content:"▾ ";}
 .fbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600;color:var(--sub);cursor:pointer;white-space:nowrap}
 .btn.del{margin-left:auto;color:#b42318}
 .draft.folded .btn.del{margin-left:0}
+.btn.pickon{background:#fff4f3;border-color:#f3b4ae;color:#c0281f}
+.item.picked{border-color:#f3b4ae;box-shadow:0 0 0 2px #fde3e0}
+.slbar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;background:var(--ink);color:#fff;border-radius:999px;padding:8px 8px 8px 20px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.slbar .btn{background:#fff;color:var(--ink);border-color:#fff;border-radius:999px}
+.stepper{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:18px;box-shadow:var(--shadow)}
+.stepper>i{color:var(--faint);font-style:normal}
+.step{display:flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border-radius:999px;background:#f4f3f0;color:var(--sub);font-size:13.5px;font-weight:700}
+.step b{width:22px;height:22px;border-radius:50%;background:#d9d6d0;color:#fff;display:grid;place-items:center;font-size:12px}
+.step em{font-style:normal;font-weight:600;font-size:12px;opacity:.8}
+.step.on{background:#111;color:#fff}.step.on b{background:#e5322d}
+.stepper .share{margin-left:auto}
+.slsec{margin-bottom:22px}
+.slhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.slhead h2{font-size:17px;margin:0;letter-spacing:-.02em}
+.slhead h2 .c{font-size:12px;background:#eef0f3;color:var(--sub);border-radius:20px;padding:1px 9px;margin-left:2px}
+.slhead .sub{font-size:13px;color:var(--sub)}.slhead .btn{margin-left:auto}
+.slempty{font-size:13px;color:var(--faint);padding:12px 16px;border:1.5px dashed var(--line);border-radius:12px}
+.slcard{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px;box-shadow:var(--shadow)}
+.slcard.ok{border-color:#cde9d6}.slcard.reject{opacity:.75}
+.slcard .slchk{width:18px;height:18px;margin-top:4px;accent-color:#111;flex:none}
+.slcard .slthumb{width:64px;height:80px;object-fit:cover;border-radius:8px;flex:none;cursor:zoom-in}
+.slmain{flex:1;min-width:0}
+.slmain .ttl{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.slmain h3{font-size:16px;margin:0;letter-spacing:-.02em}
+.slmain .sc{font-size:12.5px;font-weight:800;color:var(--sub);margin-left:auto}
+.slmain .meta{font-size:12.5px;margin:4px 0 0}
+.slmain .sum{margin:6px 0 8px;font-size:13.5px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.slmain .slnote{margin:0 0 8px;font-size:13px;background:#f6f5f2;border-radius:8px;padding:6px 10px}
+.slmain .row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.slmain .row .sp{flex:1}
+.slmain .by{font-size:12px;color:var(--faint)}
+.spin.sm{display:inline-block;width:10px;height:10px;border:2px solid #b9cdf3;border-top-color:#2f5fd0;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-1px;margin-right:3px}
+.sharebanner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff4f3;border:1px solid #f3b4ae;border-radius:var(--r);padding:12px 16px;margin-bottom:14px;font-size:14px}
+.sharebanner a{margin-left:auto;font-size:13px;color:var(--sub)}
+body.share .tabsbar, body.share #tabhelp, body.share #filters{display:none}
 .opts{display:flex;align-items:center;gap:6px;flex:none}
 .opt{position:relative}
 .opt summary{list-style:none;cursor:pointer;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sub);white-space:nowrap}
@@ -299,6 +334,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 
   <div class="tabsbar"><nav class="tabs" id="tabs">
     <button data-tab="pick" class="on">📬 뉴스레터 <span class="n" id="n-pick"></span></button>
+    <button data-tab="select">📋 선별 / 컨펌 <span class="n" id="n-select"></span></button>
     <button data-tab="manual">✍️ 직접 만들기</button>
     <button data-tab="draft">🎨 시안 / 발행 대기 <span class="n" id="n-draft"></span></button>
     <button data-tab="done">✅ 발행 완료 <span class="n" id="n-done"></span></button>
@@ -309,6 +345,8 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
   <div class="filters" id="filters"></div>
 
   <section id="pick"></section>
+  <section id="select" hidden></section>
+  <div class="slbar" id="slbar" hidden></div>
   <section id="manual" hidden>
     <form class="mform" id="mform">
       <p class="step">어떤 콘텐츠를 만들까요?</p>
@@ -362,7 +400,8 @@ const $ = s => document.querySelector(s);
 // 가운뎃점은 쓰지 않는다: 띄어 쓴 ' · ' 는 ' / ', 붙여 쓴 '·' 는 ', ' 로 바꿔 보여 준다 (12/3 요청)
 const undot = s => String(s ?? "").replace(/\s+\u00b7\s+/g, " / ").replace(/\u00b7/g, ", ");
 const esc = s => undot(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let DB = {items:[], scoring:{}}, RULES = null, DEC = {}, MANUAL = {}, BEAT = null, PENDING = 0, PW = "";
+let DB = {items:[], scoring:{}}, RULES = null, DEC = {}, MANUAL = {}, SL = {}, BEAT = null, PENDING = 0, PW = "";
+let SHARE = location.hash === "#select";      // 팀장님, PO 공유용 화면 (선별 목록만)
 let TAB = "pick", CAT = "", HOT = false;
 const decOn = () => !!SITE.decisionsUrl;
 let AX = [["timeliness","시의성"],["buzz","화제성"],["experience","경험 가능"],["assets","자료 확보"],["save_share","저장/공유"]];
@@ -482,10 +521,12 @@ function itemHTML(g){
     g.sibs.length ? `<span class="tag">같은 작품 메일 ${g.sibs.length + 1}통</span>` : "",
   ].join("");
   const meta = [esc(it.category), esc(it.kind), esc(it.publisher), it.venue ? esc(it.venue) : ""].filter(Boolean).join(`<span class="dot">/</span>`);
-  const acts = it.not_news ? "" : st === "후보" ? btn("make", it.id, "시안 만들기", "ok") + btn("hold", it.id, "보류", "bad")
-    : st === "보류" && !lastDec(it) ? btn("make", it.id, "그래도 시안 만들기")
-    : ["제작","수정 중","검수","발행"].includes(st) ? `<button class="btn" data-goto="${it.id}">시안 보기 →</button>` : "";
-  return `<article class="item" id="${esc(it.id)}">
+  const made = ["제작","수정 중","검수","발행"].includes(st), inSL = !!SL[it.id];
+  const acts = it.not_news ? "" : made ? `<button class="btn" data-goto="${it.id}">시안 보기 →</button>`
+    : (inSL ? `<button class="btn pickon" data-sl="none" data-id="${it.id}" ${decOn() ? "" : "disabled"}>☑ 선별에 담김</button>`
+            : `<button class="btn ok" data-sl="picked" data-id="${it.id}" ${decOn() ? "" : "disabled"}>☐ 선별 담기</button>`)
+      + (st === "후보" && !inSL ? btn("hold", it.id, "보류", "bad") : "");
+  return `<article class="item ${inSL && !made ? "picked" : ""}" id="${esc(it.id)}">
     <div>
       <div class="ttl"><h2>${esc(it.title)}</h2></div>
       <div class="meta">${meta}</div>
@@ -541,6 +582,94 @@ function draftHTML(g, warn){
       </div>` : ""}
     <div class="row">${acts}${link}${decidedLine(it)}${delBtn(it, st)}</div>
   </article>`;
+}
+
+/* ── 선별 / 컨펌: 뉴스레터에서 담기 → PO 컨펌 → 시안 만들기 → 시안 완성 ── */
+const SL_STEP = g => ["제작","수정 중","검수","발행"].includes(g.st) ? "made" : SL[g.rep.id]?.state || "";
+let SL_CHECK = {};                                     // 컨펌 완료 칸에서 시안 만들 것 고르기 (기본 모두 선택)
+function slCard(g, step){
+  const it = g.rep, s = SL[it.id] || {}, c = it.card;
+  const who = s.who ? `${esc(s.who)}, ` : "";
+  const status = step === "made"
+    ? (["제작","수정 중"].includes(g.st) ? `<span class="tag blue"><span class="spin sm"></span> 시안 만드는 중 (2~4분)</span>` : g.st === "발행" ? `<span class="tag dday">발행 완료</span>` : `<span class="tag green">시안 완성</span>`)
+    : step === "ok" ? `<span class="tag green">✅ 컨펌 OK</span><span class="by">${who}${fmt(s.at)}</span>`
+    : step === "reject" ? `<span class="tag red">반려</span><span class="by">${who}${fmt(s.at)}</span>`
+    : `<span class="tag amber">컨펌 대기</span><span class="by">${who}${fmt(s.at)} 담음</span>`;
+  const on = decOn() ? "" : "disabled";
+  const acts = step === "picked" ? `<button class="btn ok sm" data-sl="ok" data-id="${it.id}" ${on}>✅ OK</button><button class="btn sm" data-sl="reject" data-id="${it.id}" ${on}>↩ 반려</button><button class="btn ghost sm" data-sl="none" data-id="${it.id}" ${on}>빼기</button>`
+    : step === "ok" ? `<button class="btn ok sm" data-slmake="${it.id}" ${on}>시안 만들기</button><button class="btn ghost sm" data-sl="picked" data-id="${it.id}" ${on}>컨펌 취소</button>`
+    : step === "reject" ? `<button class="btn sm" data-sl="picked" data-id="${it.id}" ${on}>다시 컨펌 대기로</button><button class="btn ghost sm" data-sl="none" data-id="${it.id}" ${on}>빼기</button>`
+    : (c && !["제작","수정 중"].includes(g.st) ? `<button class="btn sm" data-goto="${it.id}">시안 보기 →</button>` : "")
+      + `<button class="btn ghost sm" data-sl="none" data-id="${it.id}" ${on}>목록에서 정리</button>`;
+  const thumb = step === "made" && c && !["제작","수정 중"].includes(g.st)
+    ? `<img class="slthumb" src="${esc(c.slides[0])}?v=${esc(c.created_at)}" data-id="${it.id}" data-i="0" alt="">` : "";
+  const check = step === "ok" ? `<input type="checkbox" class="slchk" data-slchk="${it.id}" ${SL_CHECK[it.id] !== false ? "checked" : ""}>` : "";
+  return `<div class="slcard ${step}" id="sl-${esc(it.id)}">
+    ${check}${thumb}
+    <div class="slmain">
+      <div class="ttl"><h3>${esc(it.title)}</h3>${dateTag(it)}${it.ai_status === "후보" ? `<span class="tag hot">⭐ 추천</span>` : ""}<span class="sc">${it.total}점</span></div>
+      <div class="meta">${[esc(it.kind), esc(it.publisher), it.venue ? esc(it.venue) : ""].filter(Boolean).join(`<span class="dot">/</span>`)}</div>
+      <p class="sum">${esc(it.summary || it.reason)}</p>
+      ${s.note ? `<p class="slnote">💬 ${esc(s.note)}</p>` : ""}
+      <div class="row">${status}<span class="sp"></span>${acts}<button class="btn ghost sm" data-detail="${it.id}">자세히</button></div>
+    </div></div>`;
+}
+function selectHTML(G){
+  const list = G.filter(g => SL[g.rep.id]);
+  const by = {picked: [], ok: [], made: [], reject: []};
+  list.forEach(g => by[SL_STEP(g)]?.push(g));
+  Object.values(by).forEach(a => a.sort((x, y) => (SL[x.rep.id].at < SL[y.rep.id].at ? 1 : -1)));
+  const nChk = by.ok.filter(g => SL_CHECK[g.rep.id] !== false).length;
+  const step = (n, name, cnt, on) => `<div class="step ${on ? "on" : ""}"><b>${n}</b><span>${name}</span><em>${cnt}</em></div>`;
+  const sec = (title, sub, gs, k, extra = "") => `<section class="slsec ${k}"><div class="slhead"><h2>${title} <span class="c">${gs.length}</span></h2><span class="sub">${sub}</span>${extra}</div>
+    ${gs.map(g => slCard(g, k)).join("") || `<div class="slempty">없음</div>`}</section>`;
+  return `${SHARE ? `<div class="sharebanner"><b>📋 PO 컨펌용 선별 목록</b><span>소재마다 <b>✅ OK</b> 또는 <b>↩ 반려</b>를 눌러 주세요. 반려할 때 사유를 적을 수 있어요.</span><a href="${location.pathname}">전체 페이지 열기</a></div>` : ""}
+    <div class="stepper">
+      ${step("1", "뉴스레터에서 담기", list.length, true)}<i>→</i>
+      ${step("2", "PO 컨펌", by.picked.length + " 대기", by.picked.length)}<i>→</i>
+      ${step("3", "시안 만들기", by.ok.length + " 준비", by.ok.length)}<i>→</i>
+      ${step("4", "시안 제작", by.made.length, by.made.length)}
+      ${SHARE ? "" : `<button class="btn sm share" data-share>🔗 팀장님 / PO 공유 링크 복사</button>`}
+    </div>
+    ${list.length ? "" : `<div class="empty">아직 담은 소재가 없습니다. <b>📬 뉴스레터</b> 탭에서 <b>☐ 선별 담기</b>를 눌러 3~4개를 골라 보세요.</div>`}
+    ${list.length ? sec("② 컨펌 대기", "PO님이 OK 또는 반려를 눌러 주세요", by.picked, "picked")
+      + sec("③ 컨펌 OK", "만들 것을 고르고 시안 만들기를 누르세요", by.ok, "ok",
+          by.ok.length ? `<button class="btn ok sm" data-slmakeall ${decOn() && nChk ? "" : "disabled"}>선택한 ${nChk}건 시안 만들기</button>` : "")
+      + sec("④ 시안 제작", "만드는 과정이 여기서 보여요. 완성되면 🎨 시안 탭에서 수정 요청, 발행", by.made, "made")
+      + (by.reject.length ? sec("반려", "필요하면 다시 컨펌 대기로 돌릴 수 있어요", by.reject, "reject") : "") : ""}`;
+}
+function whoAmI(){
+  let n = ""; try{ n = localStorage.getItem("pyeonseong_who") || "" }catch{}
+  if (!n){ n = (prompt("이름을 적어 주세요 (담기, 컨펌 기록에 남아요)", "") || "").trim().slice(0, 30);
+    try{ if (n) localStorage.setItem("pyeonseong_who", n) }catch{} }
+  return n;
+}
+async function setSL(ids, state, note = ""){
+  if (!decOn()) return toast("버튼 기록 장치가 연결되지 않았습니다");
+  const who = whoAmI();
+  try{
+    const r = await post({action: "shortlist", ids, state, note, who});
+    ids.forEach(id => { if (state === "none") delete SL[id]; else SL[id] = {state, at: r.at, note, who} });
+    LAST_HTML = ""; render();
+    toast({picked: "선별에 담았습니다", ok: "컨펌 OK", reject: "반려했습니다", none: "선별에서 뺐습니다"}[state]);
+  }catch(e){
+    toast(e.message === "action" || e.message === "shortlist"
+      ? "앱스 스크립트를 새 버전으로 교체해야 선별 기능이 켜집니다" : "기록하지 못했습니다: " + (e.message || "연결 오류"));
+  }
+}
+async function makeMany(ids){
+  if (!ids.length) return;
+  if (!confirm(`${ids.length}건을 시안으로 만들까요? 하나에 2~4분씩, 차례로 만들어져요.`)) return;
+  const who = whoAmI();
+  let n = 0;
+  for (const id of ids){
+    try{
+      const r = await post({action: "make", id, note: "", link: "", who});
+      (DEC[id] = DEC[id] || []).push({at: r.at, action: "make", note: "", link: "", who}); n++;
+    }catch(e){ toast("일부를 요청하지 못했습니다: " + (e.message || "연결 오류")) }
+  }
+  LAST_HTML = ""; render();
+  toast(`${n}건 시안 만들기 요청됨. ④ 시안 제작 칸에서 진행 상황이 보여요.`);
 }
 
 /* 카드 오른쪽 위 작은 옵션: 수정 요청 반영 결과, 발행 전 확인 (눌러야 펼쳐진다) */
@@ -624,7 +753,8 @@ function rulesHTML(){
 
 /* ── 그리기 ── */
 const HELP = {
-  pick: "메일함에 받은 뉴스레터입니다. 가장 최근에 받은 순이에요. <b>⭐ 추천</b>을 누르면 AI가 추천한 것만 보여요. 만들 것은 <b>시안 만들기</b>, 안 할 것은 <b>보류</b>를 누르세요.",
+  pick: "메일함에 받은 뉴스레터입니다. 가장 최근에 받은 순이에요. <b>⭐ 추천</b>을 누르면 AI가 추천한 것만 보여요. 만들고 싶은 것은 <b>☐ 선별 담기</b>로 담아 <b>📋 선별 / 컨펌</b> 탭에서 PO 컨펌을 받으세요.",
+  select: "뉴스레터에서 담은 소재를 PO님께 컨펌받고, OK 난 것만 시안으로 만듭니다. <b>공유 링크</b>를 보내면 팀장님, PO님은 이 목록만 보고 OK 또는 반려를 누를 수 있어요.",
   manual: "뉴스레터가 아닌 자료(트라이브 콘텐츠 등)로 시안을 만듭니다. 링크, 글, 사진을 넣고 <b>시안 만들기</b>를 누르면 같은 형식(커버 1장 + 내지 4~6장, 본문, 댓글)으로 만들어집니다.",
   draft: "위에서 <b>뉴스레터 시안</b> / <b>직접 만든 시안</b>을 골라 보세요. 시안을 확인하고 <b>수정 요청</b> 또는 <b>발행 완료</b>를 누르세요. 카드 오른쪽 위 <b>접기</b>로 접어 둘 수 있어요.",
   done: "인스타그램에 올린 콘텐츠입니다. 접혀 있으니 필요할 때 눌러서 펼쳐 보세요.",
@@ -682,7 +812,13 @@ function render(){
       ["아직 뉴스레터 시안이 없습니다. 뉴스레터에서 <b>시안 만들기</b>를 누르면 여기로 옵니다.", "아직 직접 만든 시안이 없습니다. <b>직접 만들기</b> 탭에서 자료를 올리면 여기로 옵니다."]),
     done: split(pub, g => draftHTML(g), "", ["아직 발행한 뉴스레터 콘텐츠가 없습니다.", "아직 발행한 직접 만들기 콘텐츠가 없습니다."]),
     rules: rulesHTML(),
+    select: selectHTML(G),
   };
+  const nWaitSL = G.filter(g => ["picked", "ok"].includes(SL_STEP(g))).length;
+  $("#n-select").textContent = nWaitSL || "";
+  const nPicked = G.filter(g => SL_STEP(g) === "picked").length;
+  $("#slbar").hidden = !(TAB === "pick" && nWaitSL);
+  $("#slbar").innerHTML = `📋 선별 ${nWaitSL}건 담김${nPicked ? ` (컨펌 대기 ${nPicked})` : ""}<button class="btn ok sm" data-tab="select">선별 / 컨펌 탭으로 →</button>`;
   if (TAB === "manual") return;                       // 직접 만들기 탭은 입력 양식만 있다
   const key = TAB + "\u0000" + html[TAB];
   if (key === LAST_HTML) return;                       // 바뀐 게 없으면 화면을 건드리지 않는다
@@ -697,7 +833,7 @@ function showTab(t){
   if (t !== TAB) VIEW = "all";
   TAB = t; CAT = ""; HOT = false; LAST_HTML = "";
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  ["pick","manual","draft","done","rules"].forEach(s => $("#" + s).hidden = s !== t);
+  ["pick","select","manual","draft","done","rules"].forEach(s => $("#" + s).hidden = s !== t);
   render();
 }
 
@@ -726,7 +862,7 @@ async function loadDecisions(){
   if (!decOn()) return;
   try{
     const r = await (await fetch(`${SITE.decisionsUrl}?key=${encodeURIComponent(PW)}`)).json();
-    if (r.ok){ DEC = r.decisions || {}; MANUAL = r.manual || {}; BEAT = r.heartbeat }
+    if (r.ok){ DEC = r.decisions || {}; MANUAL = r.manual || {}; SL = r.shortlist || {}; BEAT = r.heartbeat }
   }catch{}
 }
 async function refresh(full){ if (full) await loadItems(); await loadDecisions(); render(); renderLive() }
@@ -770,8 +906,25 @@ $("#mOk").onclick = () => {
 document.addEventListener("click", e => {
   document.querySelectorAll("details.opt[open]").forEach(d => { if (!d.contains(e.target)) d.removeAttribute("open") });
   if (e.target.id === "dmodal") $("#dmodal").classList.remove("on");
-  const t = e.target.closest("[data-del],[data-fold],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],img[data-id]");
+  const t = e.target.closest("[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-share],[data-del],[data-fold],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],img[data-id]");
   if (!t) return;
+  if (t.dataset.sl){
+    const st = t.dataset.sl, id = t.dataset.id;
+    const note = st === "reject" ? (prompt("반려 사유 (선택)", "") ?? null) : st === "ok" ? (prompt("PO 코멘트 (선택, 없으면 비워 두세요)", "") ?? null) : "";
+    if (note !== null) setSL([id], st, note.trim());
+    return;
+  }
+  if (t.dataset.slchk){ SL_CHECK[t.dataset.slchk] = t.checked; LAST_HTML = ""; render(); return }
+  if (t.dataset.slmake){ makeMany([t.dataset.slmake]); return }
+  if (t.dataset.slmakeall !== undefined){
+    makeMany(DB.items.filter(it => SL[it.id]?.state === "ok" && SL_CHECK[it.id] !== false && !["제작","수정 중","검수","발행"].includes(eff(it))).map(it => it.id));
+    return;
+  }
+  if (t.dataset.share !== undefined){
+    const url = location.origin + location.pathname + "#select";
+    navigator.clipboard?.writeText(url).then(() => toast("공유 링크를 복사했습니다. 팀 비밀번호와 함께 보내 주세요."));
+    return;
+  }
   if (t.dataset.del){
     const it = DB.items.find(x => x.id === t.dataset.del);
     if (confirm(`'${it.title}' 시안을 목록에서 삭제할까요?` + (it.source === "manual" ? "" : "\n(뉴스레터 탭의 보류 목록에서 되돌릴 수 있어요)")))
@@ -909,7 +1062,8 @@ document.addEventListener("keydown", e => {
 async function boot(){
   $("#noDecisions").hidden = decOn();
   await refresh(true);
-  if (location.hash){
+  if (SHARE){ document.body.classList.add("share"); showTab("select") }
+  else if (location.hash){
     const id = location.hash.slice(1), it = DB.items.find(x => x.id === id);
     if (it){ showTab(tabOf(eff(it))); document.getElementById(id)?.scrollIntoView() }
   }

@@ -3,6 +3,7 @@
  *
  * - 버튼 기록(시안 만들기·보류·수정 요청·발행 완료·되돌리기): 스크립트 속성에 저장
  * - 직접 만들기 자료(글·사진): 스크립트 임시 보관함에 6시간 (맥 에이전트가 5분마다 가져가 저장)
+ * - 선별 / PO 컨펌(담기, OK, 반려): 스크립트 속성 '_s_<id>' 에 저장 (12/3 추가)
  * 맥의 에이전트가 5분마다 읽어 카드를 만든다.
  *
  * 설치·교체 (마스터 계정으로)
@@ -74,12 +75,13 @@ function doGet(e) {
     return json_({ ok: true, data: data });
   }
 
-  const decisions = {}, manual = {};
+  const decisions = {}, manual = {}, shortlist = {};
   Object.keys(props).forEach(k => {
     if (k.startsWith('_m_')) manual[k.slice(3)] = JSON.parse(props[k]);
+    else if (k.startsWith('_s_')) shortlist[k.slice(3)] = JSON.parse(props[k]);
     else if (!k.startsWith('_')) decisions[k] = JSON.parse(props[k]);
   });
-  return json_({ ok: true, decisions, manual, heartbeat: props._heartbeat ? JSON.parse(props._heartbeat) : null });
+  return json_({ ok: true, decisions, manual, shortlist, heartbeat: props._heartbeat ? JSON.parse(props._heartbeat) : null });
 }
 
 function addDecision_(store, id, entry) {
@@ -131,6 +133,24 @@ function doPost(e) {
     try {
       store.setProperty('_m_' + d.id, JSON.stringify(meta));
       addDecision_(store, d.id, { at: now, action: 'make', note: '', link: '', who: meta.who });
+    } finally {
+      lock.releaseLock();
+    }
+    return json_({ ok: true, at: now });
+  }
+
+  // 선별 / PO 컨펌: picked(담김) / ok(컨펌) / reject(반려) / none(빼기)
+  if (d.action === 'shortlist') {
+    const ids = (Array.isArray(d.ids) ? d.ids : [d.id]).map(String).filter(x => /^[0-9a-f]{6,32}$/.test(x)).slice(0, 50);
+    if (!ids.length || ['picked', 'ok', 'reject', 'none'].indexOf(d.state) < 0) return json_({ ok: false, error: 'shortlist' });
+    const lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      ids.forEach(id => {
+        if (d.state === 'none') store.deleteProperty('_s_' + id);
+        else store.setProperty('_s_' + id, JSON.stringify({ state: d.state, at: now,
+          note: String(d.note || '').slice(0, 500), who: String(d.who || '').slice(0, 30) }));
+      });
     } finally {
       lock.releaseLock();
     }

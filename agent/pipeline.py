@@ -322,6 +322,37 @@ def ingest_manual(decisions, meta, now):
     }
 
 
+def build_out(items, now, today):
+    """페이지가 읽는 items.json 내용 (오래된 항목 정리, 날짜 빠른 순)."""
+    cutoff = (now - timedelta(days=SETTINGS["keep_days"])).isoformat()
+    keep = [it for it in items.values() if it["received_at"] >= cutoff]
+    for it in keep:
+        it["d_day"] = d_day(it["key_date"], today)
+    keep.sort(key=lambda x: (x["key_date"] or "9999", -x["total"]))
+    return keep, {
+        "content_type": "취재·소재",
+        "scoring": {k: {"key": v["key"]} for k, v in SCORING["axes"].items()},
+        "axis_pass": SCORING["selection"]["hot_new_pass"],
+        "scale_max": SCORING["scale"]["max"],
+        "same_publisher_gap_days": SCORING["selection"]["same_publisher_gap_days"],
+        "hold_reasons": SCORING["feedback"]["hold_reasons"],
+        "items": keep,
+    }
+
+
+def publish_now(items, now, today, msg):
+    """시안 하나가 끝날 때마다 바로 페이지에 올린다 (여러 건을 요청해도 하나씩 먼저 보이게)."""
+    import subprocess
+    _, out = build_out(items, now, today)
+    save(DATA / "items.json", dict({"generated_at": datetime.now(TZ).isoformat(timespec="minutes")}, **out))
+    git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
+    git("add", "data/items.json", "data/drafts")
+    if git("diff", "--cached", "--quiet").returncode:
+        git("commit", "-q", "-m", f"시안 완성: {msg}")
+        if git("pull", "--rebase", "--autostash", "-q").returncode == 0 and git("push", "-q").returncode == 0:
+            print("  페이지에 먼저 올림:", msg)
+
+
 def main():
     import decisions
     import llm
@@ -382,6 +413,8 @@ def main():
                 made += 1
                 if it.get("card"):
                     it["status"] = "검수"
+                    if made < len(todo):          # 뒤에 더 만들 것이 있으면 이것부터 페이지에 올린다
+                        publish_now(items, now, today, it["title"])
                 else:
                     it["card_error_at"] = now.isoformat(timespec="seconds")
             except llm.UsageLimit:
@@ -467,20 +500,7 @@ def main():
                 traceback.print_exc()
 
     # 저장 (오래된 항목 정리, 날짜 빠른 순). 내용이 그대로면 파일을 건드리지 않는다.
-    cutoff = (now - timedelta(days=SETTINGS["keep_days"])).isoformat()
-    keep = [it for it in items.values() if it["received_at"] >= cutoff]
-    for it in keep:
-        it["d_day"] = d_day(it["key_date"], today)
-    keep.sort(key=lambda x: (x["key_date"] or "9999", -x["total"]))
-    out = {
-        "content_type": "취재·소재",
-        "scoring": {k: {"key": v["key"]} for k, v in SCORING["axes"].items()},
-        "axis_pass": SCORING["selection"]["hot_new_pass"],
-        "scale_max": SCORING["scale"]["max"],
-        "same_publisher_gap_days": SCORING["selection"]["same_publisher_gap_days"],
-        "hold_reasons": SCORING["feedback"]["hold_reasons"],
-        "items": keep,
-    }
+    keep, out = build_out(items, now, today)
     # 채점 기준 탭용: config/scoring.yaml 을 그대로 내보낸다 (바뀌었을 때만)
     rules = {k: SCORING[k] for k in ("version", "categories", "scale", "axes", "bonus", "total_factor", "selection")}
     if load(DATA / "rules.json", None) != json.loads(json.dumps(rules, ensure_ascii=False)):
