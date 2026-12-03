@@ -77,18 +77,18 @@
    "image": {
     "file": "data/sources/fb9c2140db431a37/img_04.jpg",
     "focus": [
-     0.55,
-     0.45
+     0.75,
+     0.42
     ],
-    "zoom": 1.0
+    "zoom": 1.8
    },
    "image2": {
     "file": "data/sources/fb9c2140db431a37/img_03.jpg",
     "focus": [
      0.5,
-     0.62
+     0.555
     ],
-    "zoom": 1.0
+    "zoom": 1.3
    }
   },
   {
