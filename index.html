@@ -738,7 +738,7 @@ let PEND = null;
 function ask(act, id){
   const it = DB.items.find(x => x.id === id);
   PEND = {action: act, id};
-  $("#mTitle").textContent = `${ACT[act]} / ${it.title}`;
+  $("#mTitle").textContent = `${ACT[act]} (${undot(it.title)})`;
   $("#mNote").hidden = act === "published"; $("#mLink").hidden = act !== "published";
   $("#mNote").value = ""; $("#mLink").value = "";
   $("#mHelp").textContent = act === "hold" ? "사유를 고르거나 적어 주세요. AI가 다음 채점 때 참고합니다 (선택)."
