@@ -477,7 +477,7 @@ function groups(){
 function scoreBox(it){
   if (it.not_news) return `<div class="score"><b>–</b><span>보도자료 아님</span></div>`;
   const t = it.total >= 85 ? "t1" : it.total >= 70 ? "t2" : "";
-  return `<div class="score ${t}"><b>${it.total}</b><span>/ 100점</span>${it.ai_status === "후보" ? `<span class="tag hot lv">추천</span>` : ""}</div>`;
+  return `<div class="score ${t}"><b>${it.total}</b><span>/ 100점</span>${it.ai_status === "후보" ? `<span class="tag hot lv">AI 추천</span>` : ""}</div>`;
 }
 function dateTag(it){
   if (!it.key_date) return "";
@@ -633,7 +633,7 @@ function slCard(g, step){
   return `<div class="slcard ${step}" id="sl-${esc(it.id)}">
     ${check}${thumb}
     <div class="slmain">
-      <div class="ttl"><h3>${esc(it.title)}</h3>${dateTag(it)}${it.ai_status === "후보" ? `<span class="tag hot">⭐ 추천</span>` : ""}<span class="sc">${it.total}점</span></div>
+      <div class="ttl"><h3>${esc(it.title)}</h3>${dateTag(it)}${it.ai_status === "후보" ? `<span class="tag hot">⭐ AI 추천</span>` : ""}<span class="sc">${it.total}점</span></div>
       <div class="meta">${[esc(it.kind), esc(it.publisher), it.venue ? esc(it.venue) : ""].filter(Boolean).join(`<span class="dot">/</span>`)}</div>
       <p class="sum">${esc(it.summary || it.reason)}</p>
       <div class="row">${status}<span class="sp"></span>${acts}<button class="btn ghost sm" data-detail="${it.id}">자세히</button></div>
@@ -769,7 +769,7 @@ function rulesHTML(){
   return `
     <div class="formula">
       <div><span class="lbl">총점</span>다섯 항목(각 25점) 합 × ${f} + 가점/감점 <span class="sub">= 100점 만점</span></div>
-      <div><span class="lbl rec">⭐ 추천</span><b>${sel.candidate_total}점 이상</b></div>
+      <div><span class="lbl rec">⭐ AI 추천</span><b>${sel.candidate_total}점 이상</b></div>
     </div>
     <div class="axgrid">${axes}</div>
     <div class="bonus">${R.bonus.map(b => `<span class="bn ${b.points > 0 ? "plus" : "minus"}"><b>${b.points > 0 ? "+" : ""}${b.points}</b>${esc(b.rule.replace(/\s*\(.*\)\s*$/, ""))}</span>`).join("")}</div>
@@ -778,7 +778,7 @@ function rulesHTML(){
 
 /* ── 그리기 ── */
 const HELP = {
-  pick: "메일함에 받은 뉴스레터입니다. 가장 최근에 받은 순이에요. <b>⭐ 추천</b>을 누르면 AI가 추천한 것만 보여요. 만들고 싶은 것은 <b>☐ 선별 담기</b>로 담아 <b>📋 선별 / 컨펌</b> 탭에서 PO 컨펌을 받으세요.",
+  pick: "메일함에 받은 뉴스레터입니다. 가장 최근에 받은 순이에요. <b>⭐ AI 추천</b>을 누르면 AI가 추천한 것만 보여요. 만들고 싶은 것은 <b>☐ 선별 담기</b>로 담아 <b>📋 선별 / 컨펌</b> 탭에서 PO 컨펌을 받으세요.",
   select: "뉴스레터에서 담은 소재를 PO님께 컨펌받고, OK 난 것만 시안으로 만듭니다. <b>컨펌 링크</b>를 보내면 PO님은 링크에 담긴 소재만 보고 OK 또는 반려를 누를 수 있어요.",
   manual: "뉴스레터가 아닌 자료(트라이브 콘텐츠 등)로 시안을 만듭니다. 링크, 글, 사진을 넣고 <b>시안 만들기</b>를 누르면 같은 형식(커버 1장 + 내지 4~6장, 본문, 댓글)으로 만들어집니다.",
   draft: "위에서 <b>뉴스레터 시안</b> / <b>직접 만든 시안</b>을 골라 보세요. 시안을 확인하고 <b>수정 요청</b> 또는 <b>발행 완료</b>를 누르세요. 카드 오른쪽 위 <b>접기</b>로 접어 둘 수 있어요.",
@@ -786,7 +786,7 @@ const HELP = {
   rules: "AI가 소재 점수를 매기는 기준입니다.",
 };
 let LAST_HTML = "", VIEW = "all";
-const VIEWS = [["all", "전체 받은 메일"], ["rec", "⭐ 추천"], ["hold", "보류"], ["made", "시안 / 발행"], ["out", "제외 (보도자료 아님)"]];
+const VIEWS = [["all", "전체 받은 메일"], ["rec", "⭐ AI 추천"], ["hold", "보류"], ["made", "시안 / 발행"], ["out", "제외 (보도자료 아님)"]];
 function viewOf(g){
   if (g.rep.not_news) return "out";
   const t = tabOf(g.st);
@@ -818,7 +818,7 @@ function render(){
     .map(m => `<div class="item" style="display:flex;align-items:center;gap:10px;padding:14px 18px"><h2 style="font-size:16px;margin:0">${esc(m.title)}</h2><span class="tag blue">자료 받는 중</span><span class="meta" style="margin:0">${fmt(m.at)} 요청, 3~5분 뒤 시안이 저절로 올라옵니다</span></div>`).join("");
   by.draft.sort((a,b) => (a.rep.key_date || "9999") < (b.rep.key_date || "9999") ? -1 : 1);
   ["draft","done"].forEach(k => $("#n-" + k).textContent = by[k].length);
-  $("#n-pick").textContent = cnt.rec ? "추천 " + cnt.rec : "";
+  $("#n-pick").textContent = cnt.rec ? "AI 추천 " + cnt.rec : "";
 
   $("#tabhelp").innerHTML = HELP[TAB];
   $("#filters").hidden = !["pick", "draft", "done"].includes(TAB);
@@ -832,7 +832,7 @@ function render(){
   const shown = mail.filter(g => VIEW === "all" ? true : viewOf(g) === VIEW);
   const pub = by.done, warn = publisherWarnings(by.draft, pub);
   const html = {
-    pick: shown.map(itemHTML).join("") || `<div class="empty">${VIEW === "rec" ? "추천 소재가 없습니다." : "해당하는 메일이 없습니다."}</div>`,
+    pick: shown.map(itemHTML).join("") || `<div class="empty">${VIEW === "rec" ? "AI 추천 소재가 없습니다." : "해당하는 메일이 없습니다."}</div>`,
     draft: split(by.draft, g => draftHTML(g, warn[g.rep.id]), waiting,
       ["아직 뉴스레터 시안이 없습니다. 뉴스레터에서 <b>시안 만들기</b>를 누르면 여기로 옵니다.", "아직 직접 만든 시안이 없습니다. <b>직접 만들기</b> 탭에서 자료를 올리면 여기로 옵니다."]),
     done: split(pub, g => draftHTML(g), "", ["아직 발행한 뉴스레터 콘텐츠가 없습니다.", "아직 발행한 직접 만들기 콘텐츠가 없습니다."]),
