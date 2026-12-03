@@ -143,7 +143,12 @@ details.more[open]>summary::before{content:"▾ ";}
 .wait .spin{display:inline-block;width:14px;height:14px;border:2px solid #ccc;border-top-color:var(--ink);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .checks{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.facts{background:var(--amber-bg);border-radius:12px;padding:10px 14px;font-size:13.5px;color:var(--amber);margin-top:10px}
+.facts{background:var(--amber-bg);border-radius:9px;padding:5px 11px;font-size:12px;line-height:1.5;color:var(--amber);margin-top:8px;display:inline-block;max-width:100%}
+.facts summary{cursor:pointer;font-weight:700;list-style:none}
+.facts summary::-webkit-details-marker{display:none}
+.facts summary span{font-weight:500;opacity:.7;margin-left:4px}
+.facts[open] summary span{display:none}
+.facts ul{margin:4px 0 2px;padding-left:16px}.facts li{margin:2px 0}
 pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radius:0 12px 12px 12px;padding:16px 18px;margin:0;font-size:14.5px;line-height:1.7}
 .texttabs{margin-top:16px}
 .texttabs .tt{display:flex;gap:2px}
@@ -155,24 +160,22 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .dl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}
 
 /* 채점 기준 */
-.rules h3{font-size:16px;margin:28px 0 12px;letter-spacing:-.02em}
-.rules h3:first-child{margin-top:0}
-.formula{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;font-size:15px;box-shadow:var(--shadow)}
-.formula .big{font-size:17px;font-weight:800;margin-bottom:8px;letter-spacing:-.02em}
-.formula ul{margin:6px 0 0;padding-left:18px;color:#333}
-.formula li{margin:4px 0}
-.axgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.axcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
-.axcard h4{margin:0 0 2px;font-size:16px}
-.axcard .q{font-size:13px;color:var(--sub);margin-bottom:10px}
-.anchor{display:grid;grid-template-columns:38px 1fr;gap:8px;align-items:start;padding:7px 0;border-top:1px solid var(--line2);font-size:13.5px}
-.anchor .pt{font-weight:800;text-align:center;border-radius:6px;padding:1px 0;font-size:13px}
+.formula{background:#111;color:#fff;border-radius:var(--r);padding:16px 20px;font-size:15px;display:flex;gap:10px 34px;flex-wrap:wrap;margin-bottom:14px}
+.formula .lbl{display:inline-block;background:#fff;color:#111;border-radius:6px;padding:0 8px;font-size:12.5px;font-weight:800;margin-right:9px}
+.formula .sub{color:#a9a9a9;font-size:13.5px}
+.axgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.axcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 10px;box-shadow:var(--shadow)}
+.axcard h4{margin:0;font-size:16px;letter-spacing:-.02em}
+.axcard .q{font-size:12.5px;color:var(--sub);margin:2px 0 10px;min-height:19px}
+.anchor{display:grid;grid-template-columns:30px 1fr;gap:7px;align-items:center;padding:6px 0;border-top:1px solid var(--line2);font-size:12.5px;line-height:1.35}
+.anchor .pt{font-weight:800;text-align:center;border-radius:6px;padding:1px 0;font-size:12px}
 .pt.p25{background:var(--green-bg);color:var(--green)}.pt.p15{background:var(--blue-bg);color:var(--blue)}
 .pt.p5{background:#f1efeb;color:var(--sub)}.pt.p0{background:var(--red-bg);color:var(--red)}
-.simple{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
-.simple div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:11px 18px;border-top:1px solid var(--line2);font-size:14px}
-.simple div:first-child{border-top:0}
-.simple b{font-weight:700}
+.bonus{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.bn{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-size:13px}
+.bn b{border-radius:999px;padding:0 7px;font-size:12px}
+.bn.plus b{background:var(--green-bg);color:var(--green)}.bn.minus b{background:var(--red-bg);color:var(--red)}
+@media (max-width:900px){ .axgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 
 /* 직접 만들기 */
 .mform{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;box-shadow:var(--shadow)}
@@ -504,7 +507,7 @@ function draftHTML(g, warn){
     </div>
     <div class="meta">${esc(it.category)}<span class="dot">·</span>발행처 ${esc(it.publisher)}${c ? `<span class="dot">·</span>만든 시각 ${fmt(c.created_at)}` : ""}</div>
     ${body}${checks}
-    ${facts.length ? `<div class="facts"><b>발행 전에 확인하세요</b><br>${facts.join("<br>")}</div>` : ""}
+    ${facts.length ? `<details class="facts"><summary>⚠ 발행 전 확인 ${facts.length}건 <span>눌러서 보기</span></summary><ul>${facts.map(f => `<li>${f}</li>`).join("")}</ul></details>` : ""}
     ${c ? `<div class="dl"><button class="btn ok sm" data-zip="${it.id}">⬇ 전체 내려받기 (${c.slides.length}장)</button>
         ${c.slides.map((s,i) => `<a class="btn sm" href="${esc(s)}?v=${esc(c.created_at)}" download="${esc(it.title)}_${i+1}.jpg">${i ? i + "장" : "커버"}</a>`).join("")}</div>
       <div class="texttabs" data-tt="${it.id}">
@@ -555,34 +558,32 @@ function publisherWarnings(queue, published){
 }
 
 /* ── 채점 기준 탭 ── */
+const AX_SHORT = {   // 채점 기준 탭에 보이는 짧은 설명 (AI가 쓰는 자세한 기준은 config/scoring.yaml)
+  timeliness: {q: "지금 소개할 때인가", 25: "D-21 이내 · 진행 중", 15: "D-22~30", 5: "D-31 이상 · 이미 끝남", 0: "날짜 없음"},
+  buzz:       {q: "유명하고 화제인가", 25: "누구나 아는 작품·스타 · 흥행 1위", 15: "팬층 뚜렷 · 영화제 초청", 5: "아는 사람만 아는 작품", 0: "화제 요소 없음"},
+  experience: {q: "직접 경험할 수 있나", 25: "전국 극장·OTT·대형 전시 · 초대", 15: "일부 지역 · 예약 필요", 5: "단관 · 해외", 0: "경험할 방법 없음"},
+  assets:     {q: "사진을 바로 받을 수 있나", 25: "스틸·포스터 + 사용 조건", 15: "사진 있음 · 조건 불명", 5: "글만 있음", 0: "자료 없음"},
+  save_share: {q: "저장·공유하고 싶은가", 25: "'같이 가자'고 보낼 만함", 15: "관심 있는 사람은 공유", 5: "한 번 보고 지나감", 0: "저장할 이유 없음"},
+};
 function rulesHTML(){
   const R = RULES;
   if (!R) return `<div class="empty">채점 기준을 불러오는 중입니다.</div>`;
   const sel = R.selection, f = R.total_factor;
-  const axes = Object.entries(R.axes).map(([name, a]) => `<div class="axcard">
-      <h4>${esc(name)}</h4><div class="q">${esc(a.question || "")}</div>
+  const axes = Object.entries(R.axes).map(([name, a]) => {
+    const sh = AX_SHORT[a.key] || {};
+    return `<div class="axcard" title="${esc(a.question || "")}">
+      <h4>${esc(name)}</h4><div class="q">${esc(sh.q || a.question || "")}</div>
       ${Object.entries(a.anchors).sort((x,y) => y[0] - x[0]).map(([pt, txt]) =>
-        `<div class="anchor"><span class="pt p${pt}">${pt}</span><span>${esc(txt)}</span></div>`).join("")}
-    </div>`).join("");
+        `<div class="anchor" title="${esc(txt)}"><span class="pt p${pt}">${pt}</span><span>${esc(sh[pt] || txt)}</span></div>`).join("")}
+    </div>`}).join("");
   return `
-    <h3>총점은 이렇게 계산합니다</h3>
     <div class="formula">
-      <div class="big">총점 = (다섯 항목 점수 합 × ${f}) + 가점·감점 → 0~100점</div>
-      <ul>
-        <li>다섯 항목을 각각 <b>0~25점</b>으로 매깁니다. 기준점은 25 · 15 · 5 · 0이고, 그 사이 점수도 줄 수 있습니다.</li>
-        <li><b>${sel.candidate_total}점 이상</b>이면 <span class="tag blue">추천</span>, 아래면 <span class="tag">보류</span>로 분류합니다.</li>
-        <li>프리뷰·알림 중에서 <b>시의성 ${sel.hot_new_pass}점 이상, 저장/공유 ${sel.hot_new_pass}점 이상</b>이면 곧 볼 수 있는 화제작이라 총점이 낮아도 <span class="tag hot">추천</span>합니다.</li>
-        <li>같은 발행처(배급사·미술관 등)는 <b>이틀 연속 올리지 않습니다</b>. 시안 탭에서 경고로 알려 줍니다.</li>
-        <li>회신(출연·협업 제안)과 제외로 분류된 메일은 점수와 관계없이 보류합니다.</li>
-      </ul>
+      <div><span class="lbl">총점</span>다섯 항목(각 25점) 합 × ${f} + 가점·감점 <span class="sub">= 100점 만점</span></div>
+      <div><span class="lbl">추천</span><b>${sel.candidate_total}점 이상</b> <span class="sub">· 곧 공개되는 화제작은 그 아래여도 추천</span></div>
     </div>
-    <h3>다섯 항목의 기준</h3>
     <div class="axgrid">${axes}</div>
-    <h3>가점 · 감점</h3>
-    <div class="simple">${R.bonus.map(b => `<div><b style="color:${b.points > 0 ? "var(--green)" : "var(--red)"}">${b.points > 0 ? "+" : ""}${b.points}점</b><span>${esc(b.rule)}</span></div>`).join("")}</div>
-    <h3>분류</h3>
-    <div class="simple">${Object.entries(R.categories).map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}</div>
-    <p class="tabhelp" style="margin-top:16px">채점 규칙 v${esc(R.version)}. 기준을 바꾸고 싶으면 개발 담당에게 말해 주세요. 바꾸면 다음 채점부터 적용되고 이 탭도 함께 바뀝니다.</p>`;
+    <div class="bonus">${R.bonus.map(b => `<span class="bn ${b.points > 0 ? "plus" : "minus"}"><b>${b.points > 0 ? "+" : ""}${b.points}</b>${esc(b.rule.replace(/\s*\(.*\)\s*$/, ""))}</span>`).join("")}</div>
+    <p class="tabhelp" style="margin-top:16px">채점 규칙 v${esc(R.version)} · 각 칸에 마우스를 올리면 자세한 기준이 보여요. 기준을 바꾸고 싶으면 개발 담당에게 말해 주세요.</p>`;
 }
 
 /* ── 그리기 ── */
