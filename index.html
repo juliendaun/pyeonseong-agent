@@ -156,6 +156,10 @@ details.more[open]>summary::before{content:"▾ ";}
 .slhead h2 .c{font-size:12px;background:#eef0f3;color:var(--sub);border-radius:20px;padding:1px 9px;margin-left:2px}
 .slhead .sub{font-size:13px;color:var(--sub)}.slhead .btn{margin-left:auto}
 .slempty{font-size:13px;color:var(--faint);padding:12px 16px;border:1.5px dashed var(--line);border-radius:12px}
+.item.slitem{margin-bottom:10px}
+.item.slitem.ok{border-color:#cde9d6}.item.slitem.reject{opacity:.75}
+.item.slitem .ttl .slchk{width:18px;height:18px;accent-color:#111;flex:none;margin-right:4px}
+.item.slitem .slrow{margin-top:14px}.item.slitem .slrow .sp{flex:1}.item.slitem .by{font-size:12px;color:var(--faint)}
 .slcard{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px;box-shadow:var(--shadow)}
 .slcard.ok{border-color:#cde9d6}.slcard.reject{opacity:.75}
 .slcard .slchk{width:18px;height:18px;margin-top:4px;accent-color:#111;flex:none}
@@ -526,20 +530,26 @@ function itemHTML(g){
     it.deadline ? `<span class="tag red">마감 ${md(it.deadline)}</span>` : "",
     g.sibs.length ? `<span class="tag">같은 작품 메일 ${g.sibs.length + 1}통</span>` : "",
   ].join("");
-  const meta = [esc(it.category), esc(it.kind), esc(it.publisher), it.venue ? esc(it.venue) : ""].filter(Boolean).join(`<span class="dot">/</span>`);
   const made = ["제작","수정 중","검수","발행"].includes(st), inSL = !!SL[it.id];
   const acts = it.not_news ? "" : made ? `<button class="btn" data-goto="${it.id}">시안 보기 →</button>`
     : (inSL ? `<button class="btn pickon" data-sl="none" data-id="${it.id}" ${decOn() ? "" : "disabled"}>☑ 선별에 담김</button>`
             : `<button class="btn ok" data-sl="picked" data-id="${it.id}" ${decOn() ? "" : "disabled"}>☐ 선별 담기</button>`)
       + (st === "후보" && !inSL ? btn("hold", it.id, "보류", "bad") : "");
-  return `<article class="item ${inSL && !made ? "picked" : ""}" id="${esc(it.id)}">
+  return infoCard(g, {cls: inSL && !made ? "picked" : "", id: it.id, tags,
+    row: acts || lastDec(it) ? `<div class="row">${acts}${decidedLine(it)}</div>` : ""});
+}
+/* 뉴스레터 탭과 선별 / 컨펌 탭이 같이 쓰는 소재 카드 (제목, 분류, 날짜, 요약, AI 판단, 점수, 자세히 보기) */
+function infoCard(g, {cls = "", id, tags = "", lead = "", row = ""}){
+  const it = g.rep;
+  const meta = [esc(it.category), esc(it.kind), esc(it.publisher), it.venue ? esc(it.venue) : ""].filter(Boolean).join(`<span class="dot">/</span>`);
+  return `<article class="item ${cls}" id="${esc(id)}">
     <div>
-      <div class="ttl"><h2>${esc(it.title)}</h2></div>
+      <div class="ttl">${lead}<h2>${esc(it.title)}</h2></div>
       <div class="meta">${meta}</div>
       ${tags ? `<div class="row" style="margin-top:10px">${tags}</div>` : ""}
       <p class="why">${esc(it.not_news ? it.reason : it.summary || it.reason)}</p>
       ${!it.not_news && it.summary ? `<p class="why" style="color:var(--sub);font-size:14px;margin-top:6px">AI 판단: ${esc(it.reason)}</p>` : ""}
-      ${acts || lastDec(it) ? `<div class="row">${acts}${decidedLine(it)}</div>` : ""}
+      ${row}
     </div>
     <div class="side">
       ${scoreBox(it)}
@@ -610,13 +620,18 @@ function slCard(g, step){
   const thumb = step === "made" && c && !["제작","수정 중"].includes(g.st)
     ? `<img class="slthumb" src="${esc(c.slides[0])}?v=${esc(c.created_at)}" data-id="${it.id}" data-i="0" alt="">` : "";
   const check = step === "ok" ? `<input type="checkbox" class="slchk" data-slchk="${it.id}" ${SL_CHECK[it.id] !== false ? "checked" : ""}>` : "";
+  if (step !== "made"){
+    const tags = [dateTag(it), it.deadline ? `<span class="tag red">마감 ${md(it.deadline)}</span>` : "",
+      g.sibs.length ? `<span class="tag">같은 작품 메일 ${g.sibs.length + 1}통</span>` : ""].join("");
+    return infoCard(g, {cls: "slitem " + step, id: "sl-" + it.id, tags, lead: check,
+      row: `<div class="row slrow">${status}<span class="sp"></span>${acts}</div>`});
+  }
   return `<div class="slcard ${step}" id="sl-${esc(it.id)}">
     ${check}${thumb}
     <div class="slmain">
       <div class="ttl"><h3>${esc(it.title)}</h3>${dateTag(it)}${it.ai_status === "후보" ? `<span class="tag hot">⭐ 추천</span>` : ""}<span class="sc">${it.total}점</span></div>
       <div class="meta">${[esc(it.kind), esc(it.publisher), it.venue ? esc(it.venue) : ""].filter(Boolean).join(`<span class="dot">/</span>`)}</div>
       <p class="sum">${esc(it.summary || it.reason)}</p>
-      ${s.note ? `<p class="slnote">💬 ${esc(s.note)}</p>` : ""}
       <div class="row">${status}<span class="sp"></span>${acts}<button class="btn ghost sm" data-detail="${it.id}">자세히</button></div>
     </div></div>`;
 }
@@ -629,7 +644,7 @@ function selectHTML(G){
   const step = (n, name, cnt, on) => `<div class="step ${on ? "on" : ""}"><b>${n}</b><span>${name}</span><em>${cnt}</em></div>`;
   const sec = (title, sub, gs, k, extra = "") => `<section class="slsec ${k}"><div class="slhead"><h2>${title} <span class="c">${gs.length}</span></h2><span class="sub">${sub}</span>${extra}</div>
     ${gs.map(g => slCard(g, k)).join("") || `<div class="slempty">없음</div>`}</section>`;
-  return `${SHARE ? `<div class="sharebanner"><b>📋 PO 컨펌용 선별 목록</b><span>소재마다 <b>✅ OK</b> 또는 <b>↩ 반려</b>를 눌러 주세요. 반려할 때 사유를 적을 수 있어요.</span><a href="${location.pathname}">전체 페이지 열기</a></div>` : ""}
+  return `${SHARE ? `<div class="sharebanner"><b>📋 PO 컨펌용 선별 목록</b><span>소재마다 <b>✅ OK</b> 또는 <b>↩ 반려</b>를 눌러 주세요.</span><a href="${location.pathname}">전체 페이지 열기</a></div>` : ""}
     <div class="stepper">
       ${step("1", "뉴스레터에서 담기", list.length, true)}<i>→</i>
       ${step("2", "PO 컨펌", by.picked.length + " 대기", by.picked.length)}<i>→</i>
@@ -941,8 +956,7 @@ document.addEventListener("click", e => {
   if (!t) return;
   if (t.dataset.sl){
     const st = t.dataset.sl, id = t.dataset.id;
-    const note = st === "reject" ? (prompt("반려 사유 (선택)", "") ?? null) : st === "ok" ? (prompt("PO 코멘트 (선택, 없으면 비워 두세요)", "") ?? null) : "";
-    if (note !== null) setSL([id], st, note.trim());
+    setSL([id], st);
     return;
   }
   if (t.dataset.slchk){ SL_CHECK[t.dataset.slchk] = t.checked; LAST_HTML = ""; render(); return }
