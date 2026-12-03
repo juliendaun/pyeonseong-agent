@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T08:43+09:00",
+ "generated_at": "2026-12-04T08:56+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -2122,6 +2122,63 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
+   "d_day": -2
+  },
+  {
+   "id": "1a23e489efad7e77",
+   "source": "gmail",
+   "subject": "[보도자료 / 12월 4일(금) 보도] 경기도박물관, 예술대학 3곳과 ‘ART-LINK 얼라이언스’ 협정 체결",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-04T08:40:03+09:00",
+   "n_images": 2,
+   "n_web": 1,
+   "scored_at": "2026-12-04T08:56+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "행사",
+   "title": "경기도박물관 ART-LINK 얼라이언스 협정 체결",
+   "publisher": "경기문화재단 경기도박물관",
+   "key_date": "2026-12-02",
+   "key_date_type": "행사",
+   "end_date": "",
+   "deadline": "",
+   "venue": "경기도박물관 세미나실",
+   "summary": "경기도박물관이 12/2 계원·서울예대·청강대 AIPLUS 사업단과 3년 협력 협정 체결. 2027년 캡스톤, 6월 제3회 아트난장 공동 개최 예정.",
+   "reason": "기관 간 협정 체결 결과 보도로 독자 경험 소재 아님",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "12/2 이미 끝난 협정식 결과 보도"
+    },
+    "buzz": {
+     "score": 0,
+     "reason": "기관·대학 간 협약으로 화제 요소 없음"
+    },
+    "experience": {
+     "score": 0,
+     "reason": "독자가 경험할 프로그램 없음, 아트난장은 내년 6월 예정"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "첨부 사진 2장 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 0,
+     "reason": "저장·공유할 이유 없는 업계 소식"
+    }
+   },
+   "bonus": [
+    {
+     "points": -20,
+     "rule": "이미 끝난 행사의 결과 보도"
+    }
+   ],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
    "d_day": -2
   },
   {
