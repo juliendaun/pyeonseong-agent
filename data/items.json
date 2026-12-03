@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T14:59+09:00",
+ "generated_at": "2026-12-03T15:25+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -4777,6 +4777,63 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": 104
+  },
+  {
+   "id": "1a23a92c7d8497f3",
+   "source": "gmail",
+   "subject": "<스타워즈: 스타파이터> 2027년 5월 개봉 확정! 라이언 고슬링 X 숀 레비 감독의 압도적 블록버스터 탄생! 1차 티저 포스터 & 티저 예고편 전격 공개!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-03T15:23:47+09:00",
+   "n_images": 0,
+   "n_web": 35,
+   "scored_at": "2026-12-03T15:25+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "스타워즈: 스타파이터",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "라이언 고슬링 주연·숀 레비 감독 <스타워즈: 스타파이터> 2027년 5월 개봉 확정, 1차 티저 포스터·예고편 공개",
+   "reason": "초대형 IP·톱스타 티저 공개 직후, 개봉은 5개월 뒤",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "티저 막 공개됐지만 개봉은 2027년 5월(일자 미정)"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "스타워즈 IP+라이언 고슬링·숀 레비, 티저 반응 뜨거움"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉 예정, 지금은 예고편만 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·사진자료 다운로드 링크 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "팬에게 공유할 만하나 이번 달 볼 거리는 아님"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 81,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": null
   },
   {
    "id": "1a22eaff8ab40cb8",
