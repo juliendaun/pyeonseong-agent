@@ -205,6 +205,10 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .thumbs button{position:absolute;top:3px;right:3px;border:0;background:rgba(0,0,0,.65);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;line-height:1;padding:0}
 .mform .row{border-top:1px solid var(--line2);padding-top:18px;margin-top:22px}
 .mlist-h{font-size:16px;margin:30px 0 12px;letter-spacing:-.02em}
+.src-h{font-size:16px;margin:34px 0 12px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:2px solid var(--ink,#111)}
+.src-h:first-child{margin-top:4px}
+.src-h .c{font-size:12px;font-weight:700;background:#eef0f3;color:var(--sub);border-radius:20px;padding:1px 9px}
+.empty.sm{padding:22px 16px;font-size:13px}
 .empty{padding:56px 20px;text-align:center;color:var(--sub);background:#fff;border:1.5px dashed var(--line);border-radius:var(--r)}
 .banner{background:var(--amber-bg);color:var(--amber);padding:11px 15px;border-radius:12px;margin-top:18px;font-size:14px}
 
@@ -598,6 +602,13 @@ function viewOf(g){
   const t = tabOf(g.st);
   return t === "draft" || t === "done" ? "made" : g.st === "후보" ? "rec" : "hold";
 }
+// 시안·발행 탭: 뉴스레터에서 온 것과 직접 만든 것을 나눠 보여 준다
+function split(list, fn, empty){
+  const parts = [["📬 뉴스레터 시안", list.filter(g => g.rep.source !== "manual")],
+                 ["✍️ 직접 만든 시안", list.filter(g => g.rep.source === "manual")]];
+  return parts.map(([name, gs], i) => `<h3 class="src-h">${name} <span class="c">${gs.length}</span></h3>` +
+    (gs.map(fn).join("") || `<div class="empty sm">${empty[i]}</div>`)).join("");
+}
 function render(){
   const G = groups();
   const by = {pick:[], manual:[], draft:[], done:[]};
@@ -623,8 +634,9 @@ function render(){
   const pub = by.done, warn = publisherWarnings(by.draft, pub);
   const html = {
     pick: shown.map(itemHTML).join("") || `<div class="empty">${VIEW === "rec" ? "추천 소재가 없습니다." : "해당하는 메일이 없습니다."}</div>`,
-    draft: by.draft.map(g => draftHTML(g, warn[g.rep.id])).join("") || `<div class="empty">아직 시안이 없습니다. 뉴스레터에서 <b>시안 만들기</b>를 누르면 여기로 옵니다.</div>`,
-    done: pub.map(g => draftHTML(g)).join("") || `<div class="empty">아직 발행한 콘텐츠가 없습니다.</div>`,
+    draft: split(by.draft, g => draftHTML(g, warn[g.rep.id]),
+      ["뉴스레터에서 <b>시안 만들기</b>를 누르면 여기로 옵니다.", "<b>직접 만들기</b> 탭에서 자료를 올리면 여기로 옵니다."]),
+    done: split(pub, g => draftHTML(g), ["아직 발행한 뉴스레터 콘텐츠가 없습니다.", "아직 발행한 직접 만들기 콘텐츠가 없습니다."]),
     manual: mine.map(m => `<div class="item" style="grid-template-columns:1fr auto;align-items:center;padding:14px 18px">
         <div><div class="ttl"><h2 style="font-size:17px">${esc(m.title)}</h2><span class="tag ${m.st === "검수" ? "green" : m.st === "발행" ? "dday" : "blue"}">${
           {"받는 중":"자료 받는 중", "제작":"시안 만드는 중", "수정 중":"수정 중", "검수":"시안 완성", "발행":"발행 완료"}[m.st] || esc(m.st)}</span></div>
