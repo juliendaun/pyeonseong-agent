@@ -177,7 +177,7 @@ def caption_only(model, mail, item, slides_text, template="person"):
 
 
 # ── 2. 캐러셀 문구: 템플릿 두 가지 (12/3 담당자 샘플 기준) ─────────
-TEMPLATE_VERSION = "2026-12-03c"
+TEMPLATE_VERSION = "2026-12-03c"  # 그림 틀만 바뀌면 올리지 않고 그대로 다시 그린다
 TEMPLATES = {"person": "화제작·화제인물", "new": "신작 소개"}
 
 NEW_CAPTION_GUIDE = """인스타 본문(caption)·해시태그(hashtags)·댓글(comment) 가이드 — 신작 소개(여러 작품 모음)
@@ -200,10 +200,15 @@ _PAIRS = {"type": "array", "items": {"type": "object",
           "properties": {"label": {"type": "string"}, "value": {"type": "string"}},
           "required": ["label", "value"], "additionalProperties": False}}
 _FOCUS = {"type": "array", "items": {"type": "number"}}
+_ZOOM = {"type": "number"}
+_REPLY = {"type": "array", "items": {"type": "object",
+          "properties": {"request": {"type": "string"}, "done": {"type": "boolean"}, "how": {"type": "string"}},
+          "required": ["request", "done", "how"], "additionalProperties": False}}
 _COMMON = {
     "cover_title": {"type": "string"}, "cover_sub": {"type": "string"},
     "credit": {"type": "string"},
-    "cover_image": {"type": "integer"}, "cover_focus": _FOCUS,
+    "cover_image": {"type": "integer"}, "cover_focus": _FOCUS, "cover_zoom": _ZOOM,
+    "feedback_reply": _REPLY,
     "caption": {"type": "string"}, "hashtags": {"type": "array", "items": {"type": "string"}},
     "comment": {"type": "string"}, "outside_facts": {"type": "array", "items": {"type": "string"}},
     "checks": _CHECKS,
@@ -215,8 +220,8 @@ PERSON_SCHEMA = {
         "type": "object",
         "properties": {"heading": {"type": "string"}, "body": {"type": "string"},
                        "style": {"type": "string", "enum": ["photo", "fade"]},
-                       "image": {"type": "integer"}, "focus": _FOCUS, "info": _PAIRS},
-        "required": ["heading", "body", "style", "image", "focus", "info"], "additionalProperties": False}}),
+                       "image": {"type": "integer"}, "focus": _FOCUS, "zoom": _ZOOM, "info": _PAIRS},
+        "required": ["heading", "body", "style", "image", "focus", "zoom", "info"], "additionalProperties": False}}),
     "required": list(_COMMON) + ["work_title", "pages"],
     "additionalProperties": False,
 }
@@ -228,8 +233,9 @@ NEW_SCHEMA = {
         "properties": {"title": {"type": "string"}, "kind": {"type": "string"}, "date_text": {"type": "string"},
                        "platform": {"type": "string", "enum": ["", "티빙", "유튜브"]},
                        "people": _PAIRS, "synopsis": {"type": "string"},
-                       "image": {"type": "integer"}, "focus": _FOCUS, "image2": {"type": "integer"}, "focus2": _FOCUS},
-        "required": ["title", "kind", "date_text", "platform", "people", "synopsis", "image", "focus", "image2", "focus2"],
+                       "image": {"type": "integer"}, "focus": _FOCUS, "zoom": _ZOOM,
+                       "image2": {"type": "integer"}, "focus2": _FOCUS, "zoom2": _ZOOM},
+        "required": ["title", "kind", "date_text", "platform", "people", "synopsis", "image", "focus", "zoom", "image2", "focus2", "zoom2"],
         "additionalProperties": False}}),
     "required": list(_COMMON) + ["works"],
     "additionalProperties": False,
@@ -276,7 +282,7 @@ _CHECK_RULES = """- outside_facts: 보도자료·링크 글·담당자 자료에
 
 _DESIGN_GUIDE = """디자인 가이드 (렌더러가 지킴, 문구에도 반영)
 - 커버: 배지 없음. 로고는 커버 아래 가운데 가로형 LIFEPLUS TV 하나뿐.
-- 내지·마지막 장: LIFEPLUS TV 로고 없음. 문구(kind 포함)에도 'LIFEPLUS TV'를 넣지 않습니다.
+- 내지: LIFEPLUS TV 로고 없음. (신작 마지막 팔로우 장만 커버와 같은 자리에 로고가 자동으로 들어감) 문구(kind 포함)에도 'LIFEPLUS TV'를 넣지 않습니다.
 - 커버 제목(헤드카피·서브카피)은 담당자가 주지 않으며 AI가 자료를 읽고 짓습니다."""
 
 _IMAGE_RULES = _DESIGN_GUIDE + """
@@ -284,7 +290,17 @@ _IMAGE_RULES = _DESIGN_GUIDE + """
 이미지
 - 먼저 Read 도구로 아래 이미지 파일을 모두 열어 봅니다. 번호는 0부터 목록 순서입니다.
 - 로고·배너·광고, 글자가 너무 많은 이미지는 쓰지 않습니다. 장마다 가능한 한 다른 사진을 씁니다.
-- focus 는 [x, y] (0~1). 잘라낼 때 남길 중심점. 인물 얼굴이 잘리거나 글자에 가리지 않게."""
+- focus 는 [x, y] (0~1). 잘라낼 때 남길 중심점. 인물 얼굴이 잘리거나 글자에 가리지 않게.
+  x=0 왼쪽, 1 오른쪽 / y=0 위쪽, 1 아래쪽 끝을 남깁니다. "사진을 위로 올려 얼굴이 보이게"는 y를 줄이는 것.
+- zoom(cover_zoom, zoom, zoom2): 사진 확대 배율 1.0~2.0. 기본 1.0.
+  사진 가장자리에 로고, 방송 자막, 워터마크가 있으면 1.2~1.6으로 키우고 focus를 옮겨 그 부분을 잘라냅니다.
+  사진 속 글자를 지우는 기능은 없습니다. 잘라내거나 다른 사진으로 바꿔서 해결합니다.
+
+수정 요청이 있을 때
+- [이전 시안]이 주어지면 그것을 바탕으로, 요청한 부분만 고치고 나머지(제목, 문구, 사진 선택)는 그대로 둡니다.
+- feedback_reply: 수정 요청을 항목별로 나눠 하나씩 적습니다. done=true 면 how에 무엇을 어떻게 바꿨는지 짧게.
+  글, 사진 선택, focus, zoom 으로 할 수 없는 것(배치, 글꼴, 로고 위치, 크레딧 모양 등 디자인 틀)은 done=false, how에 "디자인 틀 변경이 필요해 담당 개발자에게 전달" 처럼 적습니다.
+  수정 요청이 없으면 빈 배열."""
 
 PERSON_RULES = f"""템플릿: 화제작·화제인물 (한 작품·한 인물을 깊게 읽는 캐러셀)
 구성: 커버 1장 + 내지 4~6장(pages). 마지막에 Curated by 장은 자동으로 붙습니다.
@@ -323,7 +339,7 @@ NEW_RULES = f"""템플릿: 신작 소개 (여러 작품을 한 장씩 소개하�
   - platform: 티빙 작품이면 "티빙", 유튜브 영상이면 "유튜브", 그 밖에는 "" (아이콘으로 들어감).
   - people: [{{"label":"출연","value":"이름, 이름"}}, {{"label":"감독" 또는 "연출","value":"이름"}}]. 자료에 없으면 그 줄은 뺍니다.
   - synopsis: 줄거리 3줄 이내, 공백 포함 100~130자. '~한다' 평서문(유튜브·자체 콘텐츠는 '~합니다'도 가능).
-  - image/focus: 그 작품의 사진. image2/focus2: 같은 작품 사진을 위아래 두 장으로 쓸 때만(위쪽 사진), 아니면 image2 = -1, focus2 = [0.5, 0.5].
+  - image/focus/zoom: 그 작품의 사진(두 장일 때는 아래쪽). image2/focus2/zoom2: 같은 작품 사진을 위아래 두 장으로 쓸 때만(위쪽 사진), 아니면 image2 = -1, focus2 = [0.5, 0.5], zoom2 = 1.
 - cover_image: 가장 눈길을 끄는 작품 사진(커버와 마지막 팔로우 장 배경에 함께 쓰입니다).
 {_CHECK_RULES}
 
@@ -335,7 +351,7 @@ NEW_RULES = f"""템플릿: 신작 소개 (여러 작품을 한 장씩 소개하�
 {NEW_CAPTION_GUIDE}"""
 
 
-def draft(model, mail, item, images, feedback=None, link_text="", template="person"):
+def draft(model, mail, item, images, feedback=None, link_text="", template="person", previous=None):
     images = [str(Path(p).resolve()) for p in images[:16]]
     rules, schema = (NEW_RULES, NEW_SCHEMA) if template == "new" else (PERSON_RULES, PERSON_SCHEMA)
     system = "당신은 LIFEPLUS TV 인스타그램(@lifeplus_h) 캐러셀(1080×1350)을 쓰는 문화 에디터입니다.\n\n" + rules
@@ -345,6 +361,9 @@ def draft(model, mail, item, images, feedback=None, link_text="", template="pers
               f"소재: {item['title']} ({item['kind']}), {item['key_date_type']} {item['key_date']}"
               f"{' ~ ' + item['end_date'] if item.get('end_date') else ''}, 발행처 {item['publisher']}\n"
               f"요약: {item['summary']}\n\n<press_release>\n{mail['text'][:15000]}\n</press_release>{extra}")
+    if feedback and previous:
+        prompt += ("\n\n[이전 시안] (이미지 번호는 위 목록 기준. 요청한 부분만 고치고 나머지는 그대로)\n"
+                   + json.dumps(previous, ensure_ascii=False)[:12000])
     if feedback:
         prompt += f"\n\n[담당자 수정 요청]\n{feedback}"
     return _call(model, system, prompt, schema, images=images)

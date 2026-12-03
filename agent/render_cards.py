@@ -25,7 +25,7 @@ S = {
     "cover_title": dict(font="Bold", size=110, track=-0.025, y=854, leading=123, width=880),
     "cover_sub": dict(font="SemiBold", size=44, track=-0.04, y=1124, width=1000),
     "cover_logo_y": 1221,
-    "cover_credit": dict(font="Light", size=20, right=1028, y=1296),
+    "cover_credit": dict(font="Regular", size=20, right=1040, y=1296),
     "badge": dict(x=60, y=60, h=74, size=30, track=-0.017, pad_l=50, pad_r=33),
     # 가로형 로고 LIFEPLUS TV (원본 210x25)
     "logo_w": 210,
@@ -301,8 +301,8 @@ def render_cover(c):
     if who:
         cs = S["cover_credit"]
         fc = spec_font(cs)
-        txt = f"자료 · 이미지 제공: {who}"
-        draw_tracked(d, (cs["right"] - text_width(txt, fc), cs["y"]), txt, fc, 0, (165, 165, 165))
+        txt = f"© {who}"                     # 12/3: 나머지 장과 같은 '© 제공처' 모양
+        draw_tracked(d, (cs["right"] - text_width(txt, fc), cs["y"]), txt, fc, 0, (200, 200, 200))
     return cv                       # 가이드: 커버 배지 없음
 
 
@@ -400,6 +400,7 @@ def render_follow(c):
             put(d, (W - text_width(ln, f, fl["track"])) / 2, fl["top"] + i * fl["leading"], ln, f, fl["track"], fill)
     with_shadow(cv, draw, radius=8, alpha=80)
     cv.alpha_composite(Image.open(ASSETS / "follow_pill.png").convert("RGBA"), S["follow_pill"])
+    logo(cv, 0, S["cover_logo_y"], center=True)     # 12/3: 마지막 팔로우 장은 커버와 같은 자리에 로고
     return cv
 
 

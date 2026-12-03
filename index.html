@@ -139,6 +139,16 @@ details.more[open]>summary::before{content:"▾ ";}
 .fbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600;color:var(--sub);cursor:pointer;white-space:nowrap}
 .btn.del{margin-left:auto;color:#b42318}
 .draft.folded .btn.del{margin-left:0}
+.opts{display:flex;align-items:center;gap:6px;flex:none}
+.opt{position:relative}
+.opt summary{list-style:none;cursor:pointer;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sub);white-space:nowrap}
+.opt summary::-webkit-details-marker{display:none}
+.opt.amber summary{color:#a15c00;border-color:#f1d9b0}
+.opt.green summary{color:#1f7a3d;border-color:#cde9d6}
+.opt .pop{position:absolute;right:0;top:calc(100% + 6px);z-index:20;width:min(420px,80vw);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:10px 12px;font-size:12px;line-height:1.5;color:var(--ink2)}
+.opt .pop ul{margin:0;padding-left:0;list-style:none}.opt .pop li{margin:4px 0}
+.opt .pop li span{display:block;color:var(--sub);margin-left:14px}
+.opt .pop .q{margin:0 0 6px;color:var(--sub);white-space:pre-wrap}
 .fbtn:hover{color:var(--ink);border-color:#cfccc6}
 .draft.folded{display:flex;align-items:center;gap:14px;padding:12px 16px;cursor:pointer;margin-bottom:8px}
 .draft.folded:hover{border-color:#cfccc6}
@@ -154,10 +164,6 @@ details.more[open]>summary::before{content:"▾ ";}
 .wait .spin{display:inline-block;width:14px;height:14px;border:2px solid #ccc;border-top-color:var(--ink);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .checks{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.facts{background:var(--amber-bg);border-radius:6px;padding:2px 8px;font-size:11px;line-height:1.45;color:var(--amber);margin-top:6px;display:inline-block;max-width:min(100%,520px)}
-.facts summary{cursor:pointer;font-weight:700;list-style:none}
-.facts summary::-webkit-details-marker{display:none}
-.facts ul{margin:3px 0 2px;padding-left:14px}.facts li{margin:1px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radius:0 12px 12px 12px;padding:16px 18px;margin:0;font-size:14px;line-height:1.55}
 .texttabs{margin-top:16px}
 .texttabs .tt{display:flex;gap:2px}
@@ -503,7 +509,6 @@ function draftHTML(g, warn){
     ? `<div class="slides">${c.slides.map((s,i) => `<img loading="lazy" src="${esc(s)}?v=${esc(c.created_at)}" data-id="${it.id}" data-i="${i}" alt="${i+1}번째 장">`).join("")}</div>`
     : `<div class="wait">${failed ? `⚠️ ${esc(it.card_error)}` : `<span class="spin"></span>${st === "수정 중" ? "수정 요청을 반영해 다시 만드는 중" : "카드 시안 만드는 중"} (보통 2~4분). 다 되면 새로고침 없이 바로 바뀝니다`}</div>`;
   const tplName = {new: "🎬 신작 소개", person: "🔎 화제작 / 화제인물"}[c?.template];
-  const checks = c?.checks?.length ? `<div class="checks">${tplName ? `<span class="tag blue">${tplName}</span>` : ""}${c.checks.map(k => `<span class="tag ${k.result === "통과" ? "green" : "amber"}" title="${esc(k.note)}">${k.result === "통과" ? "✓" : "!"} ${esc(k.item)}</span>`).join("")}</div>` : "";
   const warnChecks = (c?.checks || []).filter(k => k.result !== "통과");
   const facts = [
     ...warnChecks.map(k => `${esc(k.item)}: ${esc(k.note)}`),
@@ -516,16 +521,15 @@ function draftHTML(g, warn){
   if (c && isFolded(it, st)) return `<article class="draft folded" id="${esc(it.id)}" data-fold="${esc(it.id)}">
     <img class="fthumb" loading="lazy" src="${esc(c.slides[0])}?v=${esc(c.created_at)}" alt="">
     <div class="ttl"><h2>${esc(it.title)}</h2>${stTag}${link}</div>
-    <span class="meta">${tplName || ""}${c ? ` / ${c.slides.length}장 / ${fmt(c.created_at)}` : ""}</span>
+    <span class="meta">${c ? `${c.slides.length}장 / ${fmt(c.created_at)}` : ""}</span>
     ${delBtn(it, st)}<span class="fbtn">펼치기 ▾</span></article>`;
   return `<article class="draft" id="${esc(it.id)}">
     <div class="head">
       <div class="ttl"><h2>${esc(it.title)}</h2>${dateTag(it)}${stTag}${warn ? `<span class="tag amber">⚠ ${esc(warn)}</span>` : ""}</div>
-      ${c ? `<button class="fbtn" data-fold="${esc(it.id)}">접기 ▴</button>` : ""}
+      <div class="opts">${optsHTML(c, facts)}${c ? `<button class="fbtn" data-fold="${esc(it.id)}">접기 ▴</button>` : ""}</div>
     </div>
     <div class="meta">${esc(it.category)}<span class="dot">/</span>발행처 ${esc(it.publisher)}${c ? `<span class="dot">/</span>만든 시각 ${fmt(c.created_at)}` : ""}</div>
-    ${body}${checks}
-    ${facts.length ? `<details class="facts"><summary>⚠ 확인 ${facts.length}건</summary><ul>${facts.map(f => `<li title="${f}">${f}</li>`).join("")}</ul></details>` : ""}
+    ${body}
     ${c ? `<div class="dl"><button class="btn ok sm" data-zip="${it.id}">⬇ 전체 내려받기 (${c.slides.length}장)</button>
         ${c.slides.map((s,i) => `<a class="btn sm" href="${esc(s)}?v=${esc(c.created_at)}" download="${esc(it.title)}_${i+1}.jpg">${i ? i + "장" : "커버"}</a>`).join("")}</div>
       <div class="texttabs" data-tt="${it.id}">
@@ -537,6 +541,15 @@ function draftHTML(g, warn){
       </div>` : ""}
     <div class="row">${acts}${link}${decidedLine(it)}${delBtn(it, st)}</div>
   </article>`;
+}
+
+/* 카드 오른쪽 위 작은 옵션: 수정 요청 반영 결과, 발행 전 확인 (눌러야 펼쳐진다) */
+function optsHTML(c, facts){
+  const fr = c?.feedback_reply || [], miss = fr.filter(x => !x.done).length;
+  const pop = (cls, label, rows) => `<details class="opt ${cls}"><summary>${label}</summary><div class="pop">${rows}</div></details>`;
+  return (fr.length ? pop(miss ? "amber" : "green", `수정 반영 ${fr.length - miss}/${fr.length}`,
+      `<p class="q">요청: ${esc(c.feedback)}</p><ul>${fr.map(x => `<li>${x.done ? "✓" : "✗"} ${esc(x.request)}<span>${esc(x.how)}</span></li>`).join("")}</ul>`) : "")
+    + (facts.length ? pop("amber", `확인 ${facts.length}건`, `<ul>${facts.map(f => `<li>${f}</li>`).join("")}</ul>`) : "");
 }
 
 /* 완성된 시안(시안 완성, 발행 완료)은 목록에서 지울 수 있다 */
@@ -674,10 +687,10 @@ function render(){
   const key = TAB + "\u0000" + html[TAB];
   if (key === LAST_HTML) return;                       // 바뀐 게 없으면 화면을 건드리지 않는다
   LAST_HTML = key;
-  const open = [...document.querySelectorAll("details[open]")].map(d => d.closest("article")?.id);
+  const open = [...document.querySelectorAll("details[open]")].map(d => [d.closest("article")?.id, [...d.classList].map(c => "." + c).join("")]);
   const y = scrollY;
   $("#" + TAB).innerHTML = html[TAB];
-  open.forEach(id => document.querySelector(`[id="${id}"] details`)?.setAttribute("open", ""));
+  open.forEach(([id, cls]) => id && document.querySelector(`[id="${id}"] details${cls}`)?.setAttribute("open", ""));
   scrollTo(0, y);
 }
 function showTab(t){
@@ -755,6 +768,7 @@ $("#mOk").onclick = () => {
 };
 
 document.addEventListener("click", e => {
+  document.querySelectorAll("details.opt[open]").forEach(d => { if (!d.contains(e.target)) d.removeAttribute("open") });
   if (e.target.id === "dmodal") $("#dmodal").classList.remove("on");
   const t = e.target.closest("[data-del],[data-fold],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],img[data-id]");
   if (!t) return;

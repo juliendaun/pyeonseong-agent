@@ -115,24 +115,25 @@ def sub_line(d, template):
 
 
 def to_render_content(d, images, template="person"):
-    def img(i, focus):
+    def img(i, focus, zoom=1.0):
         f = (list(focus) + [0.5, 0.4])[:2]
-        return {"file": images[i % len(images)], "focus": [min(max(v, 0), 1) for v in f], "zoom": 1.0}
+        return {"file": images[i % len(images)], "focus": [min(max(v, 0), 1) for v in f],
+                "zoom": min(max(float(zoom or 1.0), 1.0), 2.0)}
     c = {"template": template, "credit": d["credit"], "cover_sub_line": sub_line(d, template),
-         "cover_title": d["cover_title"], "cover_image": img(d["cover_image"], d["cover_focus"])}
+         "cover_title": d["cover_title"], "cover_image": img(d["cover_image"], d["cover_focus"], d.get("cover_zoom"))}
     if template == "new":
         works = []
         for w in d["works"]:
             x = {k: w[k] for k in ("title", "kind", "date_text", "platform", "people", "synopsis")}
-            x["image"] = img(w["image"], w["focus"])
+            x["image"] = img(w["image"], w["focus"], w.get("zoom"))
             if w["image2"] >= 0 and len(images) > 1 and w["image2"] % len(images) != w["image"] % len(images):
-                x["image2"] = img(w["image2"], w["focus2"])
+                x["image2"] = img(w["image2"], w["focus2"], w.get("zoom2"))
             works.append(x)
         c["works"] = works
     else:
         c["work_title"] = d["work_title"]
         c["pages"] = [{"heading": p["heading"], "body": p["body"], "style": p["style"],
-                       "image": img(p["image"], p["focus"]), "info": p["info"] if i == 0 else []}
+                       "image": img(p["image"], p["focus"], p.get("zoom")), "info": p["info"] if i == 0 else []}
                       for i, p in enumerate(d["pages"])]
         cur = SETTINGS.get("curator")
         if cur and cur.get("name"):
@@ -212,15 +213,23 @@ def make_card(llm, item, feedback=None, siblings=()):
         return
     paths = [ROOT / p for p in images]
     template = item.get("template") or "person"
-    d = llm.draft(SETTINGS["model"], mail, item, paths, feedback, link_text, template)
+    out = DATA / "drafts" / item["id"]
+    # 수정 요청이면 이전 시안을 같이 주어, 요청한 부분만 고치고 나머지는 그대로 두게 한다
+    prev = load(out / "draft.json", None) if feedback else None
+    if feedback and prev is None and (out / "content.json").exists():
+        prev = load(out / "content.json", None)
+    d = llm.draft(SETTINGS["model"], mail, item, paths, feedback, link_text, template, prev)
     problems = check_lengths(d, template)
     if problems:   # 넘치는 글은 한 번 고쳐 쓰게 한다
+        reply = d.get("feedback_reply", [])
         d = llm.draft(SETTINGS["model"], mail, item, paths,
-                      "\n".join(([feedback] if feedback else []) + problems), link_text, template)
-    out = DATA / "drafts" / item["id"]
+                      "\n".join(([feedback] if feedback else []) + problems), link_text, template, d)
+        if feedback and not d.get("feedback_reply"):
+            d["feedback_reply"] = reply
     for old in out.glob("slide_*.jpg"):
         old.unlink()
     save(out / "content.json", to_render_content(d, images, template))
+    save(out / "draft.json", d)
     slides = render_cards.render(out / "content.json", out)
     item["card"] = {
         "template": template,
@@ -229,6 +238,8 @@ def make_card(llm, item, feedback=None, siblings=()):
         "outside_facts": d["outside_facts"],
         "checks": d["checks"],
         "warnings": check_lengths(d, template),
+        "feedback": feedback or "",
+        "feedback_reply": d.get("feedback_reply", []) if feedback else [],
         "n_photos": len(images),
         "created_at": datetime.now(TZ).isoformat(timespec="seconds"),
     }
