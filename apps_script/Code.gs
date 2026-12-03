@@ -104,7 +104,7 @@ function doPost(e) {
     return json_({ ok: true });
   }
 
-  // 직접 만들기 1단계: 사진 한 장 올리기 → 드라이브 파일 ID
+  // 직접 만들기 1단계: 사진 한 장 올리기 → 임시 보관함 열쇠
   if (d.action === 'upload') {
     if (!validId || !d.data) return json_({ ok: false, error: 'upload' });
     const fid = d.id + '_' + Utilities.getUuid().slice(0, 8);
@@ -120,6 +120,7 @@ function doPost(e) {
     if (text) { textFile = d.id + '_text'; putData_(textFile, Utilities.base64Encode(text, Utilities.Charset.UTF_8)); }
     const meta = {
       id: d.id, at: now, title: String(d.title).slice(0, 100), kind: String(d.kind || '기타').slice(0, 10),
+      template: d.template === 'new' ? 'new' : 'person',
       date: String(d.date || '').slice(0, 10), date_type: String(d.date_type || '').slice(0, 10),
       credit: String(d.credit || '').slice(0, 60), note: String(d.note || '').slice(0, 500),
       links: (d.links || []).map(String).slice(0, 10).map(u => u.slice(0, 500)),

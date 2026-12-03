@@ -70,50 +70,74 @@ def d_day(key_date, today):
 
 
 # ── 카드 제작 ─────────────────────────────────────────────────
-def check_lengths(d):
-    L, problems = render_cards.L, []
-    def lines(text, spec):
-        f = render_cards.font(spec["font"], spec["size"])
-        return len(render_cards.wrap(text, f, spec["track"], spec.get("width", render_cards.W)))
-    if lines(d["cover_title"], L["cover_title"]) > 2:
-        problems.append(f"cover_title '{d['cover_title']}' 이 2줄을 넘습니다. 더 짧게.")
-    if lines(f"{d['cover_sub']} 《{d['work_title']}》", dict(L["cover_sub"], width=1000)) > 1:
-        problems.append("cover_sub 와 작품명을 합친 커버 아랫줄이 한 줄을 넘습니다. cover_sub 를 더 짧게.")
-    if len(d["badge"]) > 16:
-        problems.append("badge 가 너무 깁니다. 14자 이내로.")
-    for i, p in enumerate(d["pages"]):
-        if lines(p["heading"], dict(L["heading"], width=990)) > 1:
-            problems.append(f"pages[{i}].heading 이 한 줄을 넘습니다. 20자 이내로.")
-        if lines(p["body"], L["body"]) > 5:
-            problems.append(f"pages[{i}].body 가 5줄을 넘습니다. 120자 안팎으로 줄이세요.")
-    used = [p["image"] for p in d["pages"]]
-    if d["cover_image"] in used:
-        problems.append(f"커버 사진({d['cover_image']}번)을 내지에 다시 썼습니다. 내지에는 다른 사진을 쓰세요.")
-    if len(set(used)) < len(used):
-        problems.append("내지 여러 장에 같은 사진을 썼습니다. 장마다 다른 사진을 쓰세요.")
-    if not 4 <= len(d["pages"]) <= 6:
-        problems.append(f"pages 는 4~6개여야 합니다 (현재 {len(d['pages'])}개, 커버 포함 5~7장).")
+def check_lengths(d, template="person"):
+    """글이 카드 칸을 넘치는지 검사한다. 문제 목록(비어 있으면 통과)."""
+    rc, problems = render_cards, []
+    if rc.title_lines(d["cover_title"]) > 2:
+        problems.append(f"cover_title '{d['cover_title']}' 이 두 줄을 넘습니다. 18자 이내로.")
+    if rc.text_width(d["cover_kicker"], rc.spec_font(rc.S["cover_kicker"])) > 900:
+        problems.append("cover_kicker 가 한 줄을 넘습니다. 더 짧게.")
+    if template == "new":
+        works = d["works"]
+        if not 1 <= len(works) <= 9:
+            problems.append(f"works 는 1~9개여야 합니다 (현재 {len(works)}개).")
+        for i, w in enumerate(works):
+            if rc.n_lines(w["synopsis"], "new_body") > 3:
+                problems.append(f"works[{i}].synopsis('{w['title']}')가 3줄을 넘습니다. 110자 안팎으로 줄이세요.")
+            if rc.text_width(w["title"], rc.font("Bold", rc.S["new_title"]["min_size"]), -0.035) > 1000:
+                problems.append(f"works[{i}].title 이 너무 깁니다.")
+        used = [w["image"] for w in works]
+    else:
+        pages = d["pages"]
+        for i, p in enumerate(pages):
+            if rc.n_lines(p["heading"], "heading") > 1:
+                problems.append(f"pages[{i}].heading 이 한 줄을 넘습니다. 24자 이내로.")
+            if rc.n_lines(p["body"], "body") > 8:
+                problems.append(f"pages[{i}].body 가 8줄을 넘습니다. 200자 안팎으로 줄이세요.")
+            if i and p["info"]:
+                problems.append(f"pages[{i}].info 정보 박스는 첫 장에만 넣습니다.")
+        if not 4 <= len(pages) <= 6:
+            problems.append(f"pages 는 4~6개여야 합니다 (현재 {len(pages)}개).")
+        used = [p["image"] for p in pages]
+        if d["cover_image"] in used:
+            problems.append(f"커버 사진({d['cover_image']}번)을 내지에 다시 썼습니다. 내지에는 다른 사진을 쓰세요.")
+    if len(set(used)) < len(used) and len(used) <= 12:
+        problems.append("여러 장에 같은 사진을 썼습니다. 장마다 다른 사진을 쓰세요.")
     return problems
 
 
-def to_render_content(d, images):
+def to_render_content(d, images, template="person"):
     def img(i, focus):
         f = (list(focus) + [0.5, 0.4])[:2]
         return {"file": images[i % len(images)], "focus": [min(max(v, 0), 1) for v in f], "zoom": 1.0}
-    pages = []
-    for p in d["pages"]:
-        pg = {"heading": p["heading"], "body": p["body"], "style": p["style"], "image": img(p["image"], p["focus"])}
-        if p["style"] == "collage":
-            if p["image2"] >= 0 and len(images) > 1 and p["image2"] % len(images) != p["image"] % len(images):
-                pg["image2"] = img(p["image2"], p["focus2"])
-            else:
-                pg["style"] = "dark"              # 두 번째 사진이 없으면 어두운 장으로
-        pages.append(pg)
-    return {
-        "badge": d["badge"], "work_title": d["work_title"], "cover_title": d["cover_title"],
-        "cover_sub": d["cover_sub"], "credit": d["credit"],
-        "cover_image": img(d["cover_image"], d["cover_focus"]), "pages": pages,
-    }
+    c = {"template": template, "credit": d["credit"], "cover_kicker": d["cover_kicker"],
+         "cover_title": d["cover_title"], "cover_image": img(d["cover_image"], d["cover_focus"])}
+    if template == "new":
+        works = []
+        for w in d["works"]:
+            x = {k: w[k] for k in ("title", "kind", "date_text", "platform", "people", "synopsis")}
+            x["image"] = img(w["image"], w["focus"])
+            if w["image2"] >= 0 and len(images) > 1 and w["image2"] % len(images) != w["image"] % len(images):
+                x["image2"] = img(w["image2"], w["focus2"])
+            works.append(x)
+        c["works"] = works
+    else:
+        c["work_title"] = d["work_title"]
+        c["pages"] = [{"heading": p["heading"], "body": p["body"], "style": p["style"],
+                       "image": img(p["image"], p["focus"]), "info": p["info"] if i == 0 else []}
+                      for i, p in enumerate(d["pages"])]
+        cur = SETTINGS.get("curator")
+        if cur and cur.get("name"):
+            c["curator"] = dict(cur, photo={"file": cur["photo"], "focus": [0.5, 0.4]})
+    return c
+
+
+def slides_text(content):
+    """본문 다시 쓰기용: 시안에 들어간 글."""
+    rows = [content.get("cover_kicker", ""), content.get("cover_title", "")]
+    rows += [f"{p['heading']}: {p['body']}" for p in content.get("pages", [])]
+    rows += [f"{w['title']} ({w['kind']} | {w['date_text']}): {w['synopsis']}" for w in content.get("works", [])]
+    return "\n".join(r for r in rows if r)
 
 
 def gather(item, siblings):
@@ -138,7 +162,10 @@ def gather(item, siblings):
             return w >= h
         except Exception:
             return False
-    images = sorted(images, key=lambda p: not landscape(p))[:12]
+    if item.get("source") == "manual":      # 직접 만들기: 올린 순서 그대로 (신작 소개는 작품 순서)
+        images = images[:16]
+    else:
+        images = sorted(images, key=lambda p: not landscape(p))[:12]
     if len(mails) > 1:   # 같은 작품의 다른 보도자료 글도 참고로
         link_texts += [f"[같은 작품 다른 메일: {m['subject']}]\n{m['text'][:3000]}" for m in mails[1:3]]
     return mail, images, "\n\n".join(link_texts)
@@ -165,8 +192,8 @@ def refresh_caption(llm, item):
     """본문 가이드가 바뀌면 시안 사진은 그대로 두고 본문·댓글만 다시 쓴다."""
     mail = load(DATA / "sources" / item["id"] / "mail.json", None)
     content = load(DATA / "drafts" / item["id"] / "content.json", {})
-    slides = "\n".join([content.get("cover_title", "")] + [f"{p['heading']}: {p['body']}" for p in content.get("pages", [])])
-    set_caption(item["card"], llm.caption_only(SETTINGS["model"], mail, item, slides), llm)
+    set_caption(item["card"], llm.caption_only(SETTINGS["model"], mail, item, slides_text(content),
+                                               content.get("template", "person")), llm)
 
 
 def make_card(llm, item, feedback=None, siblings=()):
@@ -176,21 +203,24 @@ def make_card(llm, item, feedback=None, siblings=()):
                               "사진이 로그인해야 받는 다운로드 사이트에만 있으면 받아서 메일함에 다시 보내 주세요.")
         return
     paths = [ROOT / p for p in images]
-    d = llm.draft(SETTINGS["model"], mail, item, paths, feedback, link_text)
-    problems = check_lengths(d)
+    template = item.get("template") or "person"
+    d = llm.draft(SETTINGS["model"], mail, item, paths, feedback, link_text, template)
+    problems = check_lengths(d, template)
     if problems:   # 넘치는 글은 한 번 고쳐 쓰게 한다
         d = llm.draft(SETTINGS["model"], mail, item, paths,
-                      "\n".join(([feedback] if feedback else []) + problems), link_text)
+                      "\n".join(([feedback] if feedback else []) + problems), link_text, template)
     out = DATA / "drafts" / item["id"]
     for old in out.glob("slide_*.jpg"):
         old.unlink()
-    save(out / "content.json", to_render_content(d, images))
+    save(out / "content.json", to_render_content(d, images, template))
     slides = render_cards.render(out / "content.json", out)
     item["card"] = {
+        "template": template,
+        "template_v": llm.TEMPLATE_VERSION,
         "slides": [str(Path("data") / p.relative_to(DATA)) for p in slides],
         "outside_facts": d["outside_facts"],
         "checks": d["checks"],
-        "warnings": check_lengths(d),
+        "warnings": check_lengths(d, template),
         "n_photos": len(images),
         "created_at": datetime.now(TZ).isoformat(timespec="seconds"),
     }
@@ -267,6 +297,7 @@ def ingest_manual(decisions, meta, now):
         "end_date": "", "deadline": "", "venue": "", "summary": meta.get("note") or "",
         "reason": "직접 넣은 자료", "scores": {}, "bonus": [], "total": 0,
         "ai_status": "직접", "status": "제작", "format": "", "hot_new": False, "miss": None,
+        "template": meta.get("template") if meta.get("template") in ("new", "person") else "person",
     }
 
 
@@ -364,6 +395,9 @@ def main():
             need, fb = apply_decision(it, dec.get(it["id"], []))
             if need:
                 todo.append((it, fb))
+            elif (it.get("card") and it["status"] == "검수" and not it.get("card_error")
+                  and it["card"].get("template_v") != llm.TEMPLATE_VERSION):
+                todo.append((it, None))      # 템플릿이 바뀌었으면 발행 전 시안을 새 템플릿으로 다시 만든다
         for it, fb in todo:
             if stop:
                 break

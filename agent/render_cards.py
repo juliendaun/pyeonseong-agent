@@ -1,11 +1,11 @@
-"""LIFEPLUS '화제인물·화제작' 카드뉴스 렌더러.
+"""LIFEPLUS TV 인스타그램 캐러셀 렌더러 (1080x1350 JPG).
 
-content.json(제목·본문·이미지)을 받아 1080x1350 JPG 캐러셀을 만든다.
-레이아웃 수치는 원본 PSD(화제인물_화제작 vol.36)에서 측정한 값.
+템플릿 두 가지 (12/3 담당자 샘플을 픽셀 단위로 잰 값, 원본은 template/reference/new, person):
+- new    신작 소개: 커버(이번 주 뭐 볼지 N선) + 작품마다 1장(사진 위 제목·정보·줄거리) + 팔로우 장
+- person 화제작·화제인물: 커버(<작품> + 큰 제목) + 내지(위 사진 + 아래 종이 바탕 소제목·본문) + Curated by 장
 
 사용: python render_cards.py content.json out_dir/
 """
-import colorsys
 import json
 import sys
 from pathlib import Path
@@ -16,24 +16,40 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "template" / "assets"
 W, H = 1080, 1350
 FONT_DIRS = [Path.home() / "Library/Fonts", Path("/Library/Fonts"), ROOT / "template" / "fonts"]
+WHITE, INK = (255, 255, 255), (20, 20, 20)
 
-# ── PSD에서 측정한 레이아웃 ─────────────────────────────────────
-L = {
-    "cover_title": dict(font="Bold", size=110, leading=123, track=-0.025, y=854, width=880, color=(255, 255, 255)),
-    "cover_sub": dict(font="SemiBold", size=44, track=-0.04, y=1124, color=(255, 255, 255)),
-    "cover_logo_y": 1221,
-    "photo_h": 775,                      # 본문 장 상단 사진 영역 높이
-    "heading": dict(font="Bold", size=43, track=-0.01, x=45, y=820),
-    "body": dict(font="Light", size=42, leading=62, track=-0.01, x=45, y=911, width=990),
-    "credit": dict(font="Light", size=20, right=1028, y=1296),
-    "info_box": dict(x=757, y=68, w=250, pad_x=21, pad_top=24, pad_bottom=29,
-                     size=27, leading=36, gap=23, color=(13, 13, 13)),
-    "badge": dict(x=60, y=60, h=74, size=30, track=-0.017, pad_l=50, pad_r=33),
-    "info_page": dict(photo_h=520, heading_y=580, rows_y=676, value_x=250,
-                      label_size=27, value_size=34, leading=48, gap=30),
-    "curator": dict(photo=(59, 325, 327, 592), label_box=(401, 262, 601, 327), label_size=32,
-                    name_x=408, name_y=347, name_size=58, bio_x=407, bio_y=439, bio_size=33, bio_leading=46,
-                    notice_x=62, notice_y=1037, notice_size=24, notice_leading=38, rule_y=1162),
+# 글자 위치는 '한글 글자 윗선(top)' 기준. size 는 Pretendard 크기.
+S = {
+    # 커버 (두 템플릿 공통)
+    "cover_kicker": dict(font="Medium", size=42, track=-0.02, top=747),
+    "cover_title": dict(font="Bold", size=99, track=-0.055, top=842, leading=119, width=960),
+    "cover_logo": dict(top=1146, width=104),
+    # 신작 내지
+    "new_logo": dict(x=51, y=48, width=97),
+    "new_credit": dict(font="Regular", size=20, right=1040, top=50),
+    "new_title": dict(font="Bold", size=70, track=-0.035, top=835, width=1000, min_size=52),
+    "new_meta": dict(size=29, top=924),
+    "new_people": dict(size=25, top=989, width=1000, gap=44),
+    "new_body": dict(font="Regular", size=31, track=-0.03, top=1115, leading=58.5, width=1024, max_lines=3),
+    "new_platform_bottom": 796,
+    "split_y": 578,
+    # 팔로우 장
+    "follow_lines": dict(font="Bold", size=43, track=-0.01, top=546, leading=74),
+    "follow_pill": (291, 769),
+    "follow_logo": dict(top=1200, width=93),
+    # 화제작·화제인물 내지
+    "person_logo": dict(x=44, y=70, width=97),
+    "photo_h": 636,
+    "heading": dict(font="Bold", size=39, track=-0.02, x=46, top=688, width=990),
+    "body": dict(font="Regular", size=39, track=-0.012, x=46, top=779, leading=62, width=990, max_lines=8),
+    "credit": dict(font="Regular", size=20, right=1028, top=1297),
+    "info_box": dict(x=776, y=44, w=228, pad_x=21, first=23, size=25, label_value=36, value_pitch=35,
+                     group=59, bottom=56),
+    "curator": dict(photo=(62, 316, 330, 584), label_box=(378, 262, 578, 325), label_size=30,
+                    x=385, name_top=345, name_size=56, tag_top=439, tag_size=29, tag_pitch=45,
+                    bullet_top=581, bullet_size=25, bullet_pitch=44,
+                    notice_x=62, notice_top=1038, notice_size=22, notice_pitch=38, rule_y=1162,
+                    logo_top=1200, logo_width=92),
 }
 
 _font_cache = {}
@@ -62,12 +78,8 @@ _has = {}
 
 def _glyph(c, f):
     im = Image.new("L", (64, 64))
-    ImageDraw.Draw(im).text((0, 0), c, font=font_at(f, 40), fill=255)
+    ImageDraw.Draw(im).text((0, 0), c, font=ImageFont.truetype(f.path, 40), fill=255)
     return im.tobytes()
-
-
-def font_at(f, size):
-    return ImageFont.truetype(f.path, size)
 
 
 def pick(c, f):
@@ -83,10 +95,15 @@ def pick(c, f):
     return _font_cache[fk]
 
 
-def text_width(s, f, track):
+def text_width(s, f, track=0):
     if not s:
         return 0
     return sum(pick(c, f).getlength(c) for c in s) + track * f.size * (len(s) - 1)
+
+
+def top_offset(f):
+    """글자 윗선을 맞추기 위한 보정값 ('가'의 윗선)."""
+    return f.getbbox("가")[1]
 
 
 def draw_tracked(d, xy, s, f, track, fill):
@@ -95,6 +112,11 @@ def draw_tracked(d, xy, s, f, track, fill):
         g = pick(c, f)
         d.text((x, y), c, font=g, fill=fill)
         x += g.getlength(c) + track * f.size
+
+
+def put(d, x, top, s, f, track, fill):
+    """글자 윗선이 top 에 오도록 쓴다."""
+    draw_tracked(d, (x, top - top_offset(f)), s, f, track, fill)
 
 
 def wrap(s, f, track, width):
@@ -113,32 +135,36 @@ def wrap(s, f, track, width):
     return lines
 
 
-def draw_block(d, s, spec, fill, align="left", x=None):
-    f = font(spec["font"], spec["size"])
-    lines = wrap(s, f, spec["track"], spec.get("width", W))
-    lead = spec.get("leading", round(spec["size"] * 1.25))
-    y = spec["y"]
+def spec_font(spec):
+    return font(spec["font"], spec["size"])
+
+
+def n_lines(text, key):
+    """이 글이 그 자리에서 몇 줄이 되는지 (길이 검사용)."""
+    spec = S[key]
+    return len(wrap(text, spec_font(spec), spec["track"], spec.get("width", W)))
+
+
+def block(d, s, spec, fill, align="left"):
+    f = spec_font(spec)
+    lines = wrap(s, f, spec["track"], spec.get("width", W))[:spec.get("max_lines", 99)]
+    top = spec["top"]
     for ln in lines:
-        w = text_width(ln, f, spec["track"])
-        lx = (W - w) / 2 if align == "center" else (x if x is not None else spec["x"])
-        draw_tracked(d, (lx, y), ln, f, spec["track"], fill)
-        y += lead
+        x = (W - text_width(ln, f, spec["track"])) / 2 if align == "center" else spec["x"]
+        put(d, x, round(top), ln, f, spec["track"], fill)
+        top += spec.get("leading", 0)
     return lines
 
 
-def credit_text(c):
-    """모든 장 오른쪽 아래: '자료 · 이미지 제공: ㈜마노엔터테인먼트' (샘플 기준)."""
-    who = c["credit"].replace("©", "").strip()
-    return who if who.startswith("자료") else f"자료 · 이미지 제공: {who}"
+def with_shadow(cv, draw_fn, radius=10, alpha=110):
+    """흰 글씨 아래 은은한 그림자 (사진 위 글자가 잘 읽히게)."""
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw_fn(ImageDraw.Draw(sh), (0, 0, 0, alpha))
+    cv.alpha_composite(sh.filter(ImageFilter.GaussianBlur(radius)))
+    draw_fn(ImageDraw.Draw(cv), WHITE)
 
 
-def credit(d, s, fill):
-    c = L["credit"]
-    f = font(c["font"], c["size"])
-    draw_tracked(d, (c["right"] - text_width(s, f, 0), c["y"]), s, f, 0, fill)
-
-
-# ── 이미지 배치 (cover-fit + 초점 + 확대) ──────────────────────────
+# ── 이미지 ────────────────────────────────────────────────────
 def place(canvas, spec, region):
     """spec: {file, focus:[fx,fy], zoom}  region: (x0,y0,x1,y1)"""
     x0, y0, x1, y1 = region
@@ -152,243 +178,301 @@ def place(canvas, spec, region):
     canvas.paste(im.crop((ox, oy, ox + rw, oy + rh)), (x0, y0))
 
 
-def overlay(canvas, name):
-    canvas.alpha_composite(Image.open(ASSETS / name).convert("RGBA"))
+def gradient(cv, y0, y1, a_max=1.0, color=(0, 0, 0)):
+    """y0 에서 투명 → y1 에서 a_max 로 짙어지고, 그 아래는 a_max 로 유지."""
+    g = Image.new("RGBA", (1, H))
+    for y in range(H):
+        t = 0 if y <= y0 else 1 if y >= y1 else (y - y0) / (y1 - y0)
+        t = t * t * (3 - 2 * t)                        # 부드럽게 (smoothstep)
+        g.putpixel((0, y), color + (round(a_max * t * 255),))
+    cv.alpha_composite(g.resize((W, H)))
+
+
+def shade(cv, a):
+    cv.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, round(a * 255))))
+
+
+_paper = None
 
 
 def paper():
-    return Image.open(ASSETS / "paper_texture.jpg").convert("RGBA").resize((W, H))
+    """종이 질감 (샘플처럼 밝고 은은하게: 질감의 진하기를 절반으로 줄이고 평균 밝기를 #F2F1F0 에 맞춘다)."""
+    global _paper
+    if _paper is None:
+        from PIL import ImageStat
+        tex = Image.open(ASSETS / "paper_texture.jpg").convert("RGB").resize((W, H))
+        mean = ImageStat.Stat(tex).mean
+        target = (242, 241, 240)
+        _paper = Image.merge("RGB", [ch.point(lambda v, m=m, t=t: max(0, min(255, round(t + (v - m) * 0.5))))
+                                     for ch, m, t in zip(tex.split(), mean, target)]).convert("RGBA")
+    return _paper.copy()
 
 
-# ── 장 유형별 렌더 ────────────────────────────────────────────
-def render_cover(c):
-    cv = Image.new("RGBA", (W, H))
+def logo(cv, x, y, width, dark=False, center=False):
+    """세로형 LIFE/PLUS/TV 로고 (샘플에서 잘라 낸 template/assets/logo_stack.png)."""
+    lg = Image.open(ASSETS / "logo_stack.png").convert("RGBA")
+    lg = lg.resize((width, round(lg.height * width / lg.width)), Image.LANCZOS)
+    a = lg.getchannel("A")
+    lg = Image.new("RGBA", lg.size, (17, 17, 17, 255) if dark else (232, 232, 232, 255))
+    lg.putalpha(a)
+    pos = (round((W - lg.width) / 2) if center else x, y)
+    if not dark:                                       # 밝은 사진 위에서도 보이게 옅은 그림자
+        sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        blk = Image.new("RGBA", lg.size, (0, 0, 0, 255))
+        blk.putalpha(a.point(lambda v: round(v * 0.45)))
+        sh.alpha_composite(blk, pos)
+        cv.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6)))
+    cv.alpha_composite(lg, pos)
+
+
+def credit_label(c):
+    return (c.get("credit") or "").replace("©", "").strip()
+
+
+# ── 커버 (공통) ───────────────────────────────────────────────
+def split_title(text, f, track, width):
+    """큰 제목을 두 줄로 고르게 나눈다 (샘플: '이번 주 뭐 볼지 / 고민될 때 7선')."""
+    if "\n" in text:
+        return text.split("\n")[:2]
+    words = text.split(" ")
+    if text_width(text, f, track) <= width * 0.6 or len(words) < 2:
+        return [text]
+    best = min(range(1, len(words)), key=lambda i: max(text_width(" ".join(words[:i]), f, track),
+                                                        text_width(" ".join(words[i:]), f, track)))
+    return [" ".join(words[:best]), " ".join(words[best:])]
+
+
+def title_lines(text):
+    t = S["cover_title"]
+    f = spec_font(t)
+    lines = split_title(text, f, t["track"], t["width"])
+    return len(lines) + sum(text_width(ln, f, t["track"]) > t["width"] for ln in lines)
+
+
+def render_cover(c, darkness):
+    cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
     place(cv, c["cover_image"], (0, 0, W, H))
-    overlay(cv, "overlay_cover.png")
-    d = ImageDraw.Draw(cv)
-    draw_block(d, split_title(c["cover_title"]), L["cover_title"], L["cover_title"]["color"], align="center")
-    sub = dict(L["cover_sub"], width=W)
-    line = f"{c['cover_sub']} 《{c['work_title']}》" if c.get("cover_sub") else f"《{c['work_title']}》"
-    draw_block(d, line, sub, sub["color"], align="center")
-    logo = Image.open(ASSETS / "lifeplus_tv_logo.png").convert("RGBA")
-    cv.alpha_composite(logo, ((W - logo.width) // 2, L["cover_logo_y"]))
-    credit(d, credit_text(c), (165, 165, 165))
-    if c.get("badge"):
-        badge(cv, c["badge"])
+    if darkness == "strong":                           # 신작: 아래쪽이 검정으로 녹아든다
+        gradient(cv, 380, 1230, 1.0)
+    else:                                              # 화제작·화제인물: 은은하게
+        gradient(cv, 560, 1350, 0.6)
+    k, t = S["cover_kicker"], S["cover_title"]
+    fk, ft = spec_font(k), spec_font(t)
+    lines = split_title(c["cover_title"], ft, t["track"], t["width"])
+    top0 = t["top"] if len(lines) == 2 else t["top"] + t["leading"] // 2
+
+    def draw(d, fill):
+        if c.get("cover_kicker"):
+            put(d, (W - text_width(c["cover_kicker"], fk, k["track"])) / 2, k["top"], c["cover_kicker"], fk, k["track"], fill)
+        for i, ln in enumerate(lines):
+            put(d, (W - text_width(ln, ft, t["track"])) / 2, top0 + i * t["leading"], ln, ft, t["track"], fill)
+    with_shadow(cv, draw)
+    logo(cv, 0, S["cover_logo"]["top"], S["cover_logo"]["width"], center=True)
     return cv
 
 
-def split_title(t):
-    """커버 제목은 쉼표에서 줄을 나눈다 (샘플: '멈춰 선 여행, / 시작된 마음'). 한 줄에 안 들어가면 그대로."""
-    spec = L["cover_title"]
-    f = font(spec["font"], spec["size"])
-    if "\n" in t or ", " not in t:
-        return t
-    a, b = t.split(", ", 1)
-    if text_width(a + ",", f, spec["track"]) <= spec["width"] and text_width(b, f, spec["track"]) <= spec["width"]:
-        return a + ",\n" + b
-    return t
+# ── 신작 내지 ────────────────────────────────────────────────
+def fit_people(people, f_label, f_value, width, gap):
+    """'출연 | 이름, 이름   감독 | 이름' 이 한 줄에 들어가도록 뒤쪽 이름을 줄이고 '등'을 붙인다."""
+    groups = [[p["label"], [n.strip() for n in p["value"].split(",") if n.strip()]] for p in people if p.get("value")]
+    cuts = [False] * len(groups)
+
+    def total():
+        return sum(text_width(lb, f_label) + text_width("  |  ", f_value) +
+                   text_width(", ".join(ns) + (" 등" if cut else ""), f_value)
+                   for (lb, ns), cut in zip(groups, cuts)) + gap * (len(groups) - 1)
+    while groups and total() > width:
+        i = max(range(len(groups)), key=lambda j: len(groups[j][1]))
+        if len(groups[i][1]) <= 1:
+            break
+        groups[i][1].pop()
+        cuts[i] = True
+    return [(lb, ", ".join(ns) + (" 등" if cut else "")) for (lb, ns), cut in zip(groups, cuts)]
 
 
-def badge(cv, text):
-    """커버 좌상단 배지: 반투명 블러 알약 + 빨간 점 + 흰 글씨 (캐러셀 스킬 4장)."""
-    b = L["badge"]
-    f = font("Bold", b["size"])
-    w = round(b["pad_l"] + text_width(text, f, b["track"]) + b["pad_r"])
-    x0, y0, x1, y1 = b["x"], b["y"], b["x"] + w, b["y"] + b["h"]
-    mask = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((x0, y0, x1, y1), radius=b["h"] // 2, fill=255)
-    blurred = cv.filter(ImageFilter.GaussianBlur(6))
-    cv.paste(blurred, (0, 0), mask)
+PLATFORM = {"티빙": "platform_tving.png", "tving": "platform_tving.png",
+            "유튜브": "platform_youtube.png", "youtube": "platform_youtube.png"}
+
+
+def render_work(c, w):
+    cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    if w.get("image2"):                                # 사진 두 장 (위 / 아래)
+        place(cv, w["image2"], (0, 0, W, S["split_y"]))
+        place(cv, w["image"], (0, S["split_y"], W, H))
+    else:
+        place(cv, w["image"], (0, 0, W, H))
+    gradient(cv, 520, 1180, 1.0)
+    d = ImageDraw.Draw(cv)
+    lg = S["new_logo"]
+    logo(cv, lg["x"], lg["y"], lg["width"])
+    who = credit_label(c)
+    if who:
+        cs = S["new_credit"]
+        fc = spec_font(cs)
+        s = f"© {who}"
+        put(d, cs["right"] - text_width(s, fc), cs["top"], s, fc, 0, (200, 200, 200))
+    pf = PLATFORM.get((w.get("platform") or "").strip().lower())
+    if pf:                                             # 티빙·유튜브 아이콘
+        icon = Image.open(ASSETS / pf).convert("RGBA")
+        cv.alpha_composite(icon, ((W - icon.width) // 2, S["new_platform_bottom"] - icon.height))
+    t = S["new_title"]                                 # 제목 (넘치면 글씨를 줄인다)
+    size = t["size"]
+    while size > t["min_size"] and text_width(w["title"], font("Bold", size), t["track"]) > t["width"]:
+        size -= 2
+    ft = font("Bold", size)
+    title_top = t["top"] + round((t["size"] - size) * 0.89)
+    m, p = S["new_meta"], S["new_people"]
+    fb, fr = font("Bold", m["size"]), font("Regular", m["size"])
+    meta = [(w.get("kind") or "", fb), ("  |  " if w.get("kind") and w.get("date_text") else "", fr),
+            (w.get("date_text") or "", fr)]
+    meta = [(s, f) for s, f in meta if s]
+
+    def draw(d, fill):
+        put(d, (W - text_width(w["title"], ft, t["track"])) / 2, title_top, w["title"], ft, t["track"], fill)
+        x = (W - sum(text_width(s, f) for s, f in meta)) / 2
+        for s, f in meta:
+            put(d, x, m["top"], s, f, 0, fill)
+            x += text_width(s, f)
+    with_shadow(cv, draw, radius=8, alpha=90)
+    d = ImageDraw.Draw(cv)
+    pl, pv = font("Bold", p["size"]), font("Regular", p["size"])
+    segs = []
+    for i, (lb, val) in enumerate(fit_people(w.get("people", []), pl, pv, p["width"], p["gap"])):
+        if i:
+            segs.append(("", pv, None, p["gap"]))
+        segs += [(lb, pl, (215, 215, 215), 0), ("  |  ", pv, (160, 160, 160), 0), (val, pv, (180, 180, 180), 0)]
+    x = (W - sum(text_width(s, f) + extra for s, f, _, extra in segs)) / 2
+    for s, f, col, extra in segs:
+        if col:
+            put(d, x, p["top"], s, f, 0, col)
+        x += text_width(s, f) + extra
+    body = dict(S["new_body"])
+    while body["size"] > 27 and len(wrap(w["synopsis"], spec_font(body), body["track"], body["width"])) > 3:
+        body["size"] -= 1                              # 3줄을 넘으면 글씨를 조금 줄인다
+    block(d, w["synopsis"], body, (242, 242, 242), align="center")
+    return cv
+
+
+def render_follow(c):
+    cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    place(cv, c["cover_image"], (0, 0, W, H))
+    shade(cv, 0.62)
+    gradient(cv, 700, 1260, 1.0)
+    fl = S["follow_lines"]
+    f = spec_font(fl)
+    lines = ["뭘 볼지 고민이라면?", "팔로우하고 문화 콘텐츠 큐레이션 받으세요"]
+
+    def draw(d, fill):
+        for i, ln in enumerate(lines):
+            put(d, (W - text_width(ln, f, fl["track"])) / 2, fl["top"] + i * fl["leading"], ln, f, fl["track"], fill)
+    with_shadow(cv, draw, radius=8, alpha=80)
+    cv.alpha_composite(Image.open(ASSETS / "follow_pill.png").convert("RGBA"), S["follow_pill"])
+    logo(cv, 0, S["follow_logo"]["top"], S["follow_logo"]["width"], center=True)
+    return cv
+
+
+# ── 화제작·화제인물 내지 ─────────────────────────────────────────
+def info_box(cv, info):
+    """사진 오른쪽 위 정보 박스 (공개일·작가·출판사 등)."""
+    b = S["info_box"]
+    fb, fr = font("Bold", b["size"]), font("Regular", b["size"])
+    inner = b["w"] - b["pad_x"] - 8
+    rows, top = [], b["y"] + b["first"]
+    for i, it in enumerate(info):
+        if i:
+            top += b["group"] - b["value_pitch"]
+        rows.append((fb, it["label"], top))
+        top += b["label_value"]
+        names = [v.strip() for v in it["value"].split(",")]
+        vals = []
+        for j, v in enumerate(names):
+            vals += wrap(v + ("," if j < len(names) - 1 else ""), fr, 0, inner)
+        for ln in vals[:4]:
+            rows.append((fr, ln, top))
+            top += b["value_pitch"]
+    bottom = top - b["value_pitch"] + b["bottom"]
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ld = ImageDraw.Draw(layer)
-    ld.rounded_rectangle((x0, y0, x1, y1), radius=b["h"] // 2, fill=(30, 30, 30, 97),
-                         outline=(255, 255, 255, 191), width=2)
-    cy = (y0 + y1) / 2
-    ld.ellipse((x0 + 21, cy - 6.5, x0 + 34, cy + 6.5), fill=(255, 59, 48, 255))
+    ImageDraw.Draw(layer).rectangle((b["x"], b["y"], b["x"] + b["w"], bottom),
+                                    fill=(255, 255, 255, 240), outline=(210, 210, 208, 255), width=1)
     cv.alpha_composite(layer)
     d = ImageDraw.Draw(cv)
-    asc, desc = f.getmetrics()
-    draw_tracked(d, (x0 + b["pad_l"], cy - (asc + desc) / 2 + 1), text, f, b["track"], (255, 255, 255))
-
-
-def tone(spec, L_=.13, smax=.45):
-    """사진 하단 절반에서 딥 컬러를 뽑는다 (캐러셀 스킬 6장의 코드)."""
-    im = Image.open(ROOT / spec["file"]).convert("RGB")
-    w, h = im.size
-    c = im.crop((0, h // 2, w, h)).resize((60, 40))
-    q = c.quantize(5)
-    pal = q.getpalette()
-    rgb = lambda i: [x / 255 for x in pal[i * 3:i * 3 + 3]]
-    best = max(q.getcolors(), key=lambda nc: nc[0] * (0.3 + colorsys.rgb_to_hls(*rgb(nc[1]))[2]))
-    hh, _, ss = colorsys.rgb_to_hls(*rgb(best[1]))
-    r, g, b_ = colorsys.hls_to_rgb(hh, L_, min(max(ss, .25), smax))
-    return int(r * 255), int(g * 255), int(b_ * 255)
-
-
-def dark_gradient(cv, color):
-    """아래로 어두워지는 그라디언트: 45% 투명 → 62% 75% → 100% 90%."""
-    grad = Image.new("RGBA", (1, H))
-    for y in range(H):
-        t = y / H
-        if t < .45:
-            a = 0
-        elif t < .62:
-            a = .75 * (t - .45) / .17
-        else:
-            a = .75 + .15 * (t - .62) / .38
-        grad.putpixel((0, y), color + (round(a * 255),))
-    cv.alpha_composite(grad.resize((W, H)))
-
-
-DARK_PHOTO_H = 780          # 어두운 장: 사진이 차지하는 높이 (아래 260px 동안 검정으로 녹아든다)
-
-
-def fade_to_black(cv, y0, y1):
-    grad = Image.new("RGBA", (1, H))
-    for y in range(H):
-        a = 0 if y < y0 else 1 if y >= y1 else ((y - y0) / (y1 - y0)) ** 1.3
-        grad.putpixel((0, y), (0, 0, 0, round(a * 255)))
-    cv.alpha_composite(grad.resize((W, H)))
-
-
-def render_collage(page):
-    """사진 두 장을 겹쳐 놓는 어두운 장 (샘플 3번): 오른쪽 위 1장 + 왼쪽 아래 1장."""
-    cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
-    bg = Image.new("RGBA", (1, H))
-    for y in range(H):                     # 위는 아주 짙은 회색, 아래는 검정
-        v = round(22 * (1 - y / H))
-        bg.putpixel((0, y), (v, v - 2 if v > 2 else 0, v - 4 if v > 4 else 0, 255))
-    cv.alpha_composite(bg.resize((W, H)))
-    place(cv, page["image2"], (518, 0, W, 466))
-    x0, y0, x1, y1 = 45, 340, 653, 778
-    place(cv, page["image"], (x0, y0, x1, y1))
-    ImageDraw.Draw(cv).rectangle((x0, y0, x1 - 1, y1 - 1), outline=(70, 70, 70), width=1)
-    return cv
+    for f, s, t in rows:
+        put(d, b["x"] + b["pad_x"], t, s, f, 0, (13, 13, 13))
 
 
 def render_page(c, page):
-    style = page.get("style", "paper")
-    if style == "collage" and page.get("image2"):
-        cv = render_collage(page)
-        fg = (255, 255, 255)
-    elif style == "dark":
-        cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
-        place(cv, page["image"], (0, 0, W, DARK_PHOTO_H))
-        fade_to_black(cv, DARK_PHOTO_H - 300, DARK_PHOTO_H - 40)
-        fg = (255, 255, 255)
-    else:
+    if page.get("style") == "fade":                    # 사진이 아래로 흰 바탕에 녹아드는 장
+        cv = Image.new("RGBA", (W, H), (255, 255, 255, 255))
+        place(cv, page["image"], (0, 0, W, 700))
+        gradient(cv, 420, 690, 1.0, color=(255, 255, 255))
+    else:                                              # 위 사진 + 아래 종이 바탕
         cv = paper()
-        place(cv, page["image"], (0, 0, W, L["photo_h"]))
-        fg = (5, 5, 5)
+        place(cv, page["image"], (0, 0, W, S["photo_h"]))
+    lg = S["person_logo"]
+    logo(cv, lg["x"], lg["y"], lg["width"])
+    if page.get("info"):
+        info_box(cv, page["info"])
     d = ImageDraw.Draw(cv)
-    draw_block(d, page["heading"], L["heading"], fg)
-    draw_block(d, page["body"], L["body"], fg)
-    credit(d, credit_text(c), (150, 150, 150) if fg[0] > 128 else (120, 120, 120))
+    block(d, page["heading"], S["heading"], INK)
+    block(d, page["body"], S["body"], (30, 30, 30))
+    who = credit_label(c)
+    if who:
+        cs = S["credit"]
+        fc = spec_font(cs)
+        s = f"©{who}"
+        put(d, cs["right"] - text_width(s, fc), cs["top"], s, fc, 0, (140, 140, 140))
     return cv
-
-
-def render_info_page(c, ip):
-    """마지막 정보 장 (큐레이터가 없을 때): 사진 + 일정·장소·감독/출연·러닝타임·배급 표."""
-    k = L["info_page"]
-    cv = paper()
-    place(cv, ip["image"], (0, 0, W, k["photo_h"]))
-    d = ImageDraw.Draw(cv)
-    draw_block(d, ip["heading"], dict(L["heading"], y=k["heading_y"]), (5, 5, 5))
-    fl, fv = font("Bold", k["label_size"]), font("Regular", k["value_size"])
-    y = k["rows_y"]
-    vw = W - k["value_x"] - 54
-    for i, row in enumerate(ip["rows"]):
-        lines = wrap(row["value"], fv, -0.01, vw)
-        if i:
-            d.line((46, y - k["gap"] / 2, W - 54, y - k["gap"] / 2), fill=(205, 202, 198), width=1)
-        draw_tracked(d, (46, y + 4), row["label"], fl, -0.01, (110, 110, 108))
-        for ln in lines:
-            draw_tracked(d, (k["value_x"], y), ln, fv, -0.01, (5, 5, 5))
-            y += k["leading"]
-        y += k["gap"]
-        if y > 1240:
-            break
-    credit(d, c["credit"].replace("© ", "©"), (101, 101, 101))
-    return cv
-
-
-def info_box(cv, info):
-    b = L["info_box"]
-    fb, fr = font("Bold", b["size"]), font("Regular", b["size"])
-    inner = b["w"] - 2 * b["pad_x"]
-    rows = []  # (font, text) / None=간격
-    for i, (label, value) in enumerate(info):
-        if i:
-            rows.append(None)
-        rows.append((fb, label))
-        items = value.split(", ")             # 이름은 쉼표마다 줄을 바꾼다
-        for j, item in enumerate(items):
-            item += "," if j < len(items) - 1 else ""
-            for ln in wrap(item, fr, 0, inner):
-                rows.append((fr, ln))
-    h = b["pad_top"] + b["pad_bottom"] + sum(b["gap"] if r is None else b["leading"] for r in rows)
-    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(layer).rectangle((b["x"], b["y"], b["x"] + b["w"], b["y"] + h),
-                                    fill=(255, 255, 255, 235), outline=(226, 226, 223, 255), width=1)
-    cv.alpha_composite(layer)
-    d = ImageDraw.Draw(cv)
-    y = b["y"] + b["pad_top"]
-    for r in rows:
-        if r is None:
-            y += b["gap"]
-            continue
-        draw_tracked(d, (b["x"] + b["pad_x"], y), r[1], r[0], 0, b["color"])
-        y += b["leading"]
 
 
 def render_curator(cur):
-    k = L["curator"]
+    k = S["curator"]
     cv = paper()
-    # 원형 사진
     x0, y0, x1, y1 = k["photo"]
     ph = Image.new("RGBA", (W, H))
     place(ph, cur["photo"], (x0, y0, x1, y1))
-    mask = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(mask).ellipse((x0, y0, x1, y1), fill=255)
-    cv.paste(ph, (0, 0), mask)
+    big = Image.new("L", (W * 2, H * 2), 0)            # 원 가장자리를 매끄럽게
+    ImageDraw.Draw(big).ellipse((x0 * 2, y0 * 2, x1 * 2, y1 * 2), fill=255)
+    cv.paste(ph, (0, 0), big.resize((W, H), Image.LANCZOS))
     d = ImageDraw.Draw(cv)
-    # Curated by 라벨
     lf = font("Bold", k["label_size"])
     lx0, ly0, lx1, ly1 = k["label_box"]
-    lw = lf.getlength("Curated by") + 36
-    d.rectangle((lx0, ly0, lx0 + lw, ly1), fill=(0, 0, 0))
-    d.text((lx0 + 18, ly0 + 14), "Curated by", font=lf, fill=(255, 255, 255))
-    draw_tracked(d, (k["name_x"], k["name_y"]), cur["name"], font("Bold", k["name_size"]), -0.01, (0, 0, 0))
-    bf = font("SemiBold", k["bio_size"])
-    y = k["bio_y"]
-    for ln in cur["bio"].split("\n"):
-        draw_tracked(d, (k["bio_x"], y), ln, bf, -0.005, (0, 0, 0))
-        y += k["bio_leading"] if ln.strip() else 32
-    nf = font("Medium", k["notice_size"])
-    y = k["notice_y"]
+    d.rectangle((lx0, ly0, lx1, ly1), fill=(0, 0, 0))
+    d.text(((lx0 + lx1) / 2, (ly0 + ly1) / 2), "Curated by", font=lf, fill=WHITE, anchor="mm")
+    put(d, k["x"], k["name_top"], cur["name"], font("Bold", k["name_size"]), -0.01, (0, 0, 0))
+    tag, bullets = (cur["bio"].split("\n\n", 1) + [""])[:2]
+    top = k["tag_top"]
+    for ln in tag.split("\n"):
+        put(d, k["x"], top, ln.strip(), font("SemiBold", k["tag_size"]), -0.01, (0, 0, 0))
+        top += k["tag_pitch"]
+    top = max(top + 52, k["bullet_top"])
+    for ln in [x for x in bullets.split("\n") if x.strip()]:
+        put(d, k["x"], top, ln.rstrip(), font("Regular", k["bullet_size"]), -0.01, (20, 20, 20))
+        top += k["bullet_pitch"]
+    nf = font("Regular", k["notice_size"])
+    top = k["notice_top"]
     for ln in cur["notice"].split("\n"):
-        draw_tracked(d, (k["notice_x"], y), ln, nf, -0.01, (113, 113, 113))
-        y += k["notice_leading"]
-    d.line((40, k["rule_y"], W - 40, k["rule_y"]), fill=(150, 150, 150), width=1)
+        put(d, k["notice_x"], top, ln, nf, -0.01, (138, 138, 136))
+        top += k["notice_pitch"]
+    d.line((39, k["rule_y"], W - 42, k["rule_y"]), fill=(154, 154, 152), width=1)
+    logo(cv, 0, k["logo_top"], k["logo_width"], dark=True, center=True)
     return cv
 
 
+# ── 전체 ─────────────────────────────────────────────────────
 def render(content_path, out_dir):
     c = json.loads(Path(content_path).read_text(encoding="utf-8"))
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    slides = [render_cover(c)]
-    for page in c["pages"]:                # 커버 1장 + 내지 4~6장 (샘플 기준, 정보 장 없음)
-        slides.append(render_page(c, page))
-    if c.get("curator"):            # 큐레이터가 있으면 Curated by 장
-        slides.append(render_curator(c["curator"]))
-    elif c.get("info_page"):        # 없으면 정보 장 (HOT & NEW)
-        slides.append(render_info_page(c, c["info_page"]))
+    if c.get("template") == "new":
+        slides = [render_cover(c, "strong")] + [render_work(c, w) for w in c["works"]] + [render_follow(c)]
+    else:
+        slides = [render_cover(c, "soft")] + [render_page(c, p) for p in c["pages"]]
+        if c.get("curator"):
+            slides.append(render_curator(c["curator"]))
     paths = []
     for i, s in enumerate(slides, 1):
         p = out / f"slide_{i:02d}.jpg"
-        s.convert("RGB").save(p, quality=92)
+        s.convert("RGB").save(p, quality=93)
         paths.append(p)
     return paths
 
