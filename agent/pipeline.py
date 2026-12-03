@@ -78,8 +78,6 @@ def check_lengths(d, template="person"):
     sb = rc.S["cover_sub"]
     if rc.text_width(sub_line(d, template), rc.spec_font(sb), sb["track"]) > sb["width"]:
         problems.append("cover_sub(커버 아랫줄)가 한 줄을 넘습니다. 더 짧게.")
-    if len(d["badge"]) > 16:
-        problems.append("badge 가 너무 깁니다. 14자 이내로.")
     if template == "new":
         works = d["works"]
         if not 1 <= len(works) <= 9:
@@ -120,7 +118,7 @@ def to_render_content(d, images, template="person"):
     def img(i, focus):
         f = (list(focus) + [0.5, 0.4])[:2]
         return {"file": images[i % len(images)], "focus": [min(max(v, 0), 1) for v in f], "zoom": 1.0}
-    c = {"template": template, "credit": d["credit"], "badge": d["badge"], "cover_sub_line": sub_line(d, template),
+    c = {"template": template, "credit": d["credit"], "cover_sub_line": sub_line(d, template),
          "cover_title": d["cover_title"], "cover_image": img(d["cover_image"], d["cover_focus"])}
     if template == "new":
         works = []
@@ -235,6 +233,8 @@ def make_card(llm, item, feedback=None, siblings=()):
         "created_at": datetime.now(TZ).isoformat(timespec="seconds"),
     }
     set_caption(item["card"], d, llm)
+    if item.get("source") == "manual":   # 직접 만들기는 제목 칸이 없다: AI가 지은 이름으로 목록 제목을 바꾼다
+        item["title"] = d.get("work_title") or d["cover_title"].replace(",", "").strip()
     item.pop("card_error", None)
     item.pop("card_error_at", None)
 

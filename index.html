@@ -143,12 +143,10 @@ details.more[open]>summary::before{content:"▾ ";}
 .wait .spin{display:inline-block;width:14px;height:14px;border:2px solid #ccc;border-top-color:var(--ink);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .checks{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.facts{background:var(--amber-bg);border-radius:9px;padding:5px 11px;font-size:12px;line-height:1.5;color:var(--amber);margin-top:8px;display:inline-block;max-width:100%}
+.facts{background:var(--amber-bg);border-radius:6px;padding:2px 8px;font-size:11px;line-height:1.45;color:var(--amber);margin-top:6px;display:inline-block;max-width:min(100%,520px)}
 .facts summary{cursor:pointer;font-weight:700;list-style:none}
 .facts summary::-webkit-details-marker{display:none}
-.facts summary span{font-weight:500;opacity:.7;margin-left:4px}
-.facts[open] summary span{display:none}
-.facts ul{margin:4px 0 2px;padding-left:16px}.facts li{margin:2px 0}
+.facts ul{margin:3px 0 2px;padding-left:14px}.facts li{margin:1px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radius:0 12px 12px 12px;padding:16px 18px;margin:0;font-size:14.5px;line-height:1.7}
 .texttabs{margin-top:16px}
 .texttabs .tt{display:flex;gap:2px}
@@ -303,7 +301,6 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
       </div>
       <p class="seg-desc" id="tplDesc"></p>
       <div class="mgrid">
-        <label class="full">제목 <b>*</b><input name="title" required placeholder="작품·전시·행사 이름 (예: 레이오버 호텔)"></label>
         <label class="p-only">종류<select name="kind"><option>영화</option><option>시리즈</option><option>전시</option><option>공연</option><option>서적</option><option>애니</option><option>행사</option><option>기타</option></select></label>
         <label class="p-only">날짜 (선택)<span class="pair"><select name="date_type"><option>개봉</option><option>공개</option><option>오픈</option><option>행사</option><option>출간</option></select><input type="date" name="date"></span></label>
         <label class="full">자료 링크 <span class="hint">트라이브 등, 한 줄에 하나. 링크 속 글과 사진을 가져옵니다</span><textarea name="links" rows="2" placeholder="https://..."></textarea></label>
@@ -496,7 +493,7 @@ function draftHTML(g, warn){
   const warnChecks = (c?.checks || []).filter(k => k.result !== "통과");
   const facts = [
     ...warnChecks.map(k => `${esc(k.item)}: ${esc(k.note)}`),
-    ...(c?.outside_facts || []).map(f => `보도자료에 없는 내용: ${esc(f)}`),
+    ...(c?.outside_facts || []).map(f => `자료 밖: ${esc(f)}`),
     ...(c?.warnings || []).map(esc),
   ];
   const link = d?.action === "published" && d.link ? `<a href="${esc(d.link)}" target="_blank" rel="noopener">게시물 보기</a>` : "";
@@ -507,7 +504,7 @@ function draftHTML(g, warn){
     </div>
     <div class="meta">${esc(it.category)}<span class="dot">·</span>발행처 ${esc(it.publisher)}${c ? `<span class="dot">·</span>만든 시각 ${fmt(c.created_at)}` : ""}</div>
     ${body}${checks}
-    ${facts.length ? `<details class="facts"><summary>⚠ 발행 전 확인 ${facts.length}건 <span>눌러서 보기</span></summary><ul>${facts.map(f => `<li>${f}</li>`).join("")}</ul></details>` : ""}
+    ${facts.length ? `<details class="facts"><summary>⚠ 확인 ${facts.length}건</summary><ul>${facts.map(f => `<li title="${f}">${f}</li>`).join("")}</ul></details>` : ""}
     ${c ? `<div class="dl"><button class="btn ok sm" data-zip="${it.id}">⬇ 전체 내려받기 (${c.slides.length}장)</button>
         ${c.slides.map((s,i) => `<a class="btn sm" href="${esc(s)}?v=${esc(c.created_at)}" download="${esc(it.title)}_${i+1}.jpg">${i ? i + "장" : "커버"}</a>`).join("")}</div>
       <div class="texttabs" data-tt="${it.id}">
@@ -782,15 +779,15 @@ async function post(body){
   return r;
 }
 const TPL_HINT = {
-  new: {desc: "여러 작품을 한 장씩 소개해요 · 커버 + 작품마다 1장 + 팔로우 장", title: "모음 제목 (예: 12월 첫째 주 신작)", text: "작품마다 제목·종류(영화/시리즈)·공개일·출연·감독·줄거리를 붙여 넣으세요. 트라이브 소개 글 그대로 붙여도 돼요",
+  new: {desc: "여러 작품을 한 장씩 소개해요 · 커버 + 작품마다 1장 + 팔로우 장", text: "작품마다 제목·종류(영화/시리즈)·공개일·출연·감독·줄거리를 붙여 넣으세요. 트라이브 소개 글 그대로 붙여도 돼요",
         photo: "작품 순서대로 올려 주세요 (작품마다 1~2장, 세로로 잘라도 괜찮은 장면)"},
-  person: {desc: "한 작품·한 인물을 깊게 읽어요 · 커버 + 해설 4~6장 + Curated by", title: "작품·인물 이름 (예: 나루토)", text: "소개 글·보도자료·칼럼 원고를 붙여 넣으세요",
+  person: {desc: "한 작품·한 인물을 깊게 읽어요 · 커버 + 해설 4~6장 + Curated by", text: "소개 글·보도자료·칼럼 원고를 붙여 넣으세요",
            photo: "여러 장 한꺼번에. 스틸 컷 위주로 5장 이상이면 좋아요"},
 };
 function tplChanged(){
   const el = $("#mform").elements, t = el.template.value, h = TPL_HINT[t];
   $("#mform").classList.toggle("is-new", t === "new");
-  el.title.placeholder = h.title; $("#hText").textContent = h.text; $("#tplDesc").textContent = h.desc; $("#hPhoto").textContent = h.photo;
+  $("#hText").textContent = h.text; $("#tplDesc").textContent = h.desc + " · 커버 제목은 AI가 지어요"; $("#hPhoto").textContent = h.photo;
 }
 $("#mform").addEventListener("change", e => { if (e.target.name === "template") tplChanged() });
 tplChanged();
@@ -799,7 +796,8 @@ $("#mform").onsubmit = async e => {
   if (!decOn()) return toast("버튼 기록 장치가 연결되지 않았습니다");
   const f = Object.fromEntries(new FormData(e.target));
   const links = f.links.split(/\s+/).filter(u => /^https?:\/\//.test(u));
-  if (!f.title.trim()) return toast("제목을 적어 주세요");
+  const auto = (f.text.trim().split("\n").find(l => l.trim()) || PHOTOS[0]?.name || links[0] || "").trim().slice(0, 40);
+  f.title = `${f.template === "new" ? "신작 소개" : "화제작"} · ${auto || new Date().toLocaleDateString("ko")}`;
   if (!links.length && !f.text.trim() && !PHOTOS.length) return toast("링크·글·사진 중 하나 이상 넣어 주세요");
   const id = [...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2, "0")).join("");
   const btnEl = $("#mSubmit"), st = $("#mStatus");

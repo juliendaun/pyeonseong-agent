@@ -303,9 +303,7 @@ def render_cover(c):
         fc = spec_font(cs)
         txt = f"자료 · 이미지 제공: {who}"
         draw_tracked(d, (cs["right"] - text_width(txt, fc), cs["y"]), txt, fc, 0, (165, 165, 165))
-    if c.get("badge"):
-        badge(cv, c["badge"])
-    return cv
+    return cv                       # 가이드: 커버 배지 없음
 
 
 # ── 신작 내지 ────────────────────────────────────────────────
@@ -339,9 +337,7 @@ def render_work(c, w):
     else:
         place(cv, w["image"], (0, 0, W, H))
     gradient(cv, 520, 1180, 1.0)
-    d = ImageDraw.Draw(cv)
-    lg = S["inner_logo"]
-    logo(cv, lg["x"], lg["y"], lg["width"])
+    d = ImageDraw.Draw(cv)          # 가이드: 내지에는 로고 없음
     who = credit_label(c)
     if who:
         cs = S["new_credit"]
@@ -404,7 +400,6 @@ def render_follow(c):
             put(d, (W - text_width(ln, f, fl["track"])) / 2, fl["top"] + i * fl["leading"], ln, f, fl["track"], fill)
     with_shadow(cv, draw, radius=8, alpha=80)
     cv.alpha_composite(Image.open(ASSETS / "follow_pill.png").convert("RGBA"), S["follow_pill"])
-    logo(cv, 0, S["follow_logo_y"], center=True)
     return cv
 
 
@@ -445,9 +440,7 @@ def render_page(c, page):
     else:                                              # 위 사진 + 아래 종이 바탕
         cv = paper()
         place(cv, page["image"], (0, 0, W, S["photo_h"]))
-    lg = S["inner_logo"]
-    logo(cv, lg["x"], lg["y"], lg["width"])
-    if page.get("info"):
+    if page.get("info"):            # 가이드: 내지에는 로고 없음
         info_box(cv, page["info"])
     d = ImageDraw.Draw(cv)
     block(d, page["heading"], S["heading"], INK)
@@ -491,7 +484,6 @@ def render_curator(cur):
         put(d, k["notice_x"], top, ln, nf, -0.01, (138, 138, 136))
         top += k["notice_pitch"]
     d.line((39, k["rule_y"], W - 42, k["rule_y"]), fill=(154, 154, 152), width=1)
-    logo(cv, 0, k["logo_y"], dark=True, center=True)
     return cv
 
 
