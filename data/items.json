@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T13:50+09:00",
+ "generated_at": "2026-12-03T14:01+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -4020,6 +4020,59 @@
    "hot_new": true,
    "miss": null,
    "d_day": 15
+  },
+  {
+   "id": "1a23a32168849692",
+   "source": "gmail",
+   "subject": "<앵그리버드 3: 버드 아일랜드를 지켜라!>부터 <어벤져스: 둠스데이> <듄: 파트 3>까지! 12월 극장가는 블록버스터가 점령한다!",
+   "sender": "\"롯데엔터테인먼트\" <press@lotteent.co.kr>",
+   "received_at": "2026-12-03T13:18:40+09:00",
+   "n_images": 0,
+   "n_web": 46,
+   "scored_at": "2026-12-03T14:01+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "앵그리버드 3: 버드 아일랜드를 지켜라!",
+   "publisher": "롯데엔터테인먼트",
+   "key_date": "2026-12-24",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "앵그리버드 3편 12월 24일 개봉, 앵그리 패밀리 스틸 3종·2차 예고편·포스터 공개",
+   "reason": "D-21 크리스마스 개봉 가족 애니, 스틸·포스터 공개",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/24 개봉, 오늘 기준 D-21"
+    },
+    "buzz": {
+     "score": 18,
+     "reason": "전 세계적으로 알려진 게임 IP 극장판 3편, 대형 IP급은 아님"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉, 전체관람가"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸·포스터 다운로드 링크 있으나 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 18,
+     "reason": "크리스마스 가족 관람 리스트로 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 81,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "decision": null,
+   "d_day": 21
   },
   {
    "id": "1a23900a8180729b",
