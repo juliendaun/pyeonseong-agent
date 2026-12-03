@@ -177,7 +177,7 @@ def caption_only(model, mail, item, slides_text, template="person"):
 
 
 # ── 2. 캐러셀 문구: 템플릿 두 가지 (12/3 담당자 샘플 기준) ─────────
-TEMPLATE_VERSION = "2026-12-03"
+TEMPLATE_VERSION = "2026-12-03b"
 TEMPLATES = {"person": "화제작·화제인물", "new": "신작 소개"}
 
 NEW_CAPTION_GUIDE = """인스타 본문(caption)·해시태그(hashtags)·댓글(comment) 가이드 — 신작 소개(여러 작품 모음)
@@ -201,7 +201,8 @@ _PAIRS = {"type": "array", "items": {"type": "object",
           "required": ["label", "value"], "additionalProperties": False}}
 _FOCUS = {"type": "array", "items": {"type": "number"}}
 _COMMON = {
-    "cover_kicker": {"type": "string"}, "cover_title": {"type": "string"}, "credit": {"type": "string"},
+    "badge": {"type": "string"}, "cover_title": {"type": "string"}, "cover_sub": {"type": "string"},
+    "credit": {"type": "string"},
     "cover_image": {"type": "integer"}, "cover_focus": _FOCUS,
     "caption": {"type": "string"}, "hashtags": {"type": "array", "items": {"type": "string"}},
     "comment": {"type": "string"}, "outside_facts": {"type": "array", "items": {"type": "string"}},
@@ -235,8 +236,9 @@ NEW_SCHEMA = {
 }
 
 PERSON_EXAMPLE = json.dumps({
- "cover_kicker": "<나루토>",
- "cover_title": "미움받는 자는 어떻게 살 것인가",
+ "badge": "넷플릭스에서 정주행 중",
+ "cover_title": "미움받는 자는, 어떻게 살 것인가",
+ "cover_sub": "증오의 순환을 끊는 소년",
  "work_title": "나루토",
  "credit": "TMDB",
  "pages": [
@@ -251,8 +253,9 @@ PERSON_EXAMPLE = json.dumps({
 }, ensure_ascii=False, indent=1)
 
 NEW_EXAMPLE = json.dumps({
- "cover_kicker": "영화·시리즈·유튜브까지",
- "cover_title": "이번 주 뭐 볼지 고민될 때 7선",
+ "badge": "이번 주 신작",
+ "cover_title": "이번 주 뭐 볼지, 고민될 때 7선",
+ "cover_sub": "영화·시리즈·유튜브까지",
  "credit": "TMDB",
  "works": [
   {"title": "헥스: 마녀왕국", "kind": "영화", "date_text": "11.25 개봉", "platform": "",
@@ -282,8 +285,9 @@ PERSON_RULES = f"""템플릿: 화제작·화제인물 (한 작품·한 인물을
 구성: 커버 1장 + 내지 4~6장(pages). 마지막에 Curated by 장은 자동으로 붙습니다.
 
 장별 규칙과 글자 수 (넘치면 카드 밖으로 잘립니다)
-- cover_kicker: 커버 제목 위 작은 줄. "<작품명>" 또는 "<인물 이름>" 형식(꺾쇠 포함). 16자 이내.
-- cover_title: 마음을 끄는 질문·명제 한 문장, 공백 포함 18자 이내(두 줄로 나뉨, 한 줄 9자 안팎). 예 "미움받는 자는 어떻게 살 것인가".
+- badge: 커버 좌상단 배지. 지금 볼 수 있는 방법을 짧게. 예 "지금 극장에서 상영 중", "12월 10일 극장 개봉", "넷플릭스 공개 중". 14자 이내.
+- cover_title: 마음을 끄는 질문·명제 한 문장, 공백 포함 18자 이내(두 줄, 한 줄 8자 안팎, 줄을 나누고 싶은 곳에 쉼표). 작품명을 그대로 쓰지 말 것.
+- cover_sub: 제목 아래 한 줄. 작품(인물)을 한마디로 소개하는 말. 뒤에 《작품명》이 자동으로 붙으니 작품명은 넣지 않습니다. 16자 이내.
 - work_title: 작품(또는 인물) 공식 한글 이름(괄호 없이).
 - credit: 이미지 제공처 이름만(예 "TMDB", "마노엔터테인먼트"). 장마다 "©제공처"로 들어갑니다.
 - pages: 4~6장. 장마다 한 관점(작품의 탄생·배경, 인물, 주제, 장면 해석, 지금 다시 볼 이유). 해설하는 칼럼 톤.
@@ -293,7 +297,7 @@ PERSON_RULES = f"""템플릿: 화제작·화제인물 (한 작품·한 인물을
   - info: 첫 장에만 정보 박스 2~3줄(공개일·개봉일, 감독·작가, 출연·출판사·장소 등. label 은 3자 안팎, value 는 짧게). 나머지 장은 [].
 {_CHECK_RULES}
 
-문체: 작품명은 본문에서 《》 또는 〈〉, 커버 kicker 는 < >. 감탄사·이모지·홍보 문구 금지.
+문체: 작품명은 본문에서 《》 또는 〈〉. 감탄사·이모지·홍보 문구 금지.
 
 {_IMAGE_RULES}
 
@@ -306,8 +310,9 @@ NEW_RULES = f"""템플릿: 신작 소개 (여러 작품을 한 장씩 소개하�
 구성: 커버 1장 + 작품마다 1장(works, 자료에 있는 작품 수만큼, 최대 9개) + 마지막 팔로우 장(자동).
 
 장별 규칙과 글자 수 (넘치면 카드 밖으로 잘립니다)
-- cover_kicker: 커버 제목 위 작은 줄. 모음의 범위. 예 "영화·시리즈·유튜브까지". 16자 이내.
-- cover_title: 공백 포함 18자 이내, 두 줄로 나뉨. 작품 수를 넣습니다. 예 "이번 주 뭐 볼지 고민될 때 7선".
+- badge: 커버 좌상단 배지. 예 "이번 주 신작", "12월 첫째 주". 14자 이내.
+- cover_title: 공백 포함 18자 이내, 두 줄(줄을 나누고 싶은 곳에 쉼표). 작품 수를 넣습니다. 예 "이번 주 뭐 볼지, 고민될 때 7선".
+- cover_sub: 제목 아래 한 줄. 모음의 범위. 예 "영화·시리즈·유튜브까지". 18자 이내.
 - credit: 이미지 제공처 이름만(예 "TMDB"). 장마다 오른쪽 위 "© TMDB".
 - works: 작품마다
   - title: 공식 한글 제목. kind: "영화"/"시리즈"/"예능"/"전시"/"공연"/"LIFEPLUS TV" 등 짧게.

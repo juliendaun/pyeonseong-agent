@@ -74,9 +74,12 @@ def check_lengths(d, template="person"):
     """글이 카드 칸을 넘치는지 검사한다. 문제 목록(비어 있으면 통과)."""
     rc, problems = render_cards, []
     if rc.title_lines(d["cover_title"]) > 2:
-        problems.append(f"cover_title '{d['cover_title']}' 이 두 줄을 넘습니다. 18자 이내로.")
-    if rc.text_width(d["cover_kicker"], rc.spec_font(rc.S["cover_kicker"])) > 900:
-        problems.append("cover_kicker 가 한 줄을 넘습니다. 더 짧게.")
+        problems.append(f"cover_title '{d['cover_title']}' 이 두 줄을 넘습니다. 18자 이내로, 나눌 곳에 쉼표.")
+    sb = rc.S["cover_sub"]
+    if rc.text_width(sub_line(d, template), rc.spec_font(sb), sb["track"]) > sb["width"]:
+        problems.append("cover_sub(커버 아랫줄)가 한 줄을 넘습니다. 더 짧게.")
+    if len(d["badge"]) > 16:
+        problems.append("badge 가 너무 깁니다. 14자 이내로.")
     if template == "new":
         works = d["works"]
         if not 1 <= len(works) <= 9:
@@ -106,11 +109,18 @@ def check_lengths(d, template="person"):
     return problems
 
 
+def sub_line(d, template):
+    """커버 제목 아래 한 줄: 화제작은 '소개말 《작품명》', 신작 소개는 소개말만."""
+    if template == "new":
+        return d["cover_sub"]
+    return f"{d['cover_sub']} 《{d['work_title']}》" if d["cover_sub"] else f"《{d['work_title']}》"
+
+
 def to_render_content(d, images, template="person"):
     def img(i, focus):
         f = (list(focus) + [0.5, 0.4])[:2]
         return {"file": images[i % len(images)], "focus": [min(max(v, 0), 1) for v in f], "zoom": 1.0}
-    c = {"template": template, "credit": d["credit"], "cover_kicker": d["cover_kicker"],
+    c = {"template": template, "credit": d["credit"], "badge": d["badge"], "cover_sub_line": sub_line(d, template),
          "cover_title": d["cover_title"], "cover_image": img(d["cover_image"], d["cover_focus"])}
     if template == "new":
         works = []
@@ -134,7 +144,7 @@ def to_render_content(d, images, template="person"):
 
 def slides_text(content):
     """본문 다시 쓰기용: 시안에 들어간 글."""
-    rows = [content.get("cover_kicker", ""), content.get("cover_title", "")]
+    rows = [content.get("cover_title", ""), content.get("cover_sub_line", "")]
     rows += [f"{p['heading']}: {p['body']}" for p in content.get("pages", [])]
     rows += [f"{w['title']} ({w['kind']} | {w['date_text']}): {w['synopsis']}" for w in content.get("works", [])]
     return "\n".join(r for r in rows if r)

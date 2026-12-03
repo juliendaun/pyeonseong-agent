@@ -1,6 +1,7 @@
 """LIFEPLUS TV 인스타그램 캐러셀 렌더러 (1080x1350 JPG).
 
 템플릿 두 가지 (12/3 담당자 샘플을 픽셀 단위로 잰 값, 원본은 template/reference/new, person):
+커버는 두 템플릿 모두 이전 버전 레이아웃(배지 + 큰 제목 + 부제 + 가로형 로고), 로고는 모두 가로형.
 - new    신작 소개: 커버(이번 주 뭐 볼지 N선) + 작품마다 1장(사진 위 제목·정보·줄거리) + 팔로우 장
 - person 화제작·화제인물: 커버(<작품> + 큰 제목) + 내지(위 사진 + 아래 종이 바탕 소제목·본문) + Curated by 장
 
@@ -20,12 +21,16 @@ WHITE, INK = (255, 255, 255), (20, 20, 20)
 
 # 글자 위치는 '한글 글자 윗선(top)' 기준. size 는 Pretendard 크기.
 S = {
-    # 커버 (두 템플릿 공통)
-    "cover_kicker": dict(font="Medium", size=42, track=-0.02, top=747),
-    "cover_title": dict(font="Bold", size=99, track=-0.055, top=842, leading=119, width=960),
-    "cover_logo": dict(top=1146, width=104),
+    # 커버 (두 템플릿 공통, 이전 버전 레이아웃: PSD 화제인물_화제작 vol.36 기준, y 는 그리는 기준점)
+    "cover_title": dict(font="Bold", size=110, track=-0.025, y=854, leading=123, width=880),
+    "cover_sub": dict(font="SemiBold", size=44, track=-0.04, y=1124, width=1000),
+    "cover_logo_y": 1221,
+    "cover_credit": dict(font="Light", size=20, right=1028, y=1296),
+    "badge": dict(x=60, y=60, h=74, size=30, track=-0.017, pad_l=50, pad_r=33),
+    # 가로형 로고 LIFEPLUS TV (원본 210x25)
+    "logo_w": 210,
+    "inner_logo": dict(x=50, y=56, width=190),
     # 신작 내지
-    "new_logo": dict(x=51, y=48, width=97),
     "new_credit": dict(font="Regular", size=20, right=1040, top=50),
     "new_title": dict(font="Bold", size=70, track=-0.035, top=835, width=1000, min_size=52),
     "new_meta": dict(size=29, top=924),
@@ -36,9 +41,8 @@ S = {
     # 팔로우 장
     "follow_lines": dict(font="Bold", size=43, track=-0.01, top=546, leading=74),
     "follow_pill": (291, 769),
-    "follow_logo": dict(top=1200, width=93),
+    "follow_logo_y": 1221,
     # 화제작·화제인물 내지
-    "person_logo": dict(x=44, y=70, width=97),
     "photo_h": 636,
     "heading": dict(font="Bold", size=39, track=-0.02, x=46, top=688, width=990),
     "body": dict(font="Regular", size=39, track=-0.012, x=46, top=779, leading=62, width=990, max_lines=8),
@@ -49,7 +53,7 @@ S = {
                     x=385, name_top=345, name_size=56, tag_top=439, tag_size=29, tag_pitch=45,
                     bullet_top=581, bullet_size=25, bullet_pitch=44,
                     notice_x=62, notice_top=1038, notice_size=22, notice_pitch=38, rule_y=1162,
-                    logo_top=1200, logo_width=92),
+                    logo_y=1221),
 }
 
 _font_cache = {}
@@ -208,12 +212,14 @@ def paper():
     return _paper.copy()
 
 
-def logo(cv, x, y, width, dark=False, center=False):
-    """세로형 LIFE/PLUS/TV 로고 (샘플에서 잘라 낸 template/assets/logo_stack.png)."""
-    lg = Image.open(ASSETS / "logo_stack.png").convert("RGBA")
-    lg = lg.resize((width, round(lg.height * width / lg.width)), Image.LANCZOS)
+def logo(cv, x, y, width=None, dark=False, center=False):
+    """가로형 LIFEPLUS TV 로고 (template/assets/lifeplus_tv_logo.png)."""
+    lg = Image.open(ASSETS / "lifeplus_tv_logo.png").convert("RGBA")
+    width = width or S["logo_w"]
+    if width != lg.width:
+        lg = lg.resize((width, round(lg.height * width / lg.width)), Image.LANCZOS)
     a = lg.getchannel("A")
-    lg = Image.new("RGBA", lg.size, (17, 17, 17, 255) if dark else (232, 232, 232, 255))
+    lg = Image.new("RGBA", lg.size, (17, 17, 17, 255) if dark else (240, 240, 240, 255))
     lg.putalpha(a)
     pos = (round((W - lg.width) / 2) if center else x, y)
     if not dark:                                       # 밝은 사진 위에서도 보이게 옅은 그림자
@@ -229,13 +235,19 @@ def credit_label(c):
     return (c.get("credit") or "").replace("©", "").strip()
 
 
-# ── 커버 (공통) ───────────────────────────────────────────────
+# ── 커버 (공통, 이전 버전 레이아웃) ─────────────────────────────────
 def split_title(text, f, track, width):
-    """큰 제목을 두 줄로 고르게 나눈다 (샘플: '이번 주 뭐 볼지 / 고민될 때 7선')."""
+    """큰 제목 줄 나누기: 줄바꿈 표시 > 쉼표 > 두 줄 고르게."""
     if "\n" in text:
         return text.split("\n")[:2]
+    if ", " in text:
+        a, b = text.split(", ", 1)
+        if text_width(a + ",", f, track) <= width and text_width(b, f, track) <= width:
+            return [a + ",", b]
+    if text_width(text, f, track) <= width:
+        return [text]
     words = text.split(" ")
-    if text_width(text, f, track) <= width * 0.6 or len(words) < 2:
+    if len(words) < 2:
         return [text]
     best = min(range(1, len(words)), key=lambda i: max(text_width(" ".join(words[:i]), f, track),
                                                         text_width(" ".join(words[i:]), f, track)))
@@ -249,25 +261,50 @@ def title_lines(text):
     return len(lines) + sum(text_width(ln, f, t["track"]) > t["width"] for ln in lines)
 
 
-def render_cover(c, darkness):
+def badge(cv, text):
+    """커버 좌상단 배지: 반투명 블러 알약 + 빨간 점 + 흰 글씨."""
+    b = S["badge"]
+    f = font("Bold", b["size"])
+    w = round(b["pad_l"] + text_width(text, f, b["track"]) + b["pad_r"])
+    x0, y0, x1, y1 = b["x"], b["y"], b["x"] + w, b["y"] + b["h"]
+    mask = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((x0, y0, x1, y1), radius=b["h"] // 2, fill=255)
+    cv.paste(cv.filter(ImageFilter.GaussianBlur(6)), (0, 0), mask)
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+    ld.rounded_rectangle((x0, y0, x1, y1), radius=b["h"] // 2, fill=(30, 30, 30, 97),
+                         outline=(255, 255, 255, 191), width=2)
+    cy = (y0 + y1) / 2
+    ld.ellipse((x0 + 21, cy - 6.5, x0 + 34, cy + 6.5), fill=(255, 59, 48, 255))
+    cv.alpha_composite(layer)
+    asc, desc = f.getmetrics()
+    draw_tracked(ImageDraw.Draw(cv), (x0 + b["pad_l"], cy - (asc + desc) / 2 + 1), text, f, b["track"], WHITE)
+
+
+def render_cover(c):
+    """커버: 사진 전면 + 아래쪽 어둠 + 큰 제목 2줄 + 부제 한 줄 + 가로형 로고 + 출처 + 배지."""
     cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
     place(cv, c["cover_image"], (0, 0, W, H))
-    if darkness == "strong":                           # 신작: 아래쪽이 검정으로 녹아든다
-        gradient(cv, 380, 1230, 1.0)
-    else:                                              # 화제작·화제인물: 은은하게
-        gradient(cv, 560, 1350, 0.6)
-    k, t = S["cover_kicker"], S["cover_title"]
-    fk, ft = spec_font(k), spec_font(t)
-    lines = split_title(c["cover_title"], ft, t["track"], t["width"])
-    top0 = t["top"] if len(lines) == 2 else t["top"] + t["leading"] // 2
-
-    def draw(d, fill):
-        if c.get("cover_kicker"):
-            put(d, (W - text_width(c["cover_kicker"], fk, k["track"])) / 2, k["top"], c["cover_kicker"], fk, k["track"], fill)
-        for i, ln in enumerate(lines):
-            put(d, (W - text_width(ln, ft, t["track"])) / 2, top0 + i * t["leading"], ln, ft, t["track"], fill)
-    with_shadow(cv, draw)
-    logo(cv, 0, S["cover_logo"]["top"], S["cover_logo"]["width"], center=True)
+    cv.alpha_composite(Image.open(ASSETS / "overlay_cover.png").convert("RGBA").resize((W, H)))
+    d = ImageDraw.Draw(cv)
+    t, sb = S["cover_title"], S["cover_sub"]
+    ft, fs = spec_font(t), spec_font(sb)
+    y = t["y"]
+    for ln in split_title(c["cover_title"], ft, t["track"], t["width"])[:2]:
+        draw_tracked(d, ((W - text_width(ln, ft, t["track"])) / 2, y), ln, ft, t["track"], WHITE)
+        y += t["leading"]
+    sub = c.get("cover_sub_line") or ""
+    if sub:
+        draw_tracked(d, ((W - text_width(sub, fs, sb["track"])) / 2, sb["y"]), sub, fs, sb["track"], WHITE)
+    logo(cv, 0, S["cover_logo_y"], center=True)
+    who = credit_label(c)
+    if who:
+        cs = S["cover_credit"]
+        fc = spec_font(cs)
+        txt = f"자료 · 이미지 제공: {who}"
+        draw_tracked(d, (cs["right"] - text_width(txt, fc), cs["y"]), txt, fc, 0, (165, 165, 165))
+    if c.get("badge"):
+        badge(cv, c["badge"])
     return cv
 
 
@@ -303,7 +340,7 @@ def render_work(c, w):
         place(cv, w["image"], (0, 0, W, H))
     gradient(cv, 520, 1180, 1.0)
     d = ImageDraw.Draw(cv)
-    lg = S["new_logo"]
+    lg = S["inner_logo"]
     logo(cv, lg["x"], lg["y"], lg["width"])
     who = credit_label(c)
     if who:
@@ -367,7 +404,7 @@ def render_follow(c):
             put(d, (W - text_width(ln, f, fl["track"])) / 2, fl["top"] + i * fl["leading"], ln, f, fl["track"], fill)
     with_shadow(cv, draw, radius=8, alpha=80)
     cv.alpha_composite(Image.open(ASSETS / "follow_pill.png").convert("RGBA"), S["follow_pill"])
-    logo(cv, 0, S["follow_logo"]["top"], S["follow_logo"]["width"], center=True)
+    logo(cv, 0, S["follow_logo_y"], center=True)
     return cv
 
 
@@ -408,7 +445,7 @@ def render_page(c, page):
     else:                                              # 위 사진 + 아래 종이 바탕
         cv = paper()
         place(cv, page["image"], (0, 0, W, S["photo_h"]))
-    lg = S["person_logo"]
+    lg = S["inner_logo"]
     logo(cv, lg["x"], lg["y"], lg["width"])
     if page.get("info"):
         info_box(cv, page["info"])
@@ -454,7 +491,7 @@ def render_curator(cur):
         put(d, k["notice_x"], top, ln, nf, -0.01, (138, 138, 136))
         top += k["notice_pitch"]
     d.line((39, k["rule_y"], W - 42, k["rule_y"]), fill=(154, 154, 152), width=1)
-    logo(cv, 0, k["logo_top"], k["logo_width"], dark=True, center=True)
+    logo(cv, 0, k["logo_y"], dark=True, center=True)
     return cv
 
 
@@ -464,9 +501,9 @@ def render(content_path, out_dir):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     if c.get("template") == "new":
-        slides = [render_cover(c, "strong")] + [render_work(c, w) for w in c["works"]] + [render_follow(c)]
+        slides = [render_cover(c)] + [render_work(c, w) for w in c["works"]] + [render_follow(c)]
     else:
-        slides = [render_cover(c, "soft")] + [render_page(c, p) for p in c["pages"]]
+        slides = [render_cover(c)] + [render_page(c, p) for p in c["pages"]]
         if c.get("curator"):
             slides.append(render_curator(c["curator"]))
     paths = []
