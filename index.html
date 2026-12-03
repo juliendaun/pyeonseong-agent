@@ -411,7 +411,7 @@ const $ = s => document.querySelector(s);
 const undot = s => String(s ?? "").replace(/\s+\u00b7\s+/g, " / ").replace(/\u00b7/g, ", ");
 const esc = s => undot(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let DB = {items:[], scoring:{}}, RULES = null, DEC = {}, MANUAL = {}, SL = {}, BEAT = null, PENDING = 0, PW = "";
-// 팀장님, PO 공유용 화면: ?po=<id>,<id> 는 그 소재만, ?po 는 선별 목록 전체 (#select 는 예전 링크 호환)
+// PO 컨펌 공유용 화면: ?po=<id>,<id> 는 그 소재만, ?po 는 선별 목록 전체 (#select 는 예전 링크 호환)
 const QS = new URLSearchParams(location.search);
 let SHARE = QS.has("po") || location.hash === "#select";
 const SHARE_IDS = (QS.get("po") || "").split(",").map(x => x.trim()).filter(Boolean);
@@ -779,7 +779,7 @@ function rulesHTML(){
 /* ── 그리기 ── */
 const HELP = {
   pick: "메일함에 받은 뉴스레터입니다. 가장 최근에 받은 순이에요. <b>⭐ 추천</b>을 누르면 AI가 추천한 것만 보여요. 만들고 싶은 것은 <b>☐ 선별 담기</b>로 담아 <b>📋 선별 / 컨펌</b> 탭에서 PO 컨펌을 받으세요.",
-  select: "뉴스레터에서 담은 소재를 PO님께 컨펌받고, OK 난 것만 시안으로 만듭니다. <b>공유 링크</b>를 보내면 팀장님, PO님은 이 목록만 보고 OK 또는 반려를 누를 수 있어요.",
+  select: "뉴스레터에서 담은 소재를 PO님께 컨펌받고, OK 난 것만 시안으로 만듭니다. <b>컨펌 링크</b>를 보내면 PO님은 링크에 담긴 소재만 보고 OK 또는 반려를 누를 수 있어요.",
   manual: "뉴스레터가 아닌 자료(트라이브 콘텐츠 등)로 시안을 만듭니다. 링크, 글, 사진을 넣고 <b>시안 만들기</b>를 누르면 같은 형식(커버 1장 + 내지 4~6장, 본문, 댓글)으로 만들어집니다.",
   draft: "위에서 <b>뉴스레터 시안</b> / <b>직접 만든 시안</b>을 골라 보세요. 시안을 확인하고 <b>수정 요청</b> 또는 <b>발행 완료</b>를 누르세요. 카드 오른쪽 위 <b>접기</b>로 접어 둘 수 있어요.",
   done: "인스타그램에 올린 콘텐츠입니다. 접혀 있으니 필요할 때 눌러서 펼쳐 보세요.",
