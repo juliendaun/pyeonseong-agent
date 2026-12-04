@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T14:30+09:00",
+ "generated_at": "2026-12-04T14:58+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -7299,6 +7299,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a23f9e993483e8f",
+   "source": "gmail",
+   "subject": "[티로] 개인정보 처리방침 개정 안내",
+   "sender": "Tiro Team <noreply@send.tiro.ooo>",
+   "received_at": "2026-12-04T05:54:47+00:00",
+   "n_images": 0,
+   "n_web": 9,
+   "scored_at": "2026-12-04T14:58+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "[티로] 개인정보 처리방침 개정 안내",
+   "publisher": "티로(Tiro)",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "티로 서비스 개인정보 처리방침이 2026-12-10부터 개정·시행된다는 회원 안내 메일",
+   "reason": "서비스 약관 안내 메일로 문화 보도자료 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
