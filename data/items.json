@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T15:44+09:00",
+ "generated_at": "2026-12-04T16:11+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -5894,6 +5894,58 @@
    "status": "보류",
    "format": "게시물",
    "hot_new": true,
+   "miss": null,
+   "d_day": null
+  },
+  {
+   "id": "1a23fd878f35f45e",
+   "source": "gmail",
+   "subject": " [21세기북스] \"BTS·NASA·구글\" 세계적인 미디어 아티스트 KAIST 강이연 교수 출연 제안 드립니다.",
+   "sender": "\"지유나\" <jyn1002@book21.co.kr>",
+   "received_at": "2026-12-04T15:57:50+09:00",
+   "n_images": 1,
+   "n_web": 2,
+   "scored_at": "2026-12-04T16:11+09:00",
+   "rules_version": "0.3",
+   "category": "회신",
+   "kind": "서적",
+   "title": "강이연 교수 신간 (AI 시대 예술과 창작, 제목 미정)",
+   "publisher": "21세기북스",
+   "key_date": "",
+   "key_date_type": "출간",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "미디어 아티스트 강이연 KAIST 교수의 27년 1월 출간 예정 신간과 연계한 LIFEPLUS PEOPLE 저자 토크 출연 제안",
+   "reason": "저자 출연 제안이라 회신 대상, 출간일 미정",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "출간 27년 1월 예정, 정확한 날짜 없음(D-28 이후)"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "BTS·NASA·구글 협업, TED 강연 이력 아티스트"
+    },
+    "experience": {
+     "score": 10,
+     "reason": "책은 미출간, 우리 토크 촬영은 가능"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "첨부 이미지·포트폴리오 링크 있으나 사용 조건 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "AI와 창작이라는 주제, 관심층에게는 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 48,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
    "miss": null,
    "d_day": null
   },
