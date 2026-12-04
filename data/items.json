@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T13:03+09:00",
+ "generated_at": "2026-12-04T13:16+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -3137,6 +3137,58 @@
    "decision": null
   },
   {
+   "id": "1a23f376080edcb0",
+   "source": "gmail",
+   "subject": "<유 캔 씨 에브리씽> 작품상부터 여우조연상까지! 세계 유수 시상식 휩쓸며 오스카 레이스 청신호!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-04T12:42:28+09:00",
+   "n_images": 0,
+   "n_web": 51,
+   "scored_at": "2026-12-04T13:16+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "유 캔 씨 에브리씽",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2026-12-09",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "극장",
+   "summary": "A24 제작·네이선 필더 연출 엘리자베스 홈즈 다큐, 뉴욕비평가협회 작품상 등 수상 후 12/9 국내 개봉",
+   "reason": "D-5 개봉, 뉴욕비평가협회 작품상 등 수상 화제",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/9 개봉, D-5"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "뉴욕비평가협회 작품상·크리틱스초이스 5관왕, A24"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "극장 개봉이나 상영 규모 불명, 175분 다큐"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "다큐·화제작 관심층에 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 76,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 5
+  },
+  {
    "id": "1a234ebced9a1def",
    "source": "gmail",
    "subject": "<유 캔 씨 에브리씽> 비밀리에 진행된 프로젝트부터 밈 생산 표정, 해석 엇갈린 열린 결말까지! 공개 직후 북미 뒤흔든 화제작 등극!",
@@ -4358,6 +4410,58 @@
    "miss": null,
    "d_day": 12,
    "decision": null
+  },
+  {
+   "id": "1a23f3dd4bec732b",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> \"'반지의 제왕' 이후 가장 완벽한 3부작!\" SNS 최초 반응 공개! 전 세계 기대감 최고조!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-04T13:09:06+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-04T13:16+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "극장",
+   "summary": "드니 빌뇌브 '듄' 3부작 완결편, 해외 SNS 호평·사전 예매 17만 장 돌파, 12/16 세계 최초 국내 개봉",
+   "reason": "D-12 개봉, 대형 IP·예매 17만 장 연말 최대작",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/16 개봉, D-12"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "대형 IP·톱 배우, 예매율 상위·SNS 호평"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉, IMAX 관람"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말 '같이 보러 가자' 리스트감"
+    }
+   },
+   "bonus": [],
+   "total": 92,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 12
   },
   {
    "id": "1a233d9b90d48647",
