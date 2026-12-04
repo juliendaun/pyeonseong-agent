@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T12:34+09:00",
+ "generated_at": "2026-12-04T13:01+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -884,6 +884,63 @@
     "save_share": {
      "score": 20,
      "reason": "음악영화 팬에게 '같이 보자'로 보낼 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 97,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -2
+  },
+  {
+   "id": "1a23f364ae1386fe",
+   "source": "gmail",
+   "subject": "<베헤모스!> 골든에그 94%! \"‘올해의 걸작’이라는 생각이 떠나질 않는다\" 국내 언론 극찬 릴레이 속 원소윤 X 최다은 PD의 유쾌·유익·귀호강 GV 성료",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-04T13:00:52+09:00",
+   "n_images": 0,
+   "n_web": 67,
+   "scored_at": "2026-12-04T13:01+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "베헤모스!",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-02",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "토니 길로이 감독·페드로 파스칼 주연 음악영화 '베헤모스!'가 12월 2일 개봉해 골든에그 94%를 기록했고, 원소윤·최다은 PD GV를 CGV 왕십리에서 마쳤다.",
+   "reason": "개봉 D+2 상영 중, GV는 끝났지만 영화는 볼 수 있다",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/2 개봉, 공개 직후 D+2·상영 중"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "토니 길로이·페드로 파스칼, 골든에그 94%, 호평 이어짐"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 상영 중"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크 있음, 사용 조건 없음"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "이번 달 극장에서 볼 영화로 저장·공유할 만함"
     }
    },
    "bonus": [
@@ -5399,6 +5456,58 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": 103
+  },
+  {
+   "id": "1a23f35b16b8b17e",
+   "source": "gmail",
+   "subject": "제니퍼 애니스톤 X 리즈 위더스푼 '더 모닝 쇼' 시즌 5, 2027년 3월 31일(수) 공개 확정 & 첫 스틸 공개!",
+   "sender": "Apple TV <press@eye-scream.co.kr>",
+   "received_at": "2026-12-04T13:00:10+09:00",
+   "n_images": 0,
+   "n_web": 18,
+   "scored_at": "2026-12-04T13:01+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "더 모닝 쇼 시즌 5",
+   "publisher": "Apple TV",
+   "key_date": "2027-03-31",
+   "key_date_type": "공개",
+   "end_date": "2027-05-26",
+   "deadline": "",
+   "venue": "Apple TV",
+   "summary": "제니퍼 애니스톤·리즈 위더스푼 주연 '더 모닝 쇼' 마지막 시즌 5가 2027년 3월 31일 Apple TV에서 공개를 확정하고 첫 스틸을 냈다(10부작, 매주 공개).",
+   "reason": "대형 IP지만 공개가 D-117이라 지금은 이르다",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "공개일 2027-03-31, D-117"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "애니스톤·위더스푼, 에미상 수상 대표작의 마지막 시즌"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "OTT 공개로 누구나 시청 가능(시즌1~4 시청 가능)"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸 다운로드 링크 있음, 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "팬에게는 공유할 만하지만 공개까지 멀다"
+    }
+   },
+   "bonus": [],
+   "total": 68,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": 117
   },
   {
    "id": "1a23e2341e55e203",
