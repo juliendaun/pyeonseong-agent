@@ -7,6 +7,7 @@
 """
 import json
 import os
+import urllib.parse
 import re
 import sys
 import traceback
@@ -311,7 +312,9 @@ def apply_decision(it, hist):
         it["planner_note"] = last["note"]
     elif a == "published":
         it["status"] = "발행"
-        it["prod"] = {"발행일": ts(last["at"]).astimezone(TZ).date().isoformat(), "게시물 링크": last["link"]}
+        ig = (card or {}).get("ig") or {}
+        it["prod"] = {"발행일": ts(last["at"]).astimezone(TZ).date().isoformat(),
+                      "게시물 링크": last["link"] or ig.get("permalink", "")}
     else:
         it["status"] = it["ai_status"]
     return False, None
@@ -348,6 +351,66 @@ def ingest_manual(decisions, meta, now):
         "ai_status": "직접", "status": "제작", "format": "", "hot_new": False, "miss": None,
         "template": meta.get("template") if meta.get("template") in ("new", "person") else "person",
     }
+
+
+IG_NOTE = "[인스타 발행]"      # 페이지 '발행하기'를 링크 없이 누르면 이 메모로 기록된다
+
+
+def ig_todo(items):
+    """'발행하기'를 눌렀는데 아직 인스타에 안 올린 시안 (실패 뒤 같은 요청은 다시 시도하지 않는다)."""
+    out = []
+    for it in items.values():
+        d, c = it.get("decision") or {}, it.get("card")
+        if (it.get("status") == "발행" and c and not c.get("ig") and d.get("note") == IG_NOTE
+                and ts(c.get("ig_error_at")) < ts(d["at"])):
+            out.append(it)
+    return out
+
+
+def post_instagram(it, now):
+    """시안을 인스타그램에 올린다. 같은 요청으로 두 번 올라가지 않도록 시도 기록(logs/ig_<id>.json)을 먼저 남긴다.
+    올렸으면 True, 아직 페이지에 사진이 안 올라가 다음 실행에 할 것이면 None, 실패면 False."""
+    import instagram
+    import urllib.request
+    c, d = it["card"], it["decision"]
+    def fail(msg):
+        c["ig_error"], c["ig_error_at"] = msg, now.isoformat(timespec="seconds")
+        print("  인스타 발행 실패:", msg)
+        return False
+    if not instagram.configured():
+        return fail("인스타그램 연결 전이에요 (토큰 설정 필요)")
+    mark = ROOT / "logs" / f"ig_{it['id']}.json"
+    if mark.exists() and load(mark, {}).get("at") == d["at"]:
+        return fail("지난번 올리기가 중간에 끊겼어요. 인스타그램에 올라갔는지 먼저 확인해 주세요")
+    # 페이지(GitHub Pages)에 지금 시안 사진이 올라가 있어야 인스타가 가져갈 수 있다
+    base = SETTINGS["page_url"].rstrip("/") + "/"
+    v = urllib.parse.quote(c["created_at"])
+    urls = [f"{base}{p}?v={v}" for p in c["slides"]]
+    for p, u in zip(c["slides"], urls):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, method="HEAD"), timeout=20) as r:
+                ok = int(r.headers.get("Content-Length") or -1) == (ROOT / p).stat().st_size
+        except Exception:
+            ok = False
+        if not ok:
+            if now - ts(d["at"]) > timedelta(minutes=15):
+                return fail("페이지에 시안 사진이 올라가지 않아 인스타로 보낼 수 없어요")
+            print("  페이지에 사진이 아직 안 올라감, 다음 실행에 올림:", it["title"])
+            return None
+    mark.parent.mkdir(exist_ok=True)
+    save(mark, {"at": d["at"]})
+    try:
+        res = instagram.publish(urls, c.get("post_text") or c.get("caption", ""), c.get("comment", ""))
+    except instagram.IGError as e:      # 게시 전 단계에서 멈춘 것이라 올라가지 않았다
+        mark.unlink(missing_ok=True)
+        return fail(str(e)[:200])
+    c["ig"] = dict(res, at=now.isoformat(timespec="seconds"))
+    c.pop("ig_error", None)
+    c.pop("ig_error_at", None)
+    it.setdefault("prod", {})["게시물 링크"] = res.get("permalink", "")
+    mark.unlink(missing_ok=True)
+    print("  인스타 발행 완료:", it["title"], res.get("permalink", ""))
+    return True
 
 
 def build_out(items, now, today):
@@ -455,6 +518,18 @@ def main():
                 it["card_error"] = f"카드 제작 실패: {e}"
                 it["card_error_at"] = datetime.now(TZ).isoformat(timespec="seconds")
 
+    # '발행하기' → 인스타그램에 바로 올리기 (올리면 곧바로 페이지에 반영)
+    if dec is not None:
+        for it in ig_todo(items):
+            print("인스타 발행:", it["title"])
+            decisions.heartbeat(f"인스타에 올리는 중: {it['title']}")
+            try:
+                if post_instagram(it, now) is not None:
+                    publish_now(items, now, today, f"인스타 발행 {it['title']}")
+            except Exception as e:
+                traceback.print_exc()
+                it["card"]["ig_error"] = f"인스타 발행 중 오류 (인스타그램에 올라갔는지 먼저 확인해 주세요): {e}"[:200]
+                it["card"]["ig_error_at"] = now.isoformat(timespec="seconds")
 
     # 01~02) 수집된 메일 → AI 채점
     pending = [x for x in inbox["pending"] if x not in done]

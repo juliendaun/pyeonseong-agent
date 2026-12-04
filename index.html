@@ -385,7 +385,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
   <div class="note" id="mHelp"></div>
   <div class="reasons" id="mReasons"></div>
   <textarea id="mNote" hidden></textarea>
-  <input type="text" id="mLink" hidden placeholder="https://www.instagram.com/p/...">
+  <input type="text" id="mLink" hidden placeholder="직접 올렸을 때만: https://www.instagram.com/p/...">
   <div class="rimg" id="mImgs" hidden>
     <div class="drop sm" id="rdrop"><input type="file" id="rfiles" accept="image/*" multiple><span>📎 바꿔 넣을 사진 첨부 (선택), 눌러서 고르거나 끌어다 놓기</span></div>
     <div class="thumbs" id="rthumbs"></div>
@@ -495,8 +495,19 @@ function bars(it){
 function decidedLine(it){
   const d = lastDec(it);
   if (!d || d.action === "undo") return "";
-  return `<span class="decided">${fmt(d.at)} ${d.note === DEL ? "'시안 삭제'" : `'${ACT[d.action]}'${d.note ? ` — ${esc(d.note)}` : ""}`}</span>
+  return `<span class="decided">${fmt(d.at)} ${d.note === DEL ? "'시안 삭제'" : d.note === IGN ? "'인스타 발행'" : `'${ACT[d.action]}'${d.note ? ` — ${esc(d.note)}` : ""}`}</span>
     ${decOn() ? `<button class="btn ghost sm" data-act="undo" data-id="${it.id}">되돌리기</button>` : ""}`;
+}
+/* 발행하기 → 맥 에이전트가 인스타그램에 바로 올린다. 진행 상황 태그 */
+const IGN = "[인스타 발행]";
+const igWait = it => { const d = lastDec(it), c = it.card || {};
+  return d?.action === "published" && d.note === IGN && !c.ig && !(c.ig_error && new Date(c.ig_error_at) > new Date(d.at)) };
+function pubTag(it){
+  const d = lastDec(it), c = it.card || {};
+  if (d?.action !== "published" || d.note !== IGN) return `<span class="tag dday">발행 완료</span>`;
+  if (c.ig) return `<span class="tag dday">인스타 발행 완료</span>${c.ig.permalink ? `<a href="${esc(c.ig.permalink)}" target="_blank" rel="noopener">게시물 보기 ↗</a>` : ""}`;
+  if (!igWait(it)) return `<span class="tag red">⚠️ 인스타에 올리지 못함: ${esc(c.ig_error)} (되돌리기 후 다시 발행하기)</span>`;
+  return `<span class="tag blue"><span class="spin sm"></span> 인스타에 올리는 중 (1~2분)</span>`;
 }
 const btn = (act, id, label, cls="") => `<button class="btn ${cls}" data-act="${act}" data-id="${id}" ${decOn() ? "" : "disabled"}>${label}</button>`;
 
@@ -578,7 +589,7 @@ function draftHTML(g, warn){
   ];
   const link = d?.action === "published" && d.link ? `<a href="${esc(d.link)}" target="_blank" rel="noopener">게시물 보기</a>` : "";
   const acts = st === "검수" ? btn("redo", it.id, "수정 요청") + btn("published", it.id, "발행하기", "ok") : "";
-  const stTag = st === "검수" ? `<span class="tag green">시안 완성</span>` : st === "발행" ? `<span class="tag dday">발행 완료</span>` : "";
+  const stTag = st === "검수" ? `<span class="tag green">시안 완성</span>` : st === "발행" ? pubTag(it) : "";
   if (c && isFolded(it, st)) return `<article class="draft folded" id="${esc(it.id)}" data-fold="${esc(it.id)}">
     <img class="fthumb" loading="lazy" src="${esc(c.slides[0])}?v=${esc(c.created_at)}" alt="">
     <div class="ttl"><h2>${esc(it.title)}</h2>${stTag}${link}</div>
@@ -611,7 +622,7 @@ function slCard(g, step){
   const it = g.rep, s = SL[it.id] || {}, c = it.card;
   const who = s.who ? `${esc(s.who)}, ` : "";
   const status = step === "made"
-    ? (["제작","수정 중"].includes(g.st) ? `<span class="tag blue"><span class="spin sm"></span> 시안 만드는 중 (2~4분)</span>` : g.st === "발행" ? `<span class="tag dday">발행 완료</span>` : `<span class="tag green">시안 완성</span>`)
+    ? (["제작","수정 중"].includes(g.st) ? `<span class="tag blue"><span class="spin sm"></span> 시안 만드는 중 (2~4분)</span>` : g.st === "발행" ? pubTag(it) : `<span class="tag green">시안 완성</span>`)
     : step === "ok" ? `<span class="tag green">✅ 컨펌 OK</span><span class="by">${who}${fmt(s.at)}</span>`
     : step === "reject" ? `<span class="tag red">반려</span><span class="by">${who}${fmt(s.at)}</span>`
     : `<span class="tag amber">컨펌 대기</span><span class="by">${who}${fmt(s.at)} 담음</span>`;
@@ -917,10 +928,10 @@ function ask(act, id){
   $("#mImgs").hidden = act !== "redo"; RPHOTOS = []; showRThumbs();
   $("#mNote").value = ""; $("#mLink").value = "";
   $("#mHelp").textContent = act === "hold" ? "사유를 고르거나 적어 주세요. AI가 다음 채점 때 참고합니다 (선택)."
-    : act === "redo" ? "무엇을 고칠지 적어 주세요. 사진을 바꾸려면 아래에 새 사진을 첨부하고 어디에 넣을지 적어 주세요. 예: 첨부 1번 사진을 커버로, 첨부 2번을 4장 위쪽 사진으로" : "올린 게시물 링크를 붙여 주세요 (선택).";
+    : act === "redo" ? "무엇을 고칠지 적어 주세요. 사진을 바꾸려면 아래에 새 사진을 첨부하고 어디에 넣을지 적어 주세요. 예: 첨부 1번 사진을 커버로, 첨부 2번을 4장 위쪽 사진으로" : "확인을 누르면 이 시안이 본문, 첫 댓글과 함께 인스타그램 계정에 바로 올라갑니다. 이미 앱에서 직접 올렸다면 아래에 게시물 링크만 붙여 주세요 (그러면 올리지 않고 기록만 합니다).";
   $("#mReasons").innerHTML = act === "hold" ? (DB.hold_reasons || []).map(r => `<button type="button" data-reason="${esc(r)}">${esc(r)}</button>`).join("") : "";
   $("#modal").classList.add("on");
-  (act === "published" ? $("#mLink") : $("#mNote")).focus();
+  if (act !== "published") $("#mNote").focus();
 }
 $("#mOk").onclick = async () => {
   let note = $("#mNote").value.trim();
@@ -938,7 +949,12 @@ $("#mOk").onclick = async () => {
     okBtn.disabled = false; okBtn.textContent = "확인";
     note += `\n[첨부 사진 ${files.length}장: 첨부 1번부터 차례대로]`;
   }
-  record({...PEND, note, link: $("#mLink").value.trim(), files});
+  const link = $("#mLink").value.trim();
+  if (PEND.action === "published" && !link){
+    if (!confirm("인스타그램에 지금 올릴까요?\n올린 뒤에는 인스타그램 앱에서만 지울 수 있어요.")) return;
+    note = IGN;
+  }
+  record({...PEND, note, link, files});
   $("#modal").classList.remove("on");
 };
 /* 수정 요청에 사진 첨부 */
@@ -1119,7 +1135,7 @@ async function boot(){
   }
   let n = 0;
   // 버튼 15초, 채점 결과 1분마다. 만드는 중, 수정 중인 시안이 있으면 결과도 10초마다 확인해 바로 바꿔 보여 준다
-  const busy = () => DB.items.some(it => ["제작", "수정 중"].includes(eff(it)))
+  const busy = () => DB.items.some(it => ["제작", "수정 중"].includes(eff(it)) || (eff(it) === "발행" && igWait(it)))
     || Object.values(MANUAL).some(m => !DB.items.some(it => it.id === m.id));
   setInterval(() => { if (!document.hidden){ n++; refresh(busy() || n % 6 === 0) } }, 10000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(true) });
