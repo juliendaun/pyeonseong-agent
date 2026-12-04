@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T11:09+09:00",
+ "generated_at": "2026-12-04T11:49+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -5512,6 +5512,63 @@
    "decision": null
   },
   {
+   "id": "1a23ef37c46e87f3",
+   "source": "gmail",
+   "subject": "<스타워즈: 스타파이터> 티저 예고편 제대로 터졌다! <스타워즈> 시리즈 역대 최고 조회수 경신! 라이언 고슬링의 은하계 블록버스터에 전 세계 반응 폭발!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-04T11:47:54+09:00",
+   "n_images": 0,
+   "n_web": 18,
+   "scored_at": "2026-12-04T11:49+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "스타워즈: 스타파이터",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장(2027년 5월 개봉)",
+   "summary": "라이언 고슬링·숀 레비 감독의 <스타워즈: 스타파이터> 티저가 공개 24시간 만에 1억 2,600만 회로 시리즈 역대 최고 조회수 기록. 2027년 5월 개봉 예정",
+   "reason": "초대형 IP 티저 화제지만 개봉은 2027년 5월",
+   "scores": {
+    "timeliness": {
+     "score": 10,
+     "reason": "티저는 최근 공개됐지만 개봉은 D-150 이상"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "스타워즈·라이언 고슬링, 시리즈 역대 최고 조회수"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "지금은 예고편만 볼 수 있고 극장 개봉은 내년 5월"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·사진자료 다운로드 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "SF·스타워즈 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 69,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
+  },
+  {
    "id": "1a22eaff8ab40cb8",
    "source": "gmail",
    "subject": "12월 따뜻한 연말 추천작! '워리어 키드' - '나는, 휴먼' - '컴 프롬 어웨이'",
@@ -6925,6 +6982,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a23ee735cfe2463",
+   "source": "gmail",
+   "subject": "LIFEPLUS TV, here’s your 2026 Year in Review!",
+   "sender": "YouTube Creators <no-reply@youtube.com>",
+   "received_at": "2026-12-03T18:34:28-08:00",
+   "n_images": 0,
+   "n_web": 3,
+   "scored_at": "2026-12-04T11:49+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "LIFEPLUS TV, here’s your 2026 Year in Review!",
+   "publisher": "YouTube Creators",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "LIFEPLUS TV 유튜브 채널의 2026년 연간 통계 요약 안내 메일",
+   "reason": "보도자료가 아닌 플랫폼 채널 통계 안내 메일",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
