@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T09:12+09:00",
+ "generated_at": "2026-12-04T10:51+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -2918,6 +2918,58 @@
    "miss": null,
    "d_day": 3,
    "decision": null
+  },
+  {
+   "id": "1a23eb520ff33f19",
+   "source": "gmail",
+   "subject": "<유 캔 씨 에브리씽> 프리미어 상영회 예매 오픈 후 매진 행렬! 북미 입소문 역주행 흥행 열기 국내에서 이어간다!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-04T10:20:13+09:00",
+   "n_images": 0,
+   "n_web": 53,
+   "scored_at": "2026-12-04T10:51+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "유 캔 씨 에브리씽",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2026-12-09",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "극장 개봉 (프리미어 상영회 12/5~6: CGV 용산아이파크몰·롯데시네마 월드타워·메가박스 코엑스·씨네큐브)",
+   "summary": "A24 제작, 네이선 필더·랜스 오펜하임 감독의 엘리자베스 홈즈 다큐멘터리. 12/5~6 서울 프리미어 상영회가 매진됐다고 알리며 12/9 국내 개봉. 티저 포스터 공개, 예고편·스틸 다운로드 제공.",
+   "reason": "D-5 개봉 A24 화제 다큐, 포스터·스틸 확보 가능",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/9 개봉, D-5로 D-21 이내"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "A24·네이선 필더·홈즈, 북미 역주행. 매진 캡처는 '삽입 예정'으로 미확정"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "극장 개봉이나 상영 규모 미기재, 175분 다큐"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터·스틸 다운로드 링크 있음, 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 18,
+     "reason": "홈즈 사기극 소재로 다큐 팬·화제작 관심층에 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 82,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 5
   },
   {
    "id": "1a2298dd4355e763",
