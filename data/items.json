@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T14:59+09:00",
+ "generated_at": "2026-12-04T15:27+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -7332,6 +7332,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a23fb24bb2aea96",
+   "source": "gmail",
+   "subject": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 02 – 레픽 아나돌 x 궤도 Talk Session",
+   "sender": "\"Haedeun Shin [PAP]\" <hayden@pap-magazine.com>",
+   "received_at": "2026-12-04T15:16:06+09:00",
+   "n_images": 0,
+   "n_web": 6,
+   "scored_at": "2026-12-04T15:27+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 02 – 레픽 아나돌 x 궤도 Ta",
+   "publisher": "LIFEPLUS TV",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "팝매거진 신해든 에디터가 우리 행사 초청에 1인 참석을 회신한 메일",
+   "reason": "우리 행사 초청에 매체가 참석 회신한 업무 메일",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
