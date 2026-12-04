@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T11:51+09:00",
+ "generated_at": "2026-12-04T12:32+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -7016,6 +7016,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a23f12452eadb7c",
+   "source": "gmail",
+   "subject": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 01 – 《파친코》, 《아메리칸 학원》 이민진 작가님 북토크",
+   "sender": "\"김수연\" <suyeon@artculture4u.kr>",
+   "received_at": "2026-12-04T12:20:55+09:00",
+   "n_images": 0,
+   "n_web": 2,
+   "scored_at": "2026-12-04T12:32+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 01 – 《파친코》, 《아메리칸 학",
+   "publisher": "널위한문화예술",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "널위한문화예술 김수연 PM이 LIFEPLUS TV 자체 행사(12/14 레픽 아나돌x궤도 대담) 초청에 불참한다고 회신한 메일",
+   "reason": "보도자료 아닌 자체 행사 초청에 대한 불참 회신",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
