@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T08:45+09:00",
+ "generated_at": "2026-12-07T08:46+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -1456,6 +1456,58 @@
    "d_day": -5
   },
   {
+   "id": "1a24d7b8c477f9d6",
+   "source": "gmail",
+   "subject": "<머지않아, 이별입니다> 개봉 첫 주말부터 관객 제대로 울렸다! \"영화 보다가 탈수왔다\" 호평 속 본격 흥행 시작!",
+   "sender": "\"(주)미디어캐슬\" <press@ziness.com>",
+   "received_at": "2026-12-07T07:31:14+09:00",
+   "n_images": 0,
+   "n_web": 61,
+   "scored_at": "2026-12-07T08:46+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "머지않아, 이별입니다",
+   "publisher": "(주)미디어캐슬",
+   "key_date": "2026-12-02",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "미키 타카히로 감독·하마베 미나미·메구로 렌 주연 일본 감성 판타지, 12/2 개봉 후 실관람객 호평 속 상영 중",
+   "reason": "상영 중인 화제작, 전국 극장·스틸 다운로드 가능",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/2 개봉 후 현재 전국 상영 중"
+    },
+    "buzz": {
+     "score": 18,
+     "reason": "오세이사 감독·메구로 렌 신작, 동시기 개봉작 1위 언급"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 상영"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크 있으나 사용 조건 미명시"
+    },
+    "save_share": {
+     "score": 18,
+     "reason": "눈물 영화로 함께 볼 사람에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 81,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -5
+  },
+  {
    "id": "1a233bbb15df26a4",
    "source": "gmail",
    "subject": "<머지않아, 이별입니다> 오늘 개봉, 성숙하고 아름다운 작별에 대한 매뉴얼 같은 영화로 전 세대 사로잡는다!",
@@ -1833,6 +1885,58 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
+   "d_day": -5
+  },
+  {
+   "id": "1a24da527ac5d3e2",
+   "source": "gmail",
+   "subject": "<인사이드 르윈> \"이게 음악 영화지\" 포크송, 스토리, 명품 연기까지! 관객 열광 포인트 3 공개!",
+   "sender": "\"(주)안다미로/(주)더타이틀\" <press@ziness.com>",
+   "received_at": "2026-12-07T08:16:41+09:00",
+   "n_images": 0,
+   "n_web": 58,
+   "scored_at": "2026-12-07T08:46+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "인사이드 르윈",
+   "publisher": "(주)안다미로/(주)더타이틀",
+   "key_date": "2026-12-02",
+   "key_date_type": "재개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 CGV",
+   "summary": "코엔 형제 '인사이드 르윈' 4K 리마스터 재개봉(12/2), 실관람객 호평 포인트 3가지 공개",
+   "reason": "상영 중 칸 수상작 4K 재개봉, CGV 단독",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/2 재개봉, 현재 상영 중"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "코엔 형제 명작 리마스터 재개봉"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 CGV 상영(단일 체인)"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸·포스터 링크 있으나 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "음악영화 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 72,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
    "d_day": -5
   },
   {
@@ -3243,6 +3347,58 @@
    "d_day": 2
   },
   {
+   "id": "1a24d99a4e0dd627",
+   "source": "gmail",
+   "subject": "<유 캔 씨 에브리씽> 개봉 1주 차 극장 굿즈 공개! 미스터리한 비주얼 담은 A3 오리지널 티저 포스터 증정!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-07T07:44:16+09:00",
+   "n_images": 0,
+   "n_web": 55,
+   "scored_at": "2026-12-07T08:46+09:00",
+   "rules_version": "0.3",
+   "category": "알림",
+   "kind": "영화",
+   "title": "유 캔 씨 에브리씽",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2026-12-09",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "극장",
+   "summary": "A24 제작·네이선 필더 감독, 엘리자베스 홈즈 다큐 12/9 개봉, 1주차 A3 트레이싱지 티저 포스터 증정",
+   "reason": "D-2 개봉, 1주차 한정 굿즈 증정 알림",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/9 개봉 D-2"
+    },
+    "buzz": {
+     "score": 18,
+     "reason": "A24·네이선 필더, 엘리자베스 홈즈, 해외 호평"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "극장 개봉, 상영 규모 불명·굿즈는 1주차 한정"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 있으나 사용 조건 미명시"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "굿즈 수집층·다큐 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 74,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 2
+  },
+  {
    "id": "1a22fc68ff774185",
    "source": "gmail",
    "subject": "<유 캔 씨 에브리씽> 모든 걸 보여주기 위한 선택! #예측불가 #형식파괴 연출 차별화 포인트 공개!",
@@ -3516,6 +3672,110 @@
    "miss": "저장/공유 부족",
    "decision": null,
    "d_day": 3
+  },
+  {
+   "id": "1a24da43fa4de6b5",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 12/11(금) '아라키스의 밤' 개최! IMAX 시사부터 체험존, 코스튬 이벤트까지!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-07T08:15:41+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-07T08:46+09:00",
+   "rules_version": "0.3",
+   "category": "현장",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아(주)",
+   "key_date": "2026-12-11",
+   "key_date_type": "행사",
+   "end_date": "",
+   "deadline": "",
+   "venue": "CGV 용산아이파크몰",
+   "summary": "12/11 CGV 용산 '아라키스의 밤' 체험존·코스튬 이벤트와 IMAX 첫 시사, 12/16 국내 개봉",
+   "reason": "D-4 체험형 행사+예매율 1위 대형 IP, 12/16 개봉",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "행사 D-4, 개봉 D-9"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "빌뇌브·샬라메 대형 IP, 예매율 1위"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "오프라인 체험존 행사+전국 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진 다운로드 링크 있으나 사용조건 불명"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "'같이 가자' 보낼 만한 연말 기대작"
+    }
+   },
+   "bonus": [],
+   "total": 92,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": false,
+   "miss": null,
+   "d_day": 4
+  },
+  {
+   "id": "1a24d9624ae63dda",
+   "source": "gmail",
+   "subject": "안소니 마키 VS 제이미 도넌! ‘12 12 12’ 눈을 뗄 수 없는 추격전 화제!",
+   "sender": "Apple TV <press@eye-scream.co.kr>",
+   "received_at": "2026-12-07T08:00:02+09:00",
+   "n_images": 0,
+   "n_web": 24,
+   "scored_at": "2026-12-07T08:46+09:00",
+   "rules_version": "0.3",
+   "category": "알림",
+   "kind": "시리즈",
+   "title": "12 12 12",
+   "publisher": "Apple TV",
+   "key_date": "2026-12-12",
+   "key_date_type": "행사",
+   "end_date": "2026-12-12",
+   "deadline": "",
+   "venue": "Apple TV 앱",
+   "summary": "안소니 마키·제이미 도넌 주연 Apple TV 범죄 스릴러, 12/11 6화 공개·12/12 단 하루 1~6화 무료 시청",
+   "reason": "스타 주연 OTT, 12/12 하루 무료 시청 알림",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "공개 중, 12/12 무료 시청까지 D-5"
+    },
+    "buzz": {
+     "score": 18,
+     "reason": "안소니 마키·제이미 도넌, 해외 평단 호평"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "OTT, 12/12 하루 무료로 누구나 시청 가능"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸·예고편 다운로드 있으나 사용 조건 미명시"
+    },
+    "save_share": {
+     "score": 18,
+     "reason": "하루 무료 정보라 저장·공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 81,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 5
   },
   {
    "id": "1a23e3ed4bcce8bf",
@@ -3804,7 +4064,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9
+   "d_day": 9,
+   "decision": null
   },
   {
    "id": "1a22fc3b4e6178e9",
@@ -5352,6 +5613,58 @@
    "d_day": 17
   },
   {
+   "id": "1a24d99cdb34bbf3",
+   "source": "gmail",
+   "subject": "<와일드우드> 국내 최정상 성우진 총출동! 더빙 & 자막 동시 개봉 확정! 더빙판 메인 예고편 공개!",
+   "sender": "\"롯데엔터테인먼트/로커스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-07T07:44:26+09:00",
+   "n_images": 0,
+   "n_web": 40,
+   "scored_at": "2026-12-07T08:46+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "와일드우드",
+   "publisher": "롯데엔터테인먼트/로커스",
+   "key_date": "2027-01-06",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "극장",
+   "summary": "라이카 스튜디오 스톱모션 판타지, 국내 최정상 성우진 더빙·자막 동시 1/6 개봉 확정, 더빙 예고편 공개",
+   "reason": "코렐라인 제작진 신작, D-30 개봉 예고",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "1/6 개봉 D-30"
+    },
+    "buzz": {
+     "score": 18,
+     "reason": "라이카·코렐라인 제작진, 화려한 원어·성우 캐스팅"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "극장 개봉, 더빙·자막 동시로 가족 관람 가능"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 있으나 사용 조건 미명시"
+    },
+    "save_share": {
+     "score": 18,
+     "reason": "겨울방학 가족 관람 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 73,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 30
+  },
+  {
    "id": "1a233dad03645a3b",
    "source": "gmail",
    "subject": "<와일드우드> 시선 강탈 메인 포스터 & 메인 예고편 공개! 압도적 비주얼과 스펙터클 판타지 압권!",
@@ -6160,6 +6473,58 @@
     "save_share": {
      "score": 0,
      "reason": "독자가 저장할 이유 없음"
+    }
+   },
+   "bonus": [],
+   "total": 32,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": null
+  },
+  {
+   "id": "1a24db46ae14d7f9",
+   "source": "gmail",
+   "subject": "[보도자료 / 12월 7일(월) 보도] 경기문화재단 지뮤지엄숍, 경기도 무형유산 보유자의 작품 선보인다",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-07T08:30:20+09:00",
+   "n_images": 1,
+   "n_web": 6,
+   "scored_at": "2026-12-07T08:46+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "지뮤지엄숍 경기도 무형유산 보유자 작품 입점",
+   "publisher": "경기문화재단",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "지뮤지엄숍 온라인몰",
+   "summary": "경기문화재단 지뮤지엄숍에 조각장 박봉현·사기장 한상구의 작품이 입점, 온라인몰에서 판매",
+   "reason": "온라인 상품 입점 소식, 행사·날짜 없음",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "행사 날짜 없음"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "무형유산 장인, 대중 인지도 낮음"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "온라인몰 구매로만 접근"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "보도사진 첨부, 사용조건 불명"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "한 번 보고 지나갈 정보"
     }
    },
    "bonus": [],
@@ -7630,7 +7995,8 @@
    "hot_new": false,
    "miss": null,
    "not_news": true,
-   "d_day": null
+   "d_day": null,
+   "decision": null
   },
   {
    "id": "1a2474d7b9bc8654",
@@ -7662,7 +8028,8 @@
    "hot_new": false,
    "miss": null,
    "not_news": true,
-   "d_day": null
+   "d_day": null,
+   "decision": null
   },
   {
    "id": "1a24b82c75a9921e",
@@ -7694,7 +8061,8 @@
    "hot_new": false,
    "miss": null,
    "not_news": true,
-   "d_day": null
+   "d_day": null,
+   "decision": null
   },
   {
    "id": "1a24be51afafeb5b",
@@ -7717,6 +8085,39 @@
    "venue": "",
    "summary": "뉴요커 1년 주 1달러 구독 할인 광고 메일",
    "reason": "구독 권유 광고 메일",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null,
+   "decision": null
+  },
+  {
+   "id": "1a24d984a6485fa6",
+   "source": "gmail",
+   "subject": "리뷰에도 없는 고객 의견, 어디서 찾나요?",
+   "sender": "\"폴인 fol:in\" <folin@folin.co>",
+   "received_at": "2026-12-07T08:02:34+09:00",
+   "n_images": 0,
+   "n_web": 42,
+   "scored_at": "2026-12-07T08:46+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "리뷰에도 없는 고객 의견, 어디서 찾나요?",
+   "publisher": "폴인 fol:in",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "데스커·대학내일·SM IP 브랜딩 인터뷰와 구독·세미나 홍보를 담은 비즈니스 뉴스레터",
+   "reason": "문화 보도자료 아닌 비즈니스 구독 뉴스레터",
    "scores": {},
    "bonus": [],
    "total": 0,
