@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T17:38+09:00",
+ "generated_at": "2026-12-07T08:45+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -86,7 +86,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -27
+   "d_day": -30
   },
   {
    "id": "1a22b415da2efba2",
@@ -139,7 +139,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -15
+   "d_day": -18
   },
   {
    "id": "1a233d9ce00bd729",
@@ -203,7 +203,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -9,
+   "d_day": -12,
    "card": {
     "template": "person",
     "template_v": "2026-12-03c",
@@ -315,7 +315,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -9
+   "d_day": -12
   },
   {
    "id": "1a23a10577c0f3da",
@@ -373,7 +373,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": -9
+   "d_day": -12
   },
   {
    "id": "1a22fc3becc3962d",
@@ -435,7 +435,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -9
+   "d_day": -12
   },
   {
    "id": "1a234eb1e0131f53",
@@ -497,7 +497,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -9
+   "d_day": -12
   },
   {
    "id": "1a239019ac389ce0",
@@ -555,7 +555,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": -9
+   "d_day": -12
   },
   {
    "id": "1a2296f55b9f466a",
@@ -613,7 +613,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -9
+   "d_day": -12
   },
   {
    "id": "1a23e3f9f036dc9a",
@@ -670,7 +670,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -5,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -724,7 +724,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -3
+   "d_day": -6
   },
   {
    "id": "1a229a57cb01b9e1",
@@ -782,7 +782,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -3
+   "d_day": -6
   },
   {
    "id": "1a22ecbe33ca3a54",
@@ -840,7 +840,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -3
+   "d_day": -6
   },
   {
    "id": "1a234eb0f8731558",
@@ -898,7 +898,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a23f364ae1386fe",
@@ -955,7 +955,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -2,
+   "d_day": -5,
    "decision": null
   },
   {
@@ -1014,7 +1014,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a22eb10bb8f7059",
@@ -1072,7 +1072,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a22ebd019e73781",
@@ -1125,7 +1125,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a22fc39fce9a935",
@@ -1183,7 +1183,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a22fd0f49d3aef8",
@@ -1236,7 +1236,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a2298aae80252a0",
@@ -1294,7 +1294,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a234f8136d1b1bb",
@@ -1347,7 +1347,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a22ebd8cf48b3bc",
@@ -1400,7 +1400,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a239e1c8f7e4c56",
@@ -1453,7 +1453,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a233bbb15df26a4",
@@ -1506,7 +1506,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a22e95109740aa1",
@@ -1559,7 +1559,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a22a66829f32302",
@@ -1612,7 +1612,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a233d9eb80b829f",
@@ -1674,7 +1674,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a22aa67afa1a969",
@@ -1727,7 +1727,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a238e2e387573c6",
@@ -1780,7 +1780,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a23a1749f274646",
@@ -1833,7 +1833,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a22fd144a907b68",
@@ -1891,7 +1891,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a23e23b919057f1",
@@ -1952,7 +1952,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -2,
+   "d_day": -5,
    "decision": null
   },
   {
@@ -2006,7 +2006,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a233e263df2bd4f",
@@ -2064,7 +2064,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a234f74ba7e2cf5",
@@ -2122,7 +2122,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a22ad48df0c85a4",
@@ -2180,7 +2180,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -2
+   "d_day": -5
   },
   {
    "id": "1a23e489efad7e77",
@@ -2237,7 +2237,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -2,
+   "d_day": -5,
    "decision": null
   },
   {
@@ -2296,7 +2296,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": -1
+   "d_day": -4
   },
   {
    "id": "1a233f2451d65b21",
@@ -2358,7 +2358,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": -1
+   "d_day": -4
   },
   {
    "id": "1a22fd153b5ad5f2",
@@ -2411,7 +2411,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": -1
+   "d_day": -4
   },
   {
    "id": "1a22ebd1a209e6b6",
@@ -2464,7 +2464,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -1
+   "d_day": -4
   },
   {
    "id": "1a239189b35cef00",
@@ -2522,7 +2522,7 @@
    "hot_new": false,
    "miss": null,
    "decision": null,
-   "d_day": -1
+   "d_day": -4
   },
   {
    "id": "1a22fd1d33845d00",
@@ -2580,7 +2580,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -1
+   "d_day": -4
   },
   {
    "id": "1a239a64370919e8",
@@ -2633,7 +2633,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": 0
+   "d_day": -3
   },
   {
    "id": "1a23900fe1620c0e",
@@ -2686,7 +2686,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": 1
+   "d_day": -2
   },
   {
    "id": "1a229a57db04c272",
@@ -2739,7 +2739,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": 1
+   "d_day": -2
   },
   {
    "id": "1a2297c0ef29aae1",
@@ -2797,7 +2797,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": 3
+   "d_day": 0
   },
   {
    "id": "1a238ef300f8a953",
@@ -2855,7 +2855,7 @@
    "hot_new": false,
    "miss": null,
    "decision": null,
-   "d_day": 3
+   "d_day": 0
   },
   {
    "id": "1a22ea28c3bbb5b3",
@@ -2917,7 +2917,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": 3
+   "d_day": 0
   },
   {
    "id": "1a23e15be51104e1",
@@ -2974,7 +2974,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": 3,
+   "d_day": 0,
    "decision": null
   },
   {
@@ -3027,7 +3027,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 5,
+   "d_day": 2,
    "decision": null
   },
   {
@@ -3081,7 +3081,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 5
+   "d_day": 2
   },
   {
    "id": "1a23e248fb6896dd",
@@ -3133,7 +3133,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 5,
+   "d_day": 2,
    "decision": null
   },
   {
@@ -3186,7 +3186,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 5,
+   "d_day": 2,
    "decision": null
   },
   {
@@ -3240,7 +3240,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 5
+   "d_day": 2
   },
   {
    "id": "1a22fc68ff774185",
@@ -3293,7 +3293,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 5
+   "d_day": 2
   },
   {
    "id": "1a22a9f751287a94",
@@ -3346,7 +3346,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 5
+   "d_day": 2
   },
   {
    "id": "1a233da55688f923",
@@ -3404,7 +3404,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 5
+   "d_day": 2
   },
   {
    "id": "1a22eb4c165c3123",
@@ -3462,7 +3462,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 5
+   "d_day": 2
   },
   {
    "id": "1a239185e62ed341",
@@ -3515,7 +3515,7 @@
    "hot_new": false,
    "miss": "저장/공유 부족",
    "decision": null,
-   "d_day": 6
+   "d_day": 3
   },
   {
    "id": "1a23e3ed4bcce8bf",
@@ -3572,7 +3572,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": 11,
+   "d_day": 8,
    "decision": null
   },
   {
@@ -3631,7 +3631,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": 12
+   "d_day": 9
   },
   {
    "id": "1a239c35161a6cd0",
@@ -3689,7 +3689,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": 12
+   "d_day": 9
   },
   {
    "id": "1a23e1608ea5d6c8",
@@ -3746,8 +3746,65 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 12,
+   "d_day": 9,
    "decision": null
+  },
+  {
+   "id": "1a24aac8cf403223",
+   "source": "gmail",
+   "subject": "<어벤져스: 둠스데이> 사전 예매량 50만 장 돌파! 예매 오픈 나흘째 적수 없는 흥행 질주! 대망의 내한 앞두고 더욱 뜨겁게 타오르는 ‘마블민국’!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-06T18:25:51+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-07T08:45+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "12/16 전 세계 최초 개봉, 예매 나흘 만에 50만 장 돌파, 12/7~8 크리스 에반스·헴스워스 내한",
+   "reason": "개봉 D-9 예매 1위 마블 대작, 디즈니 후속",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 D-9, 내한 행사 진행 중"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "대형 IP, 예매율 1위·사전 예매 50만"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터·스틸 다운로드 링크, 사용 조건 미기재"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말 같이 볼 영화로 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 100,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 9
   },
   {
    "id": "1a22fc3b4e6178e9",
@@ -3805,7 +3862,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 12
+   "d_day": 9
   },
   {
    "id": "1a234eb39fc02b5b",
@@ -3863,7 +3920,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 12
+   "d_day": 9
   },
   {
    "id": "1a22eb126186a6ca",
@@ -3921,7 +3978,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 12
+   "d_day": 9
   },
   {
    "id": "1a23b8e02c184b7d",
@@ -3978,7 +4035,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 12,
+   "d_day": 9,
    "decision": null
   },
   {
@@ -4036,7 +4093,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 12,
+   "d_day": 9,
    "decision": null
   },
   {
@@ -4150,7 +4207,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 12
+   "d_day": 9
   },
   {
    "id": "1a234a980ce992d2",
@@ -4203,7 +4260,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 12
+   "d_day": 9
   },
   {
    "id": "1a229956c74f2383",
@@ -4256,7 +4313,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 12
+   "d_day": 9
   },
   {
    "id": "1a233e2cd5a3d5ff",
@@ -4309,7 +4366,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 12
+   "d_day": 9
   },
   {
    "id": "1a23904a3ee60c7b",
@@ -4362,7 +4419,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": 12
+   "d_day": 9
   },
   {
    "id": "1a23a18319494d5b",
@@ -4415,7 +4472,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": 12
+   "d_day": 9
   },
   {
    "id": "1a23e2cc3e1a5672",
@@ -4467,7 +4524,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 12,
+   "d_day": 9,
    "decision": null
   },
   {
@@ -4520,7 +4577,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 12,
+   "d_day": 9,
    "decision": null
   },
   {
@@ -4579,7 +4636,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 12
+   "d_day": 9
   },
   {
    "id": "1a2298a9fdbe96cf",
@@ -4637,7 +4694,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 12
+   "d_day": 9
   },
   {
    "id": "1a22a9d29c036094",
@@ -4699,7 +4756,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 12
+   "d_day": 9
   },
   {
    "id": "1a22aa6a8a7aff7e",
@@ -4757,7 +4814,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 12
+   "d_day": 9
   },
   {
    "id": "1a233f7988fd047d",
@@ -4810,7 +4867,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 14
+   "d_day": 11
   },
   {
    "id": "1a23e2d7d3a18fa3",
@@ -4862,7 +4919,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 14,
+   "d_day": 11,
    "decision": null
   },
   {
@@ -4916,7 +4973,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": 20
+   "d_day": 17
   },
   {
    "id": "1a23900a8180729b",
@@ -4969,7 +5026,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": 20
+   "d_day": 17
   },
   {
    "id": "1a233dac090c4c10",
@@ -5022,7 +5079,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 20
+   "d_day": 17
   },
   {
    "id": "1a22fc762c3df879",
@@ -5075,7 +5132,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 20
+   "d_day": 17
   },
   {
    "id": "1a22eb4c729698b1",
@@ -5128,7 +5185,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 20
+   "d_day": 17
   },
   {
    "id": "1a234ec2f5200d20",
@@ -5181,7 +5238,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 20
+   "d_day": 17
   },
   {
    "id": "1a2298d41e83cf15",
@@ -5234,7 +5291,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 20
+   "d_day": 17
   },
   {
    "id": "1a22a9fd4d240769",
@@ -5292,7 +5349,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 20
+   "d_day": 17
   },
   {
    "id": "1a233dad03645a3b",
@@ -5345,7 +5402,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 33
+   "d_day": 30
   },
   {
    "id": "1a234ec27e745640",
@@ -5398,7 +5455,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 33
+   "d_day": 30
   },
   {
    "id": "1a2298d9ec7019b5",
@@ -5451,7 +5508,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 33
+   "d_day": 30
   },
   {
    "id": "1a22a9fb7ed9c400",
@@ -5509,7 +5566,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 33
+   "d_day": 30
   },
   {
    "id": "1a233d6544c2dfd6",
@@ -5562,7 +5619,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 103
+   "d_day": 100
   },
   {
    "id": "1a234e8fadf34e03",
@@ -5620,7 +5677,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 103
+   "d_day": 100
   },
   {
    "id": "1a23f35b16b8b17e",
@@ -5672,7 +5729,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 117,
+   "d_day": 114,
    "decision": null
   },
   {
@@ -5725,7 +5782,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 117,
+   "d_day": 114,
    "decision": null
   },
   {
@@ -7542,6 +7599,134 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a24338498be5790",
+   "source": "gmail",
+   "subject": "The Best Movies of the Year",
+   "sender": "The New Yorker Daily <newyorker@newsletter.newyorker.com>",
+   "received_at": "2026-12-04T22:41:30+00:00",
+   "n_images": 0,
+   "n_web": 49,
+   "scored_at": "2026-12-07T08:45+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "The Best Movies of the Year",
+   "publisher": "The New Yorker",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "뉴요커 데일리 뉴스레터, 평론가 브로디·창의 2026 올해의 영화 대담",
+   "reason": "해외 매체 구독 뉴스레터로 보도자료가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a2474d7b9bc8654",
+   "source": "gmail",
+   "subject": "Confessions of a Panicking-Class Parent",
+   "sender": "The New Yorker Daily <newyorker@newsletter.newyorker.com>",
+   "received_at": "2026-12-05T17:43:09+00:00",
+   "n_images": 0,
+   "n_web": 39,
+   "scored_at": "2026-12-07T08:45+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Confessions of a Panicking-Class Parent",
+   "publisher": "The New Yorker",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "뉴요커 데일리 뉴스레터, 자녀 유소년 축구 비용에 관한 에세이",
+   "reason": "구독 뉴스레터 에세이, 문화 보도자료 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a24b82c75a9921e",
+   "source": "gmail",
+   "subject": "Chuck Schumer’s Exit Strategy",
+   "sender": "The New Yorker Daily <newyorker@newsletter.newyorker.com>",
+   "received_at": "2026-12-06T13:19:51+00:00",
+   "n_images": 0,
+   "n_web": 39,
+   "scored_at": "2026-12-07T08:45+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Chuck Schumer’s Exit Strategy",
+   "publisher": "The New Yorker",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "뉴요커 데일리 뉴스레터, 척 슈머 상원의원 불출마 관련 정치 기사",
+   "reason": "정치 기사 뉴스레터, 문화 보도자료 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a24be51afafeb5b",
+   "source": "gmail",
+   "subject": "Stories worth your time",
+   "sender": "The New Yorker <newyorker@newsletter.newyorker.com>",
+   "received_at": "2026-12-06T15:07:15+00:00",
+   "n_images": 0,
+   "n_web": 36,
+   "scored_at": "2026-12-07T08:45+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Stories worth your time",
+   "publisher": "The New Yorker",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "뉴요커 1년 주 1달러 구독 할인 광고 메일",
+   "reason": "구독 권유 광고 메일",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
