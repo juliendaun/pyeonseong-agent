@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T08:48+09:00",
+ "generated_at": "2026-12-07T09:58+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -8136,6 +8136,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a24dff9af2feece",
+   "source": "gmail",
+   "subject": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 02 – 레픽 아나돌 x 궤도 Talk Session",
+   "sender": "ceo@aifreaks.kr",
+   "received_at": "2026-12-07T09:55:23+09:00",
+   "n_images": 0,
+   "n_web": 2,
+   "scored_at": "2026-12-07T09:58+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 02 – 레픽 아나돌 x 궤도 Ta",
+   "publisher": "에이아이프릭스(AI Freaks)",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "에이아이프릭스 김원준 대표가 우리 초청 행사에 불참한다고 알린 회신 메일",
+   "reason": "우리 초청에 대한 불참 회신, 보도자료 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
