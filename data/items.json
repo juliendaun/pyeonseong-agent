@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T09:59+09:00",
+ "generated_at": "2026-12-07T10:26+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -1058,6 +1058,63 @@
     "save_share": {
      "score": 15,
      "reason": "비하인드 영상은 관심층 위주로 공유될 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 93,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -5
+  },
+  {
+   "id": "1a24e1b5a10e13f8",
+   "source": "gmail",
+   "subject": "<베헤모스!> 제32회 크리틱스 초이스 4개 부문 후보 등극! 개봉 2주차 폭발적인 귀호강 입소문 폭발",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-07T10:25:45+09:00",
+   "n_images": 0,
+   "n_web": 69,
+   "scored_at": "2026-12-07T10:26+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "베헤모스!",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-02",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "토니 길로이 연출, 페드로 파스칼 주연의 음악영화 <베헤모스!>가 크리틱스 초이스 4개 부문(주제가·음악·음향·아역배우) 후보에 올랐고, 개봉 2주차에 전국 극장에서 상영 중이다.",
+   "reason": "페드로 파스칼 신작, 크리틱스 초이스 후보, 전국 상영 중",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/2 개봉, 지금 전국 상영 중"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "페드로 파스칼·토니 길로이, 크리틱스 초이스 4개 부문 후보"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장에서 상영 중"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크는 있으나 사용 조건 미기재"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "겨울 음악영화로 '같이 볼 영화' 공유각"
     }
    },
    "bonus": [
