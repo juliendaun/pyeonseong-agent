@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T15:20+09:00",
+ "generated_at": "2026-12-07T16:02+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -2903,6 +2903,58 @@
     }
    ],
    "total": 56,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "저장/공유 부족",
+   "d_day": -4
+  },
+  {
+   "id": "1a24f4d34f016c0a",
+   "source": "gmail",
+   "subject": "[국제갤러리] 양혜규, 뉴욕 JFK 국제공항 제6터미널에 대규모 블라인드 〈만화경萬華鏡 항해자〉 영구 설치",
+   "sender": "\"국제갤러리\" <kukje@kukjegallery.com>",
+   "received_at": "2026-12-07T06:59:48+00:00",
+   "n_images": 0,
+   "n_web": 11,
+   "scored_at": "2026-12-07T16:02+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "전시",
+   "title": "양혜규 〈만화경萬華鏡 항해자〉",
+   "publisher": "국제갤러리",
+   "key_date": "2026-12-03",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "미국 뉴욕 JFK 국제공항 제6터미널 3층 출국장",
+   "summary": "양혜규의 대규모 블라인드 신작이 12/3 개장한 JFK 공항 제6터미널 출국장에 영구 설치·공개됨",
+   "reason": "양혜규 신작이지만 해외 공항이라 직접 경험이 어려움",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "12/3 공개로 D+4, 다만 영구 설치라 계속 볼 수 있음"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "세계적으로 주목받는 한국 작가의 대형 공공미술 신작"
+    },
+    "experience": {
+     "score": 5,
+     "reason": "뉴욕 JFK 공항 출국장, 국내 독자는 직접 보기 어려움"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "본문 이미지 6개·크레딧 명시, 사용기간 조건이 모호함"
+    },
+    "save_share": {
+     "score": 10,
+     "reason": "미술 팬·뉴욕 여행객에게는 공유할 만한 정보"
+    }
+   },
+   "bonus": [],
+   "total": 52,
    "ai_status": "보류",
    "status": "보류",
    "format": "게시물",
