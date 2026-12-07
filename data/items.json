@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T10:28+09:00",
+ "generated_at": "2026-12-07T11:24+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -8227,6 +8227,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a24e4f594fd56d5",
+   "source": "gmail",
+   "subject": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 02 – 레픽 아나돌 x 궤도 Talk Session",
+   "sender": "\"함상우\" <woo@lingrongdang.com>",
+   "received_at": "2026-12-07T11:22:20+09:00",
+   "n_images": 0,
+   "n_web": 2,
+   "scored_at": "2026-12-07T11:24+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 02 – 레픽 아나돌 x 궤도 Ta",
+   "publisher": "LIFEPLUS TV",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "매거진 링롱댕 에디터가 LIFEPLUS TV 자체 행사(레픽 아나돌 x 궤도 대담) 초청에 참석 의사를 회신한 메일",
+   "reason": "자체 행사 초청에 대한 외부 매체의 참석 회신(업무 메일)",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
