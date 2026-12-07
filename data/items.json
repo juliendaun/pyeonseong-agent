@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T13:25+09:00",
+ "generated_at": "2026-12-07T15:19+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -6763,6 +6763,58 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
+   "d_day": null
+  },
+  {
+   "id": "1a24f1ec3524fd8a",
+   "source": "gmail",
+   "subject": "<더 초즌: 그 십자가> 2027년 3월 극장 개봉 확정 및 공식 포스터&예고편 공개! 전 세계적 신드롬 일으킨 화제작, 극장에서 확인하라!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-07T14:49:16+09:00",
+   "n_images": 0,
+   "n_web": 15,
+   "scored_at": "2026-12-07T15:19+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "더 초즌: 그 십자가",
+   "publisher": "소니 픽쳐스",
+   "key_date": "",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "글로벌 시리즈 '더 초즌' 극장판, 2027년 3월 국내 개봉 확정 및 포스터·예고편 공개",
+   "reason": "글로벌 IP지만 개봉까지 3개월 이상, 종교 소재 한정",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "국내 개봉 2027년 3월 예정, D-31 이상이며 일자 미정"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "전 세계 2.8억 시청 시리즈, 국내에선 팬층 중심"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉 예정이나 아직 먼 시점"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·사진자료 다운로드 링크 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 10,
+     "reason": "종교 소재로 관심층 위주 공유 예상"
+    }
+   },
+   "bonus": [],
+   "total": 52,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
    "d_day": null
   },
   {
