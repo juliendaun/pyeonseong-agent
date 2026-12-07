@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T13:10+09:00",
+ "generated_at": "2026-12-07T13:24+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -2058,6 +2058,58 @@
    "decision": null
   },
   {
+   "id": "1a24eb291a010a46",
+   "source": "gmail",
+   "subject": "<머지않아, 이별입니다> \"한국인 눈물샘 조종 치트키\", \"오열씬에서 나도 울었다\" 주말 극장가 울린 호평 폭발!",
+   "sender": "\"(주)미디어캐슬\" <press@ziness.com>",
+   "received_at": "2026-12-07T13:10:54+09:00",
+   "n_images": 0,
+   "n_web": 61,
+   "scored_at": "2026-12-07T13:24+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "머지않아, 이별입니다",
+   "publisher": "(주)미디어캐슬",
+   "key_date": "2026-12-02",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "'오세이사' 미키 타카히로 감독, 하마베 미나미·메구로 렌 주연 장례 플래너 판타지. 12/2 개봉 후 관객 호평 공개",
+   "reason": "오세이사 감독 신작, 전국 상영 중·관객 호평",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "12/2 개봉(D+5), 지금 상영 중"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "오세이사 감독 신작, 같은 시기 개봉작 중 박스오피스 1위"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장에서 상영 중"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸·포스터 다운로드 링크 있음, 사용 조건은 안 적혀 있음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "감성 영화 좋아하는 사람에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 72,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -5
+  },
+  {
    "id": "1a22fd144a907b68",
    "source": "gmail",
    "subject": "<머지않아, 이별입니다> 어메이징 그레이스 MV 공개! 아름다운 선율 위로 흐르는 애틋한 작별의 순간",
@@ -2107,6 +2159,58 @@
      "rule": "같은 행사 리마인드 재발송 (처음 것만 남기고 중복 표시)"
     }
    ],
+   "total": 70,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -5
+  },
+  {
+   "id": "1a24eb22f2318d7f",
+   "source": "gmail",
+   "subject": "<인사이드 르윈> \"이게 음악 영화지\" 포크송, 스토리, 명품 연기까지! 관객 열광 포인트 3 공개!",
+   "sender": "\"(주)안다미로/(주)더타이틀\" <press@ziness.com>",
+   "received_at": "2026-12-07T13:10:29+09:00",
+   "n_images": 0,
+   "n_web": 58,
+   "scored_at": "2026-12-07T13:24+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "인사이드 르윈",
+   "publisher": "(주)안다미로/(주)더타이틀",
+   "key_date": "2026-12-02",
+   "key_date_type": "재개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 CGV",
+   "summary": "코엔 형제 <인사이드 르윈> 4K 리마스터 재개봉(12/2) 후 관객 호평 포인트 3가지 공개, 전국 CGV 상영 중",
+   "reason": "코엔 형제 명작 4K 재개봉, 전국 CGV 상영 중",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "12/2 재개봉(D+5), 지금 상영 중"
+    },
+    "buzz": {
+     "score": 18,
+     "reason": "칸 심사위원대상·오스카 아이삭, 리마스터 재개봉"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 CGV에서만 상영"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크 있음, 사용 조건은 안 적혀 있음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "음악 영화·코엔 형제 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [],
    "total": 70,
    "ai_status": "후보",
    "status": "후보",
@@ -3897,6 +4001,58 @@
    "miss": null,
    "d_day": 4,
    "decision": null
+  },
+  {
+   "id": "1a24eb27db288a59",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 아라키스 사막, 서울에 상륙하다! 12/11(금) 특별 행사 '아라키스의 밤' 개최!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-07T13:10:49+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-07T13:24+09:00",
+   "rules_version": "0.3",
+   "category": "현장",
+   "kind": "영화",
+   "title": "듄: 파트 3 '아라키스의 밤'",
+   "publisher": "워너브러더스코리아(주)",
+   "key_date": "2026-12-11",
+   "key_date_type": "행사",
+   "end_date": "",
+   "deadline": "",
+   "venue": "CGV 용산아이파크몰",
+   "summary": "12/11(금) 18시 CGV 용산에서 샌드카펫·코스튬·체험존과 IMAX 국내 첫 시사회. 한국 개봉은 12/16로 전 세계 최초",
+   "reason": "예매율 1위 대형 IP, 체험형 시사 행사(D-4)",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "행사 D-4, 개봉 D-9"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "듄 3부작 완결, 사전 예매 15만 장·예매율 1위"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "하루·한 곳에서만 열리고 참가 방법은 안 적혀 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸·포스터 다운로드 링크 있음, 사용 조건은 안 적혀 있음"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "'같이 가자'고 보낼 만한 연말 기대작 행사"
+    }
+   },
+   "bonus": [],
+   "total": 84,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": null,
+   "d_day": 4
   },
   {
    "id": "1a24ea8d970c6619",
@@ -8477,6 +8633,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a24eb58bfabc541",
+   "source": "gmail",
+   "subject": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 02 – 레픽 아나돌 x 궤도 Talk Session",
+   "sender": "Cs artart <help.artart@gmail.com>",
+   "received_at": "2026-12-07T13:13:58+09:00",
+   "n_images": 0,
+   "n_web": 1,
+   "scored_at": "2026-12-07T13:24+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 02 – 레픽 아나돌 x 궤도 Ta",
+   "publisher": "아트아트",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "우리가 보낸 초청에 아트아트가 자동 답장. main.artart@gmail.com으로 다시 보내 달라고 함",
+   "reason": "보도자료 아님. 초청 메일 다시 보내야 하는 업무 메일",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
