@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T16:48+09:00",
+ "generated_at": "2026-12-09T16:59+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -403,6 +403,63 @@
    "decision": null
   },
   {
+   "id": "1a1e6beb6b32671d",
+   "source": "gmail",
+   "subject": "[보도자료 / 11월 17일(화) 보도] 전곡선사박물관, 개관 15주년 기념전 기간 8만 6천여 명 방문",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-11-17T08:40:01+09:00",
+   "n_images": 1,
+   "n_web": 6,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "전시",
+   "title": "땅속의 땅, 전곡",
+   "publisher": "경기문화재단 전곡선사박물관",
+   "key_date": "2026-11-01",
+   "key_date_type": "종료",
+   "end_date": "2026-11-01",
+   "deadline": "",
+   "venue": "전곡선사박물관",
+   "summary": "개관 15주년 기념전이 11/1 끝나고 관람객 8만 6천여 명을 기록했다는 성과 보도",
+   "reason": "이미 끝난 전시의 관람객 성과 보도",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "11/1 종료된 전시의 결과 보도"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "지역 박물관 기획전, 화제성 낮음"
+    },
+    "experience": {
+     "score": 5,
+     "reason": "전시 종료, 초대형석기만 상설전시실에서 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "전경 사진 다운로드(~12/16), 사용조건 불명"
+    },
+    "save_share": {
+     "score": 0,
+     "reason": "끝난 전시라 저장할 이유 없음"
+    }
+   },
+   "bonus": [
+    {
+     "points": -20,
+     "rule": "이미 끝난 행사의 결과 보도"
+    }
+   ],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": -38
+  },
+  {
    "id": "1a1f6293bbeca481",
    "source": "gmail",
    "subject": "[보도자료 / 11월 20일(금) 보도] 경기도어린이박물관, 장애 어린이 초청 행사로 ‘모두를 위한 박물관’에 한 걸음 성큼 다가가",
@@ -628,6 +685,58 @@
    "miss": null,
    "d_day": -25,
    "decision": null
+  },
+  {
+   "id": "1a1ebc2904594a79",
+   "source": "gmail",
+   "subject": "<수능, 출제의 비밀> 바로 오늘(11/18)부터 극장과 안방에서 동시에 즐긴다! 극장 동시 IPTV & VOD 서비스 시작!",
+   "sender": "\"㈜바른손이앤에이/㈜바이포엠스튜디오\" <press@base-camp.co.kr>",
+   "received_at": "2026-11-18T08:06:01+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "알림",
+   "kind": "영화",
+   "title": "수능, 출제의 비밀",
+   "publisher": "㈜바른손이앤에이/㈜바이포엠스튜디오",
+   "key_date": "2026-11-18",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장, IPTV·VOD(Genie TV, Btv, U+, 쿠팡플레이, 웨이브, 왓챠 등)",
+   "summary": "10/28 개봉작 수능 코미디, 11/18 극장 동시 IPTV·VOD 공개 및 플랫폼별 할인 프로모션(12/3까지)",
+   "reason": "VOD 공개 D+21, 프로모션 모두 종료",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "VOD 공개 11/18로 D+21, 할인 기한도 지남"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "이선빈·유재명 출연, 매체 호평 다수"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장과 다수 VOD 플랫폼에서 관람 가능"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 10,
+     "reason": "집에서 볼 코미디로 가볍게 공유할 정도"
+    }
+   },
+   "bonus": [],
+   "total": 56,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "스토리",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -21
   },
   {
    "id": "1a1ecd12224987f0",
@@ -2443,6 +2552,63 @@
    "decision": null
   },
   {
+   "id": "1a1ebc136197d460",
+   "source": "gmail",
+   "subject": "<헥스: 마녀왕국> 개봉까지 D-7! 디즈니가 선사할 가슴 따뜻하고 특별한 모녀 서사! 엄마의 비밀 속에 담긴 진심! '가장 오래된 네 편' 영상 & 캐릭터 포스터 5종 공개!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-18T08:04:30+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "헥스: 마녀왕국",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-11-25",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "겨울왕국·주토피아 제작진의 디즈니 마녀 모녀 판타지 애니. 캐릭터 포스터 5종·영상 공개. 11/25 개봉",
+   "reason": "디즈니 애니지만 개봉 D+14로 시의성 낮음",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "개봉 D+14로 공개 직후 기간 지남"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "디즈니 신작 애니, 주요 제작진 참여"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉, 전체관람가"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 있음, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "가족 관객에게 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 65,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -14
+  },
+  {
    "id": "1a20fca06e670a53",
    "source": "gmail",
    "subject": "크리스 프랫 X 주드 힐 ‘워리어 키드’, 삼촌과 조카의 특별 훈련 바로 오늘 공개!",
@@ -2494,6 +2660,115 @@
    "miss": "시의성 부족",
    "d_day": -14,
    "decision": null
+  },
+  {
+   "id": "1a1e7ac1a16a2329",
+   "source": "gmail",
+   "subject": "<헥스: 마녀왕국> 쌍천만 신드롬 일으켰던 <겨울왕국> 시리즈와 평행이론! '빌리' & '엘사' 공통점부터 '올라프' 뒤이을 신스틸러 등장까지!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-17T13:02:58+09:00",
+   "n_images": 0,
+   "n_web": 69,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "헥스: 마녀왕국",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-11-25",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "<겨울왕국>·<주토피아> 제작진의 디즈니 애니메이션. 리센느 'With'가 엔딩곡. 11월 25일 개봉",
+   "reason": "디즈니 애니지만 개봉 D+14로 시의성 낮음",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "11/25 개봉, 오늘 D+14"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "디즈니 신작 애니, 리센느 협업이 화제"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장, 돌비·4DX 상영"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크 있음, 사용 조건 안 적힘"
+    },
+    "save_share": {
+     "score": 10,
+     "reason": "가족 관객에게는 공유할 만하나 개봉한 지 오래됨"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 61,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -14
+  },
+  {
+   "id": "1a1e6b3a988a87ec",
+   "source": "gmail",
+   "subject": "정연주 X 안소희 X 박정연 X 박소진 X 안동구 총출동 <레이오버 호텔> 언론배급시사회 성료!",
+   "sender": "\"㈜마노엔터테인먼트\" <press@attention-to.kr>",
+   "received_at": "2026-11-17T08:13:22+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "레이오버 호텔",
+   "publisher": "㈜마노엔터테인먼트",
+   "key_date": "2026-11-25",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "최창환 감독 신작, 정연주·안소희 등 출연. 11/25 개봉, 언론시사회 마친 뒤 낸 보도자료",
+   "reason": "개봉 D+14라 시의성 낮음, 자료는 충분",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "11/25 개봉, 오늘 D+14로 공개 직후 기간 지남"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "전주영화제 초청, 알려진 감독 신작, 안소희 출연"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 개봉이나 2주 지나 상영관 줄었을 수 있음"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "스틸·포스터 다운로드 링크 있음, ©표기 외 사용조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "잔잔한 여행 영화, 관심층에 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 60,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -14
   },
   {
    "id": "1a21b0ebd4010657",
@@ -4894,6 +5169,63 @@
    "decision": null
   },
   {
+   "id": "1a1ebc0ee67b2be3",
+   "source": "gmail",
+   "subject": "<베헤모스!> '페드로 파스칼 첼리스트 완벽 변신 영상' 공개! 버라이어티 \"페드로 파스칼, 아카데미 남우주연상 후보에 오를 만한 연기\"로 주목",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-18T08:04:11+09:00",
+   "n_images": 0,
+   "n_web": 59,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "베헤모스!",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-02",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "토니 길로이 연출, 페드로 파스칼 첼리스트 주연 음악 영화. 첼로 변신 영상 공개, 오스카 후보 거론. 12/2 개봉",
+   "reason": "페드로 파스칼 오스카 화제작, 개봉 D+7",
+   "scores": {
+    "timeliness": {
+     "score": 10,
+     "reason": "개봉 D+7, 상영 중이지만 공개 직후 기간은 지남"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "페드로 파스칼·토니 길로이, 오스카 후보 거론"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "디즈니 배급 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "보도스틸·포스터 다운로드 있음, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "음악 영화·배우 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 81,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -7
+  },
+  {
    "id": "1a233bbb15df26a4",
    "source": "gmail",
    "subject": "<머지않아, 이별입니다> 오늘 개봉, 성숙하고 아름다운 작별에 대한 매뉴얼 같은 영화로 전 세대 사로잡는다!",
@@ -6113,6 +6445,63 @@
    "decision": null
   },
   {
+   "id": "1a1e7abc8cacb692",
+   "source": "gmail",
+   "subject": "<베헤모스!> 오스카, 골든글로브, 그래미 위너 총출동! <코코> <업> <다크 나이트> <백 투 더 퓨처> 음악 감독 뭉쳤다",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-17T13:02:37+09:00",
+   "n_images": 0,
+   "n_web": 47,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "베헤모스!",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-02",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "토니 길로이 연출·페드로 파스칼 주연, 할리우드 음악감독 9인 참여 영화. 12월 2일 개봉",
+   "reason": "페드로 파스칼 주연작이지만 개봉 D+7로 시기 지남",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "12/2 개봉, 오늘 D+7로 공개 직후(D+3)를 지남"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "페드로 파스칼·토니 길로이, 거장 음악감독 9인 참여"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "디즈니 배급으로 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크 있음, 사용 조건 안 적힘"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "영화음악 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 69,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -7
+  },
+  {
    "id": "1a229706e9dee425",
    "source": "gmail",
    "subject": "<머지않아, 이별입니다> 현직 장례지도사부터 언론 매체까지 사로잡았다! 입소문 열풍 시작!",
@@ -6653,6 +7042,115 @@
    "decision": null
   },
   {
+   "id": "1a1eba22f0ca83da",
+   "source": "gmail",
+   "subject": "<머지않아, 이별입니다> 영혼을 보는 장례 플래너의 기적 같은 이야기, <지금, 만나러 갑니다>, <코코> 계보 잇는다!",
+   "sender": "\"(주)미디어캐슬\" <press@ziness.com>",
+   "received_at": "2026-11-18T07:30:39+09:00",
+   "n_images": 0,
+   "n_web": 42,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "머지않아, 이별입니다",
+   "publisher": "(주)미디어캐슬",
+   "key_date": "2026-12-02",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "'오.세.이.사' 미키 타카히로 감독 신작, 하마베 미나미·메구로 렌 주연 감성 판타지 영화. 12/2 개봉",
+   "reason": "오세이사 감독 신작, 개봉 D+7로 시의성 다소 약함",
+   "scores": {
+    "timeliness": {
+     "score": 10,
+     "reason": "개봉 D+7, 상영 중이지만 공개 직후 기간은 지남"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "오세이사 감독·메구로 렌 팬층 뚜렷"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "NEW 배급 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진자료 다운로드 있음, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "감성 영화 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 64,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -7
+  },
+  {
+   "id": "1a1e7b7e9cb8cb67",
+   "source": "gmail",
+   "subject": "“이놈의 포크송은 알다가도 모르겠다” <인사이드 르윈> 답답한 '르윈'과 능청스런 고양이 '율리시스' 케미! 스페셜 포스터 공개!",
+   "sender": "\"(주)안다미로/(주)더타이틀\" <press@ziness.com>",
+   "received_at": "2026-11-17T13:15:50+09:00",
+   "n_images": 0,
+   "n_web": 47,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "인사이드 르윈",
+   "publisher": "(주)안다미로/(주)더타이틀",
+   "key_date": "2026-12-02",
+   "key_date_type": "재개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "CGV",
+   "summary": "코엔 형제의 칸 심사위원대상 수상작 4K 리마스터링 재개봉, 스페셜 포스터 공개. 12월 2일 CGV 단독",
+   "reason": "이동진 만점작 재개봉이나 D+7, CGV 단독 상영",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "12/2 재개봉, 오늘 D+7"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "코엔 형제 걸작의 4K 리마스터 재개봉, 칸 수상"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "CGV 단독 재개봉으로 일부 극장"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크 있음, 사용 조건 안 적힘"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "음악영화·고양이 포스터로 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 10,
+     "rule": "3MC·코치가 참여하거나 언급 가능 (예: 이동진이 평한 감독의 신작)"
+    }
+   ],
+   "total": 62,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -7
+  },
+  {
    "id": "1a20fce68ff2aa80",
    "source": "gmail",
    "subject": "<베헤모스!> 12/2(수) 개봉 당일 만나는 특별한 앙상블 토크 GV 개최! 스탠드업 코미디언 겸 작가 원소윤 X 최다은 PD",
@@ -6974,6 +7472,58 @@
    "miss": "시의성 부족",
    "d_day": -7,
    "decision": null
+  },
+  {
+   "id": "1a1e7b8e718a9852",
+   "source": "gmail",
+   "subject": "<머지않아, 이별입니다> 떠나는 이와 남겨진 이들의 가슴 뭉클한 여정을 담은 메인 포스터 공개!",
+   "sender": "\"(주)미디어캐슬\" <press@ziness.com>",
+   "received_at": "2026-11-17T13:16:57+09:00",
+   "n_images": 0,
+   "n_web": 37,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "머지않아, 이별입니다",
+   "publisher": "(주)미디어캐슬",
+   "key_date": "2026-12-02",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "영혼을 보는 신입 장례 플래너 이야기, 하마베 미나미·메구로 렌 주연 일본 감성 판타지. 메인 포스터 공개, 12월 2일 개봉",
+   "reason": "오세이사 감독 신작이나 개봉 D+7로 시기 지남",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "12/2 개봉, 오늘 D+7"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "<오.세.이.사> 미키 타카히로 감독 신작, 메구로 렌 팬층"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "NEW 배급 극장 개봉, 상영 규모는 안 적힘"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·사진 다운로드 링크 있음, 사용 조건 안 적힘"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "감성 일본영화 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 56,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -7
   },
   {
    "id": "1a20fe007ab99e0f",
@@ -9906,6 +10456,110 @@
    "decision": null
   },
   {
+   "id": "1a1e7737d72e609e",
+   "source": "gmail",
+   "subject": "<유 캔 씨 에브리씽> 메인 포스터&예고편 전격 공개! 실리콘밸리 희대의 사기꾼과, 그녀의 진실을 포착하려는 카메라!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-11-17T12:01:06+09:00",
+   "n_images": 0,
+   "n_web": 25,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "유 캔 씨 에브리씽",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2026-12-09",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "극장",
+   "summary": "A24 제작, 네이선 필더·랜스 오펜하임 공동 연출. 엘리자베스 홈즈 다큐, 오늘 국내 개봉",
+   "reason": "오늘 개봉, A24·네이선 필더·해외 호평",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/9 개봉, 오늘(D-0)"
+    },
+    "buzz": {
+     "score": 18,
+     "reason": "A24·네이선 필더, 테라노스 사건, 외신 호평"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "극장 개봉, 상영 규모는 안 나옴"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·예고편·다운로드 있음, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "다큐·실화 좋아하는 사람이 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 74,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 0
+  },
+  {
+   "id": "1a1ebc2b179b55c2",
+   "source": "gmail",
+   "subject": "<유 캔 씨 에브리씽> 메인 포스터&예고편 공개! 실리콘밸리 역사상 최악의 사기꾼, 엘리자베스 홈즈의 진짜 모습은?",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-11-18T08:06:09+09:00",
+   "n_images": 0,
+   "n_web": 25,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "유 캔 씨 에브리씽",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2026-12-09",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "극장",
+   "summary": "A24 제작, 네이선 필더·랜스 오펜하임 공동연출 엘리자베스 홈즈 다큐, 메인 포스터·예고편 공개, 12/9 개봉",
+   "reason": "오늘 개봉, A24·네이선 필더 화제작",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/9 개봉, 오늘 D-day"
+    },
+    "buzz": {
+     "score": 18,
+     "reason": "A24·네이선 필더, 엘리자베스 홈즈 소재, 해외 호평"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "극장 개봉, 상영 규모는 미기재"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·다운로드 링크 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "다큐·실화 관심층에 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 74,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 0
+  },
+  {
    "id": "1a22fc68ff774185",
    "source": "gmail",
    "subject": "<유 캔 씨 에브리씽> 모든 걸 보여주기 위한 선택! #예측불가 #형식파괴 연출 차별화 포인트 공개!",
@@ -12641,6 +13295,120 @@
    "decision": null
   },
   {
+   "id": "1a1e7abd6180491a",
+   "source": "gmail",
+   "subject": "<어벤져스: 둠스데이> '닥터 둠', 그는 누구인가? 마법으로 지배하는 압도적인 능력부터 세계를 움직이는 권력까지!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-17T13:02:40+09:00",
+   "n_images": 0,
+   "n_web": 65,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "로버트 다우니 주니어가 '닥터 둠'으로 돌아오는 루소 형제 연출 마블 블록버스터. 12월 16일 개봉",
+   "reason": "초대형 IP, 개봉 D-7로 지금 소개할 때",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/16 개봉, D-7"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "어벤져스 시리즈, 로다주 등 톱스타 총출동"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉, 특별관 상영"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸·예고편 링크 다수, 사용 조건 안 적힘"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말 '같이 보러 가자' 1순위 영화"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 97,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 7
+  },
+  {
+   "id": "1a1ebc10f4e74c35",
+   "source": "gmail",
+   "subject": "<어벤져스: 둠스데이> 과거로 돌아간 '스티브 로저스' 앞에 찾아온 '로키'! 이들에게 닥칠 새로운 운명은? <어벤져스: 엔드게임>의 끝에서 시작되는 예측 불가한 이야기!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-18T08:04:20+09:00",
+   "n_images": 0,
+   "n_web": 65,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "루소 형제 연출, 로버트 다우니 주니어가 닥터 둠으로 나오는 어벤져스 신작. 엔드게임 이후 이야기. 12/16 개봉",
+   "reason": "초대형 IP, 개봉 D-7로 지금 소개 적기",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 D-7"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "어벤져스 대형 IP, 톱 배우 총출동"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장·특별관 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 있음, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말 같이 볼 영화로 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 97,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 7
+  },
+  {
    "id": "1a234f825462c806",
    "source": "gmail",
    "subject": "<듄: 파트 3> 티모시와 두 번째 부부 호흡 맞춘 배우는 누구?! 배우들의 특별한 인연 공개!",
@@ -14091,6 +14859,58 @@
    "decision": null
   },
   {
+   "id": "1a1ebd0dba0d3704",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 폴 VS 챠니의 사랑과 전쟁! 첫 만남부터 이별, 재회까지 3부작 관계 변천사 공개!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-11-18T08:21:38+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아(주)",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "드니 빌뇌브 듄 3부작 완결편, 12/16 세계 최초 국내 개봉, 폴·챠니 관계 변천사 공개",
+   "reason": "D-7 개봉, 대형 IP 완결편",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/16 개봉, D-7"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "듄 시리즈 완결, 티모시 샬라메·젠데이아"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉 블록버스터"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "'같이 보러 가자' 공유할 연말 대작"
+    }
+   },
+   "bonus": [],
+   "total": 92,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 7
+  },
+  {
    "id": "1a254df1d82455da",
    "source": "gmail",
    "subject": "<어벤져스: 둠스데이> 개봉 D-8 사전 예매량 70만 장 돌파! <어벤져스: 인피니티 워>보다 2배 가까이 빠르다! 내한 열기에 예매 질주 가속화!",
@@ -14604,6 +15424,58 @@
    "miss": null,
    "d_day": 9,
    "decision": null
+  },
+  {
+   "id": "1a1ebd058f1a739a",
+   "source": "gmail",
+   "subject": "<가족계획> 시즌2, 삐리한 가족들이 돌아왔다! 12월 18일(금) 저녁 8시 공개 확정! 티저 포스터 & 티저 예고편 공개!",
+   "sender": "\"쿠팡플레이\" <press@ziness.com>",
+   "received_at": "2026-11-18T08:21:05+09:00",
+   "n_images": 0,
+   "n_web": 45,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "가족계획 시즌2",
+   "publisher": "쿠팡플레이",
+   "key_date": "2026-12-18",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "쿠팡플레이",
+   "summary": "배두나 주연 쿠팡플레이 첫 시즌제 시리즈, 12/18 저녁 8시 공개 확정, 티저 포스터·예고편 공개",
+   "reason": "D-9 공개, 시즌1 흥행 1위 후속",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/18 공개, D-9"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "배두나 주연, 시즌1 쿠팡플레이 역대 1위 흥행"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "쿠팡플레이 OTT로 누구나 시청 가능"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진자료·티저 포스터 다운로드, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말 정주행 리스트로 저장·공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 92,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 9
   },
   {
    "id": "1a23e2d7d3a18fa3",
@@ -21999,6 +22871,294 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a1e6b9aafd4b734",
+   "source": "gmail",
+   "subject": "RE: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 01 – 《파친코》, 《아메리칸 학원》 이민진 작가님 북토크",
+   "sender": "\"이지혜\" <smile_easy@naver.com>",
+   "received_at": "2026-11-17T08:38:08+09:00",
+   "n_images": 0,
+   "n_web": 1,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "RE: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 01 – 《파친코》, 《아메리칸 학",
+   "publisher": "LIFEPLUS TV",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "책여사(이지혜)가 자사 북토크 초청에 불참한다고 보낸 회신",
+   "reason": "자사 초청에 대한 크리에이터 불참 회신, 보도자료 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a1e6e96ab05d03e",
+   "source": "gmail",
+   "subject": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 01 – 《파친코》, 《아메리칸 학원》 이민진 작가님 북토크",
+   "sender": "\"이혜진\" <hyejin.hanwha@gmail.com>",
+   "received_at": "2026-11-17T09:30:06+09:00",
+   "n_images": 0,
+   "n_web": 0,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 01 – 《파친코》, 《아메리칸 학",
+   "publisher": "LIFEPLUS TV",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "이연스튜디오가 불참을 알려 와 우리 쪽(이혜진)이 감사 인사로 답한 메일",
+   "reason": "자사 담당자가 보낸 업무 회신, 보도자료 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a1e6e9c4d79bf1e",
+   "source": "gmail",
+   "subject": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 01 – 《파친코》, 《아메리칸 학원》 이민진 작가님 북토크",
+   "sender": "\"곽지은\" <doridori731@gmail.com>",
+   "received_at": "2026-11-17T09:30:30+09:00",
+   "n_images": 0,
+   "n_web": 0,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 01 – 《파친코》, 《아메리칸 학",
+   "publisher": "LIFEPLUS TV",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "책토리(곽지은)가 평일 저녁 일정을 이유로 북토크 초청에 불참한다고 보낸 회신",
+   "reason": "자사 초청에 대한 크리에이터 불참 회신, 보도자료 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a1e6f44e3caf22a",
+   "source": "gmail",
+   "subject": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 01 – 《파친코》, 《아메리칸 학원》 이민진 작가님 북토크",
+   "sender": "\"이혜진\" <hyejin.hanwha@gmail.com>",
+   "received_at": "2026-11-17T09:42:01+09:00",
+   "n_images": 0,
+   "n_web": 1,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 01 – 《파친코》, 《아메리칸 학",
+   "publisher": "한화생명 LIFEPLUS TV",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "자체 북토크 초청에 서메리 님이 참석 회신, 이혜진 님이 감사 답장",
+   "reason": "자체 행사 초청 회신 업무 메일, 행사 종료",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a1e70861a8a890e",
+   "source": "gmail",
+   "subject": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 01 – 《파친코》, 《아메리칸 학원》 이민진 작가님 북토크",
+   "sender": "\"이혜진\" <hyejin.hanwha@gmail.com>",
+   "received_at": "2026-11-17T10:03:56+09:00",
+   "n_images": 0,
+   "n_web": 0,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 01 – 《파친코》, 《아메리칸 학",
+   "publisher": "한화생명 LIFEPLUS TV",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "김겨울 님이 학업 때문에 북토크 초청 불참, 이혜진 님이 감사 답장",
+   "reason": "자체 행사 초청 불참 회신 업무 메일",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a1e708cf926cd25",
+   "source": "gmail",
+   "subject": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 01 – 《파친코》, 《아메리칸 학원》 이민진 작가님 북토크",
+   "sender": "\"이혜진\" <hyejin.hanwha@gmail.com>",
+   "received_at": "2026-11-17T10:04:23+09:00",
+   "n_images": 0,
+   "n_web": 0,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 01 – 《파친코》, 《아메리칸 학",
+   "publisher": "한화생명 LIFEPLUS TV",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "편집자K 님이 일정 문제로 북토크 초청 불참, 이혜진 님이 감사 답장",
+   "reason": "자체 행사 초청 불참 회신 업무 메일",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a1e7098005d068c",
+   "source": "gmail",
+   "subject": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 01 – 《파친코》, 《아메리칸 학원》 이민진 작가님 북토크",
+   "sender": "\"이혜진\" <hyejin.hanwha@gmail.com>",
+   "received_at": "2026-11-17T10:05:10+09:00",
+   "n_images": 0,
+   "n_web": 1,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 01 – 《파친코》, 《아메리칸 학",
+   "publisher": "한화생명 LIFEPLUS TV",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "책여사 님이 일정 문제로 북토크 초청 불참, 이혜진 님이 감사 답장",
+   "reason": "자체 행사 초청 불참 회신 업무 메일",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a1ea0af6b90ded3",
+   "source": "gmail",
+   "subject": "Subscribe to The New Yorker for just $1 a week",
+   "sender": "The New Yorker <newyorker@newsletter.newyorker.com>",
+   "received_at": "2026-11-17T15:05:48+00:00",
+   "n_images": 0,
+   "n_web": 32,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Subscribe to The New Yorker for just $1 a week",
+   "publisher": "The New Yorker (Condé Nast)",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "뉴요커 주 1달러 구독 할인 광고 메일",
+   "reason": "보도자료가 아닌 잡지 구독 광고",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a1ebc59bcf006bb",
+   "source": "gmail",
+   "subject": "Is A.I. a God or a Demon?",
+   "sender": "The New Yorker Daily <newyorker@newsletter.newyorker.com>",
+   "received_at": "2026-11-17T23:09:18+00:00",
+   "n_images": 0,
+   "n_web": 50,
+   "scored_at": "2026-12-09T16:59+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Is A.I. a God or a Demon?",
+   "publisher": "The New Yorker",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "뉴요커 데일리 뉴스레터, AI 불교 수도원 기사 등 소개",
+   "reason": "해외 매체 구독 뉴스레터, 보도자료 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
