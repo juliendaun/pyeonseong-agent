@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T17:31+09:00",
+ "generated_at": "2026-12-09T17:43+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -179,6 +179,63 @@
    "miss": null,
    "d_day": -266,
    "decision": null
+  },
+  {
+   "id": "1a1cd12ce1cc218f",
+   "source": "gmail",
+   "subject": "<내 이름은> 바르셀로나 아시안영화제 각본상 공동 수상! 우디네·뉴욕 이어 해외 영화제 3관왕",
+   "sender": "\"렛츠필름/아우라픽처스\" <press@ziness.com>",
+   "received_at": "2026-11-12T09:05:26+09:00",
+   "n_images": 0,
+   "n_web": 66,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "영화",
+   "title": "내 이름은",
+   "publisher": "렛츠필름/아우라픽처스",
+   "key_date": "2026-04-15",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "IPTV·VOD",
+   "summary": "정지영 감독의 <내 이름은>이 바르셀로나 아시안영화제에서 각본상을 공동 수상해 해외 영화제 3관왕이 됨. 지금은 IPTV·VOD로 볼 수 있음",
+   "reason": "끝난 영화제의 수상 결과 보도, 개봉도 4월에 지남",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "지난 영화제 결과 보도"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "정지영 감독·염혜란 주연에 해외 수상 이어짐"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "IPTV·VOD로 누구나 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸·포스터 다운로드 링크는 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "수상 소식이라 한 번 보고 지나갈 정보"
+    }
+   },
+   "bonus": [
+    {
+     "points": -20,
+     "rule": "이미 끝난 행사의 결과 보도"
+    }
+   ],
+   "total": 28,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": -238
   },
   {
    "id": "1a21676ffd7930ca",
@@ -403,6 +460,63 @@
    "decision": null
   },
   {
+   "id": "1a1cdecf03642141",
+   "source": "gmail",
+   "subject": "<비전퀘스트> 모든 에피소드 공개! '닥터 둠' 등장과 함께 다시 눈을 뜬 '완다'! 향후 MCU 향방 향한 궁금증 폭발시킨 충격 엔딩! N차 스트리밍 자극하는 시청 포인트 공개!",
+   "sender": "\"디즈니+\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-12T13:03:39+09:00",
+   "n_images": 0,
+   "n_web": 61,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "비전퀘스트",
+   "publisher": "디즈니+ (월트디즈니 컴퍼니 코리아)",
+   "key_date": "2026-10-14",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "디즈니+",
+   "summary": "디즈니+ 마블 시리즈 비전퀘스트 전편 공개 완료. 완다·닥터 둠 쿠키와 정주행 포인트 소개",
+   "reason": "MCU 화제작이지만 최종회 공개 후 한 달 가까이 지남",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "10/14 공개, 11/11 최종회 이후 D+28"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "MCU 완다 귀환 쿠키로 SNS 화제"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "디즈니+에서 전편 시청 가능"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸·포스터 다운로드 링크 있음, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "둠스데이 개봉 앞둔 마블 팬 정주행 공유용"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 73,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -56
+  },
+  {
    "id": "1a1e69a0c99889fd",
    "source": "gmail",
    "subject": "<수능, 출제의 비밀> [대리수능] 11월 수능 시즌 맞아 ‘수능’ 소재 빅재미 콘텐츠 잇따라 출격!",
@@ -454,6 +568,110 @@
    "miss": "시의성 부족",
    "d_day": -42,
    "decision": null
+  },
+  {
+   "id": "1a1cdeec56ebdcb9",
+   "source": "gmail",
+   "subject": "<수능, 출제의 비밀> 믿고 보는 배우 총출동! 탄탄한 연기 내공으로 완성한 코믹 앙상블!",
+   "sender": "\"㈜바른손이앤에이/㈜바이포엠스튜디오\" <press@base-camp.co.kr>",
+   "received_at": "2026-11-12T12:47:47+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "수능, 출제의 비밀",
+   "publisher": "㈜바른손이앤에이/㈜바이포엠스튜디오",
+   "key_date": "2026-10-28",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "이선빈·유재명 주연 수능 출제 본부 코미디. 조연 배우 앙상블 소개, 10/28 개봉",
+   "reason": "개봉 6주 지난 데다 수능 시즌도 끝남",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "10/28 개봉, D+42"
+    },
+    "buzz": {
+     "score": 10,
+     "reason": "알려진 배우의 중급 코미디, 큰 화제는 없음"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "상영 중이었으나 현재는 상영관이 줄었을 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 있음, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "수능 시즌 지나 공유 동기 약함"
+    }
+   },
+   "bonus": [],
+   "total": 40,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -42
+  },
+  {
+   "id": "1a1d1fff1469b6cd",
+   "source": "gmail",
+   "subject": "<수능, 출제의 비밀> 이렇게 만들어졌다! 고감도 영화 미술부터 카메라 연출까지 완성도 높은 제작 비하인드 눈길!",
+   "sender": "\"㈜바른손이앤에이/㈜바이포엠스튜디오\" <press@base-camp.co.kr>",
+   "received_at": "2026-11-13T07:44:59+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "수능, 출제의 비밀",
+   "publisher": "㈜바른손이앤에이/㈜바이포엠스튜디오",
+   "key_date": "2026-10-28",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "10/28에 개봉한 이선빈·유재명 주연 미션 코미디의 출제 본부 고증·카메라 연출 제작 비하인드 공개.",
+   "reason": "개봉 6주 지난 작품의 비하인드, 시의성 약함",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "개봉 D+42, 수능 시즌도 지남"
+    },
+    "buzz": {
+     "score": 10,
+     "reason": "유재명·이선빈 출연, 호평 위주"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "메일 기준 상영 중, 현재 상영 여부 불확실"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸·포스터 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "제작 비하인드라 한 번 보고 지나갈 정보"
+    }
+   },
+   "bonus": [],
+   "total": 40,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -42
   },
   {
    "id": "1a1e6beb6b32671d",
@@ -688,6 +906,281 @@
    "decision": null
   },
   {
+   "id": "1a1cce0482d1cd47",
+   "source": "gmail",
+   "subject": "<스크루지: 크리스마스 캐럴> 런던의 밤을 뜨겁게 달군 글로벌 프리미어 행사 성료!",
+   "sender": "\"롯데엔터테인먼트\" <press@ziness.com>",
+   "received_at": "2026-11-12T08:10:13+09:00",
+   "n_images": 0,
+   "n_web": 72,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "영화",
+   "title": "스크루지: 크리스마스 캐럴",
+   "publisher": "롯데엔터테인먼트",
+   "key_date": "2026-11-09",
+   "key_date_type": "행사",
+   "end_date": "2026-11-09",
+   "deadline": "",
+   "venue": "영국 런던 오디온 럭스 레스터 스퀘어",
+   "summary": "조니 뎁 주연 <스크루지: 크리스마스 캐럴> 11/9 런던 글로벌 프리미어 성료, 11/11 개봉",
+   "reason": "한 달 전 해외 프리미어 결과 보도",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "11/9 끝난 행사의 결과 보도"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "조니 뎁·이안 맥켈런 등 톱스타 출연"
+    },
+    "experience": {
+     "score": 5,
+     "reason": "런던 행사로 직접 경험 불가, 영화는 개봉 한 달 경과"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸·포스터 다운로드 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "지난 해외 행사 소식이라 한 번 보고 지나감"
+    }
+   },
+   "bonus": [
+    {
+     "points": -20,
+     "rule": "이미 끝난 행사의 결과 보도"
+    }
+   ],
+   "total": 20,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": -30
+  },
+  {
+   "id": "1a1cdf654dbe327d",
+   "source": "gmail",
+   "subject": "<스크루지: 크리스마스 캐럴> 런던의 밤을 뜨겁게 달군 글로벌 프리미어 행사 성료!",
+   "sender": "\"롯데엔터테인먼트\" <press@ziness.com>",
+   "received_at": "2026-11-12T13:13:54+09:00",
+   "n_images": 0,
+   "n_web": 72,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "스크루지: 크리스마스 캐럴",
+   "publisher": "롯데엔터테인먼트",
+   "key_date": "2026-11-11",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "조니 뎁 주연 디킨스 원작 고딕 판타지, 11/9 런던 글로벌 프리미어 성료 보도. 11/11 개봉",
+   "reason": "톱스타 대작이나 해외 프리미어 결과 보도, 개봉 D+28",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "11/11 개봉, 오늘 기준 D+28"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "조니 뎁·이안 맥켈런 등 톱 배우 출연"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "전국 상영했으나 현재 상영 규모 불명"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "연말 크리스마스 영화로 관심층 공유 가능"
+    }
+   },
+   "bonus": [
+    {
+     "points": -20,
+     "rule": "이미 끝난 행사의 결과 보도"
+    }
+   ],
+   "total": 40,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -28
+  },
+  {
+   "id": "1a1ccf4d220ef554",
+   "source": "gmail",
+   "subject": "[보도자료 / 11월 12일(목) 보도] 백남준아트센터, 2026 신진작가 커미션 프로그램 《NJP 라운지 3. 하지민》 개최",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-11-12T08:30:16+09:00",
+   "n_images": 3,
+   "n_web": 1,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "전시",
+   "title": "NJP 라운지 3. 하지민",
+   "publisher": "경기문화재단 백남준아트센터",
+   "key_date": "2026-11-12",
+   "key_date_type": "오픈",
+   "end_date": "2027-03-19",
+   "deadline": "",
+   "venue": "백남준아트센터, 피에스케이홀딩스 판교캠퍼스",
+   "summary": "백남준아트센터 신진작가 커미션 세 번째 전시로, 하지민의 비디오 작품 2점(신작 <구르는 고리> 첫 공개)을 선보임",
+   "reason": "지금 전시 중이지만 신진 작가 로비 전시라 화제성이 낮음",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "2027-03-19까지 지금 진행 중"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "신진 작가의 소규모 로비 전시"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "용인·판교 두 곳에서만 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진 3장이 첨부됐으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "미디어아트 관심층 외에는 한 번 보고 지나갈 정보"
+    }
+   },
+   "bonus": [],
+   "total": 52,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "저장/공유 부족",
+   "d_day": -27
+  },
+  {
+   "id": "1a1d219325032694",
+   "source": "gmail",
+   "subject": "<어벤져스: 엔드게임 앙코르> 오늘(13일) 디즈니+ 상륙! #7 #1 #96, 세 가지 숫자로 보는 필수 시청 포인트!",
+   "sender": "\"디즈니+\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-13T08:30:28+09:00",
+   "n_images": 0,
+   "n_web": 21,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 엔드게임 앙코르",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-11-13",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "디즈니+",
+   "summary": "전 세계 흥행 1위 <어벤져스: 엔드게임 앙코르>가 11/13 디즈니+에 공개. <둠스데이>와 이어지는 쿠키 영상이 포함됐다.",
+   "reason": "공개 D+26이지만 둠스데이 개봉 전 복습용",
+   "scores": {
+    "timeliness": {
+     "score": 10,
+     "reason": "공개 D+26, 둠스데이 개봉 D-7과 연계"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "역대 흥행 1위 대형 IP"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "디즈니+에서 바로 시청 가능"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진자료 링크 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "둠스데이 전 복습용으로 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 77,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -26
+  },
+  {
+   "id": "1a1cde9de6ca5c0d",
+   "source": "gmail",
+   "subject": "역대급 범죄 액션 예고! '12 12 12', 바로 내일 공개 & 스틸 대방출!",
+   "sender": "Apple TV <press@eye-scream.co.kr>",
+   "received_at": "2026-11-12T13:00:16+09:00",
+   "n_images": 0,
+   "n_web": 16,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "12 12 12",
+   "publisher": "Apple TV",
+   "key_date": "2026-11-13",
+   "key_date_type": "공개",
+   "end_date": "2026-12-25",
+   "deadline": "",
+   "venue": "Apple TV",
+   "summary": "안소니 마키·제이미 도넌 주연 강도 스릴러 시리즈(8부작). 11/13 공개해 12/25까지 매주 새 에피소드",
+   "reason": "매주 공개 중인 OTT 시리즈, 12/25 종료",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/25까지 매주 공개 중"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "안소니 마키·제이미 도넌 주연, 팬층 있는 배우"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "Apple TV OTT로 누구나 시청 가능"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸 다운로드 링크는 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "스릴러 좋아하는 사람에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 76,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -26
+  },
+  {
    "id": "1a1e2851f9c03672",
    "source": "gmail",
    "subject": "<어벤져스: 엔드게임 앙코르> 보고 또 보고 싶은 명장면 & 명대사 BEST 3! '스파이더맨' & '아이언맨' 감동적인 재회부터 \"왼쪽을 봐\" 역사적인 집결의 시작까지!",
@@ -860,6 +1353,120 @@
    "miss": "시의성 부족",
    "d_day": -26,
    "decision": null
+  },
+  {
+   "id": "1a1ccf340cc3e8c9",
+   "source": "gmail",
+   "subject": "<어벤져스: 엔드게임 앙코르> 11월 13일(금) 디즈니+ 공개 확정! 전율과 감동의 \"어벤져스, 어셈블!\"부터 <어벤져스: 둠스데이>와 연결되는 쿠키 영상까지 무한대로 즐겨라!",
+   "sender": "\"디즈니+\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-12T08:30:56+09:00",
+   "n_images": 0,
+   "n_web": 15,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 엔드게임 앙코르",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-11-13",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "디즈니+",
+   "summary": "재개봉으로 역대 흥행 1위를 되찾은 엔드게임 앙코르가 11/13 디즈니+에 공개됐고, 둠스데이로 이어지는 쿠키 영상이 들어 있음",
+   "reason": "대형 IP이고 OTT라 누구나 볼 수 있지만 공개 후 26일 지남",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "11/13 공개 후 D+26, 공개 직후 기간(D+3)이 지남"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "마블 대형 IP에 역대 박스오피스 1위 탈환"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "디즈니+에서 언제든 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진자료 다운로드 링크는 있으나 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "둠스데이 개봉 전 복습용으로 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 73,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -26
+  },
+  {
+   "id": "1a1cdecbc745a00b",
+   "source": "gmail",
+   "subject": "<어벤져스: 엔드게임 앙코르> 11월 13일(금) 디즈니+ 공개 확정! \"되살아난 그날의 감동!\" 호평 쏟아진 레전드 블록버스터의 귀환을 만끽하라!",
+   "sender": "\"디즈니+\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-12T13:03:26+09:00",
+   "n_images": 0,
+   "n_web": 15,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 엔드게임 앙코르",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-11-13",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "디즈니+",
+   "summary": "<어벤져스: 엔드게임 앙코르> 11/13 디즈니+ 공개. <어벤져스: 둠스데이>로 이어지는 쿠키 영상 포함",
+   "reason": "초대형 IP지만 공개 D+26, 둠스데이 연계 여지",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "11/13 공개, 오늘 기준 D+26"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "어벤져스 대형 IP, 역대 흥행 1위 탈환"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "디즈니+ OTT로 누구나 시청 가능"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진자료 링크는 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "12월 둠스데이 전 복습용으로 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 73,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -26
   },
   {
    "id": "1a214f07cca70da2",
@@ -1074,6 +1681,58 @@
    "decision": null
   },
   {
+   "id": "1a1cd3006cb77d1f",
+   "source": "gmail",
+   "subject": "[마감임박] 11/13(금) 14시 @CGV용산아이파크몰 <레이오버 호텔> 언론/배급시사회 & 기자간담회 안내",
+   "sender": "\"㈜마노엔터테인먼트\" <press@attention-to.kr>",
+   "received_at": "2026-11-12T09:33:44+09:00",
+   "n_images": 0,
+   "n_web": 57,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "현장",
+   "kind": "영화",
+   "title": "레이오버 호텔",
+   "publisher": "㈜마노엔터테인먼트",
+   "key_date": "2026-11-13",
+   "key_date_type": "행사",
+   "end_date": "",
+   "deadline": "2026-11-12",
+   "venue": "CGV용산아이파크몰",
+   "summary": "최창환 감독 신작 <레이오버 호텔>. 11/13 언론시사회·기자간담회 열림, 11/25 개봉, 전주영화제 초청작",
+   "reason": "시사회(11/13)·신청 마감 지났고 개봉 D+14",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "시사회 이미 끝남, 개봉(11/25)도 D+14"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "전주국제영화제 초청, 알려진 감독 신작"
+    },
+    "experience": {
+     "score": 10,
+     "reason": "시사회는 끝남, 극장 개봉 규모는 안 나옴"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터·스틸 다운로드 링크, 저작권 표기 있음"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "시점이 지나 한 번 보고 지나갈 정보"
+    }
+   },
+   "bonus": [],
+   "total": 44,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": null,
+   "d_day": -26
+  },
+  {
    "id": "1a1d4a04fe5ec58d",
    "source": "gmail",
    "subject": "[스페이스 이수] 《로딩존》 (2026. 11. 14.—2027. 1. 29.) 보도자료 보내드립니다!",
@@ -1125,6 +1784,58 @@
    "miss": "저장/공유 부족",
    "d_day": -25,
    "decision": null
+  },
+  {
+   "id": "1a1ccff124e7c19b",
+   "source": "gmail",
+   "subject": "[보도자료 / 11월 12일(목) 보도] 경기 시각예술, 뉴욕에서 국제활동의 접점을 넓히다. 경기 시각예술 해외전시 기획지원  1부 전시 《Material Rhythmss: 정소영 x 미카엘라 배트릭》 개최",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-11-12T08:40:03+09:00",
+   "n_images": 5,
+   "n_web": 1,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "전시",
+   "title": "Material Rhythms: 정소영 × 미카엘라 배트릭",
+   "publisher": "경기문화재단",
+   "key_date": "2026-11-14",
+   "key_date_type": "오픈",
+   "end_date": "2026-12-06",
+   "deadline": "",
+   "venue": "뉴욕 브루클린 Subtitled NYC",
+   "summary": "경기문화재단 해외전시 지원사업 1부로, 정소영과 미카엘라 배트릭의 2인전이 뉴욕 브루클린에서 열림",
+   "reason": "해외 전시인 데다 12/6에 이미 끝남, 지역 지원사업 성격",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "12/6에 종료돼 이미 끝남"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "아는 사람만 아는 작가들의 2인전"
+    },
+    "experience": {
+     "score": 5,
+     "reason": "뉴욕 전시라 직접 가기 어려움"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진 5장이 첨부됐으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 0,
+     "reason": "끝난 해외 전시라 저장할 이유 없음"
+    }
+   },
+   "bonus": [],
+   "total": 24,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": -25
   },
   {
    "id": "1a1f108a86dba92e",
@@ -2099,6 +2810,63 @@
    "miss": null,
    "d_day": -15,
    "decision": null
+  },
+  {
+   "id": "1a1ccf33229055d1",
+   "source": "gmail",
+   "subject": "[신청필수] <헥스: 마녀왕국> 11/24(화) 오전 10시 30분 메가박스 코엑스 돌비시네마관 언론배급 시사회에 초대합니다!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-12T08:30:52+09:00",
+   "n_images": 0,
+   "n_web": 10,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "현장",
+   "kind": "애니",
+   "title": "헥스: 마녀왕국 언론배급 시사회",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-11-24",
+   "key_date_type": "행사",
+   "end_date": "2026-11-24",
+   "deadline": "2026-11-23",
+   "venue": "메가박스 코엑스 돌비시네마관",
+   "summary": "<헥스: 마녀왕국> 11/24 언론배급 시사회 초대, 11/23 신청 마감, KFMA 등록 매체만 입장",
+   "reason": "시사회 11/24 이미 지나 신청 불가",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "11/24 행사로 D+15 경과"
+    },
+    "buzz": {
+     "score": 18,
+     "reason": "디즈니 신작, 조디 포스터·리센느 화제"
+    },
+    "experience": {
+     "score": 5,
+     "reason": "이미 끝났고 KFMA 등록 매체만 입장 가능"
+    },
+    "assets": {
+     "score": 5,
+     "reason": "초대 안내문 위주, 다운로드 자료 없음"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "지난 언론 행사라 공유 가치 낮음"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 35,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": null,
+   "d_day": -15
   },
   {
    "id": "1a1e18d425709d10",
@@ -3331,6 +4099,63 @@
    "decision": null
   },
   {
+   "id": "1a1cdecb66fb43fe",
+   "source": "gmail",
+   "subject": "<헥스: 마녀왕국> 디즈니 최초 K팝 걸그룹 엔딩크레딧 장식! '리센느'의 'With' 뮤직비디오 공개! 영화와 리센느의 완벽한 케미에 벅찬 감동과 여운 안긴다!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-12T13:03:24+09:00",
+   "n_images": 0,
+   "n_web": 77,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "헥스: 마녀왕국",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-11-25",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "디즈니 애니 <헥스: 마녀왕국> 엔딩곡인 리센느 'With' MV 공개. 디즈니 최초 K팝 걸그룹 엔딩곡, 11/25 개봉",
+   "reason": "디즈니 대형 애니지만 개봉 D+14로 시점 지남",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "개봉 11/25, 오늘 기준 D+14"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "디즈니·겨울왕국 제작진, 리센느 음원 1위"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉작"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "디즈니·K팝 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 69,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -14
+  },
+  {
    "id": "1a20fce9b8a6ee7d",
    "source": "gmail",
    "subject": "<헥스: 마녀왕국> 오늘 극장 개봉! '리센느'가 커버한 공식 OST 'Magic' 음원 전격 발매! 'With'와 함께 엔딩크레딧 곡에 담긴다!",
@@ -3614,6 +4439,63 @@
    "miss": "시의성 부족",
    "d_day": -14,
    "decision": null
+  },
+  {
+   "id": "1a1ccdaf562a6fd1",
+   "source": "gmail",
+   "subject": "<헥스: 마녀왕국> 역대급 시너지 '리센느'와 함께 한 'With' 스페셜 MV 전격 공개! 함께 하며 진정한 모습 발견하는 '빌리' & '리센느' 서사에 이목 집중!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-12T08:04:23+09:00",
+   "n_images": 0,
+   "n_web": 77,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "헥스: 마녀왕국",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-11-25",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "디즈니 애니 <헥스: 마녀왕국> 리센느 'With' 엔딩곡 MV 풀버전 공개(11/12), 11/25 개봉",
+   "reason": "개봉 D+14, MV 공개 한 달 가까이 지나 시의성 약함",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "MV 11/12 공개, 개봉 11/25로 D+14 경과"
+    },
+    "buzz": {
+     "score": 18,
+     "reason": "디즈니 신작+리센느 음원 1위, K팝 최초 엔딩곡"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 개봉작이나 현재 상영 규모는 메일에 없음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크 있으나 사용 조건 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "디즈니·리센느 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 63,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -14
   },
   {
    "id": "1a1e7ac1a16a2329",
@@ -6742,6 +7624,63 @@
    "decision": null
   },
   {
+   "id": "1a1cdecd0ae40b79",
+   "source": "gmail",
+   "subject": "<베헤모스!> 음악적 아우라 물씬 보도스틸 8종 공개! “모든 서사의 감정을 사운드트랙으로 완성했다\"",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-12T13:03:31+09:00",
+   "n_images": 0,
+   "n_web": 52,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "베헤모스!",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-02",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "토니 길로이 감독, 페드로 파스칼 주연 첼리스트 영화. 보도스틸 8종 공개, 12/2 개봉",
+   "reason": "페드로 파스칼 신작이지만 개봉 D+7로 시점이 약간 지남",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "12/2 개봉 후 D+7, 상영 중일 가능성은 있으나 개봉 직후는 지남"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "페드로 파스칼·토니 길로이, 뉴욕·런던영화제 호평"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "디즈니 배급 극장 개봉작"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸·포스터 다운로드 링크 있음, 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "음악 영화 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 77,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -7
+  },
+  {
    "id": "1a22aa67afa1a969",
    "source": "gmail",
    "subject": "<머지않아, 이별입니다> \"눈물의 카타르시스\"에 언론, 관객, 현직 장례지도사 뜨거운 호평 확인!",
@@ -8129,6 +9068,58 @@
    "miss": "시의성 부족",
    "d_day": -7,
    "decision": null
+  },
+  {
+   "id": "1a1cdf764b489c29",
+   "source": "gmail",
+   "subject": "<머지않아, 이별입니다> \"극장의 모든 사람이 눈물 참기 실패\" 12월 극장가에 눈물 주의보 발령! ",
+   "sender": "\"(주)미디어캐슬\" <press@ziness.com>",
+   "received_at": "2026-11-12T13:15:04+09:00",
+   "n_images": 0,
+   "n_web": 31,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "머지않아, 이별입니다",
+   "publisher": "(주)미디어캐슬",
+   "key_date": "2026-12-02",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "'오.세.이.사' 미키 타카히로 감독 감성 판타지, 日 300만 흥행·BIFAN 호평. 12/2 개봉",
+   "reason": "개봉 D+7 상영 중, 팬층 뚜렷한 감독 신작",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "12/2 개봉 D+7, 상영 중이나 공개 직후는 지남"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "오세이사 감독 신작, 일본 300만·BIFAN 상영"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "NEW 배급 전국 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·사진 다운로드 링크, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "감성 영화 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 68,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -7
   },
   {
    "id": "1a234f74ba7e2cf5",
@@ -15229,6 +16220,120 @@
    "decision": null
   },
   {
+   "id": "1a1cdecd4af2b9de",
+   "source": "gmail",
+   "subject": "<어벤져스: 둠스데이> 2026년 극장가 대미 장식할 마블 최고 기대작! 올여름 뜨겁게 뒤흔든 <스파이더맨: 브랜드 뉴 데이> 흥행 바통 잇는다!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-12T13:03:32+09:00",
+   "n_images": 0,
+   "n_web": 58,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "루소 형제 연출, 로버트 다우니 주니어가 닥터 둠으로 나오는 어벤져스 신작. 12/16 개봉",
+   "reason": "D-7 개봉, 연말 최대 블록버스터",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/16 개봉, D-7"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "어벤져스 7년 만의 귀환, 초대형 IP·톱스타 총출동"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·예고편 다운로드 링크 있음, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말 '같이 보러 가자' 1순위"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 97,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 7
+  },
+  {
+   "id": "1a1d1fe3fe0441a6",
+   "source": "gmail",
+   "subject": "<어벤져스: 둠스데이> 12월 8일(화) 그린카펫 개최 확정! 크리스 에반스 & 크리스 헴스워스 & 케빈 파이기 총출동! 한국 팬들과의 특별한 만남 예고!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-13T08:01:02+09:00",
+   "n_images": 0,
+   "n_web": 60,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장 (그린카펫 12/8 장충체육관, 종료)",
+   "summary": "루소 형제의 어벤져스 신작이 12/16 개봉. 12/8 장충체육관 그린카펫에 크리스 에반스·크리스 헴스워스·케빈 파이기가 참석했다(이미 지남).",
+   "reason": "D-7 개봉 대형 IP, 그린카펫은 이미 지남",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/16 개봉, D-7"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "어벤져스 대형 IP, 두 크리스 내한"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진·포스터 다운로드 링크 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말 같이 볼 영화 1순위"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 97,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 7
+  },
+  {
    "id": "1a234f825462c806",
    "source": "gmail",
    "subject": "<듄: 파트 3> 티모시와 두 번째 부부 호흡 맞춘 배우는 누구?! 배우들의 특별한 인연 공개!",
@@ -16889,6 +17994,110 @@
    "miss": null,
    "d_day": 7,
    "decision": null
+  },
+  {
+   "id": "1a1ccdf0df548418",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 티모시 샬라메, 인생 캐릭터 '폴'과 함께한 6년 여정의 피날레!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-11-12T08:08:53+09:00",
+   "n_images": 0,
+   "n_web": 66,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "<듄: 파트 3> 12/16 국내 전 세계 최초 개봉, 티모시 샬라메 '폴' 6년 여정 조명",
+   "reason": "D-7 개봉 초대형 IP, 세계 최초 국내 개봉",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/16 개봉, D-7"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "듄 시리즈 피날레, 샬라메·젠데이아·빌뇌브"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진자료·포스터 링크 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "12월 꼭 볼 영화로 저장·같이 가자 공유감"
+    }
+   },
+   "bonus": [],
+   "total": 92,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 7
+  },
+  {
+   "id": "1a1cdf5a370e3469",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 티모시 샬라메! 삭발 투혼으로 완성한 절대 지배자의 카리스마!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-11-12T13:13:09+09:00",
+   "n_images": 0,
+   "n_web": 66,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아(주)",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "드니 빌뇌브 듄 3부작 완결편. 티모시 샬라메가 삭발하고 황제 폴로 변신, 12/16 한국에서 세계 최초 개봉",
+   "reason": "D-7, 세계 최초 국내 개봉하는 대형 IP",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/16 개봉, D-7"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "듄 시리즈 완결, 티모시 샬라메·젠데이아"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉, IMAX"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "본문 다운로드 링크와 MEDIA PASS 있음, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말 필람 리스트로 저장·공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 92,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 7
   },
   {
    "id": "1a254df1d82455da",
@@ -20043,6 +21252,63 @@
    "decision": null
   },
   {
+   "id": "1a1d1fb9cd23cc97",
+   "source": "gmail",
+   "subject": "디즈니·픽사 신작 <가토> 2027년 3월 개봉 확정! 메인 포스터 & 메인 예고편 공개!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-13T07:58:10+09:00",
+   "n_images": 0,
+   "n_web": 40,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "가토",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "<루카> 엔리코 카사로사 감독 디즈니·픽사 신작, 2027년 3월 개봉 확정·메인 포스터·예고편 공개",
+   "reason": "디즈니·픽사 대형 IP지만 개봉까지 석 달 가까이 남음",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "2027년 3월 개봉, D-80 이상"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "디즈니·픽사 신작, 마크 러팔로 목소리 출연"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉 예정, 예고편 공개"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·예고편 다운로드 링크, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "애니 팬에게 기대작으로 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 73,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
+  },
+  {
    "id": "1a25919a0cdb9fa0",
    "source": "gmail",
    "subject": "<쥬만지: 오픈 월드> \"전 세대가 즐길 수 있는 대규모 액션 어드벤처\" 전 세계 사로잡은 흥행 주역들이 다시 뭉쳤다! 한층 커진 스케일, 예측불허 모험으로 기대감 폭발!",
@@ -20258,6 +21524,58 @@
    "miss": "시의성 부족",
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a1d1ffce44e8155",
+   "source": "gmail",
+   "subject": "전 세계 1위 베스트셀러 원작 <오리샤의 후예: 피와 뼈의 아이들> 2027년 1월 개봉 확정! 1차 포스터&2차 예고편 공개!",
+   "sender": "\"롯데엔터테인먼트\" <press@lotteent.co.kr>",
+   "received_at": "2026-11-13T07:44:50+09:00",
+   "n_images": 0,
+   "n_web": 24,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "오리샤의 후예: 피와 뼈의 아이들",
+   "publisher": "롯데엔터테인먼트",
+   "key_date": "",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "국내 극장",
+   "summary": "토미 아데예미 베스트셀러 원작 판타지 영화로 2027년 1월 개봉(날짜 미정). 1차 포스터와 2차 예고편을 공개했다.",
+   "reason": "2027년 1월 개봉, 정확한 날짜 미정",
+   "scores": {
+    "timeliness": {
+     "score": 10,
+     "reason": "1월 개봉, D-23~53 사이로 날짜 미정"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "베스트셀러 원작, 바이올라 데이비스 등 출연"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "국내 극장 개봉 예정"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·다운로드 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "판타지·원작 팬에게는 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 64,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
   },
   {
    "id": "1a252a2de11f58de",
@@ -21173,6 +22491,58 @@
    "hot_new": false,
    "miss": null,
    "decision": null,
+   "d_day": null
+  },
+  {
+   "id": "1a1cd055a8c5a56f",
+   "source": "gmail",
+   "subject": "[보도자료 / 11월 12일(목) 보도] 경기문화재단 문화이음, 2026 한국문화예술위원회 문화예술후원매개단체 인증 기관 선정",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-11-12T08:50:00+09:00",
+   "n_images": 1,
+   "n_web": 1,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "경기문화재단 문화예술후원매개단체 인증 선정",
+   "publisher": "경기문화재단",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "경기문화재단이 2026 문화예술후원매개단체로 새로 인증받아, 2027년부터 문화이음 사업을 경기문화메세나로 넓힐 계획",
+   "reason": "기관 인증 성과 보도로 독자가 경험할 거리가 없음",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "정해진 행사 날짜 없음"
+    },
+    "buzz": {
+     "score": 0,
+     "reason": "화제 요소 없음"
+    },
+    "experience": {
+     "score": 0,
+     "reason": "기관 행정 소식이라 경험할 방법 없음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "이미지 1장이 첨부됐으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 0,
+     "reason": "저장·공유할 이유 없음"
+    }
+   },
+   "bonus": [],
+   "total": 12,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
    "d_day": null
   },
   {
@@ -25854,6 +27224,191 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a1ccdb018a5ee95",
+   "source": "gmail",
+   "subject": "종일 바빴는데, 한 일이 없다면",
+   "sender": "\"폴인 fol:in\" <folin@folin.co>",
+   "received_at": "2026-11-12T08:04:25+09:00",
+   "n_images": 0,
+   "n_web": 32,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "종일 바빴는데, 한 일이 없다면",
+   "publisher": "폴인 fol:in",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "시간 관리를 주제로 한 폴인 구독 뉴스레터와 유료 세션 홍보",
+   "reason": "보도자료 아닌 비즈니스 구독 뉴스레터",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a1cdb07d1e86cad",
+   "source": "gmail",
+   "subject": "15개의 읽지 않은 메시지가 있습니다.",
+   "sender": "\"이주명PO - Culture(Slack)\" <notification@slack.com>",
+   "received_at": "2026-11-12T02:57:37+00:00",
+   "n_images": 0,
+   "n_web": 29,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "15개의 읽지 않은 메시지가 있습니다.",
+   "publisher": "Slack",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "사내 Slack 채널(#plus-instagram, #collab-riotgames) 안 읽은 메시지 알림",
+   "reason": "보도자료 아닌 사내 업무 알림 메일",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a1d05354010271f",
+   "source": "gmail",
+   "subject": "Subscribe to nuanced reporting for $1 a week.",
+   "sender": "The New Yorker <newyorker@newsletter.newyorker.com>",
+   "received_at": "2026-11-12T15:14:44+00:00",
+   "n_images": 0,
+   "n_web": 32,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Subscribe to nuanced reporting for $1 a week.",
+   "publisher": "The New Yorker",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "뉴요커 주 1달러 구독 할인 광고 메일",
+   "reason": "보도자료가 아닌 구독 광고 메일",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a1d1cfede864727",
+   "source": "gmail",
+   "subject": "K-12 Curricula Is a Technofeudalist Nightmare",
+   "sender": "The New Yorker Daily <newyorker@newsletter.newyorker.com>",
+   "received_at": "2026-11-12T22:10:26+00:00",
+   "n_images": 0,
+   "n_web": 51,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "K-12 Curricula Is a Technofeudalist Nightmare",
+   "publisher": "The New Yorker",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "K-12 에듀테크 비평, 막스 리히터 프로필 등 기사 모음 뉴스레터",
+   "reason": "해외 매체 구독 뉴스레터, 보도자료 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a1d21a801d3e923",
+   "source": "gmail",
+   "subject": "[보도자료 / 11월 13일(금) 보도] 경기창작캠퍼스, 문화소외지역 예술교육으로 사회공헌 실천",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-11-13T08:30:04+09:00",
+   "n_images": 2,
+   "n_web": 4,
+   "scored_at": "2026-12-09T17:43+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "행사",
+   "title": "경기창작캠퍼스 사회공헌 특별교육 프로그램",
+   "publisher": "경기문화재단",
+   "key_date": "",
+   "key_date_type": "종료",
+   "end_date": "",
+   "deadline": "",
+   "venue": "경기창작캠퍼스(안산 대부도) 및 지역 복지기관",
+   "summary": "경기창작캠퍼스가 8~10월 대부도 일대 복지기관 3곳과 예술교육을 5회 진행했고 103명이 참여했다는 결과 보도.",
+   "reason": "이미 끝난 지역 교육사업의 성과 보고",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "지난 결과 보도"
+    },
+    "buzz": {
+     "score": 0,
+     "reason": "화제 요소 없음"
+    },
+    "experience": {
+     "score": 0,
+     "reason": "종료된 대상 한정 프로그램"
+    },
+    "assets": {
+     "score": 5,
+     "reason": "현장 사진 첨부, 쓸 만한 소재 아님"
+    },
+    "save_share": {
+     "score": 0,
+     "reason": "저장·공유할 이유 없음"
+    }
+   },
+   "bonus": [
+    {
+     "points": -20,
+     "rule": "이미 끝난 행사의 결과 보도"
+    }
+   ],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": null
   }
  ]
 }
