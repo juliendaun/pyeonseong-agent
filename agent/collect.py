@@ -36,7 +36,7 @@ def main():
     mails = gmail_fetch.fetch(SETTINGS["gmail"]["query"], SETTINGS["gmail"]["max_messages"], skip, DATA / "sources")
     for q in SETTINGS["gmail"].get("extra_queries") or []:      # 오래된 메일 따로 찾기
         skip |= {m["id"] for m in mails}
-        mails += gmail_fetch.fetch(q, 20, skip, DATA / "sources")
+        mails += gmail_fetch.fetch(q, 30, skip, DATA / "sources")
     for m in mails:
         m["images"] = sorted(str(Path(p).relative_to(ROOT)) for p in m["images"])
         save(DATA / "sources" / m["id"] / "mail.json", m)

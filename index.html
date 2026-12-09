@@ -524,9 +524,20 @@ function detailHTML(it, sibs){
     ${rows}
     ${it.deadline ? `<div><div class="lbl">마감 (RSVP, 엠바고)</div>${esc(it.deadline)}</div>` : ""}
     <div><div class="lbl">받은 메일</div>${esc(it.subject)}<br><span style="color:var(--sub)">${esc(it.sender)} / ${fmt(it.received_at)} / 첨부 사진 ${it.n_images}장${it.n_web ? ` / 본문 이미지, 링크 ${it.n_web}개` : ""}</span><br>
-      <a href="https://mail.google.com/mail/u/0/#all/${esc(it.id)}" target="_blank" rel="noopener">메일함에서 원문 열기 ↗</a></div>
-    ${sibs.length ? `<div><div class="lbl">같은 작품으로 온 다른 메일 ${sibs.length}통</div><ul class="sibs">${sibs.map(s => `<li>${esc(s.subject)} (${fmt(s.received_at)})</li>`).join("")}</ul></div>` : ""}
+      <a href="#" data-mail="${esc(it.id)}">메일함에서 원문 열기 ↗</a></div>
+    ${sibs.length ? `<div><div class="lbl">같은 작품으로 온 다른 메일 ${sibs.length}통</div><ul class="sibs">${sibs.map(s => `<li><a href="#" data-mail="${esc(s.id)}">${esc(s.subject)}</a> (${fmt(s.received_at)})</li>`).join("")}</ul></div>` : ""}
   </div>`;
+}
+/* 메일함 원문 열기: 브라우저에 Gmail 계정이 여러 개면 u/0 이 다른 계정이라 엉뚱한 곳으로 간다.
+   보도자료를 받는 계정 주소를 이 브라우저에 한 번만 적어 두고 그 계정으로 연다 (주소는 페이지 파일에 넣지 않음) */
+function openMail(id){
+  let box = ""; try{ box = localStorage.getItem("pyeonseong_mailbox") || "" }catch{}
+  if (!box){
+    box = (prompt("보도자료를 받는 Gmail 주소를 적어 주세요.\n(이 브라우저에 한 번만 저장되고, 그 계정의 메일함으로 바로 열어요)", "") || "").trim();
+    if (!box) return;
+    try{ localStorage.setItem("pyeonseong_mailbox", box) }catch{}
+  }
+  window.open(`https://mail.google.com/mail/u/${encodeURIComponent(box)}/#all/${encodeURIComponent(id)}`, "_blank", "noopener");
 }
 function openDetail(id){
   const g = groups().find(g => g.rep.id === id);
@@ -972,6 +983,8 @@ $("#rdrop").ondrop = e => { e.preventDefault(); $("#rdrop").classList.remove("ov
 document.addEventListener("click", e => {
   document.querySelectorAll("details.opt[open]").forEach(d => { if (!d.contains(e.target)) d.removeAttribute("open") });
   if (e.target.id === "dmodal") $("#dmodal").classList.remove("on");
+  const ml = e.target.closest("[data-mail]");
+  if (ml){ e.preventDefault(); openMail(ml.dataset.mail); return }
   const t = e.target.closest("[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-share],[data-del],[data-fold],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],img[data-id]");
   if (!t) return;
   if (t.dataset.sl){

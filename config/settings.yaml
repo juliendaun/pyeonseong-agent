@@ -9,8 +9,9 @@ gmail:
   query: 'newer_than:3d -in:sent -in:drafts -in:chats'
   max_messages: 300             # 1회 수집 최대 (넘치면 다음 수집 때 이어서)
   # 3일보다 오래된 메일을 따로 가져올 때 (이미 가져온 메일은 건너뜀)
+  # 12/9: 에이전트 연결(12/2) 전 한 달 치 메일도 조금씩 (실행마다 30통) 채워 넣는다
   extra_queries:
-    - '허깨비 after:2026/11/15'
+    - 'after:2026/11/09 -in:sent -in:drafts -in:chats'
 
 
 keep_days: 60                   # 이 기간이 지난 항목은 목록에서 정리
