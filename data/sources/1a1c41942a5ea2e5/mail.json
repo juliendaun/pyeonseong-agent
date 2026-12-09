@@ -1,0 +1,75 @@
+{
+ "id": "1a1c41942a5ea2e5",
+ "subject": "새로운 Spotify 로그인",
+ "sender": "Spotify <no-reply@spotify.com>",
+ "received_at": "2026-11-10T06:15:51+00:00",
+ "text": "새로운 Spotify 로그인\r\n\n계정에 새로운 로그인이 발생했습니다. 세부 정보는 다음과 같습니다.\r\n\n*위치/도시/국가:* 대한민국\r\n\n*시간:* 2026년 11월 10일 오후 3시 15분 51초 KST\r\n\n최근에 계정에 로그인한 경우 별다른 조치를 취하지 않아도 됩니다.\r\n\n내가 로그인하지 않은 경우, 다음 단계를 따르는 것이 좋습니다.\r\n\n1. 비밀번호를 변경합니다. ( https://www.spotify.com/account/change-password/ ) 이전에 사용하지 않은 강력한 비밀번호를 선택합니다.\r\n\n2. 계정 전체보기 페이지 ( https://www.spotify.com/account )로 이동하고 '모든 앱에서 로그아웃하기'를 누릅니다.\r\n\n3. 내 계정에 액세스할 수 있는 애플리케이션이 무엇인지 검토 ( https://www.spotify.com/account/apps )하고 알 수 없는 애플리케이션이 있으면 삭제합니다.\r\n\n도움이 필요하면 언제든지 도와드리겠습니다. 계정을 보호하는 방법 ( https://support.spotify.com/us/account_payment_help/account_help/someone-has-gained-access-to-my-account/ )에 대해 더 알아보려면 지원 페이지를 참조하세요.\r\n\n감사합니다. <br>Spotify 팀 드림\r\n\n-------------\r\n\n다음 기기에서 Spotify 가입하기:\r\n  * iPhone (https://itunes.apple.com/app/spotify-music/id324684580)\r\n  * iPad (https://itunes.apple.com/app/spotify-music/id324684580)\r\n  * Android (https://play.google.com/store/apps/details?id=com.spotify.music)\r\n  * 기타 (https://www.spotify.com/download/)\r\n\n이 메시지는 master.lpbucket@gmail.com(으)로 전송되었습니다.\r\n\n궁금한 점이나 불만 사항이 있는 경우 문의 ( https://www.spotify.com/about-us/contact/ )하세요.\r\n\n  * 사용 약관 https://www.spotify.com/legal/end-user-agreement/\r\n  * 개인정보처리방침 https://www.spotify.com/legal/privacy-policy/\r\n  * 문의하기 https://www.spotify.com/about-us/contact/\r\n\nSpotify AB, Regeringsgatan 19, 111 53, Stockholm, Sweden",
+ "images": [],
+ "image_urls": [
+  "https://wl.spotify.com/wf/open?upn=u001.iVRcM19j58gHHfNjnWhyvpBFi1PbcLqFz-2B1QwCspPtuQ1MVRO0fjLjsp8wh57IGjX2TnH3eGs1b5iAizU4XqFmZY6WCHMpV6K0i3-2FJeK9yZEYGx33Wy5QhQwSU6eSSdA7p3lh4-2FG-2FH8zXBo6w-2F-2FSmWnn7ElO64FMTnwOhOl3JIbgJmYerUZnprQIBl3sDeqgEcEFygaJWAMXIIrCx2I7oxqveAsRYddaE71ezRLX9rcxlrVN-2BZas7o5shzg4gEDlumOn8SJRkvOuwRvl80W9qbgq56KG1jH-2FMxzcR2s-2BHO3Kr7Mrt7hqhBO4YtNtQn5CqPbxYmHw-2FHhYqKncg8JEqndtkKTkx2MHbyRDxPfWLvwFzgym9LliigClYiQImVSgEEehtohOIRRNaQq51y0jpCBNKtRIWA0EfNNBEuweseqzkXT-2FQDj2P-2FYESxNlITBKYxTHU9YAIGYtByOJM9rF2pIFIkWHcrV6npGkXlDZgNetvhda-2Bv8tcBDQ19MMzNU2qRPCp0jAyJ12lUONKjDpPwXbbOyrqPwXcrOmbXUlGKuf1Zr5Da4Nnn-2BTnIVc1b190Cj7U0JHODmQZy69NXosE2deVta8TZSzEM5hCYmtGFmZKwJotLl8OHAdNVjM7TSuHCvxgr8vj6iyygmnclRxp8z7zhbo3x7Ee-2FNhH6SvElo-3D",
+  "https://message-editor.scdn.co/newsletter/images/Spotify_Full_Logo_RGB_Green.png",
+  "https://message-editor.scdn.co/newsletter/images/Spotify_Full_Logo_RGB_Grey.png"
+ ],
+ "links": [
+  {
+   "url": "http://www.spotify.com/",
+   "text": ""
+  },
+  {
+   "url": "https://www.spotify.com/account/change-password/",
+   "text": "비밀번호를 변경합니다."
+  },
+  {
+   "url": "https://www.spotify.com/account",
+   "text": "계정 전체보기 페이지"
+  },
+  {
+   "url": "https://www.spotify.com/account/apps",
+   "text": "검토"
+  },
+  {
+   "url": "https://support.spotify.com/us/account_payment_help/account_help/someone-has-gained-access-to-my-account/",
+   "text": "계정을 보호하는 방법"
+  },
+  {
+   "url": "https://itunes.apple.com/app/spotify-music/id324684580",
+   "text": "iPhone"
+  },
+  {
+   "url": "https://www.spotify.com/download/",
+   "text": "기타"
+  },
+  {
+   "url": "https://www.spotify.com/about-us/contact/",
+   "text": "문의"
+  },
+  {
+   "url": "https://www.spotify.com/legal/end-user-agreement/",
+   "text": "사용 약관"
+  },
+  {
+   "url": "https://www.spotify.com/legal/privacy-policy/",
+   "text": "개인정보처리방침"
+  },
+  {
+   "url": "https://encore.scdn.co/fonts/SpotifyMixUI-Bold-4264b799009b1db5c491778b1bc8e5b7.woff2",
+   "text": ""
+  },
+  {
+   "url": "https://encore.scdn.co/fonts/SpotifyMixUI-Regular-cc3b1de388efa4cbca6c75cebc24585e.woff2",
+   "text": ""
+  },
+  {
+   "url": "https://encore.scdn.co/fonts/SpotifyMixUITitle-Extrabold-ba6c73cd7f82c81e49cf2204017803ed.woff2",
+   "text": ""
+  },
+  {
+   "url": "https://encore.scdn.co/fonts/SpotifyMixUITitle-Bold-37290f1de77f297fcc26d71e9afcf43f.woff2",
+   "text": ""
+  },
+  {
+   "url": "https://encore.scdn.co/fonts/SpotifyMixUITitleVariable-8769ccfde3379b7ebcadd9529b49d0cc.woff2",
+   "text": ""
+  }
+ ]
+}
