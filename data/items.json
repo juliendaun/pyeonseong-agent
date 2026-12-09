@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T09:36+09:00",
+ "generated_at": "2026-12-09T12:26+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -3989,6 +3989,63 @@
    "miss": "저장/공유 부족",
    "d_day": -1,
    "decision": null
+  },
+  {
+   "id": "1a258cc3ba03a994",
+   "source": "gmail",
+   "subject": "<유 캔 씨 에브리씽> 동시기 개봉작 예매율 1위! 폭발적인 화제성 입증하며 연말 극장가 흥행 신호탄!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-09T11:55:10+09:00",
+   "n_images": 0,
+   "n_web": 61,
+   "scored_at": "2026-12-09T12:26+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "유 캔 씨 에브리씽",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2026-12-09",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "A24 제작, 네이선 필더·랜스 오펜하임 감독의 엘리자베스 홈즈 다큐. 12/9 개봉, 동시기 개봉작 예매율 1위. 뉴욕영화비평가협회상 작품상을 받았고 이동진 평론가의 2026 외국 영화 BEST 10에서 5위.",
+   "reason": "오늘 개봉, 예매율 1위, 이동진 선정작",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "오늘(12/9) 개봉, D+0"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "동시기 예매율 1위, A24, 뉴욕비평가협회 작품상 등 수상"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 상영 중"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "본문 이미지·링크 다수, 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "연말 화제작 다큐라 볼 것 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 10,
+     "rule": "3MC·코치가 참여하거나 언급 가능 (예: 이동진이 평한 감독의 신작)"
+    }
+   ],
+   "total": 98,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 0
   },
   {
    "id": "1a257ea5686828e4",
