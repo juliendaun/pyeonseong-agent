@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T18:01+09:00",
+ "generated_at": "2026-12-10T08:28+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -124,7 +124,7 @@
     "post_text": "이번 주 화제작은? 👀 얼굴을 지우면 한 사람의 내면이 보일까? 〈이너 포트레이트〉. 🧠\n미디어 아티스트 레픽 아나돌이 한 번도 나라 밖을 떠나 본 적 없는 네 사람과 함께 낯선 땅으로 향합니다. 처음 보는 세계 앞에서 그들이 일으킨 뇌파는 얼굴 없는 '데이터 초상'이 됩니다.\n〈이너 포트레이트〉는 AI 아트를 인간이 빠진 예술로 보는 시선을 뒤집고, 가장 과학적인 기록으로 경이라는 인류 공통의 감정을 보여 줍니다.\n경험으로 그려지는 초상. 얼굴을 지우고 나면, 당신의 초상에는 무엇이 남을까요?\n🖋️ Curated by 이자연 기자\n#이너포트레이트 #레픽아나돌 #내셔널지오그래픽 #터키항공 #미디어아트 #라이프플러스TV #plus",
     "caption_v": "2026-12-02"
    },
-   "d_day": -538,
+   "d_day": -539,
    "planner_note": "[삭제]"
   },
   {
@@ -177,7 +177,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -266,
+   "d_day": -267,
    "decision": null
   },
   {
@@ -235,7 +235,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -238,
+   "d_day": -239,
    "decision": null
   },
   {
@@ -293,7 +293,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -238,
+   "d_day": -239,
    "decision": null
   },
   {
@@ -351,7 +351,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -147,
+   "d_day": -148,
    "decision": null
   },
   {
@@ -404,7 +404,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -126,
+   "d_day": -127,
    "decision": null
   },
   {
@@ -462,8 +462,65 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -103,
+   "d_day": -104,
    "decision": null
+  },
+  {
+   "id": "1a1c2cc25c48504e",
+   "source": "gmail",
+   "subject": "[보도자료] 2026부산비엔날레, 소리로 연결한 저항과 연대… 65일간의 여정 마무리",
+   "sender": "\"부산비엔날레 홍보마케팅팀\" <pr@busanbiennale.org>",
+   "received_at": "2026-11-10T09:01:14+09:00",
+   "n_images": 3,
+   "n_web": 7,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "전시",
+   "title": "2026부산비엔날레 《불협하는 합창》",
+   "publisher": "(사)부산비엔날레조직위원회",
+   "key_date": "2026-08-29",
+   "key_date_type": "오픈",
+   "end_date": "2026-11-01",
+   "deadline": "",
+   "venue": "부산현대미술관, 스페이스 원지, (구)부산남고등학교",
+   "summary": "2026부산비엔날레 11/1 폐막, 65일간 130,965명 관람 등 성과 정리",
+   "reason": "이미 폐막한 비엔날레의 결과 보도",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "11/1 폐막 후 결과 보도"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "국제 비엔날레로 미술계 주목"
+    },
+    "experience": {
+     "score": 0,
+     "reason": "전시 종료로 경험 불가"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진 5매·프레스 드라이브, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 0,
+     "reason": "끝난 전시라 저장·공유 이유 없음"
+    }
+   },
+   "bonus": [
+    {
+     "points": -20,
+     "rule": "이미 끝난 행사의 결과 보도"
+    }
+   ],
+   "total": 4,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": -103
   },
   {
    "id": "1a250ddff39d0efc",
@@ -515,7 +572,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -98,
+   "d_day": -99,
    "decision": null
   },
   {
@@ -573,7 +630,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -56,
+   "d_day": -57,
    "decision": null
   },
   {
@@ -631,8 +688,60 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -56,
+   "d_day": -57,
    "decision": null
+  },
+  {
+   "id": "1a1c28c5584893ab",
+   "source": "gmail",
+   "subject": "<수능, 출제의 비밀> 학생-학부모-직장인 세대 공감 통했다! 웃음과 공감 사로잡은 무해한 미션 코미디!",
+   "sender": "\"㈜바른손이앤에이/㈜바이포엠스튜디오\" <press@base-camp.co.kr>",
+   "received_at": "2026-11-10T07:44:38+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "수능, 출제의 비밀",
+   "publisher": "㈜바른손이앤에이/㈜바이포엠스튜디오",
+   "key_date": "2026-10-28",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "이선빈·유재명 주연 코미디 <수능, 출제의 비밀>, 세대 공감 입소문 및 수능 카운트다운 스틸 공개",
+   "reason": "개봉 D+43에 수능 시즌도 지나 시의성 낮음",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "10/28 개봉, 오늘 기준 D+43"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "이선빈·유재명 주연, 입소문 호평"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 상영 중이라고 안내"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 제공, 사용 조건 불명확"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "수능 시즌이 지나 공유 동기가 약함"
+    }
+   },
+   "bonus": [],
+   "total": 52,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -43
   },
   {
    "id": "1a1e69a0c99889fd",
@@ -684,7 +793,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -42,
+   "d_day": -43,
    "decision": null
   },
   {
@@ -737,7 +846,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -42,
+   "d_day": -43,
    "decision": null
   },
   {
@@ -790,8 +899,60 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -42,
+   "d_day": -43,
    "decision": null
+  },
+  {
+   "id": "1a1c39e997984aa7",
+   "source": "gmail",
+   "subject": "<수능, 출제의 비밀> 수능 본 눈도 안 본 눈도 웃음 저격! 남녀노소 사로잡은 100% 무해 저자극 미션 코미디!",
+   "sender": "\"㈜바른손이앤에이/㈜바이포엠스튜디오\" <press@base-camp.co.kr>",
+   "received_at": "2026-11-10T12:44:11+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "수능, 출제의 비밀",
+   "publisher": "㈜바른손이앤에이/㈜바이포엠스튜디오",
+   "key_date": "2026-10-28",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "이선빈·유재명 주연 미션 코미디. 10/28 개봉 뒤 입소문 보도와 수능 카운트다운 스틸 공개",
+   "reason": "개봉 43일 지난 입소문 보도라 시의성 낮음",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "10/28 개봉, D+43이고 수능 시즌도 지남"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "이선빈·유재명 출연, 리뷰 호평은 있으나 흥행 1위 언급 없음"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "전국 상영 중이라 했으나(11/10 기준) 지금 상영 여부 불확실"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크 있음, 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "수능 시즌이 지나 저장할 이유가 약함"
+    }
+   },
+   "bonus": [],
+   "total": 44,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -43
   },
   {
    "id": "1a1cdeec56ebdcb9",
@@ -843,7 +1004,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -42,
+   "d_day": -43,
    "decision": null
   },
   {
@@ -896,7 +1057,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -42,
+   "d_day": -43,
    "decision": null
   },
   {
@@ -949,7 +1110,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -42,
+   "d_day": -43,
    "decision": null
   },
   {
@@ -1007,8 +1168,287 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -38,
+   "d_day": -39,
    "decision": null
+  },
+  {
+   "id": "1a1c28a9ec90b210",
+   "source": "gmail",
+   "subject": "\"홀인원처럼 완벽한 감동!\" '두 번째 스윙' 시즌 2 폭발적 호평!",
+   "sender": "Apple TV <press@eye-scream.co.kr>",
+   "received_at": "2026-11-10T08:00:13+09:00",
+   "n_images": 0,
+   "n_web": 15,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "두 번째 스윙 시즌 2",
+   "publisher": "Apple TV",
+   "key_date": "2026-11-04",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "Apple TV",
+   "summary": "오웬 윌슨 주연 Apple TV 골프 코미디 '두 번째 스윙' 시즌 2, 공개 후 로튼토마토 100% 호평",
+   "reason": "OTT라 보기 쉽고 호평도 있지만 공개 후 D+36",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "11/4 공개, 오늘 기준 D+36"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "오웬 윌슨·레아 시혼, 로튼토마토 100%"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "Apple TV에서 바로 시청 가능"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸·포스터 다운로드 링크, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "코미디 시리즈 팬에게 추천할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 60,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -36
+  },
+  {
+   "id": "1a1c39d55e1d79b2",
+   "source": "gmail",
+   "subject": "\"홀인원처럼 완벽한 감동!\" '두 번째 스윙' 시즌 2 폭발적 호평!",
+   "sender": "Apple TV <press@eye-scream.co.kr>",
+   "received_at": "2026-11-10T13:00:28+09:00",
+   "n_images": 0,
+   "n_web": 15,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "두 번째 스윙 시즌 2 (Stick)",
+   "publisher": "Apple TV",
+   "key_date": "2026-11-04",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "Apple TV",
+   "summary": "오웬 윌슨 주연 Apple TV 골프 코미디 '두 번째 스윙' 시즌 2. 11/4 공개 후 로튼토마토 100%를 기록하며 호평받고 있음.",
+   "reason": "공개 후 한 달이 넘어 시의성이 떨어짐",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "11/4 공개, 오늘 기준 D+36"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "오웬 윌슨 주연, 로튼토마토 100%"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "OTT라 누구나 바로 시청 가능"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸·포스터 링크는 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "골프·코미디 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 60,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -36
+  },
+  {
+   "id": "1a1c28ba323b8e77",
+   "source": "gmail",
+   "subject": "<와일드 호스 나인> 고아성 “마틴 맥도나는 정말 살아있는 희망” ‘인생 영화’ 감독 향한 남다른 팬심 고백! N차 관람 부르는 뜨거운 GV 현장 공개!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-10T08:01:33+09:00",
+   "n_images": 0,
+   "n_web": 61,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "와일드 호스 나인",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-11-04",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "마틴 맥도나 신작 <와일드 호스 나인>, 11/8 CGV 왕십리 고아성·편집자 K 스페셜 GV 현장 공개",
+   "reason": "화제작이지만 이미 끝난 GV 결과 보도",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "11/4 개봉, GV는 11/8로 이미 끝남"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "마틴 맥도나 신작, 베니스 남우주연상 수상"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 상영 중이라고 안내"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸·프레스킷 링크, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "영화 팬에게는 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": -20,
+     "rule": "이미 끝난 행사의 결과 보도"
+    },
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 53,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -36
+  },
+  {
+   "id": "1a1be12a19651862",
+   "source": "gmail",
+   "subject": "🎩<모자 쓴 고양이> 조정석 무대인사 현장 공개! \"완벽한 가족 애니메이션\" 실관람객들의 극찬 행렬!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-11-09T11:10:54+09:00",
+   "n_images": 0,
+   "n_web": 62,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "애니",
+   "title": "모자 쓴 고양이",
+   "publisher": "워너브러더스코리아(주)",
+   "key_date": "2026-11-06",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "CGV 용산아이파크몰",
+   "summary": "<모자 쓴 고양이> 11/7 조정석 무대인사 현장과 관객 호평 공개",
+   "reason": "11/7 무대인사 결과 보도, 이미 지남",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "지난 무대인사 결과 보도"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "닥터 수스 원작, 조정석 더빙"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "11/9 기준 상영 중, 현재 상영 여부 불명"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진자료 다운로드 링크 있음, 조건 불명"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "지난 현장 소식이라 저장 이유 약함"
+    }
+   },
+   "bonus": [
+    {
+     "points": -20,
+     "rule": "이미 끝난 행사의 결과 보도"
+    }
+   ],
+   "total": 20,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": -34
+  },
+  {
+   "id": "1a1be82a1e6b9975",
+   "source": "gmail",
+   "subject": "🎩<모자 쓴 고양이>로 변신한 조정석 극장 출몰! \"아이 보여주려다 엄마인 제가 감동\"주는 가족 힐링 무비!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-11-09T13:13:13+09:00",
+   "n_images": 0,
+   "n_web": 62,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "애니",
+   "title": "모자 쓴 고양이",
+   "publisher": "워너브러더스코리아(주)",
+   "key_date": "2026-11-06",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "CGV 용산아이파크몰",
+   "summary": "조정석 더빙 <모자 쓴 고양이> 11/7 개봉주 무대인사 현장과 관객 후기 공개",
+   "reason": "이미 끝난 무대인사 결과 보도, 개봉 한 달 경과",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "11/7 무대인사 지난 결과 보도"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "닥터 수스 원작 IP, 조정석 더빙"
+    },
+    "experience": {
+     "score": 5,
+     "reason": "무대인사 종료, 현재 상영 여부 불명"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "지난 행사 소식이라 한 번 보고 지나감"
+    }
+   },
+   "bonus": [
+    {
+     "points": -20,
+     "rule": "이미 끝난 행사의 결과 보도"
+    }
+   ],
+   "total": 16,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": -34
   },
   {
    "id": "1a1f6293bbeca481",
@@ -1065,7 +1505,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -33,
+   "d_day": -34,
    "decision": null
   },
   {
@@ -1123,7 +1563,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -32,
+   "d_day": -33,
    "decision": null
   },
   {
@@ -1177,6 +1617,67 @@
     }
    ],
    "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": -33
+  },
+  {
+   "id": "1a1c39e1c141786d",
+   "source": "gmail",
+   "subject": "<와일드 호스 나인> 고아성과 함께한 스페셜 GV 성료! “두 번 보니까 더 재밌다”, “이 영화는 꼭 극장에서 봐야 된다” N차 관람 추천까지!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-10T13:01:21+09:00",
+   "n_images": 0,
+   "n_web": 61,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "영화",
+   "title": "와일드 호스 나인",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-11-08",
+   "key_date_type": "행사",
+   "end_date": "",
+   "deadline": "",
+   "venue": "CGV 왕십리",
+   "summary": "마틴 맥도나 신작 '와일드 호스 나인'의 고아성·편집자 K 스페셜 GV(11/8) 성료 소식. 11/4 개봉, 베니스 남우주연상 수상작.",
+   "reason": "11/8에 끝난 GV의 결과 보도",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "지난 행사의 결과 보도"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "마틴 맥도나 감독, 베니스 남우주연상 수상"
+    },
+    "experience": {
+     "score": 5,
+     "reason": "GV는 끝났고 지금 상영 여부도 불확실"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸·포스터 링크는 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "행사 후기라 한 번 보고 지나갈 정보"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    },
+    {
+     "points": -20,
+     "rule": "이미 끝난 행사의 결과 보도"
+    }
+   ],
+   "total": 25,
    "ai_status": "보류",
    "status": "보류",
    "format": "",
@@ -1239,7 +1740,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -31,
+   "d_day": -32,
    "decision": null
   },
   {
@@ -1297,7 +1798,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -30,
+   "d_day": -31,
    "decision": null
   },
   {
@@ -1350,8 +1851,221 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -28,
+   "d_day": -29,
    "decision": null
+  },
+  {
+   "id": "1a1c3862d9b4ddf1",
+   "source": "gmail",
+   "subject": "보도자료 | 박민준 《IMAGINATIO》",
+   "sender": "Gallery Hyundai <mail@galleryhyundai.com>",
+   "received_at": "2026-11-10T03:35:11+00:00",
+   "n_images": 0,
+   "n_web": 19,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "전시",
+   "title": "박민준 《IMAGINATIO》",
+   "publisher": "갤러리현대",
+   "key_date": "2026-11-11",
+   "key_date_type": "오픈",
+   "end_date": "2026-12-27",
+   "deadline": "",
+   "venue": "갤러리현대 (삼청로 8)",
+   "summary": "박민준 개인전 《IMAGINATIO》. 신화·문학·영화에서 가져온 상상을 그린 회화 35점과 조각 1점을 선보임. 11/11~12/27.",
+   "reason": "진행 중인 전시로 종료 D-17, 프레스킷 제공",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "지금 진행 중이며 12/27 종료(D-17)"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "갤러리현대 전속 중견 작가의 개인전"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "서울 삼청동 한 곳에서만 열림"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "프레스킷 다운로드는 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "미술 관심층에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 68,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -29
+  },
+  {
+   "id": "1a1be83533f16a18",
+   "source": "gmail",
+   "subject": "<룩백> 6주차 현장 이벤트 진행 확정! 후지노와 쿄모토의 뒷모습 담은 PET 포스터 증정!",
+   "sender": "\"메가박스중앙(주)\" <press@ziness.com>",
+   "received_at": "2026-11-09T13:13:59+09:00",
+   "n_images": 0,
+   "n_web": 69,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "알림",
+   "kind": "영화",
+   "title": "룩백",
+   "publisher": "메가박스중앙(주)",
+   "key_date": "2026-11-11",
+   "key_date_type": "행사",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 메가박스",
+   "summary": "고레에다 히로카즈 <룩백> 개봉 6주차 11/11부터 PET 포스터 선착순 증정",
+   "reason": "화제작이나 6주차 증정 이벤트는 이미 지남",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "11/11 시작 6주차 이벤트, D+29"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "고레에다×후지모토 원작, 15만 돌파 장기 흥행"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "전국 메가박스지만 선착순, 이벤트 기간 경과"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 다수, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "지난 굿즈 이벤트라 저장 가치 낮음"
+    }
+   },
+   "bonus": [
+    {
+     "points": 10,
+     "rule": "3MC·코치가 참여하거나 언급 가능 (예: 이동진이 평한 감독의 신작)"
+    }
+   ],
+   "total": 62,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "스토리",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -29
+  },
+  {
+   "id": "1a1be81c39b30fa9",
+   "source": "gmail",
+   "subject": "<스크루지: 크리스마스 캐럴> 조니 뎁-이안 맥켈런-루퍼트 그린트-샘 클라플린! 캐릭터 포스터 공개!",
+   "sender": "\"롯데엔터테인먼트\" <press@ziness.com>",
+   "received_at": "2026-11-09T13:12:17+09:00",
+   "n_images": 0,
+   "n_web": 64,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "스크루지: 크리스마스 캐럴",
+   "publisher": "롯데엔터테인먼트",
+   "key_date": "2026-11-11",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "조니 뎁·이안 맥켈런 주연 크리스마스 캐럴 영화, 캐릭터 포스터 4종 공개(11/11 개봉)",
+   "reason": "대형 캐스팅이나 개봉 D+29로 시의성 낮음",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "11/11 개봉, 오늘 기준 D+29"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "조니 뎁·이안 맥켈런 등 톱 배우, 고전 원작"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "극장 개봉작이나 현재 상영 여부 불명"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크 있음, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "연말 크리스마스 영화로 관심층 공유 가능"
+    }
+   },
+   "bonus": [],
+   "total": 60,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -29
+  },
+  {
+   "id": "1a1c29b023eb29b2",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 개봉 전 마지막 정주행 기회! <듄> 11/11(수) IMAX 재개봉 확정!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-11-10T08:18:23+09:00",
+   "n_images": 0,
+   "n_web": 66,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "알림",
+   "kind": "영화",
+   "title": "듄 IMAX 재개봉",
+   "publisher": "워너브러더스코리아(주)",
+   "key_date": "2026-11-11",
+   "key_date_type": "재개봉",
+   "end_date": "2026-11-17",
+   "deadline": "",
+   "venue": "전국 IMAX 상영관",
+   "summary": "<듄: 파트 3> 12/16 개봉 앞두고 <듄> 11/11~17 일주일 IMAX 재개봉, 스페셜 포스터 증정",
+   "reason": "대형 IP지만 재개봉 기간 11/17에 종료",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "상영 11/17 종료, 오늘 기준 D+23"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "듄 시리즈·티모시 샬라메 대형 IP"
+    },
+    "experience": {
+     "score": 5,
+     "reason": "일주일 한정 상영이 이미 끝남"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "다운로드 링크 있으나 미디어패스 안내, 조건 불명"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "종료된 상영 정보라 저장 가치 낮음"
+    }
+   },
+   "bonus": [],
+   "total": 44,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "스토리",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -29
   },
   {
    "id": "1a1cdf654dbe327d",
@@ -1408,7 +2122,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -28,
+   "d_day": -29,
    "decision": null
   },
   {
@@ -1461,7 +2175,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -27,
+   "d_day": -28,
    "decision": null
   },
   {
@@ -1519,7 +2233,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "decision": null
   },
   {
@@ -1572,7 +2286,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -26,
+   "d_day": -27,
    "decision": null
   },
   {
@@ -1625,7 +2339,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -26,
+   "d_day": -27,
    "decision": null
   },
   {
@@ -1683,7 +2397,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "decision": null
   },
   {
@@ -1741,7 +2455,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "decision": null
   },
   {
@@ -1799,7 +2513,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "decision": null
   },
   {
@@ -1857,7 +2571,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "decision": null
   },
   {
@@ -1915,7 +2629,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "decision": null
   },
   {
@@ -1968,7 +2682,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -26,
+   "d_day": -27,
    "decision": null
   },
   {
@@ -2021,7 +2735,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "decision": null
   },
   {
@@ -2074,7 +2788,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "decision": null
   },
   {
@@ -2127,7 +2841,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -26,
+   "d_day": -27,
    "decision": null
   },
   {
@@ -2180,8 +2894,112 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -26,
+   "d_day": -27,
    "decision": null
+  },
+  {
+   "id": "1a1c2d7925e46bed",
+   "source": "gmail",
+   "subject": "[마감임박] 11/13(금) 14시 @CGV용산아이파크몰 <레이오버 호텔> 언론/배급시사회 & 기자간담회 안내",
+   "sender": "\"㈜마노엔터테인먼트\" <press@attention-to.kr>",
+   "received_at": "2026-11-10T09:21:11+09:00",
+   "n_images": 0,
+   "n_web": 57,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "현장",
+   "kind": "영화",
+   "title": "레이오버 호텔",
+   "publisher": "㈜마노엔터테인먼트",
+   "key_date": "2026-11-13",
+   "key_date_type": "행사",
+   "end_date": "",
+   "deadline": "2026-11-12",
+   "venue": "CGV용산아이파크몰",
+   "summary": "최창환 감독 <레이오버 호텔> 11/13 언론시사회·기자간담회 초대, 11/25 개봉",
+   "reason": "시사회·신청 마감 모두 지났고 개봉도 D+15",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "시사회 11/13, 개봉 11/25 모두 지남"
+    },
+    "buzz": {
+     "score": 12,
+     "reason": "전주영화제 초청, 안소희 출연 소규모작"
+    },
+    "experience": {
+     "score": 5,
+     "reason": "시사회 종료, 개봉 규모 불명"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터·스틸 다운로드, 사용 조건 미명시"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "한 번 보고 지나갈 정보"
+    }
+   },
+   "bonus": [],
+   "total": 38,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": null,
+   "d_day": -27
+  },
+  {
+   "id": "1a1bda3526555505",
+   "source": "gmail",
+   "subject": "[마감임박] 11/13(금) 14시 @CGV용산아이파크몰 <레이오버 호텔> 언론/배급시사회 & 기자간담회 안내",
+   "sender": "\"㈜마노엔터테인먼트\" <press@attention-to.kr>",
+   "received_at": "2026-11-09T09:06:06+09:00",
+   "n_images": 0,
+   "n_web": 57,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "현장",
+   "kind": "영화",
+   "title": "레이오버 호텔",
+   "publisher": "㈜마노엔터테인먼트",
+   "key_date": "2026-11-13",
+   "key_date_type": "행사",
+   "end_date": "",
+   "deadline": "2026-11-12",
+   "venue": "CGV용산아이파크몰",
+   "summary": "<레이오버 호텔> 11/13 언론시사회·기자간담회 초대, 11/25 개봉",
+   "reason": "시사회 11/13·개봉 11/25 모두 지나감",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "시사회·개봉 모두 지남(D+15 이상)"
+    },
+    "buzz": {
+     "score": 10,
+     "reason": "전주영화제 초청, 최창환 감독 신작"
+    },
+    "experience": {
+     "score": 5,
+     "reason": "시사회 종료, 상영 범위 불명"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "지난 초대라 한 번 보고 지나갈 정보"
+    }
+   },
+   "bonus": [],
+   "total": 32,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": null,
+   "d_day": -27
   },
   {
    "id": "1a1c7e9f355f39ea",
@@ -2238,7 +3056,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -26,
+   "d_day": -27,
    "decision": null
   },
   {
@@ -2291,7 +3109,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -26,
+   "d_day": -27,
    "decision": null
   },
   {
@@ -2344,7 +3162,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -25,
+   "d_day": -26,
    "decision": null
   },
   {
@@ -2397,7 +3215,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -25,
+   "d_day": -26,
    "decision": null
   },
   {
@@ -2455,7 +3273,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -25,
+   "d_day": -26,
    "decision": null
   },
   {
@@ -2513,7 +3331,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -24,
+   "d_day": -25,
    "decision": null
   },
   {
@@ -2571,7 +3389,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -24,
+   "d_day": -25,
    "decision": null
   },
   {
@@ -2624,7 +3442,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -21,
+   "d_day": -22,
    "decision": null
   },
   {
@@ -2677,7 +3495,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -21,
+   "d_day": -22,
    "decision": null
   },
   {
@@ -2730,7 +3548,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -21,
+   "d_day": -22,
    "decision": null
   },
   {
@@ -2783,7 +3601,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -21,
+   "d_day": -22,
    "decision": null
   },
   {
@@ -2836,7 +3654,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -21,
+   "d_day": -22,
    "decision": null
   },
   {
@@ -2889,7 +3707,7 @@
    "format": "스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -20,
+   "d_day": -21,
    "decision": null
   },
   {
@@ -2943,7 +3761,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -20
+   "d_day": -21
   },
   {
    "id": "1a1ed2fcceb95bad",
@@ -2995,7 +3813,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -20,
+   "d_day": -21,
    "decision": null
   },
   {
@@ -3048,7 +3866,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -19,
+   "d_day": -20,
    "decision": null
   },
   {
@@ -3101,7 +3919,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19,
+   "d_day": -20,
    "decision": null
   },
   {
@@ -3154,7 +3972,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19,
+   "d_day": -20,
    "decision": null
   },
   {
@@ -3212,7 +4030,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -18,
+   "d_day": -19,
    "decision": null
   },
   {
@@ -3270,7 +4088,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -18,
+   "d_day": -19,
    "decision": null
   },
   {
@@ -3323,7 +4141,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -15,
+   "d_day": -16,
    "decision": null
   },
   {
@@ -3381,7 +4199,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -15,
+   "d_day": -16,
    "decision": null
   },
   {
@@ -3434,7 +4252,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -15,
+   "d_day": -16,
    "decision": null
   },
   {
@@ -3487,7 +4305,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -15,
+   "d_day": -16,
    "decision": null
   },
   {
@@ -3545,7 +4363,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -15,
+   "d_day": -16,
    "decision": null
   },
   {
@@ -3603,7 +4421,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -15,
+   "d_day": -16,
    "decision": null
   },
   {
@@ -3661,7 +4479,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -15,
+   "d_day": -16,
    "decision": null
   },
   {
@@ -3727,7 +4545,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -14,
+   "d_day": -15,
    "card": {
     "template": "person",
     "template_v": "2026-12-03c",
@@ -3840,7 +4658,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -14
+   "d_day": -15
   },
   {
    "id": "1a23a10577c0f3da",
@@ -3898,7 +4716,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": -14
+   "d_day": -15
   },
   {
    "id": "1a22fc3becc3962d",
@@ -3960,7 +4778,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -14
+   "d_day": -15
   },
   {
    "id": "1a234eb1e0131f53",
@@ -4022,7 +4840,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -14
+   "d_day": -15
   },
   {
    "id": "1a239019ac389ce0",
@@ -4080,7 +4898,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": -14
+   "d_day": -15
   },
   {
    "id": "1a2296f55b9f466a",
@@ -4138,7 +4956,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -14
+   "d_day": -15
   },
   {
    "id": "1a214e4c4d379af1",
@@ -4195,7 +5013,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -4253,7 +5071,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -4311,7 +5129,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -4369,7 +5187,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -4427,7 +5245,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -4485,7 +5303,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -4543,7 +5361,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -4601,7 +5419,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -4659,7 +5477,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -4717,7 +5535,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -4775,7 +5593,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -4833,7 +5651,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -4891,7 +5709,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -4949,8 +5767,122 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
+  },
+  {
+   "id": "1a1c28b8d4311b38",
+   "source": "gmail",
+   "subject": "<헥스: 마녀왕국> 돌비 시네마 & 4DX 특별관 포스터 공개! 마법의 재미도, 모험의 짜릿함도 2배로! 더욱 선명하고 생생하게 즐겨라!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-10T08:01:27+09:00",
+   "n_images": 0,
+   "n_web": 65,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "헥스: 마녀왕국",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-11-25",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장(2D·돌비 시네마·4DX)",
+   "summary": "디즈니 신작 애니 <헥스: 마녀왕국> 돌비 시네마·4DX 특별관 포스터 2종 공개, 11/25 개봉",
+   "reason": "디즈니 신작 애니지만 개봉 후 D+15 시점",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "11/25 개봉, 오늘 기준 D+15"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "겨울왕국·주토피아 제작진의 디즈니 신작"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장·특별관 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "가족·디즈니 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 69,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -15
+  },
+  {
+   "id": "1a1c39e2778cedd8",
+   "source": "gmail",
+   "subject": "<헥스: 마녀왕국> 디즈니의 새로운 판타지 세계를 더욱 생생히 즐겨라! 돌비 시네마 & 4DX 포스터 공개! 눈부신 비주얼 X 짜릿한 모험!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-10T13:01:24+09:00",
+   "n_images": 0,
+   "n_web": 65,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "헥스: 마녀왕국",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-11-25",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장 (2D·돌비 시네마·4DX)",
+   "summary": "디즈니 새 판타지 애니메이션 '헥스: 마녀왕국'의 돌비 시네마·4DX 포스터 공개. 11/25 개봉, 헤일리 스타인펠드가 목소리 출연.",
+   "reason": "디즈니 신작이지만 개봉 후 15일이 지남",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "11/25 개봉, 오늘 기준 D+15"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "디즈니 새 IP, 겨울왕국·주토피아 제작진"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장과 특별관에서 상영"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 링크는 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "가족 관객에게 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 69,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -15
   },
   {
    "id": "1a20fce9b8a6ee7d",
@@ -5007,7 +5939,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -5065,7 +5997,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -5123,7 +6055,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -5181,8 +6113,65 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
+  },
+  {
+   "id": "1a1be7914c174db1",
+   "source": "gmail",
+   "subject": "<헥스: 마녀왕국> '리센느'와 역대급 콜라보 이유는?! 완벽한 서사적 연결고리 & MV 티저 전격 공개!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-09T13:02:48+09:00",
+   "n_images": 0,
+   "n_web": 76,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "헥스: 마녀왕국",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-11-25",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "극장",
+   "summary": "디즈니 애니 <헥스: 마녀왕국> 엔딩곡 리센느 'With' MV 티저 공개. 11/25 개봉.",
+   "reason": "개봉 D+15, MV 티저 소식도 지난 자료",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "11/25 개봉, 이미 D+15"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "디즈니 신작+리센느 음원 1위 콜라보"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "극장 개봉 애니(자막·더빙)"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "가족·리센느 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 65,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -15
   },
   {
    "id": "1a20fca06e670a53",
@@ -5234,7 +6223,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -5292,7 +6281,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -5350,7 +6339,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -5408,8 +6397,65 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
+  },
+  {
+   "id": "1a1c7b3d7e217391",
+   "source": "gmail",
+   "subject": "<헥스: 마녀왕국> 리센느 X 민애니 작가 특별 아트워크 공개! 1세대 순정만화 작가의 손에서 탄생한 5인 5색의 마녀 리센느 화제!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-11T08:03:33+09:00",
+   "n_images": 0,
+   "n_web": 64,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "헥스: 마녀왕국",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-11-25",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "디즈니 애니 <헥스: 마녀왕국> 민애니 작가×리센느 특별 아트워크 공개, 11/25 개봉",
+   "reason": "디즈니 애니지만 개봉 D+15로 시의성 지남",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "11/25 개봉, 오늘 기준 D+15"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "겨울왕국·주토피아 제작진, 리센느·민애니 협업"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 개봉작이나 현재 상영 여부는 메일에 없음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크 있음, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 10,
+     "reason": "아트워크 소식은 개봉 지나 저장 가치 낮음"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 61,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -15
   },
   {
    "id": "1a1e6b3a988a87ec",
@@ -5461,7 +6507,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -5514,7 +6560,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -5567,7 +6613,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -5625,7 +6671,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -5683,7 +6729,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -5736,7 +6782,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -5789,7 +6835,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -5842,7 +6888,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -5900,7 +6946,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -5953,7 +6999,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -6006,7 +7052,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -6059,7 +7105,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -6112,7 +7158,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -6165,7 +7211,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -6218,7 +7264,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -6280,7 +7326,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -6338,7 +7384,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -6396,7 +7442,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -14,
+   "d_day": -15,
    "decision": null
   },
   {
@@ -6449,8 +7495,60 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -13,
+   "d_day": -14,
    "decision": null
+  },
+  {
+   "id": "1a1c2a6702bcb2ca",
+   "source": "gmail",
+   "subject": "[보도자료 / 11월 10일(화) 보도] 경기도어린이박물관, 개관 15주년을 맞아 공공 어린이박물관의 새로운 가치 모색하는 학술세미나 개최",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-11-10T08:30:14+09:00",
+   "n_images": 1,
+   "n_web": 1,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "행사",
+   "title": "경기도어린이박물관 개관 15주년 학술세미나",
+   "publisher": "경기문화재단 경기도어린이박물관",
+   "key_date": "2026-11-26",
+   "key_date_type": "행사",
+   "end_date": "",
+   "deadline": "",
+   "venue": "경기도어린이박물관",
+   "summary": "경기도어린이박물관 개관 15주년 기념 공공 어린이박물관 가치 모색 학술세미나 11/26 개최",
+   "reason": "업계 학술세미나, 이미 지난 행사",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "11/26 행사, 오늘 기준 D+14"
+    },
+    "buzz": {
+     "score": 0,
+     "reason": "화제 요소 없는 학술 행사"
+    },
+    "experience": {
+     "score": 5,
+     "reason": "참관 문의 가능하나 이미 종료"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "첨부 사진 1장, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 0,
+     "reason": "독자가 저장할 이유 없음"
+    }
+   },
+   "bonus": [],
+   "total": 20,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": -14
   },
   {
    "id": "1a20fe729d4aa0df",
@@ -6502,7 +7600,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "decision": null
   },
   {
@@ -6555,7 +7653,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "decision": null
   },
   {
@@ -6608,7 +7706,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -11,
+   "d_day": -12,
    "decision": null
   },
   {
@@ -6661,7 +7759,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -11,
+   "d_day": -12,
    "decision": null
   },
   {
@@ -6719,7 +7817,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -10,
+   "d_day": -11,
    "decision": null
   },
   {
@@ -6777,7 +7875,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -8,
+   "d_day": -9,
    "decision": null
   },
   {
@@ -6831,7 +7929,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -8
+   "d_day": -9
   },
   {
    "id": "1a20fe5a35162f90",
@@ -6888,7 +7986,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -8,
+   "d_day": -9,
    "decision": null
   },
   {
@@ -6947,7 +8045,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -8
+   "d_day": -9
   },
   {
    "id": "1a22ecbe33ca3a54",
@@ -7005,7 +8103,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -8
+   "d_day": -9
   },
   {
    "id": "1a234eb0f8731558",
@@ -7063,7 +8161,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a23f364ae1386fe",
@@ -7120,7 +8218,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -7179,7 +8277,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a22eb10bb8f7059",
@@ -7237,7 +8335,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a24e1b5a10e13f8",
@@ -7294,7 +8392,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -7352,7 +8450,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -7406,7 +8504,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a22fc39fce9a935",
@@ -7464,7 +8562,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a22fd0f49d3aef8",
@@ -7517,7 +8615,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a1e1d7976572ef5",
@@ -7574,7 +8672,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -7633,7 +8731,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a21b2a392e59b57",
@@ -7690,7 +8788,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -7748,7 +8846,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -7806,7 +8904,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -7864,7 +8962,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -7918,7 +9016,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a22ebd8cf48b3bc",
@@ -7971,7 +9069,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a239e1c8f7e4c56",
@@ -8024,7 +9122,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a24d7b8c477f9d6",
@@ -8076,7 +9174,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -8134,7 +9232,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -8192,7 +9290,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -8246,7 +9344,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a22e95109740aa1",
@@ -8299,7 +9397,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a22a66829f32302",
@@ -8352,7 +9450,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a233d9eb80b829f",
@@ -8414,7 +9512,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a214faf6fdf8cab",
@@ -8466,7 +9564,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -8524,7 +9622,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -8582,7 +9680,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -8636,7 +9734,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a238e2e387573c6",
@@ -8689,7 +9787,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a23a1749f274646",
@@ -8742,7 +9840,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a252a2100298106",
@@ -8794,7 +9892,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -8847,7 +9945,7 @@
    "format": "스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -8905,7 +10003,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -8963,7 +10061,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -9021,7 +10119,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -9079,7 +10177,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -9137,7 +10235,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -9190,7 +10288,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -9243,7 +10341,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -9296,7 +10394,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -9355,7 +10453,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a24eb22f2318d7f",
@@ -9407,7 +10505,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -9465,7 +10563,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -9518,8 +10616,65 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
+  },
+  {
+   "id": "1a1c3ae3a29d0d12",
+   "source": "gmail",
+   "subject": "<인사이드 르윈>,<오디세이> 평행 세계관?! 코엔 형제가 숨겨놓은 <오디세이>와의 특별한 연결고리 화제!",
+   "sender": "\"(주)안다미로/(주)더타이틀\" <press@ziness.com>",
+   "received_at": "2026-11-10T13:18:56+09:00",
+   "n_images": 0,
+   "n_web": 47,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "인사이드 르윈",
+   "publisher": "(주)안다미로/(주)더타이틀",
+   "key_date": "2026-12-02",
+   "key_date_type": "재개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "CGV 단독",
+   "summary": "코엔 형제 <인사이드 르윈> 4K 리마스터 12/2 CGV 단독 재개봉. 놀란 <오디세이>와의 연결고리 소개",
+   "reason": "이동진 만점작 4K 재개봉, CGV 단독 D+8",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "12/2 재개봉 D+8, 상영 중"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "칸 심사위원대상 코엔 형제작 리마스터 재개봉"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "CGV 단독 상영"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "보도스틸·포스터 다운로드 링크 있음, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "겨울 음악영화로 영화 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 10,
+     "rule": "3MC·코치가 참여하거나 언급 가능 (예: 이동진이 평한 감독의 신작)"
+    }
+   ],
+   "total": 70,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -8
   },
   {
    "id": "1a23e23b919057f1",
@@ -9580,7 +10735,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -9638,7 +10793,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -9696,7 +10851,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -9754,7 +10909,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -9812,7 +10967,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -9866,7 +11021,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a233e263df2bd4f",
@@ -9924,7 +11079,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a253db41eb79b18",
@@ -9976,7 +11131,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -10029,7 +11184,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -10082,7 +11237,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -10135,8 +11290,65 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
+  },
+  {
+   "id": "1a1c29addd42dfe1",
+   "source": "gmail",
+   "subject": "<인사이드 르윈>,<오디세이> 평행 세계관?! 코엔 형제가 숨겨놓은 '율리시스', '여정'까지 특별한 연결고리 화제!",
+   "sender": "\"(주)안다미로/(주)더타이틀\" <press@ziness.com>",
+   "received_at": "2026-11-10T08:18:14+09:00",
+   "n_images": 0,
+   "n_web": 47,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "인사이드 르윈",
+   "publisher": "(주)안다미로/(주)더타이틀",
+   "key_date": "2026-12-02",
+   "key_date_type": "재개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "CGV 단독",
+   "summary": "코엔 형제 <인사이드 르윈> 4K 리마스터링 12/2 CGV 단독 재개봉, 오디세이와의 연결고리 소개",
+   "reason": "코엔 형제 리마스터·이동진 만점, 재개봉 D+8",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "12/2 재개봉, 오늘 기준 D+8"
+    },
+    "buzz": {
+     "score": 18,
+     "reason": "칸 심사위원대상 코엔 형제작 리마스터 재개봉"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "CGV 단독 재개봉으로 일부 극장"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터·보도스틸 다운로드 링크, 사용 조건 미명시"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "영화 팬에게 겨울 재관람 추천으로 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 10,
+     "rule": "3MC·코치가 참여하거나 언급 가능 (예: 이동진이 평한 감독의 신작)"
+    }
+   ],
+   "total": 68,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -8
   },
   {
    "id": "1a234f74ba7e2cf5",
@@ -10194,7 +11406,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a1e6a465e2792f2",
@@ -10251,7 +11463,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -10309,7 +11521,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -10362,8 +11574,122 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
+  },
+  {
+   "id": "1a1be82d1fa4b980",
+   "source": "gmail",
+   "subject": "<인사이드 르윈> 오스카 아이삭부터, 저스틴 팀버레이크, 아담 드라이버까지! 다시 봐도 놀라운 캐스팅 화제!",
+   "sender": "\"(주)안다미로/(주)더타이틀\" <press@ziness.com>",
+   "received_at": "2026-11-09T13:13:26+09:00",
+   "n_images": 0,
+   "n_web": 43,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "인사이드 르윈",
+   "publisher": "(주)안다미로/(주)더타이틀",
+   "key_date": "2026-12-02",
+   "key_date_type": "재개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "CGV",
+   "summary": "코엔 형제 <인사이드 르윈> 4K 리마스터 12/2 CGV 단독 재개봉, 배우 앙상블 조명",
+   "reason": "이동진 만점작 재개봉, 다만 개봉 D+8",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "12/2 재개봉, 오늘 기준 D+8"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "칸 심사위원대상·코엔 형제, 4K 리마스터 재개봉"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "CGV 단독 재개봉으로 일부 극장"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "보도스틸·예고편 다운로드, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "영화 팬에게 공유할 만한 겨울 재개봉작"
+    }
+   },
+   "bonus": [
+    {
+     "points": 10,
+     "rule": "3MC·코치가 참여하거나 언급 가능 (예: 이동진이 평한 감독의 신작)"
+    }
+   ],
+   "total": 66,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -8
+  },
+  {
+   "id": "1a1be78d3b52c4c8",
+   "source": "gmail",
+   "subject": "<베헤모스!> \"경이로운 음악! 매혹적인 연기!\" 해외 호평 터졌다! 토니 길로이 감독이 완성한 올겨울 최고의 웰메이드 무비!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-09T13:02:31+09:00",
+   "n_images": 0,
+   "n_web": 23,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "베헤모스!",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-02",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "극장",
+   "summary": "토니 길로이 감독·페드로 파스칼 주연, 영화음악 세계를 그린 영화. 뉴욕·런던 영화제 호평, 12/2 개봉.",
+   "reason": "개봉 D+8로 프리뷰 시점 지남, 11/9 수신 자료",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "12/2 개봉, 이미 D+8"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "페드로 파스칼·토니 길로이, 해외 영화제 호평"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "극장 개봉작이나 현재 상영 규모 미기재"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진자료·스틸 다운로드 링크, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "영화음악 좋아하는 사람에겐 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 65,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -8
   },
   {
    "id": "1a20faf650e5674e",
@@ -10415,7 +11741,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -10468,7 +11794,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -10521,7 +11847,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -10574,7 +11900,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -10627,8 +11953,60 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
+  },
+  {
+   "id": "1a1c3ad912c34e5a",
+   "source": "gmail",
+   "subject": "<머지않아, 이별입니다> <너의 췌장을 먹고 싶어> 하마베 미나미X<사일런트> 메구로 렌의 특급 만남! 두 배우가 선보일 특별한 배웅!",
+   "sender": "\"(주)미디어캐슬\" <press@ziness.com>",
+   "received_at": "2026-11-10T13:18:14+09:00",
+   "n_images": 0,
+   "n_web": 24,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "머지않아, 이별입니다",
+   "publisher": "(주)미디어캐슬",
+   "key_date": "2026-12-02",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "극장",
+   "summary": "미키 타카히로 감독, 하마베 미나미·메구로 렌 주연의 장례 플래너 감성 판타지. 12/2 개봉",
+   "reason": "개봉 8일 지난 일본 감성 영화, 팬층 뚜렷함",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "12/2 개봉 D+8, 상영 중이지만 공개 직후는 지남"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "오세이사 감독, 일본 인기 배우로 팬층 뚜렷"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "NEW 배급 극장 개봉이지만 상영 규모는 안 나옴"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진·포스터 다운로드 링크 있음, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "일본 감성 영화 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 64,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -8
   },
   {
    "id": "1a1e7b7e9cb8cb67",
@@ -10685,7 +12063,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -10743,7 +12121,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -10796,7 +12174,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -10849,7 +12227,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -10902,7 +12280,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -10955,7 +12333,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -11013,7 +12391,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -11066,7 +12444,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -11119,7 +12497,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -11172,8 +12550,60 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
+  },
+  {
+   "id": "1a1c26f57c74e970",
+   "source": "gmail",
+   "subject": "<머지않아, 이별입니다> 영혼을 보는 신입 장례 플래너 하마베 미나미X노련한 베테랑 메구로 렌! 이들이 완성할 가슴 뭉클한 마지막 배웅!",
+   "sender": "\"(주)미디어캐슬\" <press@ziness.com>",
+   "received_at": "2026-11-10T07:30:41+09:00",
+   "n_images": 0,
+   "n_web": 24,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "머지않아, 이별입니다",
+   "publisher": "(주)미디어캐슬",
+   "key_date": "2026-12-02",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "하마베 미나미·메구로 렌 주연 장례 플래너 감성 판타지, 12/2 개봉",
+   "reason": "오세이사 감독 신작, 개봉 D+8로 시의성 약함",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "12/2 개봉, 오늘 기준 D+8"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "오세이사 감독 신작, 일본 인기 청춘 배우"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "NEW 배급 극장 개봉, 규모는 미기재"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "런칭 포스터·영상 다운로드, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "일본 감성영화 팬층에 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 56,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -8
   },
   {
    "id": "1a20fe007ab99e0f",
@@ -11225,7 +12655,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -11278,7 +12708,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -11337,7 +12767,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -7
+   "d_day": -8
   },
   {
    "id": "1a21a31f8653ae07",
@@ -11389,7 +12819,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -11447,7 +12877,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -7,
+   "d_day": -8,
    "decision": null
   },
   {
@@ -11506,7 +12936,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": -6
+   "d_day": -7
   },
   {
    "id": "1a233f2451d65b21",
@@ -11568,7 +12998,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": -6
+   "d_day": -7
   },
   {
    "id": "1a22fd153b5ad5f2",
@@ -11621,7 +13051,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": -6
+   "d_day": -7
   },
   {
    "id": "1a22ebd1a209e6b6",
@@ -11674,7 +13104,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -6
+   "d_day": -7
   },
   {
    "id": "1a239189b35cef00",
@@ -11732,7 +13162,7 @@
    "hot_new": false,
    "miss": null,
    "decision": null,
-   "d_day": -6
+   "d_day": -7
   },
   {
    "id": "1a20abf8ec49334f",
@@ -11789,7 +13219,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -6,
+   "d_day": -7,
    "decision": null
   },
   {
@@ -11848,7 +13278,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -6
+   "d_day": -7
   },
   {
    "id": "1a24f4d34f016c0a",
@@ -11900,7 +13330,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -6,
+   "d_day": -7,
    "decision": null
   },
   {
@@ -11954,7 +13384,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": -5
+   "d_day": -6
   },
   {
    "id": "1a21602ce393c800",
@@ -12006,7 +13436,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -5,
+   "d_day": -6,
    "decision": null
   },
   {
@@ -12059,7 +13489,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -5,
+   "d_day": -6,
    "decision": null
   },
   {
@@ -12117,7 +13547,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -5,
+   "d_day": -6,
    "decision": null
   },
   {
@@ -12171,7 +13601,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": -4
+   "d_day": -5
   },
   {
    "id": "1a229a57db04c272",
@@ -12224,7 +13654,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": -4
+   "d_day": -5
   },
   {
    "id": "1a1e195fdc1f1c65",
@@ -12276,7 +13706,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -4,
+   "d_day": -5,
    "decision": null
   },
   {
@@ -12335,7 +13765,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": -2
+   "d_day": -3
   },
   {
    "id": "1a238ef300f8a953",
@@ -12393,7 +13823,7 @@
    "hot_new": false,
    "miss": null,
    "decision": null,
-   "d_day": -2
+   "d_day": -3
   },
   {
    "id": "1a22ea28c3bbb5b3",
@@ -12455,7 +13885,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -2
+   "d_day": -3
   },
   {
    "id": "1a23e15be51104e1",
@@ -12512,7 +13942,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": -2,
+   "d_day": -3,
    "decision": null
   },
   {
@@ -12565,7 +13995,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -2,
+   "d_day": -3,
    "decision": null
   },
   {
@@ -12623,7 +14053,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -2,
+   "d_day": -3,
    "decision": null
   },
   {
@@ -12681,7 +14111,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -2,
+   "d_day": -3,
    "decision": null
   },
   {
@@ -12739,7 +14169,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -2,
+   "d_day": -3,
    "decision": null
   },
   {
@@ -12792,7 +14222,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -1,
+   "d_day": -2,
    "decision": null
   },
   {
@@ -12845,7 +14275,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -1,
+   "d_day": -2,
    "decision": null
   },
   {
@@ -12903,7 +14333,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": {
     "at": "2026-12-09T06:23:51.126Z",
     "action": "hold",
@@ -13025,7 +14455,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": null
   },
   {
@@ -13083,7 +14513,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": null
   },
   {
@@ -13136,7 +14566,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": null
   },
   {
@@ -13189,7 +14619,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": null
   },
   {
@@ -13242,7 +14672,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": null
   },
   {
@@ -13295,7 +14725,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": null
   },
   {
@@ -13348,7 +14778,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": null
   },
   {
@@ -13401,7 +14831,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": null
   },
   {
@@ -13454,7 +14884,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": null
   },
   {
@@ -13507,7 +14937,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": null
   },
   {
@@ -13561,7 +14991,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 0
+   "d_day": -1
   },
   {
    "id": "1a24eab197a40095",
@@ -13613,7 +15043,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": null
   },
   {
@@ -13666,7 +15096,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": null
   },
   {
@@ -13719,7 +15149,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": null
   },
   {
@@ -13772,7 +15202,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": null
   },
   {
@@ -13825,7 +15255,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": {
     "at": "2026-12-09T00:36:06.484Z",
     "action": "hold",
@@ -13943,7 +15373,7 @@
    "format": "스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": null
   },
   {
@@ -13996,7 +15426,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": null
   },
   {
@@ -14050,7 +15480,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 0
+   "d_day": -1
   },
   {
    "id": "1a24d99a4e0dd627",
@@ -14102,7 +15532,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": null
   },
   {
@@ -14155,7 +15585,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": null
   },
   {
@@ -14208,7 +15638,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": null
   },
   {
@@ -14261,7 +15691,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 0,
+   "d_day": -1,
    "decision": null
   },
   {
@@ -14315,7 +15745,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 0
+   "d_day": -1
   },
   {
    "id": "1a22a9f751287a94",
@@ -14368,7 +15798,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 0
+   "d_day": -1
   },
   {
    "id": "1a233da55688f923",
@@ -14426,7 +15856,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 0
+   "d_day": -1
   },
   {
    "id": "1a22eb4c165c3123",
@@ -14484,7 +15914,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 0
+   "d_day": -1
   },
   {
    "id": "1a239185e62ed341",
@@ -14537,7 +15967,7 @@
    "hot_new": false,
    "miss": "저장/공유 부족",
    "decision": null,
-   "d_day": 1
+   "d_day": 0
   },
   {
    "id": "1a24da43fa4de6b5",
@@ -14589,7 +16019,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": 2,
+   "d_day": 1,
    "decision": null
   },
   {
@@ -14642,7 +16072,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": 2,
+   "d_day": 1,
    "decision": null
   },
   {
@@ -14695,7 +16125,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 2,
+   "d_day": 1,
    "decision": null
   },
   {
@@ -14748,7 +16178,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 2,
+   "d_day": 1,
    "decision": null
   },
   {
@@ -14801,7 +16231,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 3,
+   "d_day": 2,
    "decision": null
   },
   {
@@ -14854,7 +16284,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 3,
+   "d_day": 2,
    "decision": null
   },
   {
@@ -14907,7 +16337,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": 4,
+   "d_day": 3,
    "decision": null
   },
   {
@@ -14960,7 +16390,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 4,
+   "d_day": 3,
    "decision": null
   },
   {
@@ -15018,7 +16448,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": 6,
+   "d_day": 5,
    "decision": null
   },
   {
@@ -15076,7 +16506,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": 6,
+   "d_day": 5,
    "decision": null
   },
   {
@@ -15134,7 +16564,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": 6,
+   "d_day": 5,
    "decision": null
   },
   {
@@ -15192,7 +16622,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": 6,
+   "d_day": 5,
    "decision": null
   },
   {
@@ -15258,7 +16688,7 @@
     "who": "",
     "files": []
    },
-   "d_day": 7,
+   "d_day": 6,
    "card": {
     "template": "person",
     "template_v": "2026-12-03c",
@@ -15373,7 +16803,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": 7
+   "d_day": 6
   },
   {
    "id": "1a23e1608ea5d6c8",
@@ -15430,7 +16860,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -15488,7 +16918,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -15546,7 +16976,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -15604,7 +17034,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -15662,7 +17092,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -15720,7 +17150,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -15778,7 +17208,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -15836,7 +17266,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -15894,7 +17324,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -15952,7 +17382,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -16011,7 +17441,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7
+   "d_day": 6
   },
   {
    "id": "1a234eb39fc02b5b",
@@ -16069,7 +17499,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7
+   "d_day": 6
   },
   {
    "id": "1a22eb126186a6ca",
@@ -16127,7 +17557,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7
+   "d_day": 6
   },
   {
    "id": "1a23b8e02c184b7d",
@@ -16184,7 +17614,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -16242,7 +17672,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -16300,7 +17730,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -16358,7 +17788,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -16416,7 +17846,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -16474,7 +17904,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -16532,7 +17962,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -16590,7 +18020,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -16648,7 +18078,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -16706,7 +18136,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -16764,7 +18194,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -16822,7 +18252,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -16880,7 +18310,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -16938,7 +18368,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -16996,7 +18426,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -17054,7 +18484,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -17112,7 +18542,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -17170,7 +18600,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -17228,7 +18658,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -17286,7 +18716,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -17344,7 +18774,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -17402,7 +18832,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -17460,7 +18890,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -17518,7 +18948,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -17576,7 +19006,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -17634,8 +19064,122 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
+  },
+  {
+   "id": "1a1be79174b35347",
+   "source": "gmail",
+   "subject": "<어벤져스: 둠스데이> 전 세계가 기다리는 단 하나의 작품! 북미 오프닝 한화 약 4,065억 원 & 월드와이드 1조 3,552억 원 전망! 각종 흥행 지표 화제!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-09T13:02:48+09:00",
+   "n_images": 0,
+   "n_web": 57,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "극장",
+   "summary": "루소 형제 연출 MCU 대작, 12/16 개봉. IMDb 기대작 1위, 북미 사전판매 5천만 달러 돌파.",
+   "reason": "D-6 개봉 초대형 IP, 연말 최대 화제작",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/16 개봉, D-6"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "MCU 대형 IP, IMDb 기대작 1위"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "극장 개봉, 누구나 관람 가능"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·사진자료 다운로드 링크, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "'같이 보러 가자' 보낼 연말 필람작"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 97,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 6
+  },
+  {
+   "id": "1a25a68330258209",
+   "source": "gmail",
+   "subject": "<어벤져스: 둠스데이> 사전 예매량 80만 장 돌파! 예매 오픈 일주일 만의 쾌거! 하루 만에 10만 장 추가하며 적수 없는 예매 열풍!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-09T19:45:07+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "<어벤져스: 둠스데이> 사전 예매 80만 장 돌파, 12/16 전 세계 최초 개봉",
+   "reason": "D-6 개봉, 연말 최대 화제작·예매 열풍",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/16 개봉, D-6"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "마블 대형 IP, 사전 예매 80만 장"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "이번 달 볼 영화 리스트로 저장·공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 97,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 6
   },
   {
    "id": "1a234f825462c806",
@@ -17749,7 +19293,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "planner_note": "[삭제]"
   },
   {
@@ -17802,7 +19346,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -17855,7 +19399,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -17908,7 +19452,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -17961,7 +19505,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -18014,7 +19558,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -18067,7 +19611,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -18120,7 +19664,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -18173,7 +19717,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -18226,7 +19770,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -18279,7 +19823,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -18332,7 +19876,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -18390,7 +19934,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -18448,7 +19992,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -18502,7 +20046,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7
+   "d_day": 6
   },
   {
    "id": "1a229956c74f2383",
@@ -18555,7 +20099,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7
+   "d_day": 6
   },
   {
    "id": "1a233e2cd5a3d5ff",
@@ -18608,7 +20152,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7
+   "d_day": 6
   },
   {
    "id": "1a23904a3ee60c7b",
@@ -18661,7 +20205,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": 7
+   "d_day": 6
   },
   {
    "id": "1a23a18319494d5b",
@@ -18714,7 +20258,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": 7
+   "d_day": 6
   },
   {
    "id": "1a23e2cc3e1a5672",
@@ -18766,7 +20310,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -18819,7 +20363,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -18872,7 +20416,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -18925,7 +20469,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -18978,7 +20522,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -19031,7 +20575,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -19084,7 +20628,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -19137,7 +20681,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -19190,7 +20734,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -19243,7 +20787,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -19296,7 +20840,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -19349,7 +20893,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -19402,7 +20946,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -19455,7 +20999,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -19508,8 +21052,112 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
+  },
+  {
+   "id": "1a25a04ed4f3eb7e",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 개봉 D-7, 시리즈 역대 최고 사전 예매량 경신! <듄: 파트 2>보다 6일 빠르다!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-09T17:56:42+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장(IMAX·돌비 등 특별관 포함)",
+   "summary": "드니 빌뇌브 3부작 피날레, 12/16 전 세계 최초 국내 개봉. 시리즈 최고 사전 예매량 경신.",
+   "reason": "D-6 개봉, 예매율 1위 대형 IP라 지금 소개 적기",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/16 개봉, D-6"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "예매율 1위·시리즈 최고 예매량, 톱 배우 출연"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장·특별관 전 상영관 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 링크 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말 '같이 보러 가자' 공유각 필람작"
+    }
+   },
+   "bonus": [],
+   "total": 92,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 6
+  },
+  {
+   "id": "1a1c3ad8dd3ef292",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 단 일주일, IMAX로 다시 만나는 <듄>! 11/11(수) 재개봉 확정!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-11-10T13:18:12+09:00",
+   "n_images": 0,
+   "n_web": 66,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아(주)",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "<듄> IMAX 재개봉(11/11~17, 종료) 안내와 함께 <듄: 파트 3> 12/16 세계 최초 국내 개봉, 파트2 12월 재개봉 예고",
+   "reason": "대형 IP 완결편 개봉 D-6, 재개봉 건은 이미 끝남",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "파트 3 개봉 12/16, D-6"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "드니 빌뇌브·티모시 샬라메, 대형 IP 완결편"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진·예고편 다운로드 링크 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "'이번 달 볼 영화'로 저장하고 함께 보러 가자고 보낼 만함"
+    }
+   },
+   "bonus": [],
+   "total": 92,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 6
   },
   {
    "id": "1a254df1d82455da",
@@ -19570,7 +21218,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -19629,7 +21277,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7
+   "d_day": 6
   },
   {
    "id": "1a2298a9fdbe96cf",
@@ -19687,7 +21335,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7
+   "d_day": 6
   },
   {
    "id": "1a21a092728a61c2",
@@ -19744,7 +21392,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7,
+   "d_day": 6,
    "decision": null
   },
   {
@@ -19807,7 +21455,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 7
+   "d_day": 6
   },
   {
    "id": "1a22aa6a8a7aff7e",
@@ -19865,7 +21513,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 7
+   "d_day": 6
   },
   {
    "id": "1a253163f3f1a144",
@@ -19917,7 +21565,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9,
+   "d_day": 8,
    "decision": null
   },
   {
@@ -19971,7 +21619,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9
+   "d_day": 8
   },
   {
    "id": "1a1f1009154b8705",
@@ -20023,7 +21671,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9,
+   "d_day": 8,
    "decision": null
   },
   {
@@ -20076,7 +21724,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9,
+   "d_day": 8,
    "decision": null
   },
   {
@@ -20129,7 +21777,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9,
+   "d_day": 8,
    "decision": null
   },
   {
@@ -20182,7 +21830,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9,
+   "d_day": 8,
    "decision": null
   },
   {
@@ -20235,7 +21883,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 9,
+   "d_day": 8,
    "decision": null
   },
   {
@@ -20288,7 +21936,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": 11,
+   "d_day": 10,
    "decision": null
   },
   {
@@ -20341,7 +21989,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 15,
+   "d_day": 14,
    "decision": null
   },
   {
@@ -20394,7 +22042,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 15,
+   "d_day": 14,
    "decision": null
   },
   {
@@ -20447,7 +22095,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 15,
+   "d_day": 14,
    "decision": null
   },
   {
@@ -20500,7 +22148,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 15,
+   "d_day": 14,
    "decision": null
   },
   {
@@ -20553,7 +22201,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 15,
+   "d_day": 14,
    "decision": null
   },
   {
@@ -20606,7 +22254,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 15,
+   "d_day": 14,
    "decision": null
   },
   {
@@ -20659,7 +22307,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 15,
+   "d_day": 14,
    "decision": null
   },
   {
@@ -20713,7 +22361,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": 15
+   "d_day": 14
   },
   {
    "id": "1a23900a8180729b",
@@ -20766,7 +22414,7 @@
    "hot_new": true,
    "miss": null,
    "decision": null,
-   "d_day": 15
+   "d_day": 14
   },
   {
    "id": "1a233dac090c4c10",
@@ -20819,7 +22467,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 15
+   "d_day": 14
   },
   {
    "id": "1a22fc762c3df879",
@@ -20872,7 +22520,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 15
+   "d_day": 14
   },
   {
    "id": "1a22eb4c729698b1",
@@ -20925,7 +22573,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 15
+   "d_day": 14
   },
   {
    "id": "1a234ec2f5200d20",
@@ -20978,7 +22626,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 15
+   "d_day": 14
   },
   {
    "id": "1a257ea50de635c1",
@@ -21030,7 +22678,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 15,
+   "d_day": 14,
    "decision": null
   },
   {
@@ -21084,7 +22732,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 15
+   "d_day": 14
   },
   {
    "id": "1a22a9fd4d240769",
@@ -21142,7 +22790,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 15
+   "d_day": 14
   },
   {
    "id": "1a20d22fe4257183",
@@ -21194,7 +22842,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 18,
+   "d_day": 17,
    "decision": null
   },
   {
@@ -21247,7 +22895,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 28,
+   "d_day": 27,
    "decision": null
   },
   {
@@ -21300,7 +22948,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 28,
+   "d_day": 27,
    "decision": null
   },
   {
@@ -21353,7 +23001,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 28,
+   "d_day": 27,
    "decision": null
   },
   {
@@ -21406,7 +23054,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 28,
+   "d_day": 27,
    "decision": null
   },
   {
@@ -21459,7 +23107,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 28,
+   "d_day": 27,
    "decision": null
   },
   {
@@ -21512,7 +23160,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 28,
+   "d_day": 27,
    "decision": null
   },
   {
@@ -21570,7 +23218,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 28,
+   "d_day": 27,
    "decision": null
   },
   {
@@ -21624,7 +23272,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 28
+   "d_day": 27
   },
   {
    "id": "1a24eab184f8b93f",
@@ -21676,7 +23324,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 28,
+   "d_day": 27,
    "decision": null
   },
   {
@@ -21730,7 +23378,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 28
+   "d_day": 27
   },
   {
    "id": "1a2298d9ec7019b5",
@@ -21783,7 +23431,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 28
+   "d_day": 27
   },
   {
    "id": "1a22a9fb7ed9c400",
@@ -21841,7 +23489,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 28
+   "d_day": 27
   },
   {
    "id": "1a21a9ab0df1a108",
@@ -21893,7 +23541,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": 38,
+   "d_day": 37,
    "decision": null
   },
   {
@@ -21946,7 +23594,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": 38,
+   "d_day": 37,
    "decision": null
   },
   {
@@ -21999,7 +23647,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": 39,
+   "d_day": 38,
    "decision": null
   },
   {
@@ -22052,7 +23700,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 72,
+   "d_day": 71,
    "decision": null
   },
   {
@@ -22105,7 +23753,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 72,
+   "d_day": 71,
    "decision": null
   },
   {
@@ -22159,7 +23807,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 98
+   "d_day": 97
   },
   {
    "id": "1a234e8fadf34e03",
@@ -22217,7 +23865,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 98
+   "d_day": 97
   },
   {
    "id": "1a23f35b16b8b17e",
@@ -22269,7 +23917,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 112,
+   "d_day": 111,
    "decision": null
   },
   {
@@ -22322,7 +23970,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 112,
+   "d_day": 111,
    "decision": null
   },
   {
@@ -22375,7 +24023,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 128,
+   "d_day": 127,
    "decision": null
   },
   {
@@ -23098,6 +24746,63 @@
    "decision": null
   },
   {
+   "id": "1a1c32c7b22fe683",
+   "source": "gmail",
+   "subject": "RE:RE:[북이십일/21세기북스] LIFEPLUS와 함께하는 도서 《행복의 기원》 20만 부 기념 에디션 출간 협업 제안의 건",
+   "sender": "\"남정한\" <namjh1019@book21.co.kr>",
+   "received_at": "2026-11-10T10:57:10+09:00",
+   "n_images": 0,
+   "n_web": 3,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "회신",
+   "kind": "서적",
+   "title": "행복의 기원 20만 부 기념 에디션",
+   "publisher": "북이십일(21세기북스)",
+   "key_date": "",
+   "key_date_type": "출간",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "북이십일이 《행복의 기원》 20만 부 기념 에디션(12월 출간 예정)에 맞춰 저자 서은국 교수 출연·라이브 협업을 제안함. 세 번째 재문의 메일.",
+   "reason": "저자 출연·라이브 협업 제안이라 회신이 필요함",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "12월 출간이라고만 있고 정확한 날짜가 없음"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "20만 부 스테디셀러, 팬층이 뚜렷함"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "책은 쉽게 구할 수 있으나 협업 형태는 미정"
+    },
+    "assets": {
+     "score": 5,
+     "reason": "본문 이미지 2개뿐, 다운로드 자료 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "연말 행복 주제는 관심층에 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 10,
+     "rule": "3MC·코치가 참여하거나 언급 가능 (예: 이동진이 평한 감독의 신작)"
+    }
+   ],
+   "total": 62,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": null
+  },
+  {
    "id": "1a252a2de11f58de",
    "source": "gmail",
    "subject": "<스파이더맨: 비욘드 더 유니버스> 2027년 6월 개봉 확정! 티저 포스터&예고편 전격 공개! 화려한 컴백을 확인하라!",
@@ -23790,6 +25495,58 @@
    "miss": null,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a1be76fe828f551",
+   "source": "gmail",
+   "subject": "미슐랭을 향한 도전은 계속된다! '미슐랭 스타: 칼날 위에 선 셰프들' 시즌 3 제작 확정!",
+   "sender": "Apple TV <press@eye-scream.co.kr>",
+   "received_at": "2026-11-09T13:00:29+09:00",
+   "n_images": 0,
+   "n_web": 11,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "미슐랭 스타: 칼날 위에 선 셰프들 시즌 3",
+   "publisher": "Apple TV",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "Apple TV",
+   "summary": "고든 램지 제작 미식 다큐 시즌 3(8부작) 제작 확정. 공개일 미정, 시즌 1·2는 Apple TV에서 시청 가능.",
+   "reason": "제작 확정 소식뿐, 공개일 없어 시의성 낮음",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "시즌 3 공개일 없음"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "고든 램지 제작, BAFTA 후보 등 팬층 뚜렷"
+    },
+    "experience": {
+     "score": 5,
+     "reason": "시즌 3는 아직 볼 수 없음(시즌 1·2만 시청 가능)"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸 다운로드 링크 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "제작 확정 소식은 한 번 보고 지나갈 정보"
+    }
+   },
+   "bonus": [],
+   "total": 32,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
   },
   {
    "id": "1a1f643117b30875",
@@ -29059,6 +30816,102 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a1c2983fa321154",
+   "source": "gmail",
+   "subject": "What Jensen Huang’s Affair Means for Nvidia",
+   "sender": "The New Yorker Daily <newyorker@newsletter.newyorker.com>",
+   "received_at": "2026-11-09T23:15:19+00:00",
+   "n_images": 0,
+   "n_web": 51,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "What Jensen Huang’s Affair Means for Nvidia",
+   "publisher": "The New Yorker",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "뉴요커 데일리 뉴스레터, 젠슨 황 스캔들과 엔비디아 전망 인터뷰",
+   "reason": "구독 뉴스레터, 문화 보도자료 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a1c41942a5ea2e5",
+   "source": "gmail",
+   "subject": "새로운 Spotify 로그인",
+   "sender": "Spotify <no-reply@spotify.com>",
+   "received_at": "2026-11-10T06:15:51+00:00",
+   "n_images": 0,
+   "n_web": 18,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "새로운 Spotify 로그인",
+   "publisher": "Spotify",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "Spotify 계정 새 로그인 보안 알림",
+   "reason": "계정 보안 알림이며 보도자료 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a1be2381f2b54ad",
+   "source": "gmail",
+   "subject": "JM 님이 #plus-instagram에서 나를 멘션했습니다",
+   "sender": "Slack <notification@slack.com>",
+   "received_at": "2026-11-09T02:29:19+00:00",
+   "n_images": 0,
+   "n_web": 34,
+   "scored_at": "2026-12-10T08:28+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "JM 님이 #plus-instagram에서 나를 멘션했습니다",
+   "publisher": "Slack",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "사내 Slack 알림: PLUS PRELUDE 오묘초 전시 인스타 홍보 요청 멘션",
+   "reason": "보도자료 아닌 사내 업무 메일(Slack 알림)",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
