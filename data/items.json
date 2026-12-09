@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T08:35+09:00",
+ "generated_at": "2026-12-10T08:48+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -22190,6 +22190,58 @@
    "miss": null,
    "d_day": 8,
    "decision": null
+  },
+  {
+   "id": "1a25d2826ce70f3e",
+   "source": "gmail",
+   "subject": "[보도자료 / 12월 10일(목) 보도] <얼씨구 팥씨구 동지팥티> 남한산성역사문화관, 동지·크리스마스 특별행사 운영",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-10T08:30:09+09:00",
+   "n_images": 4,
+   "n_web": 1,
+   "scored_at": "2026-12-10T08:48+09:00",
+   "rules_version": "0.3",
+   "category": "현장",
+   "kind": "행사",
+   "title": "얼씨구 팥씨구 동지팥티",
+   "publisher": "경기문화재단 남한산성역사문화관",
+   "key_date": "2026-12-20",
+   "key_date_type": "행사",
+   "end_date": "2026-12-20",
+   "deadline": "",
+   "venue": "남한산성역사문화관",
+   "summary": "12/20(일) 10~17시 남한산성역사문화관 동지·크리스마스 가족행사. 산타 캐럴 공연, 만들기 체험 4종, 윷점·타로, 팥죽 나눔 등 10종 무료, 신청 없이 현장 참여.",
+   "reason": "D-10 무료 가족행사지만 지역 단일 장소라 화제성 낮음",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "행사일 12/20, D-10"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "지역 문화관의 소규모 연례 행사(3회째)"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "무료·현장 참여 가능하나 남한산성 단일 장소, 하루만 열림"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "첨부 이미지 4장 있으나 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "연말 가족 나들이 찾는 사람에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 60,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": null,
+   "d_day": 10
   },
   {
    "id": "1a20abf0e6a99fb7",
