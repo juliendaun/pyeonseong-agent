@@ -628,7 +628,7 @@ function slCard(g, step){
     : step === "reject" ? `<span class="tag red">반려</span><span class="by">${who}${fmt(s.at)}</span>`
     : `<span class="tag amber">컨펌 대기</span><span class="by">${who}${fmt(s.at)} 담음</span>`;
   const on = decOn() ? "" : "disabled";
-  const acts = step === "picked" ? `<button class="btn ok sm" data-sl="ok" data-id="${it.id}" ${on}>✅ OK</button><button class="btn sm" data-sl="reject" data-id="${it.id}" ${on}>↩ 반려</button>${SHARE ? "" : `<button class="btn ghost sm" data-share="${it.id}">🔗 이 소재 링크</button><button class="btn ghost sm" data-sl="none" data-id="${it.id}" ${on}>빼기</button>`}`
+  const acts = step === "picked" ? `<button class="btn ok sm" data-sl="ok" data-id="${it.id}" ${on}>✅ OK</button><button class="btn sm" data-sl="reject" data-id="${it.id}" ${on}>↩ 반려</button>${SHARE ? "" : `<button class="btn ghost sm" data-sl="none" data-id="${it.id}" ${on}>빼기</button>`}`
     : step === "ok" ? `<button class="btn ok sm" data-slmake="${it.id}" ${on}>시안 만들기</button><button class="btn ghost sm" data-sl="picked" data-id="${it.id}" ${on}>컨펌 취소</button>`
     : step === "reject" ? `<button class="btn sm" data-sl="picked" data-id="${it.id}" ${on}>다시 컨펌 대기로</button><button class="btn ghost sm" data-sl="none" data-id="${it.id}" ${on}>빼기</button>`
     : (c && !["제작","수정 중"].includes(g.st) ? `<button class="btn sm" data-goto="${it.id}">시안 보기 →</button>` : "")
@@ -666,7 +666,7 @@ function selectHTML(G){
       ${step("2", "PO 컨펌", by.picked.length + " 대기", by.picked.length)}<i>→</i>
       ${step("3", "시안 만들기", by.ok.length + " 준비", by.ok.length)}<i>→</i>
       ${step("4", "시안 제작", by.made.length, by.made.length)}
-      ${SHARE ? "" : `<button class="btn sm share" data-share ${by.picked.length ? "" : "disabled"}>🔗 컨펌 대기 ${by.picked.length}건 링크 복사</button>`}
+      ${SHARE ? "" : `<button class="btn sm share" data-share>🔗 컨펌 페이지 링크 복사</button>`}
     </div>
     ${list.length ? "" : `<div class="empty">아직 담은 소재가 없습니다. <b>📬 뉴스레터</b> 탭에서 <b>☐ 선별 담기</b>를 눌러 3~4개를 골라 보세요.</div>`}
     ${list.length ? sec("② 컨펌 대기", "PO님이 OK 또는 반려를 눌러 주세요", by.picked, "picked")
@@ -987,8 +987,7 @@ document.addEventListener("click", e => {
     return;
   }
   if (t.dataset.share !== undefined){
-    const ids = t.dataset.share ? [t.dataset.share] : Object.keys(SL).filter(id => SL[id].state === "picked");
-    navigator.clipboard?.writeText(poLink(ids)).then(() => toast(`컨펌 링크(${ids.length}건)를 복사했습니다. 팀 비밀번호와 함께 보내 주세요.`));
+    navigator.clipboard?.writeText(poLink([])).then(() => toast("컨펌 페이지 링크를 복사했습니다. 팀 비밀번호와 함께 보내 주세요."));
     return;
   }
   if (t.dataset.del){
