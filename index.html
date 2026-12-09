@@ -452,7 +452,8 @@ function eff(it){
   if (!d || d.action === "undo") return it.ai_status || it.status;
   if (d.action === "make") return card ? "검수" : "제작";
   if (d.action === "redo") return card && new Date(card.created_at) >= new Date(d.at) ? "검수" : "수정 중";
-  if (d.action === "hold") return d.note === DEL ? "삭제" : "보류";
+  // 시안을 지운 뉴스레터는 흔적 없이 처음 받은 상태로 보인다 (직접 만든 시안은 목록에서 사라진다)
+  if (d.action === "hold") return d.note === DEL ? (it.source === "manual" ? "삭제" : it.ai_status || it.status) : "보류";
   if (d.action === "published") return "발행";
   return it.status;
 }
@@ -495,7 +496,7 @@ function bars(it){
 }
 function decidedLine(it){
   const d = lastDec(it);
-  if (!d || d.action === "undo") return "";
+  if (!d || d.action === "undo" || d.note === DEL) return "";
   return `<span class="decided">${fmt(d.at)} ${d.note === DEL ? "'시안 삭제'" : d.note === IGN ? "'인스타 발행'" : `'${ACT[d.action]}'${d.note ? ` — ${esc(d.note)}` : ""}`}</span>
     ${decOn() ? `<button class="btn ghost sm" data-act="undo" data-id="${it.id}">되돌리기</button>` : ""}`;
 }
@@ -551,7 +552,6 @@ function itemHTML(g){
   const tags = [
     dateTag(it),
     st === "보류" && lastDec(it)?.action === "hold" ? `<span class="tag red">보류함</span>` : "",
-    st === "삭제" ? `<span class="tag red">시안 삭제함</span>` : "",
     {"제작":`<span class="tag blue">시안 만드는 중</span>`, "수정 중":`<span class="tag blue">수정 중</span>`, "검수":`<span class="tag green">시안 완성</span>`, "발행":`<span class="tag dday">발행 완료</span>`}[st] || "",
     st === "후보" ? "" : it.miss ? `<span class="tag amber">${esc(it.miss)}</span>` : "",
     it.deadline ? `<span class="tag red">마감 ${md(it.deadline)}</span>` : "",
@@ -1004,7 +1004,7 @@ document.addEventListener("click", e => {
   }
   if (t.dataset.del){
     const it = DB.items.find(x => x.id === t.dataset.del);
-    if (confirm(`'${it.title}' 시안을 목록에서 삭제할까요?` + (it.source === "manual" ? "" : "\n(뉴스레터 탭의 보류 목록에서 되돌릴 수 있어요)")))
+    if (confirm(`'${it.title}' 시안을 목록에서 삭제할까요?` + (it.source === "manual" ? "" : "\n(뉴스레터 탭에는 처음 받은 상태로 남아요)")))
       record({action: "hold", id: it.id, note: DEL});
     return;
   }
