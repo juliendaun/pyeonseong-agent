@@ -340,7 +340,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 
 
   <div class="tabsbar"><nav class="tabs" id="tabs">
-    <button data-tab="pick" class="on">📬 뉴스레터 <span class="n" id="n-pick"></span></button>
+    <button data-tab="pick" class="on">📬 뉴스레터</button>
     <button data-tab="select">📋 선별 / 컨펌 <span class="n" id="n-select"></span></button>
     <button data-tab="manual">✍️ 직접 만들기</button>
     <button data-tab="draft">🎨 시안 / 발행 대기 <span class="n" id="n-draft"></span></button>
@@ -829,7 +829,6 @@ function render(){
     .map(m => `<div class="item" style="display:flex;align-items:center;gap:10px;padding:14px 18px"><h2 style="font-size:16px;margin:0">${esc(m.title)}</h2><span class="tag blue">자료 받는 중</span><span class="meta" style="margin:0">${fmt(m.at)} 요청, 3~5분 뒤 시안이 저절로 올라옵니다</span></div>`).join("");
   by.draft.sort((a,b) => (a.rep.key_date || "9999") < (b.rep.key_date || "9999") ? -1 : 1);
   ["draft","done"].forEach(k => $("#n-" + k).textContent = by[k].length);
-  $("#n-pick").textContent = cnt.rec ? "AI 추천 " + cnt.rec : "";
 
   $("#tabhelp").innerHTML = HELP[TAB];
   $("#filters").hidden = !["pick", "draft", "done"].includes(TAB);
