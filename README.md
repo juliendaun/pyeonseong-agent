@@ -45,4 +45,4 @@ launchctl load   ~/Library/LaunchAgents/com.lifeplus.pyeonseong-agent.plist   # 
 ## 주의
 - 공개 저장소라 `data/` 의 보도자료 요약·이미지·카드는 주소를 아는 사람이 볼 수 있다. 엠바고 자료 주의.
 - 보도자료 스틸의 SNS 사용 조건은 건별로 배급사에 확인한다.
-- Gmail 연결은 '테스트' 상태라 7일마다 다시 허용해야 한다 (`agent/get_gmail_token.py`).
+- Gmail 연결 앱은 12/9 '프로덕션'으로 게시해 7일 만료가 없다 (Google 인증 심사 전이라 허용할 때 '확인하지 않은 앱' 경고가 뜬다). 연결이 끊기면 `agent/get_gmail_token.py` 로 다시 허용.
