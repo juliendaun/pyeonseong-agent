@@ -1,0 +1,22 @@
+{
+ "id": "1a1f6bc79ee949fe",
+ "subject": "보안 알림",
+ "sender": "Google <no-reply@accounts.google.com>",
+ "received_at": "2026-11-20T02:15:05+00:00",
+ "text": "[image: Google]\r\n비밀번호가 변경되었습니다\r\n\nmaster.lpbucket@gmail.com\r\n내 Google 계정 master.lpbucket@gmail.com의 비밀번호가 변경되었습니다.  \r\n변경한 적이 없다면 계정을 복구\r\n<https://accounts.google.com/RecoverAccount?fpOnly=1&source=ancp&Email=master.lpbucket@gmail.com&et=0>해야\r\n합니다.\r\n다음 페이지에서 보안 활동도 확인할 수 있습니다.\r\nhttps://myaccount.google.com/notifications\r\n이 이메일은 Google 계정 및 서비스의 중요한 변경사항을 알려드리기 위해  \r\n발송되었습니다.\r\n© 2026 Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA",
+ "images": [],
+ "image_urls": [
+  "https://www.gstatic.com/images/branding/googlelogo/2x/googlelogo_color_74x24dp.png",
+  "https://lh3.googleusercontent.com/a/ACg8ocIXIB2FNuKBRRFCoCUjPkbEbkpYlyGqFUxQZttre_aKwQdw19Y=s96-c"
+ ],
+ "links": [
+  {
+   "url": "https://accounts.google.com/RecoverAccount?fpOnly=1&source=ancp&Email=master.lpbucket@gmail.com&et=0",
+   "text": "계정을 복구"
+  },
+  {
+   "url": "https://myaccount.google.com/notifications",
+   "text": "https://myaccount.google.com/notifications"
+  }
+ ]
+}
