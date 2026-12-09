@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T08:38+09:00",
+ "generated_at": "2026-12-09T09:04+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -4363,6 +4363,58 @@
    "miss": null,
    "d_day": 0,
    "decision": null
+  },
+  {
+   "id": "1a2581221832cbb6",
+   "source": "gmail",
+   "subject": "<고질라 X 콩: 슈퍼노바> 2027년 3월 극장 개봉 확정! 몬스터버스 사상 최대 메가 블록버스터가 온다! 역대급 스케일 담긴 티저 예고편 공개!",
+   "sender": "\"워너브러더스코리아(주)\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-09T08:31:54+09:00",
+   "n_images": 0,
+   "n_web": 21,
+   "scored_at": "2026-12-09T09:04+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "고질라 X 콩: 슈퍼노바",
+   "publisher": "워너브러더스 코리아㈜",
+   "key_date": "2026-12-09",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "몬스터버스 신작 <고질라 X 콩: 슈퍼노바>가 2027년 3월 극장 개봉을 확정하고 티저 예고편을 공개함(정확한 개봉일은 없음).",
+   "reason": "대형 IP 티저 공개 당일이지만 개봉은 3개월 뒤",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "티저 예고편 공개 직후(D+0)"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "몬스터버스 대형 IP, 전작이 세계적으로 흥행"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "전국 개봉 예정이지만 3월이라 지금은 예고편만 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진자료 다운로드 링크는 있으나 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "팬에게는 공유할 만하지만 이번 달 볼거리는 아님"
+    }
+   },
+   "bonus": [],
+   "total": 76,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 0
   },
   {
    "id": "1a234ebced9a1def",
