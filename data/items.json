@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T13:54+09:00",
+ "generated_at": "2026-12-09T15:10+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -4112,6 +4112,63 @@
    }
   },
   {
+   "id": "1a2591a8ae7d8302",
+   "source": "gmail",
+   "subject": "<유 캔 씨 에브리씽> 이동진 평론가 및 외신 극찬 세례 이어진 독창적이고 파격적인 영화적 경험! 국내 극장가 관객까지 사로잡는다!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-09T13:20:42+09:00",
+   "n_images": 0,
+   "n_web": 59,
+   "scored_at": "2026-12-09T15:10+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "유 캔 씨 에브리씽",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2026-12-09",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "엘리자베스 홈즈를 다룬 A24·네이선 필더 다큐가 오늘 개봉했습니다. 이동진 2026 외화 BEST 10에서 5위에 올랐고 외신 연말 결산 상위권에도 들었습니다.",
+   "reason": "오늘 개봉, 이동진 BEST 10 5위 선정작",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/9 오늘 개봉"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "A24·네이선 필더 작품, 외신 연말 결산 1위권"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 상영 중"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "티저 포스터와 본문 이미지 있음, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "평론가 추천작이라 영화 팬 사이 공유도 높음"
+    }
+   },
+   "bonus": [
+    {
+     "points": 10,
+     "rule": "3MC·코치가 참여하거나 언급 가능 (예: 이동진이 평한 감독의 신작)"
+    }
+   ],
+   "total": 98,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 0
+  },
+  {
    "id": "1a257ea5686828e4",
    "source": "gmail",
    "subject": "<유 캔 씨 에브리씽> 이동진 평론가 선정 외화 BEST 10부터, 해외 유력 매체 선정 올해의 영화 선정까지! 최고의 화제작 드디어 오늘 개봉!",
@@ -5303,6 +5360,58 @@
    "miss": null,
    "d_day": 4,
    "decision": null
+  },
+  {
+   "id": "1a25900fb552b15d",
+   "source": "gmail",
+   "subject": "<인사이드 르윈> CGV TTT 굿즈부터 정성일 평론가 GV까지! 개봉 2주차 풍성한 이벤트 공개!",
+   "sender": "\"(주)안다미로/(주)더타이틀\" <press@ziness.com>",
+   "received_at": "2026-12-09T13:12:46+09:00",
+   "n_images": 0,
+   "n_web": 63,
+   "scored_at": "2026-12-09T15:10+09:00",
+   "rules_version": "0.3",
+   "category": "알림",
+   "kind": "영화",
+   "title": "인사이드 르윈",
+   "publisher": "㈜안다미로/㈜더타이틀",
+   "key_date": "2026-12-13",
+   "key_date_type": "행사",
+   "end_date": "2026-12-15",
+   "deadline": "",
+   "venue": "CGV 일부 극장, 에무시네마, 아트나인, 씨네큐브 등",
+   "summary": "4K 리마스터 재개봉작 <인사이드 르윈> 개봉 2주차 CGV TTT·포스터 증정, 굿즈패키지(12/12·13), 12/13 정성일 평론가 씨네토크",
+   "reason": "상영 중 리마스터 재개봉, 기한 있는 굿즈·GV 이벤트",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "상영 중, 12/9~15 이벤트·12/13 GV"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "코엔 형제·칸 심사위원대상 리마스터 재개봉"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "일부 극장·선착순·소진 시까지"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터·스틸 다운로드 링크, 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "고양이 굿즈·GV로 시네필 공유 수요 높음"
+    }
+   },
+   "bonus": [],
+   "total": 76,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 4
   },
   {
    "id": "1a23e3ed4bcce8bf",
@@ -6512,6 +6621,58 @@
    "decision": null
   },
   {
+   "id": "1a25900b775fbd4a",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 절대권력 ‘폴’ VS 꺾이지 않는 ‘챠니’, 새로운 국면 스틸 8종 공개!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-09T13:12:28+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-09T15:10+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아㈜",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "12/16 국내 세계 최초 개봉 <듄: 파트 3>, 사전 예매 26만 장 돌파 속 '새로운 국면' 스틸 8종 공개",
+   "reason": "D-7 개봉, 예매 26만 대형 IP, 스틸 바로 사용 가능",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/16 개봉까지 D-7"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "대형 IP·톱 배우, 사전 예매 26만 장 돌파"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "스틸·포스터 다운로드 링크 있음, 사용 조건은 DB 업데이트 요청 수준"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말 '같이 보러 가자' 1순위 영화"
+    }
+   },
+   "bonus": [],
+   "total": 96,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 7
+  },
+  {
    "id": "1a234a980ce992d2",
    "source": "gmail",
    "subject": "<듄: 파트 3> 사전 예매 15만 장 돌파! '듄: 파트 2 특별판'과 예매율 1·2위 석권!",
@@ -7393,6 +7554,58 @@
    "decision": null
   },
   {
+   "id": "1a2591a1c9c0f099",
+   "source": "gmail",
+   "subject": "<앵그리버드 3: 버드 아일랜드를 지켜라!> 분노새 '레드'의 히어로 컴백! 근데 이제 온 가족을 곁들인?! 웃음도, 팀워크도 더욱 강력해진 초대형 미션 시작!",
+   "sender": "\"롯데엔터테인먼트\" <press@lotteent.co.kr>",
+   "received_at": "2026-12-09T13:20:14+09:00",
+   "n_images": 0,
+   "n_web": 50,
+   "scored_at": "2026-12-09T15:10+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "앵그리버드 3: 버드 아일랜드를 지켜라!",
+   "publisher": "롯데엔터테인먼트",
+   "key_date": "2026-12-24",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "앵그리버드 3편이 레드 가족의 팀플레이를 소개하고 캐릭터 포스터 10종을 공개했습니다. 12월 24일 개봉하며 전체관람가입니다.",
+   "reason": "크리스마스이브 개봉 가족 애니, D-15",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/24 개봉, D-15"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "누구나 아는 게임 IP 시리즈 3편"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장, 전체관람가"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터·스틸·다운로드 섹션 있음, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "연말 가족 관람 리스트로 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 88,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 15
+  },
+  {
    "id": "1a252c0a4f9ea23a",
    "source": "gmail",
    "subject": "<앵그리버드 3: 버드 아일랜드를 지켜라!> 각양각'새' 캐릭터 포스터 10종 공개! 더욱 환장하는 케미와 스펙터클한 모험이 펼쳐진다!",
@@ -7926,6 +8139,58 @@
    "hot_new": true,
    "miss": null,
    "d_day": 15
+  },
+  {
+   "id": "1a2591a174ec34f4",
+   "source": "gmail",
+   "subject": "<와일드우드> '왕좌의 게임' + '반지의 제왕' 기대케하는 거대한 세계관 담은 포스터 10종 공개!",
+   "sender": "\"롯데엔터테인먼트/로커스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-09T13:20:12+09:00",
+   "n_images": 0,
+   "n_web": 65,
+   "scored_at": "2026-12-09T15:10+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "와일드우드",
+   "publisher": "로커스·롯데엔터테인먼트",
+   "key_date": "2027-01-06",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "라이카 스톱모션 판타지 '와일드우드'가 모션·스페셜 포스터 10종을 공개했습니다. 골든글로브 2개 부문 후보이며 1월 6일 개봉합니다.",
+   "reason": "골든글로브 후보 라이카 신작, 개봉 D-28",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "1/6 개봉, D-28"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "골든글로브 2개 부문 후보, 시체스 관객상, 라이카 신작"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터·스틸 섹션과 본문 이미지 있음, 출처 표기만 명시"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "겨울 판타지 애니, 개봉 기대작 리스트에 넣을 만함"
+    }
+   },
+   "bonus": [],
+   "total": 80,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 28
   },
   {
    "id": "1a257e9ceb5c863f",
@@ -8632,6 +8897,58 @@
    "decision": null
   },
   {
+   "id": "1a25919a0cdb9fa0",
+   "source": "gmail",
+   "subject": "<쥬만지: 오픈 월드> \"전 세대가 즐길 수 있는 대규모 액션 어드벤처\" 전 세계 사로잡은 흥행 주역들이 다시 뭉쳤다! 한층 커진 스케일, 예측불허 모험으로 기대감 폭발!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-09T13:19:42+09:00",
+   "n_images": 0,
+   "n_web": 35,
+   "scored_at": "2026-12-09T15:10+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "쥬만지: 오픈 월드",
+   "publisher": "소니 픽쳐스",
+   "key_date": "",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "2027년 1월 개봉 <쥬만지: 오픈 월드>, 드웨인 존슨·잭 블랙·케빈 하트·카렌 길런 재회, 게임이 현실로 나오는 설정",
+   "reason": "대형 IP지만 1월 개봉 일자 미정, 자료 일부 오기",
+   "scores": {
+    "timeliness": {
+     "score": 10,
+     "reason": "2027년 1월 개봉, 정확한 날짜 없음(D-23 이상)"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "누적 20억 달러 대형 시리즈·톱 배우"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉 예정"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·예고편 있으나 타 영화 문구 섞임, 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "가족 관객에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 72,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
+  },
+  {
    "id": "1a23ef37c46e87f3",
    "source": "gmail",
    "subject": "<스타워즈: 스타파이터> 티저 예고편 제대로 터졌다! <스타워즈> 시리즈 역대 최고 조회수 경신! 라이언 고슬링의 은하계 블록버스터에 전 세계 반응 폭발!",
@@ -8794,6 +9111,58 @@
    "miss": "시의성 부족",
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a2591a15490b317",
+   "source": "gmail",
+   "subject": "<스파이더맨: 비욘드 더 유니버스> 티저 예고편 공개 하루 만에 2억 7천만 조회수 돌파! 역대 애니메이션 예고편 조회수 신기록, 2027년 개봉작 중 압도적 1위!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-09T13:20:12+09:00",
+   "n_images": 0,
+   "n_web": 17,
+   "scored_at": "2026-12-09T15:10+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "스파이더맨: 비욘드 더 유니버스",
+   "publisher": "소니 픽쳐스",
+   "key_date": "",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "<스파이더맨: 비욘드 더 유니버스> 티저 예고편 24시간 2억 7,250만 뷰로 애니 예고편 신기록, 2027년 6월 국내 개봉",
+   "reason": "초대형 화제지만 개봉은 2027년 6월로 멀다",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "2027년 6월 개봉, D-31 이상"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "애니 예고편 조회수 신기록, 대형 IP"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "지금은 예고편만 볼 수 있음, 극장 개봉은 먼 시점"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "티저 포스터·예고편 있으나 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "팬층에게 예고편 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 60,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
   },
   {
    "id": "1a22fc29ba259d62",
@@ -9064,6 +9433,58 @@
    "miss": "시의성 부족",
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a2590158de3ec6d",
+   "source": "gmail",
+   "subject": "<허깨비> 배우 이민호 캐스팅 확정! 송강호 X 이민호, 산골 촌부 형제로 만나다!",
+   "sender": "\"(주)하이브미디어코프/오스카10스튜디오\" <press@ziness.com>",
+   "received_at": "2026-12-09T13:13:10+09:00",
+   "n_images": 0,
+   "n_web": 11,
+   "scored_at": "2026-12-09T15:10+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "허깨비",
+   "publisher": "(주)하이브미디어코프",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "이석훈 감독 사극 <허깨비>, 송강호에 이어 이민호 캐스팅 확정, 산골 촌부 형제 역",
+   "reason": "톱 배우지만 개봉일 없는 단순 캐스팅 소식",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "개봉 시기 언급 없음"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "송강호·이민호 첫 호흡"
+    },
+    "experience": {
+     "score": 0,
+     "reason": "단순 캐스팅 소식으로 경험 방법 없음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진자료 링크 있으나 소속사 출처 사진, 조건 불명"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "한 번 보고 지나갈 캐스팅 정보"
+    }
+   },
+   "bonus": [],
+   "total": 36,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
   },
   {
    "id": "1a233fb3e9a532cc",
@@ -11185,6 +11606,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a2596b2b3d20995",
+   "source": "gmail",
+   "subject": "보안 알림",
+   "sender": "Google <no-reply@accounts.google.com>",
+   "received_at": "2026-12-09T06:08:43+00:00",
+   "n_images": 0,
+   "n_web": 5,
+   "scored_at": "2026-12-09T15:10+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "보안 알림",
+   "publisher": "Google",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "편성 에이전트에 버킷 계정 데이터 접근 권한이 허용됐다는 Google 보안 알림입니다.",
+   "reason": "계정 보안 알림이라 보도자료가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
