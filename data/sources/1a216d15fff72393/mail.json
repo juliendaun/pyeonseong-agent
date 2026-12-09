@@ -1,0 +1,26 @@
+{
+ "id": "1a216d15fff72393",
+ "subject": "보안 알림",
+ "sender": "Google <no-reply@accounts.google.com>",
+ "received_at": "2026-11-26T07:45:47+00:00",
+ "text": "[image: Google]\r\n일부 Google 계정 데이터에 대한 bigsmilejoo의 액세스를 허용하셨습니다\r\n\nmaster.lpbucket@gmail.com\r\n\n일부 Google 계정 데이터에 대한 bigsmilejoo의 액세스를 허용하지 않으셨다면  \r\n다른 사람이 내 Google 계정 데이터에\r\n액세스하려는 것일 수도 있습니다.\r\n\n지금 잠시 시간을 내어 계정 활동 기록을 확인하고 계정 보안을 강화하세요.\r\n활동 확인\r\n<https://accounts.google.com/AccountChooser?Email=master.lpbucket@gmail.com&continue=https://myaccount.google.com/alert/nt/1795679147000?rfn%3D127%26rfnc%3D1%26eid%3D-4996437783695091164%26et%3D0>\r\nGoogle 계정\r\n<https://accounts.google.com/AccountChooser?Email=master.lpbucket@gmail.com&continue=https://myaccount.google.com/connections/overview/AUKa-R4hqGwagCtFvWblqnYybD6WG85ZdUL_eSV7jzZzftXhS7w4HdR6Kb-0_eMHGtfyXJbpW1sm6O8JerYPfky8jLk?utm_source%3Dsec_alert%26utm_medium%3Demail_notification%26force_all%3Dtrue>에서\r\nbigsmilejoo의 데이터 액세스 권한을 언제든지 변경하실 수 있습니다.\r\n다음 페이지에서 보안 활동도 확인할 수 있습니다.\r\nhttps://myaccount.google.com/notifications\r\n이 이메일은 Google 계정 및 서비스의 중요한 변경사항을 알려드리기 위해  \r\n발송되었습니다.\r\n© 2026 Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA",
+ "images": [],
+ "image_urls": [
+  "https://www.gstatic.com/images/branding/googlelogo/2x/googlelogo_color_74x24dp.png",
+  "https://lh3.googleusercontent.com/a/ACg8ocIXIB2FNuKBRRFCoCUjPkbEbkpYlyGqFUxQZttre_aKwQdw19Y=s96-c"
+ ],
+ "links": [
+  {
+   "url": "https://accounts.google.com/AccountChooser?Email=master.lpbucket@gmail.com&continue=https://myaccount.google.com/alert/nt/1795679147000?rfn%3D127%26rfnc%3D1%26eid%3D-4996437783695091164%26et%3D0",
+   "text": "활동 확인"
+  },
+  {
+   "url": "https://accounts.google.com/AccountChooser?Email=master.lpbucket@gmail.com&continue=https://myaccount.google.com/connections/overview/AUKa-R4hqGwagCtFvWblqnYybD6WG85ZdUL_eSV7jzZzftXhS7w4HdR6Kb-0_eMHGtfyXJbpW1sm6O8JerYPfky8jLk?utm_source%3Dsec_alert%26utm_medium%3Demail_notification%26force_all%3Dtrue",
+   "text": "Google 계정"
+  },
+  {
+   "url": "https://myaccount.google.com/notifications",
+   "text": "https://myaccount.google.com/notifications"
+  }
+ ]
+}
