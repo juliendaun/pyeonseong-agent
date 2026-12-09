@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T08:33+09:00",
+ "generated_at": "2026-12-10T08:35+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -16532,7 +16532,8 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": 5
+   "d_day": 5,
+   "decision": null
   },
   {
    "id": "1a257fea2d4e40c2",
@@ -19321,7 +19322,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 6
+   "d_day": 6,
+   "decision": null
   },
   {
    "id": "1a234f825462c806",
@@ -21353,7 +21355,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 6
+   "d_day": 6,
+   "decision": null
   },
   {
    "id": "1a254df1d82455da",
@@ -21761,7 +21764,8 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 6
+   "d_day": 6,
+   "decision": null
   },
   {
    "id": "1a253163f3f1a144",
@@ -22131,7 +22135,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 8
+   "d_day": 8,
+   "decision": null
   },
   {
    "id": "1a20ab020e7d4047",
@@ -22554,7 +22559,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 14
+   "d_day": 14,
+   "decision": null
   },
   {
    "id": "1a252c0a4f9ea23a",
@@ -23512,7 +23518,8 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 27
+   "d_day": 27,
+   "decision": null
   },
   {
    "id": "1a24d99cdb34bbf3",
@@ -23781,7 +23788,8 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": 27
+   "d_day": 27,
+   "decision": null
   },
   {
    "id": "1a234ec27e745640",
@@ -23997,7 +24005,8 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 34
+   "d_day": 34,
+   "decision": null
   },
   {
    "id": "1a21a9ab0df1a108",
@@ -24584,7 +24593,8 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 146
+   "d_day": 146,
+   "decision": null
   },
   {
    "id": "1a23a92c7d8497f3",
@@ -25138,7 +25148,8 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": null
+   "d_day": null,
+   "decision": null
   },
   {
    "id": "1a23ef37c46e87f3",
