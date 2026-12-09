@@ -30,6 +30,7 @@ header{background:#0c0c0c;color:#fff}
 header .wrap{display:flex;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .brand{display:flex;align-items:center;gap:14px}
 .brand img{height:17px;display:block}
+.brand a.home{display:block;cursor:pointer}.brand a.home:hover{opacity:.75}
 .brand .bar{width:1px;height:22px;background:#3a3a3a}
 header h1{font-size:15.5px;margin:0;letter-spacing:-.02em;font-weight:700}
 header h1 small{display:block;font-size:12px;color:#8d8d8d;font-weight:500;letter-spacing:0;margin-top:1px}
@@ -329,7 +330,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 </div>
 
 <header><div class="wrap">
-  <div class="brand"><img src="template/assets/lifeplus_tv_logo.png" alt="LIFEPLUS TV"><span class="bar"></span>
+  <div class="brand"><a class="home" href="./" title="처음 화면으로"><img src="template/assets/lifeplus_tv_logo.png" alt="LIFEPLUS TV"></a><span class="bar"></span>
   <h1>인스타그램 콘텐츠 에이전트<small id="gen">불러오는 중</small></h1></div>
   <span class="live" id="live"><i></i><span id="liveTxt">연결 확인 중</span></span>
 </div></header>
