@@ -412,11 +412,10 @@ const $ = s => document.querySelector(s);
 const undot = s => String(s ?? "").replace(/\s+\u00b7\s+/g, " / ").replace(/\u00b7/g, ", ");
 const esc = s => undot(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let DB = {items:[], scoring:{}}, RULES = null, DEC = {}, MANUAL = {}, SL = {}, BEAT = null, PENDING = 0, PW = "";
-// PO 컨펌 공유용 화면: ?po=<id>,<id> 는 그 소재만, ?po 는 선별 목록 전체 (#select 는 예전 링크 호환)
+// PO 컨펌 공유용 화면: ?po (예전 ?po=<id> 링크, #select 도 선별 목록 전체)
 const QS = new URLSearchParams(location.search);
 let SHARE = QS.has("po") || location.hash === "#select";
-const SHARE_IDS = (QS.get("po") || "").split(",").map(x => x.trim()).filter(Boolean);
-const poLink = ids => location.origin + location.pathname + "?po" + (ids.length ? "=" + ids.map(encodeURIComponent).join(",") : "");
+const poLink = () => location.origin + location.pathname + "?po";
 let TAB = "pick", CAT = "", HOT = false;
 const decOn = () => !!SITE.decisionsUrl;
 let AX = [["timeliness","시의성"],["buzz","화제성"],["experience","경험 가능"],["assets","자료 확보"],["save_share","저장/공유"]];
@@ -652,7 +651,7 @@ function slCard(g, step){
     </div></div>`;
 }
 function selectHTML(G){
-  const list = G.filter(g => SL[g.rep.id] && (!SHARE_IDS.length || SHARE_IDS.includes(g.rep.id)));
+  const list = G.filter(g => SL[g.rep.id]);
   const by = {picked: [], ok: [], made: [], reject: []};
   list.forEach(g => by[SL_STEP(g)]?.push(g));
   Object.values(by).forEach(a => a.sort((x, y) => (SL[x.rep.id].at < SL[y.rep.id].at ? 1 : -1)));
@@ -660,7 +659,7 @@ function selectHTML(G){
   const step = (n, name, cnt, on) => `<div class="step ${on ? "on" : ""}"><b>${n}</b><span>${name}</span><em>${cnt}</em></div>`;
   const sec = (title, sub, gs, k, extra = "") => `<section class="slsec ${k}"><div class="slhead"><h2>${title} <span class="c">${gs.length}</span></h2><span class="sub">${sub}</span>${extra}</div>
     ${gs.map(g => slCard(g, k)).join("") || `<div class="slempty">없음</div>`}</section>`;
-  return `${SHARE ? `<div class="sharebanner"><b>📋 PO 컨펌 요청${SHARE_IDS.length ? ` ${list.length}건` : ""}</b><span>소재마다 <b>✅ OK</b> 또는 <b>↩ 반려</b>를 눌러 주세요.</span><a href="${location.pathname}">전체 페이지 열기</a></div>` : ""}
+  return `${SHARE ? `<div class="sharebanner"><b>📋 PO 컨펌 요청 (컨펌 대기 ${by.picked.length}건)</b><span>소재마다 <b>✅ OK</b> 또는 <b>↩ 반려</b>를 눌러 주세요.</span><a href="${location.pathname}">전체 페이지 열기</a></div>` : ""}
     <div class="stepper">
       ${step("1", "뉴스레터에서 담기", list.length, true)}<i>→</i>
       ${step("2", "PO 컨펌", by.picked.length + " 대기", by.picked.length)}<i>→</i>
@@ -791,7 +790,7 @@ function rulesHTML(){
 /* ── 그리기 ── */
 const HELP = {
   pick: "메일함에 받은 뉴스레터입니다. 가장 최근에 받은 순이에요. <b>⭐ AI 추천</b>을 누르면 AI가 추천한 것만 보여요. 만들고 싶은 것은 <b>☐ 선별 담기</b>로 담아 <b>📋 선별 / 컨펌</b> 탭에서 PO 컨펌을 받으세요.",
-  select: "뉴스레터에서 담은 소재를 PO님께 컨펌받고, OK 난 것만 시안으로 만듭니다. <b>컨펌 링크</b>를 보내면 PO님은 링크에 담긴 소재만 보고 OK 또는 반려를 누를 수 있어요.",
+  select: "뉴스레터에서 담은 소재를 PO님께 컨펌받고, OK 난 것만 시안으로 만듭니다. <b>컨펌 페이지 링크</b>를 보내면 PO님은 선별한 소재 전체를 이 화면으로 보고 OK 또는 반려를 누를 수 있어요.",
   manual: "뉴스레터가 아닌 자료(트라이브 콘텐츠 등)로 시안을 만듭니다. 링크, 글, 사진을 넣고 <b>시안 만들기</b>를 누르면 같은 형식(커버 1장 + 내지 4~6장, 본문, 댓글)으로 만들어집니다.",
   draft: "위에서 <b>뉴스레터 시안</b> / <b>직접 만든 시안</b>을 골라 보세요. 시안을 확인하고 <b>수정 요청</b> 또는 <b>발행하기</b>를 누르세요. 카드 오른쪽 위 <b>접기</b>로 접어 둘 수 있어요.",
   done: "인스타그램에 올린 콘텐츠입니다. 접혀 있으니 필요할 때 눌러서 펼쳐 보세요.",
@@ -987,7 +986,7 @@ document.addEventListener("click", e => {
     return;
   }
   if (t.dataset.share !== undefined){
-    navigator.clipboard?.writeText(poLink([])).then(() => toast("컨펌 페이지 링크를 복사했습니다. 팀 비밀번호와 함께 보내 주세요."));
+    navigator.clipboard?.writeText(poLink()).then(() => toast("컨펌 페이지 링크를 복사했습니다. 팀 비밀번호와 함께 보내 주세요."));
     return;
   }
   if (t.dataset.del){
