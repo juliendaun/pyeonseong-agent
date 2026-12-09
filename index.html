@@ -1138,6 +1138,13 @@ async function boot(){
   setInterval(() => { if (!document.hidden){ n++; refresh(busy() || n % 6 === 0) } }, 10000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(true) });
   setInterval(renderLive, 30000);
+  // 페이지(index.html)가 새로 올라오면 브라우저에 남은 예전 화면 대신 저절로 새 화면으로 바꾼다
+  const pageSig = async () => { const t = await (await fetch(location.pathname + "?v=" + Date.now(), {cache: "no-store"})).text(); return t.length + ":" + t.slice(-400) };
+  let SIG = null; pageSig().then(x => SIG = x).catch(() => {});
+  setInterval(async () => {
+    if (document.hidden || !SIG || $("#modal").classList.contains("on")) return;
+    try{ if (await pageSig() !== SIG) location.reload() }catch{}
+  }, 60000);
 }
 (async () => {
   let saved = ""; try{ saved = sessionStorage.getItem("pyeonseong_pw") || "" }catch{}
