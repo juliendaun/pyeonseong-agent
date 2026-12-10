@@ -783,6 +783,25 @@ def main():
         scored["ids"] = sorted(done)
         save(DATA / "scored.json", scored)            # 중간에 멈춰도 진행분은 남긴다
 
+    # 날짜, D-day, '오늘' 이 들어간 옛 '이유' 한 줄은 시점 뉘앙스 문장으로 다시 쓴다 (한 번에 40건씩)
+    old = [it for it in items.values() if not stop and not it.get("not_news") and it.get("reason")
+           and it.get("reason_v") != llm.REASON_VERSION
+           and re.search(r"D[-+]\d|D-?DAY|오늘|내일|\d{1,2}/\d{1,2}", it["reason"], re.I)][:40]
+    if old:
+        try:
+            new = llm.rewrite_reasons(SETTINGS["model"], [{k: it.get(k, "") for k in
+                    ("id", "title", "kind", "key_date_type", "key_date", "end_date", "reason", "summary")} for it in old],
+                today.isoformat())
+            for it in old:
+                if new.get(it["id"]):
+                    it["reason"] = new[it["id"]]
+                it["reason_v"] = llm.REASON_VERSION
+            print(f"이유 다시 쓰기 {len(new)}건")
+        except llm.UsageLimit:
+            pass
+        except Exception:
+            traceback.print_exc()
+
     # 본문 가이드가 바뀐 시안은 본문·댓글만 다시 쓴다
     for it in items.values():
         if stop:
