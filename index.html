@@ -73,9 +73,9 @@ nav.tabs .stp.on .no{background:#e5322d}
 nav.tabs .grp{padding:0 5px 0 10px;gap:10px}
 nav.tabs .grp .sl{cursor:pointer}
 nav.tabs .seg{display:flex;gap:4px}
-nav.tabs .seg button{height:32px;padding:0 14px;font-size:13.5px;font-weight:700;line-height:1;border-radius:8px;background:#fff;color:#5b5b5b;border:1px solid #dcd9d3;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+nav.tabs .seg button{height:32px;padding:0 14px;font-size:13.5px;font-weight:700;line-height:1;border-radius:8px;background:#fff;color:#5b5b5b;border:1px solid #dcd9d3;box-shadow:none}
 nav.tabs .seg button:hover{color:var(--ink);border-color:#bdb9b2;background:#fff}
-nav.tabs .seg button.on{background:#111;color:#fff;border-color:#111;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+nav.tabs .seg button.on{background:#111;color:#fff;border-color:#111;box-shadow:none}
 nav.tabs .grp.on .seg button:not(.on){background:#f6f5f2}
 nav.tabs .arr{color:#b3b0aa;font-size:18px;font-weight:700;padding:0 2px;flex:none}
 nav.tabs .util{height:42px;box-sizing:border-box;padding:0 14px;font-size:13.5px;line-height:1;color:#77746e}
@@ -284,23 +284,16 @@ body:has(.modal.on), body:has(.light.on){overflow:hidden}
 .dsec small{font-size:12.5px;font-weight:500;color:var(--sub)}
 .draft.open{box-shadow:0 2px 4px rgba(0,0,0,.05),0 12px 30px rgba(0,0,0,.12);border-color:#cfccc6}
 .draft.folded .fph{width:44px;height:55px;border-radius:6px;flex:none;background:#f1efeb;display:grid;place-items:center}
-.verdict{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--line)}
-.verdict .vh{display:flex;align-items:flex-start;gap:10px}
-.verdict b{flex:none;font-size:11.5px;font-weight:800;letter-spacing:.02em;padding:3px 9px;border-radius:6px;background:#dddad4;color:var(--ink2);margin-top:1px}
-.verdict p{flex:1;min-width:0;margin:0;font-size:15.5px;font-weight:700;line-height:1.45;letter-spacing:-.03em;color:var(--ink)}
-.verdict.rec{border-color:#f3c9c4}.verdict.rec b{background:#e5322d;color:#fff}
-.verdict .pts{display:grid;gap:5px;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line2);font-size:13.5px;line-height:1.5;color:var(--ink2)}
-.verdict .pts div{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:baseline;gap:8px;min-width:0}
-.verdict .pts .k{justify-self:start;font-size:11px;font-weight:800;padding:2px 8px;border-radius:5px;background:#ebe9e4;color:var(--ink2)}
-.verdict .pts .v{min-width:0}
-.whn{display:inline-flex;align-items:center;gap:6px;margin-left:4px;font-size:13.5px;font-weight:600;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
-.whn .ty{color:var(--sub);font-weight:600}
-.whn .lf{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#efede8;color:var(--sub)}
-.whn.soon .lf{background:#fdeceb;color:#c4281c}
-.whn.past{color:var(--faint)}.whn.none{color:var(--faint);font-weight:500}
-.tagrow{margin-top:10px}
-.verdict .pts .k.bad{background:#fdeceb;color:#c4281c}
-.verdict .pts i{flex:none;font-style:normal;font-weight:700;color:var(--ink);font-size:13px}
+.verdict{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:#faf7ef;display:grid;gap:8px}
+.verdict .vr{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:baseline}
+.verdict .k{display:inline-block;box-sizing:border-box;width:64px;text-align:center;font-size:11.5px;font-weight:700;line-height:20px;border-radius:6px;background:#ece7da;color:#6d6658;letter-spacing:-.01em}
+.verdict .k.rec{background:#e5322d;color:#fff}
+.verdict .k.bad{background:#fbe3e0;color:#c4281c}
+.verdict p{margin:0;min-width:0;font-size:13.5px;line-height:20px;color:var(--ink2)}
+.verdict .vr.main p{font-size:15.5px;font-weight:700;line-height:22px;letter-spacing:-.03em;color:var(--ink)}
+.verdict .vr.main{padding-bottom:8px;border-bottom:1px solid #ece6d6}
+.verdict .vr.main:last-child{padding-bottom:0;border-bottom:0}
+.verdict p i{font-style:normal;font-weight:700;color:var(--ink)}
 .draft{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:14px;box-shadow:var(--shadow)}
 .draft .head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
 .draft .head .ttl{flex:1}
@@ -940,15 +933,12 @@ function loadInline(id, body, scroll){
 /* 뉴스레터 카드의 결론: 추천/보류 + 이유 한 줄 + 근거 (시점, 강점/약점, 무슨 소식인지) */
 function verdictHTML(it){
   const rec = it.ai_status === "후보" && !it.not_news;
-  const head = `<div class="vh"><b>${it.not_news ? "제외" : rec ? "추천" : "보류"}</b><p>${esc(cleanReason(it) || it.summary)}</p></div>`;
+  const row = (k, cls, v, main = "") => `<div class="vr ${main}"><b class="k ${cls}">${k}</b><p>${v}</p></div>`;
+  const head = row(it.not_news ? "제외" : rec ? "추천" : "보류", rec ? "rec" : "", esc(cleanReason(it) || it.summary), "main");
   if (it.not_news) return `<div class="verdict">${head}</div>`;
   const sc = it.scores || {}, ax = PT_ORDER.filter(k => sc[k]).map(k => AX.find(a => a[0] === k));
   const low = ax.length ? ax.reduceRight((a, b) => sc[b[0]].score < sc[a[0]].score ? b : a) : null;
-  const rows = [
-    it.summary ? `<div><span class="k">소식</span><span class="v">${esc(it.summary)}</span></div>` : "",
-    low && sc[low[0]].score <= 15 ? `<div><span class="k bad">걸리는 점</span><span class="v"><i>${low[1]}</i>${esc(sc[low[0]].reason)}</span></div>` : "",
-  ].join("");
-  return `<div class="verdict ${rec ? "rec" : ""}">${head}${rows ? `<div class="pts">${rows}</div>` : ""}</div>`;
+  return `<div class="verdict">${head}${it.summary ? row("요약", "", esc(it.summary)) : ""}${low && sc[low[0]].score <= 15 ? row("걸리는 점", "bad", `<i>${low[1]}</i> ${esc(sc[low[0]].reason)}`) : ""}</div>`;
 }
 function infoCard(g, {cls = "", id, tags = "", lead = "", row = ""}){
   const it = g.rep;
