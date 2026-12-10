@@ -72,11 +72,15 @@ nav.tabs .grp{padding:4px 4px 4px 8px}
 nav.tabs .grp .sl{margin-right:2px}
 nav.tabs .seg{display:flex;gap:2px;background:#e9e8e4;border-radius:9px;padding:3px}
 nav.tabs .grp.on .seg{background:#f1f0ec}
-nav.tabs .seg button{padding:6px 12px;font-size:13px;border-radius:7px}
+nav.tabs .seg button{border-radius:7px}
 nav.tabs .seg button.on{background:#111;color:#fff;box-shadow:none}
 nav.tabs .arr{color:#b3b0aa;font-size:18px;font-weight:700;padding:0 2px;flex:none}
-nav.tabs .util{font-size:13px;padding:8px 14px}
-.tabhelp{font-size:13.5px;line-height:1.6;color:var(--sub);margin:2px 4px 18px}
+nav.tabs .util{padding:0 14px}
+nav.tabs .stp,nav.tabs .util{height:40px;box-sizing:border-box;font-size:14px;line-height:1}
+nav.tabs .grp{height:40px;box-sizing:border-box}
+nav.tabs .seg button{height:32px;padding:0 13px;font-size:14px;line-height:1;font-weight:700}
+.tabhelp{font-size:13.5px;line-height:28px;min-height:28px;color:var(--sub);margin:2px 4px 18px}
+.tabhelp .btn{height:28px;padding:0 12px;font-size:12.5px;line-height:26px;margin-left:8px;vertical-align:top}
 .tabhelp b{color:var(--ink2)}
 
 /* 거르기 */
@@ -283,8 +287,16 @@ body:has(.modal.on), body:has(.light.on){overflow:hidden}
 .verdict p{flex:1;min-width:0;margin:0;font-size:15.5px;font-weight:700;line-height:1.45;letter-spacing:-.03em;color:var(--ink)}
 .verdict.rec{background:#fff4ee}.verdict.rec b{background:#e5322d;color:#fff}
 .verdict .pts{display:grid;gap:5px;margin:10px 0 0;padding-top:10px;border-top:1px solid rgba(0,0,0,.06);font-size:13.5px;line-height:1.5;color:var(--ink2)}
-.verdict .pts div{display:flex;align-items:baseline;gap:8px;min-width:0}
-.verdict .pts .k{flex:none;font-size:11px;font-weight:800;padding:2px 8px;border-radius:5px;background:#e3f3e8;color:#1f7a3f}
+.verdict .pts div{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:baseline;gap:8px;min-width:0}
+.verdict .pts .k{justify-self:start;font-size:11px;font-weight:800;padding:2px 8px;border-radius:5px;background:#ebe9e4;color:var(--ink2)}
+.verdict .pts .v{min-width:0}
+.when{display:flex;align-items:baseline;gap:8px;margin-top:12px;font-size:14px;line-height:20px}
+.when .wk{font-size:12px;font-weight:700;color:var(--sub);min-width:28px}
+.when b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.when b.none{color:var(--faint);font-weight:600}
+.when .wl{font-size:12.5px;font-weight:700;color:var(--sub);padding:1px 8px;border-radius:999px;background:#efede8}
+.when .wl.soon{background:#fdeceb;color:#c4281c}.when .wl.past{color:var(--faint)}
+.tagrow{margin-top:10px}
 .verdict .pts .k.bad{background:#fdeceb;color:#c4281c}
 .verdict .pts i{flex:none;font-style:normal;font-weight:700;color:var(--ink);font-size:13px}
 .draft{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:14px;box-shadow:var(--shadow)}
@@ -673,10 +685,31 @@ function scoreBox(it){
   const t = it.total >= 85 ? "t1" : it.total >= 70 ? "t2" : "";
   return `<div class="score ${t}"><b>${it.total}</b><span>/ 100점</span>${it.ai_status === "후보" ? `<span class="tag hot lv">AI 추천</span>` : ""}</div>`;
 }
+// 날짜는 모든 카드에서 같은 말로: "개봉 12/16(화) · 6일 남음" (D-6 같은 표기와 '오늘' 같은 상대 표현은 쓰지 않는다)
+const WD = "일월화수목금토";
+const mdw = d => { const x = new Date(d + "T00:00:00+09:00"); return isNaN(x) ? md(d) : `${md(d)}(${WD[(x.getUTCDay() + (x.getUTCHours() >= 15 ? 1 : 0)) % 7]})` };
+function whenOf(it){
+  if (!it.key_date) return null;
+  const n = ddayOf(it.key_date), e = it.end_date ? ddayOf(it.end_date) : null, ty = it.key_date_type || "일정";
+  const date = mdw(it.key_date) + (it.end_date ? " ~ " + mdw(it.end_date) : "");
+  const left = n > 0 ? [`${n}일 남음`, n <= 21 ? "soon" : ""] : n === 0 ? [`${ty} 당일`, "soon"]
+    : e != null && e >= 0 ? [e === 0 ? "오늘 종료" : `진행 중, ${e}일 남음`, "soon"] : [`${-n}일 지남`, "past"];
+  return {ty, date, left: left[0], cls: left[1]};
+}
 function dateTag(it){
-  if (!it.key_date) return "";
-  const n = it.d_day, cls = n != null && n >= 0 && n <= 7 ? "dday" : "";
-  return `<span class="tag ${cls}">${esc(it.key_date_type)} ${md(it.key_date)}${it.end_date ? "~" + md(it.end_date) : ""}, ${dday(n)}</span>`;
+  const w = whenOf(it);
+  return w ? `<span class="tag ${w.cls === "soon" ? "dday" : ""}">${esc(w.ty)} ${w.date} · ${w.left}</span>` : "";
+}
+function whenRow(it){
+  const w = whenOf(it);
+  return `<div class="when">${w ? `<span class="wk">${esc(w.ty)}</span><b>${w.date}</b><span class="wl ${w.cls}">${w.left}</span>` : `<span class="wk">일정</span><b class="none">날짜 미정</b>`}</div>`;
+}
+// AI 이유 문장의 상대 표현(D-6, 오늘)은 채점한 날 기준이라 시간이 지나면 틀린다 → 실제 날짜(12/16)로 바꿔 보여 준다
+function cleanReason(it){
+  const base = new Date(new Date(it.scored_at || it.received_at || Date.now()).getTime() + 9 * 3600e3);
+  const at = k => { const x = new Date(base); x.setUTCDate(x.getUTCDate() + k); return `${x.getUTCMonth() + 1}/${x.getUTCDate()}` };
+  return String(it.reason || "").replace(/D([-+])(\d+)/gi, (m, sg, n) => at(sg === "-" ? +n : -n)).replace(/D-?DAY/gi, at(0))
+    .replace(/(^|\s)오늘(?=\s)/g, "$1" + at(0)).replace(/(^|\s)내일(?=\s)/g, "$1" + at(1)).replace(/(^|\s)어제(?=\s)/g, "$1" + at(-1));
 }
 function bars(it){
   if (it.not_news || !it.scores) return "";
@@ -790,7 +823,6 @@ function openDetail(id){
 function itemHTML(g){
   const it = g.rep, st = g.st;
   const tags = [
-    dateTag(it),
     st === "보류" && lastDec(it)?.action === "hold" ? `<span class="tag red">보류함</span>` : "",
     {"제작":`<span class="tag blue">시안 만드는 중</span>`, "수정 중":`<span class="tag blue">수정 중</span>`, "검수":`<span class="tag green">시안 완성</span>`, "발행":`<span class="tag dday">발행 완료</span>`}[st] || "",
     st === "후보" ? "" : it.miss ? `<span class="tag amber">${esc(it.miss)}</span>` : "",
@@ -906,7 +938,15 @@ function loadInline(id, body, scroll){
 /* 뉴스레터 카드의 결론: 추천/보류 + 이유 한 줄 + 근거 (시점, 강점/약점, 무슨 소식인지) */
 function verdictHTML(it){
   const rec = it.ai_status === "후보" && !it.not_news;
-  return `<div class="verdict ${rec ? "rec" : ""}"><div class="vh"><b>${it.not_news ? "제외" : rec ? "추천" : "보류"}</b><p>${esc(it.reason || it.summary)}</p></div>${it.not_news ? "" : points(it)}</div>`;
+  const head = `<div class="vh"><b>${it.not_news ? "제외" : rec ? "추천" : "보류"}</b><p>${esc(cleanReason(it) || it.summary)}</p></div>`;
+  if (it.not_news) return `<div class="verdict">${head}</div>`;
+  const sc = it.scores || {}, ax = PT_ORDER.filter(k => sc[k]).map(k => AX.find(a => a[0] === k));
+  const low = ax.length ? ax.reduceRight((a, b) => sc[b[0]].score < sc[a[0]].score ? b : a) : null;
+  const rows = [
+    it.summary ? `<div><span class="k">소식</span><span class="v">${esc(it.summary)}</span></div>` : "",
+    low && sc[low[0]].score <= 15 ? `<div><span class="k bad">걸리는 점</span><span class="v"><i>${low[1]}</i>${esc(sc[low[0]].reason)}</span></div>` : "",
+  ].join("");
+  return `<div class="verdict ${rec ? "rec" : ""}">${head}${rows ? `<div class="pts">${rows}</div>` : ""}</div>`;
 }
 function infoCard(g, {cls = "", id, tags = "", lead = "", row = ""}){
   const it = g.rep;
@@ -915,8 +955,9 @@ function infoCard(g, {cls = "", id, tags = "", lead = "", row = ""}){
     <div>
       <div class="ttl">${lead}<h2>${esc(it.title)}</h2></div>
       <div class="meta">${meta}</div>
-      ${tags ? `<div class="row" style="margin-top:10px">${tags}</div>` : ""}
+      ${it.not_news ? "" : whenRow(it)}
       ${verdictHTML(it)}
+      ${tags ? `<div class="row tagrow">${tags}</div>` : ""}
       ${row}
     </div>
     <div class="side">
@@ -1098,11 +1139,11 @@ function rulesHTML(){
 
 /* ── 그리기 ── */
 const HELP = {
-  pick: "메일함에 온 보도자료를 AI가 채점한 목록이에요. 만들 소재는 <b>🎨 시안 만들기</b>를 누르세요. 완성되면 시안 탭에서 PO 컨펌을 받아요.",
-  manual: "뉴스레터가 아닌 자료(트라이브 콘텐츠 등)로 시안을 만듭니다. 링크, 글, 사진을 넣고 <b>시안 만들기</b>를 누르면 같은 형식(커버 1장 + 내지 4~6장, 본문, 댓글)으로 만들어집니다.",
-  draft: "완성된 시안을 PO님이 <b>✅ 컨펌 OK</b> 또는 <b>↩ 반려</b>합니다. OK 난 시안만 <b>발행하기</b>가 나와요. <button class=\"btn sm\" data-share>🔗 PO 컨펌 링크 복사</button>",
-  done: "인스타그램에 올린 콘텐츠입니다. 접혀 있으니 필요할 때 눌러서 펼쳐 보세요.",
-  rules: "AI가 소재 점수를 매기는 기준입니다.",
+  pick: "AI가 채점한 보도자료 목록이에요. 만들 소재는 <b>🎨 시안 만들기</b>를 누르세요.",
+  manual: "뉴스레터 밖 자료(링크, 글, 사진)로 같은 형식의 시안을 만들어요.",
+  draft: "완성된 시안을 PO님이 <b>컨펌 OK</b> 또는 <b>반려</b>해요. OK 난 시안만 발행할 수 있어요. <button class=\"btn sm\" data-share>🔗 PO 컨펌 링크 복사</button>",
+  done: "인스타그램에 올린 콘텐츠예요. 눌러서 펼쳐 보세요.",
+  rules: "AI가 소재 점수를 매기는 기준이에요.",
 };
 let LAST_HTML = "", VIEW = "all";
 const SORTS = [["new", "최근 받은 순"], ["soon", "개봉·오픈 임박 순"], ["hi", "AI 점수 높은 순"], ["lo", "AI 점수 낮은 순"]];
