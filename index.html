@@ -154,7 +154,21 @@ details.more[open]>summary::before{content:"▾ ";}
 .dv .bonus{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .dv .bonus span{font-size:12.5px;padding:4px 10px;border-radius:999px;background:#eef4ff;color:#2f5bc4;font-weight:600}
 .dv .bonus span.minus{background:#fdeeee;color:#c0281f}
-.dv .formula{font-size:12px;color:var(--faint);margin-top:8px}
+.dv .lbl .hint{cursor:help;font-weight:500}
+.srcfold{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.srchead{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:#fbfaf8;padding:14px 16px;cursor:pointer}
+.srchead:hover{background:#f6f5f1}
+.srchead .ic{font-size:18px;flex:none}
+.srchead .tx{flex:1;min-width:0}
+.srchead small{display:block;font-size:12px;color:var(--faint);font-weight:600;margin-bottom:2px}
+.srchead b{display:block;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srchead .chev{flex:none;font-size:12.5px;font-weight:700;color:var(--sub);padding:5px 10px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.srchead .chev::after{content:" ▾";display:inline-block;transition:transform .2s}
+.srcfold.open .srchead .chev{font-size:0}
+.srcfold.open .srchead .chev::before{content:"접기";font-size:12.5px}
+.srcfold.open .srchead .chev::after{font-size:12.5px;transform:rotate(180deg)}
+.srcbody{padding:18px 20px 6px;border-top:1px solid var(--line2);display:grid;gap:16px;animation:fade .2s ease-out}
+.srcwrap{display:grid;gap:16px}
 .dv .mail{font-size:13.5px;color:var(--sub);line-height:1.6}
 .dv .mail b{display:block;color:var(--ink);font-size:14px;font-weight:700}
 .dv .mail a, .dv .sibs a{color:var(--ink);font-weight:600}
@@ -193,7 +207,8 @@ details.more[open]>summary::before{content:"▾ ";}
 .slmain .pts .k.bad{background:#fdf1e4;color:#b05a00}
 .slmain .lnk{font-size:12.5px;font-weight:600;color:var(--sub);text-decoration:none;padding:4px 6px;border-radius:6px}
 .slmain .lnk:hover{color:var(--ink);background:#f4f2ee}
-.srcmeta{font-size:13px;color:var(--sub);line-height:1.5}
+.srcmeta{font-size:13px;color:var(--sub);line-height:1.55}
+.srcmeta a{color:var(--faint)}
 .srcnav{display:grid;gap:6px}
 .srcnav .lbl{margin-bottom:2px}
 .srcnav button{display:flex;gap:10px;align-items:baseline;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -205,11 +220,12 @@ details.more[open]>summary::before{content:"▾ ";}
 .srcimgs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
 .srcimgs:empty{display:none}
 .srcimgs img{height:92px;border-radius:8px;cursor:zoom-in;flex:none}
-.srcdoc{font-size:15px;line-height:1.8;color:var(--ink2);word-break:keep-all;letter-spacing:-.01em}
-.srcdoc p{margin:0 0 14px}
-.srcdoc h4{margin:22px 0 8px;font-size:15.5px;color:var(--ink);letter-spacing:-.02em}
-.srcdoc .att{margin:26px 0 14px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--sub)}
-.srcdoc .facts{background:#f7f6f3;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:13.5px;line-height:1.7}
+.srcdoc{font-size:15px;line-height:1.85;color:#333;word-break:keep-all;letter-spacing:-.01em;max-width:62ch}
+.srcdoc p{margin:0 0 16px}
+.srcdoc h4{margin:26px 0 8px;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.5}
+.srcdoc h4+h4{margin-top:0}
+.srcdoc .att{margin:30px 0 16px;padding:8px 12px;border-radius:8px;background:#f4f2ee;font-size:12.5px;font-weight:700;color:var(--sub)}
+.srcdoc .facts{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:13.5px;line-height:1.75;color:var(--ink2)}
 #dmodal.src .box{width:min(760px,100%)}
 #dmodal .box{width:min(680px,100%);max-height:88vh;overflow:auto}
 #dmodal .head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
@@ -610,18 +626,19 @@ function detailHTML(it, sibs){
   const t = it.total >= 85 ? "t1" : it.total >= 70 ? "t2" : "";
   const hero = it.not_news ? "" : `<div class="hero"><div class="tot ${t}">${it.total ?? "–"}<small>/ 100</small></div>
     <div class="hs">${it.ai_status === "후보" ? `<span class="tag hot">⭐ AI 추천</span><br>` : ""}${[esc(it.kind), esc(it.publisher)].filter(Boolean).join(" · ")}${it.key_date ? `<br>${esc(it.key_date_type)} ${md(it.key_date)}${it.end_date ? "~" + md(it.end_date) : ""} · ${dday(ddayOf(it.key_date))}` : ""}${it.deadline ? `<br>마감 ${esc(it.deadline)}` : ""}</div></div>`;
-  const axes = it.not_news || !it.scores ? "" : `<div><div class="lbl">항목별 점수</div><div class="axes">${AX.map(([k, name]) => {
+  const axes = it.not_news || !it.scores ? "" : `<div><div class="lbl">항목별 점수 <span class="hint" title="총점 = 다섯 항목 합 × 0.8 + 가점/감점">ⓘ</span></div><div class="axes">${AX.map(([k, name]) => {
       const s = it.scores[k] || {score:0, reason:""};
       return `<div class="ax ${s.score <= 10 ? "low" : ""}"><span class="nm">${name}</span><span class="sv">${s.score}<small>/25</small><span class="tr"><i style="width:${s.score / 25 * 100}%"></i></span></span><span class="rs">${esc(s.reason)}</span></div>`}).join("")}</div>
-    ${(it.bonus || []).length ? `<div class="bonus">${it.bonus.map(b => `<span class="${b.points < 0 ? "minus" : ""}">${b.points > 0 ? "+" : ""}${b.points} ${esc(b.rule)}</span>`).join("")}</div>` : ""}
-    <div class="formula">총점 = 다섯 항목 합 × 0.8 + 가점/감점</div></div>`;
+    ${(it.bonus || []).length ? `<div class="bonus">${it.bonus.map(b => `<span class="${b.points < 0 ? "minus" : ""}">${b.points > 0 ? "+" : ""}${b.points} ${esc(b.rule)}</span>`).join("")}</div>` : ""}</div>`;
   return `<div class="dv">
     ${hero}
     ${it.summary ? `<p class="sum">${esc(it.summary)}</p>` : ""}
     <div><div class="lbl">AI 판단</div><p class="why">${esc(it.reason)}</p></div>
     ${axes}
-    <div><div class="lbl">받은 메일</div><div class="mail"><b>${esc(it.subject)}</b>${esc((it.sender || "").replace(/<[^>]*>|"/g, "").trim())} · ${fmt(it.received_at)}<br><a href="#" data-srcview="${esc(it.id)}">📄 보도자료 원문 보기 →</a></div></div>
-    ${sibs.length ? `<div><div class="lbl">같은 작품으로 온 다른 메일 ${sibs.length}통</div><ul class="sibs">${sibs.map(s => `<li><a href="#" data-srcview="${esc(s.id)}">${esc(s.subject)}</a><span>${fmt(s.received_at)}</span></li>`).join("")}</ul></div>` : ""}
+    <div class="srcfold">
+      <button class="srchead" data-srcfold="${esc(it.id)}"><span class="ic">📄</span><span class="tx"><small>보도자료 원문${sibs.length ? ` · 메일 ${sibs.length + 1}통` : ""}</small><b>${esc(it.subject)}</b></span><span class="chev">펼치기</span></button>
+      <div class="srcbody" hidden></div>
+    </div>
   </div>`;
 }
 /* 메일함 원문 열기: 브라우저에 Gmail 계정이 여러 개면 u/0 이 다른 계정이라 엉뚱한 곳으로 간다.
@@ -721,23 +738,41 @@ function readable(raw){
   }
   return out || `<p>(본문이 없습니다)</p>`;
 }
+/* 원문 본문 (창으로 열 때와 자세히 보기 안에서 펼칠 때 같이 쓴다) */
+function srcView(id, m, g, inline){
+  const all = g ? [g.rep, ...g.sibs].sort((a, b) => a.received_at < b.received_at ? 1 : -1) : [];
+  const attr = inline ? "data-srcin" : "data-srcview";
+  return `${all.length > 1 ? `<div class="srcnav"><div class="lbl">이 작품으로 온 메일 ${all.length}통</div>${all.map(o => `<button class="${o.id === id ? "on" : ""}" ${attr}="${esc(o.id)}"><b>${fmt(o.received_at)}</b><span>${esc(o.subject)}</span></button>`).join("")}</div>` : ""}
+    <div class="srcmeta"><b>${esc(m.subject)}</b>${esc((m.sender || "").replace(/<[^>]*>|"/g, "").trim())} · ${fmt(m.received_at)}${SHARE ? "" : ` · <a href="#" data-mail="${esc(id)}">받은 메일함에서 열기</a>`}</div>
+    <div class="srcimgs">${srcImgs(m).map(u => `<img loading="lazy" src="${esc(u)}" data-pimg alt="" ${okImg}>`).join("")}</div>
+    <div class="srcdoc">${readable(m.text || "")}</div>`;
+}
+const groupOf = id => groups().find(g => g.rep.id === id || g.sibs.some(s => s.id === id));
 function openSource(id){
-  const g = groups().find(g => g.rep.id === id || g.sibs.some(s => s.id === id));
-  const it = g ? [g.rep, ...g.sibs].find(x => x.id === id) : null;
+  const g = groupOf(id);
   $("#dTitle").textContent = g ? g.rep.title : "보도자료 원문";
   $("#dmodal").classList.add("src");
-  if (!$("#dBody .srcnav")) $("#dBody").innerHTML = `<div class="detail"><div class="srcmeta">불러오는 중…</div></div>`;
+  if (!$("#dBody .srcnav")) $("#dBody").innerHTML = `<div class="srcwrap"><div class="srcmeta">불러오는 중…</div></div>`;
   $("#dmodal").classList.add("on");
   srcData(id).then(m => {
-    if (!m){ $("#dBody").innerHTML = `<div class="detail"><div class="srcmeta">원문을 불러오지 못했어요.</div></div>`; return }
-    const all = g ? [g.rep, ...g.sibs].sort((a, b) => a.received_at < b.received_at ? 1 : -1) : [];
-    $("#dBody").innerHTML = `<div class="detail">
-      ${all.length > 1 ? `<div class="srcnav"><div class="lbl">이 작품으로 온 메일 ${all.length}통</div>${all.map((o, n) => `<button class="${o.id === id ? "on" : ""}" data-srcview="${esc(o.id)}"><b>${fmt(o.received_at)}</b><span>${esc(o.subject)}</span></button>`).join("")}</div>` : ""}
-      <div class="srcmeta"><b>${esc(m.subject)}</b>${esc((m.sender || "").replace(/<[^>]*>|"/g, "").trim())} · ${fmt(m.received_at)}${SHARE ? "" : ` · <a href="#" data-mail="${esc(id)}" style="color:var(--faint)">받은 메일함에서 열기</a>`}</div>
-      <div class="srcimgs">${srcImgs(m).map(u => `<img loading="lazy" src="${esc(u)}" data-pimg alt="" ${okImg}>`).join("")}</div>
-      <div class="srcdoc">${readable(m.text || "")}</div>
-    </div>`;
+    $("#dBody").innerHTML = `<div class="srcwrap">${m ? srcView(id, m, g, false) : `<div class="srcmeta">원문을 불러오지 못했어요.</div>`}</div>`;
     $("#dmodal .box").scrollTop = 0;
+  });
+}
+/* 자세히 보기 안에서 원문을 아래로 펼친다 */
+function foldSource(id, el){
+  const wrap = el.closest(".srcfold"), body = wrap.querySelector(".srcbody");
+  const open = !wrap.classList.contains("open");
+  wrap.classList.toggle("open", open);
+  body.hidden = !open;
+  if (open && !body.dataset.id) loadInline(id, body, true);
+}
+function loadInline(id, body, scroll){
+  body.dataset.id = id;
+  if (!body.innerHTML) body.innerHTML = `<div class="srcmeta">불러오는 중…</div>`;
+  srcData(id).then(m => {
+    body.innerHTML = m ? srcView(id, m, groupOf(id), true) : `<div class="srcmeta">원문을 불러오지 못했어요.</div>`;
+    if (scroll){ const box = $("#dmodal .box"), head = body.closest(".srcfold"); box.scrollTo({top: box.scrollTop + head.getBoundingClientRect().top - box.getBoundingClientRect().top - 16, behavior: "smooth"}) }
   });
 }
 function infoCard(g, {cls = "", id, tags = "", lead = "", row = ""}){
@@ -1190,7 +1225,7 @@ document.addEventListener("click", e => {
   if (SORT_OPEN && !e.target.closest(".sortdd")){ SORT_OPEN = false; LAST_HTML = ""; render() }
   const ml = e.target.closest("[data-mail]");
   if (ml){ e.preventDefault(); openMail(ml.dataset.mail); return }
-  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-share],[data-del],[data-fold],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],img[data-pimg],img[data-id]");
+  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-share],[data-del],[data-fold],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
   if (!t) return;
   if (t.dataset.sl){
     const st = t.dataset.sl, id = t.dataset.id;
@@ -1221,6 +1256,8 @@ document.addEventListener("click", e => {
   }
   if (t.dataset.src){ setSrc(t.dataset.src); LAST_HTML = ""; render(); return }
   if (t.dataset.srcview){ e.preventDefault(); openSource(t.dataset.srcview); return }
+  if (t.dataset.srcfold){ e.preventDefault(); foldSource(t.dataset.srcfold, t); return }
+  if (t.dataset.srcin){ e.preventDefault(); loadInline(t.dataset.srcin, t.closest(".srcbody"), false); return }
   if (t.matches("img[data-pimg]")){ const all = [...t.parentElement.querySelectorAll("img[data-pimg]")]; openLight(all.map(x => x.src), all.indexOf(t)); return }
   if (t.dataset.detail){ e.preventDefault(); openDetail(t.dataset.detail) }
   if (t.dataset.goto){ const it = DB.items.find(x => x.id === t.dataset.goto); setSrc(srcOf(it)); delete FOLD[it.id]; showTab(tabOf(eff(it))); document.getElementById(it.id)?.scrollIntoView({block:"center"}) }
