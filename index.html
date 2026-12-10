@@ -80,7 +80,7 @@ nav.tabs .sep{flex:1}
 .filters button .c{font-size:12px;opacity:.65;margin-left:2px;font-variant-numeric:tabular-nums}
 
 /* 소재 카드 */
-.item{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:28px;box-shadow:var(--shadow);transition:box-shadow .18s,transform .18s}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:28px;box-shadow:var(--shadow);transition:box-shadow .22s,transform .22s,border-color .22s}
 .item:hover{box-shadow:var(--shadow-h)}
 .side{border-left:1px solid var(--line2);padding-left:24px;display:flex;flex-direction:column;gap:14px}
 .score{display:flex;align-items:baseline;gap:6px;color:var(--sub)}
@@ -158,8 +158,9 @@ details.more[open]>summary::before{content:"▾ ";}
 .fbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600;color:var(--sub);cursor:pointer;white-space:nowrap}
 .btn.del{margin-left:auto;color:#b42318}
 .draft.folded .btn.del{margin-left:0}
-.btn.pickon{background:#fff4f3;border-color:#f3b4ae;color:#c0281f}
-.item.picked{border-color:#ef8a80;box-shadow:0 0 0 2px #fde3e0,0 6px 22px rgba(229,72,58,.22);transition:box-shadow .2s,border-color .2s}
+.btn.pickon{background:#1f1f1f;border-color:#1f1f1f;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 6px rgba(0,0,0,.18)}
+.item.picked{border-color:#2b2b2b;transform:translateY(-3px);box-shadow:0 0 0 1px #2b2b2b,0 2px 4px rgba(0,0,0,.06),0 14px 32px rgba(0,0,0,.16)}
+.item.picked:hover{box-shadow:0 0 0 1px #2b2b2b,0 2px 4px rgba(0,0,0,.06),0 18px 38px rgba(0,0,0,.2)}
 .slbar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;background:var(--ink);color:#fff;border-radius:999px;padding:8px 8px 8px 20px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .slbar .btn{background:#fff;color:var(--ink);border-color:#fff;border-radius:999px}
 .stepper{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:18px;box-shadow:var(--shadow)}
