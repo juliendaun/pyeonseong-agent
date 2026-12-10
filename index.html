@@ -288,6 +288,19 @@ body:has(.modal.on), body:has(.light.on){overflow:hidden}
 .dsec small{font-size:12.5px;font-weight:500;color:var(--sub)}
 .draft.open{box-shadow:0 2px 4px rgba(0,0,0,.05),0 12px 30px rgba(0,0,0,.12);border-color:#cfccc6}
 .draft.folded .fph{width:44px;height:55px;border-radius:6px;flex:none;background:#f1efeb;display:grid;place-items:center}
+.whn{display:inline-flex;align-items:stretch;height:26px;margin-left:6px;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:12.5px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;background:#fff}
+.whn .d{display:flex;align-items:center;gap:5px;padding:0 10px 0 11px;font-weight:700;color:var(--ink)}
+.whn .d em{font-style:normal;font-weight:600;color:var(--sub)}
+.whn .d small{font-size:11px;font-weight:600;color:var(--faint)}
+.whn .lf{display:flex;align-items:center;padding:0 11px 0 10px;border-left:1px solid var(--line);background:#f6f5f2;font-weight:700;color:var(--sub)}
+.whn.soon{border-color:#f3c9c4}
+.whn.soon .lf{background:#e5322d;border-left-color:#e5322d;color:#fff}
+.whn.past{opacity:.55}
+.whn.none .d{color:var(--faint);font-weight:600}
+.imain{display:flex;flex-direction:column;min-width:0}
+.foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px}
+.foot .ftags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.foot .facts{display:flex;gap:8px;flex:none}
 .verdict{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:#faf7ef;display:grid;gap:8px}
 .verdict .vr{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:baseline}
 .verdict .k{display:inline-block;box-sizing:border-box;width:64px;text-align:center;font-size:11.5px;font-weight:700;line-height:20px;border-radius:999px;background:#ece7da;color:#6d6658;letter-spacing:-.01em}
@@ -699,9 +712,11 @@ function dateTag(it){
   const w = whenOf(it);
   return w ? `<span class="tag ${w.cls === "soon" ? "dday" : ""}">${esc(w.ty)} ${w.date} · ${w.left}</span>` : "";
 }
-function whenInline(it){                               // 제목 바로 뒤: 개봉 12/16(수) · 6일 남음
+function whenInline(it){                               // 제목 바로 뒤: [개봉 12.16 수 | 6일 남음] 한 덩어리 칩
   const w = whenOf(it);
-  return w ? `<span class="whn ${w.cls}"><span class="ty">${esc(w.ty)}</span>${w.date}<span class="lf">${w.left}</span></span>` : `<span class="whn none">날짜 미정</span>`;
+  if (!w) return `<span class="whn none"><span class="d">날짜 미정</span></span>`;
+  const dot = d => { const k = new Date(new Date(d + "T00:00:00+09:00").getTime() + 9 * 3600e3); return `${k.getUTCMonth() + 1}.${k.getUTCDate()} <small>${WD[k.getUTCDay()]}</small>` };
+  return `<span class="whn ${w.cls}"><span class="d"><em>${esc(w.ty)}</em>${dot(it.key_date)}${it.end_date ? ` – ${dot(it.end_date)}` : ""}</span><span class="lf">${w.left}</span></span>`;
 }
 // AI 이유 문장의 상대 표현(D-6, 오늘)은 채점한 날 기준이라 시간이 지나면 틀린다 → 실제 날짜(12/16)로 바꿔 보여 준다
 function cleanReason(it){
@@ -832,8 +847,9 @@ function itemHTML(g){
   const acts = it.not_news ? "" : made ? `<button class="btn" data-goto="${it.id}">시안 보기 →</button>`
     : `<button class="btn ok" data-slmake="${it.id}" ${decOn() ? "" : "disabled"}>🎨 시안 만들기</button>`
       + (st === "후보" ? btn("hold", it.id, "보류", "bad") : "");
-  return infoCard(g, {cls: "", id: it.id, tags,
-    row: acts || lastDec(it) ? `<div class="row">${acts}${decidedLine(it)}</div>` : ""});
+  // 바닥 줄: 왼쪽 태그(같은 작품 메일 N통 등), 오른쪽 버튼. 오른쪽 '자세히 보기'와 같은 바닥선
+  return infoCard(g, {cls: "", id: it.id,
+    row: `<div class="foot"><div class="ftags">${tags}${decidedLine(it)}</div><div class="facts">${acts}</div></div>`});
 }
 /* 뉴스레터 탭과 선별 / 컨펌 탭이 같이 쓰는 소재 카드 (제목, 분류, 날짜, 요약, AI 판단, 점수, 자세히 보기) */
 /* PO 컨펌 판단용: 보도자료 원문(data/sources/<id>/mail.json)과 사진을 메일함 없이 바로 본다 */
@@ -948,7 +964,7 @@ function infoCard(g, {cls = "", id, tags = "", lead = "", row = ""}){
   const it = g.rep;
   const meta = [esc(it.category), esc(it.kind), esc(it.publisher), it.venue ? esc(it.venue) : ""].filter(Boolean).join(`<span class="dot">/</span>`);
   return `<article class="item ${cls}" id="${esc(id)}">
-    <div>
+    <div class="imain">
       <div class="ttl">${lead}<h2>${esc(it.title)}</h2>${it.not_news ? "" : whenInline(it)}</div>
       <div class="meta">${meta}</div>
       ${verdictHTML(it)}
