@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T08:45+09:00",
+ "generated_at": "2026-12-11T08:46+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -6181,7 +6181,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "디즈니 애니 <헥스: 마녀왕국> 11/25 개봉, 리센느 커버 OST 'Magic' 발매 및 팬 시사회 소식",
-   "reason": "디즈니 신작이나 개봉 D+14로 시의성 떨어짐",
+   "reason": "디즈니 신작이지만 개봉한 지 꽤 지나 시의성이 떨어짐",
    "scores": {
     "timeliness": {
      "score": 8,
@@ -6217,7 +6217,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -16,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a20690af7448dd7",
@@ -6239,7 +6240,7 @@
    "deadline": "",
    "venue": "극장 개봉",
    "summary": "디즈니 오리지널 애니 개봉 D-2 필람 포인트 4종(겨울왕국·주토피아 제작진, 리센느 OST 등). 11/25 개봉.",
-   "reason": "개봉 D+14 지난 프리뷰, 디즈니 신작",
+   "reason": "디즈니 신작이지만 개봉 전에 나온 프리뷰라 이미 시기가 지남",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -6275,7 +6276,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -16,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a20bb72cd11199d",
@@ -6297,7 +6299,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "디즈니 애니메이션 <헥스: 마녀왕국>이 11/25 개봉했다. 퀸·두아 리파 곡과 리센느 엔딩곡 'With'가 삽입됐다.",
-   "reason": "개봉 D+14로 시의성이 지난 디즈니 애니",
+   "reason": "개봉한 지 꽤 지나 시의성이 떨어진 디즈니 애니",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -6333,7 +6335,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -16,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1ebc136197d460",
@@ -6471,7 +6474,7 @@
    "deadline": "",
    "venue": "Apple TV",
    "summary": "크리스 프랫·주드 힐 주연 Apple Original Films, 특수부대 삼촌과 조카의 성장 이야기, 11/25 공개",
-   "reason": "크리스 프랫 주연 OTT 영화, 공개 D+14로 늦음",
+   "reason": "크리스 프랫 주연 OTT 영화지만 공개된 지 꽤 지나 늦은 편",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -6502,7 +6505,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -16,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1ccdaf562a6fd1",
@@ -6809,7 +6813,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "11/25 개봉한 최창환 감독 신작, 기타큐슈 올로케 영화의 명장면·명대사 BEST 3 공개",
-   "reason": "개봉 D+14 소규모 영화, GV도 모두 지남",
+   "reason": "개봉한 지 꽤 지난 소규모 영화이고 GV 일정도 모두 끝남",
    "scores": {
     "timeliness": {
      "score": 10,
@@ -6840,7 +6844,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -16,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a210dc9b44324b1",
@@ -6862,7 +6867,7 @@
    "deadline": "",
    "venue": "Apple TV",
    "summary": "크리스 프랫·주드 힐 주연 Apple Original Films '워리어 키드' 11/25 Apple TV 공개, 스틸 공개.",
-   "reason": "OTT라 볼 수 있지만 공개 D+14로 시의성 낮음",
+   "reason": "OTT라 지금도 볼 수 있지만 공개된 지 꽤 지나 시의성이 낮음",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -6893,7 +6898,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -16,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a20c394b895eb5e",
@@ -7031,7 +7037,7 @@
    "deadline": "",
    "venue": "",
    "summary": "최창환 감독 <레이오버 호텔> 메이킹 스틸 10종 공개, 개봉 GV 매진, 11/25 개봉",
-   "reason": "전주영화제 초청 독립영화, 개봉 D+14",
+   "reason": "전주영화제 초청 독립영화지만 개봉한 지 꽤 지남",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -7062,7 +7068,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -16,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a20674f55ed185d",
@@ -7248,7 +7255,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "최창환 감독 신작, 기타큐슈 올로케 <레이오버 호텔> 11/25 개봉과 관람 포인트 3가지 소개.",
-   "reason": "개봉 D+14 지남, GV 일정도 모두 끝남",
+   "reason": "개봉한 지 꽤 지났고 GV 일정도 모두 끝남",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -7279,7 +7286,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -16,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a20fe66089f36bf",
@@ -7301,7 +7309,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "최창환 감독 <레이오버 호텔> 11/25 개봉, 관람 포인트 3가지와 1주차 GV·무대인사 라인업 소개",
-   "reason": "소규모 독립영화, 개봉 D+14·행사 모두 종료",
+   "reason": "소규모 독립영화이고 개봉한 지 꽤 지나 관련 행사도 모두 끝남",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -7332,7 +7340,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -16,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1ebda0e039300e",
@@ -7903,7 +7912,7 @@
    "deadline": "",
    "venue": "경기상상캠퍼스 공간1986 멀티벙커",
    "summary": "경기예술지원 무대화 지원 선정작 8편의 주요 장면 쇼케이스, 11/27~28 무료 관람",
-   "reason": "11/28에 끝난 지역 소규모 쇼케이스",
+   "reason": "이미 끝난 지역 소규모 쇼케이스",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -7934,7 +7943,8 @@
    "hot_new": false,
    "miss": null,
    "d_day": -14,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a21c5965513dbc9",
@@ -7956,7 +7966,7 @@
    "deadline": "",
    "venue": "Gallery Hyundai New York Project Space (529 W 20th Street 6E, New York)",
    "summary": "재미 조각가 존 배의 뉴욕 개인전 종료 안내. 〈하늘과 대지〉(2024), 〈엔트로피의 사이렌〉 3점 연작 등 전시, 11/28 종료.",
-   "reason": "뉴욕 전시이고 11/28에 이미 종료됨",
+   "reason": "해외인 뉴욕에서 열린 전시이고 이미 종료됨",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -7987,7 +7997,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -13,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1f100b5f511ca5",
@@ -11238,7 +11249,7 @@
    "deadline": "2026-11-30",
    "venue": "CGV 용산아이파크몰 18관(언론시사)",
    "summary": "토니 길로이 감독, 페드로 파스칼 주연 음악 영화. 12/1 언론시사, 12/2 개봉",
-   "reason": "화제작이나 개봉 D+7로 시의성 낮음",
+   "reason": "화제작이지만 개봉한 지 꽤 지나 시의성이 낮음",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -11274,7 +11285,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -9,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a205992416f3d48",
@@ -11296,7 +11308,7 @@
    "deadline": "2026-11-30",
    "venue": "CGV 용산아이파크몰 18관",
    "summary": "토니 길로이 연출·페드로 파스칼 주연 <베헤모스!> 12/1 언론시사, 12/2 개봉",
-   "reason": "화제작이나 개봉 D+7로 시의성 떨어짐",
+   "reason": "화제작이지만 개봉한 지 꽤 지나 시의성이 떨어짐",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -11332,7 +11344,8 @@
    "hot_new": false,
    "miss": null,
    "d_day": -9,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1e7abc8cacb692",
@@ -11524,7 +11537,7 @@
    "deadline": "",
    "venue": "전국 CGV",
    "summary": "코엔 형제 <인사이드 르윈> 오늘 4K 재개봉, 르윈과 고양이 지하철 신 일러스트 포스터 공개",
-   "reason": "오늘 재개봉·새 포스터지만 12/1 메일과 같은 개봉 건",
+   "reason": "재개봉 소식과 새 포스터지만 앞서 받은 메일과 같은 개봉 건이라 중복",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -11559,7 +11572,8 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -9
+   "d_day": -9,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a253db41eb79b18",
@@ -11581,7 +11595,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "12월 2일 개봉해 상영 중인 미키 타카히로 감독, 하마베 미나미·메구로 렌 주연 <머지않아, 이별입니다>가 비하인드 스틸 4종을 공개했다.",
-   "reason": "상영 중이나 개봉 D+7, 비하인드 스틸 후속 소식",
+   "reason": "상영 중이지만 개봉한 지 꽤 지났고, 비하인드 스틸을 더한 후속 소식",
    "scores": {
     "timeliness": {
      "score": 15,
@@ -11612,7 +11626,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": -9,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a210f1e92db4c36",
@@ -11634,7 +11649,7 @@
    "deadline": "",
    "venue": "CGV",
    "summary": "코엔 형제 <인사이드 르윈> 12/2 4K 리마스터링 CGV 단독 재개봉, 앙상블 포스터 공개",
-   "reason": "코엔 형제 명작 재개봉, CGV 단독·D+7",
+   "reason": "코엔 형제 명작 재개봉이지만 CGV 단독이고 개봉한 지 꽤 지남",
    "scores": {
     "timeliness": {
      "score": 15,
@@ -11665,7 +11680,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": -9,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1f0c91d2401172",
@@ -11852,7 +11868,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "미키 타카히로 감독 감성 판타지 오늘 개봉, 2030·4050 세대별 관람 포인트 공개",
-   "reason": "오늘 개봉 소식이나 11/30 메일과 같은 개봉 건",
+   "reason": "개봉 소식이지만 앞서 받은 메일과 같은 개봉 건이라 중복",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -11887,7 +11903,8 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -9
+   "d_day": -9,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1e6a465e2792f2",
@@ -12194,7 +12211,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "'오세이사' 미키 타카히로 감독 감성 판타지, 하마베 미나미·메구로 렌 주연, 에피소드 스틸 6종 공개",
-   "reason": "오세이사 감독 신작, 상영 중이나 개봉 D+7",
+   "reason": "오세이사 감독 신작으로 상영 중이지만 개봉한 지 꽤 지남",
    "scores": {
     "timeliness": {
      "score": 10,
@@ -12225,7 +12242,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -9,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a20a88d9ad8017a",
@@ -12247,7 +12265,7 @@
    "deadline": "",
    "venue": "극장 개봉",
    "summary": "미키 타카히로 감독, 하마베 미나미·메구로 렌 주연 감성 판타지. 영혼 보는 장례 플래너 이야기, 12/2 개봉.",
-   "reason": "개봉 D+7 일본 감성 영화, 팬층 뚜렷",
+   "reason": "팬층이 뚜렷한 일본 감성 영화지만 개봉한 지 꽤 지남",
    "scores": {
     "timeliness": {
      "score": 10,
@@ -12278,7 +12296,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -9,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1f204fffcdf59e",
@@ -12570,7 +12589,7 @@
    "deadline": "",
    "venue": "CGV 왕십리 2관",
    "summary": "페드로 파스칼 주연 <베헤모스!> 개봉일 12/2 원소윤·최다은 PD 앙상블 토크 GV",
-   "reason": "GV는 12/2로 이미 지남, 영화는 상영 중",
+   "reason": "영화는 상영 중이지만 GV는 이미 지난 행사",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -12606,7 +12625,8 @@
    "hot_new": false,
    "miss": null,
    "d_day": -9,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a216123c2b3c8fe",
@@ -12628,7 +12648,7 @@
    "deadline": "",
    "venue": "CGV 단독",
    "summary": "코엔 형제 <인사이드 르윈> 4K 리마스터 12/2 CGV 단독 재개봉. 하마구치 <열정>(12/9), <듄: 파트 3>(12/16)과 묶은 기사.",
-   "reason": "코엔 형제 리마스터 재개봉이나 D+7, CGV 단독",
+   "reason": "코엔 형제 리마스터 재개봉이지만 개봉한 지 꽤 지났고 CGV 단독 상영",
    "scores": {
     "timeliness": {
      "score": 10,
@@ -12659,7 +12679,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -9,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a2069ad01d53def",
@@ -12681,7 +12702,7 @@
    "deadline": "",
    "venue": "CGV 단독",
    "summary": "코엔 형제 음악 영화 4K 리마스터링 재개봉(12/2 CGV 단독), 배우들이 직접 부른 OST 명곡 5선 소개.",
-   "reason": "리마스터 재개봉 D+7, CGV 단독 상영",
+   "reason": "리마스터 재개봉이지만 개봉한 지 꽤 지났고 CGV 단독 상영",
    "scores": {
     "timeliness": {
      "score": 10,
@@ -12712,7 +12733,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -9,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a20bd88ffe98ece",
@@ -12734,7 +12756,7 @@
    "deadline": "",
    "venue": "극장",
    "summary": "'오세이사' 미키 타카히로 감독, 하마베 미나미·메구로 렌 주연의 감성 판타지 드라마가 12월 2일 개봉했다. 영혼을 보는 장례 플래너의 이야기다.",
-   "reason": "개봉 후 D+7로 시의성 낮음, 팬층 뚜렷한 일본 영화",
+   "reason": "팬층이 뚜렷한 일본 영화지만 개봉한 지 꽤 지나 시의성이 낮음",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -12765,7 +12787,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -9,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1e67bc2adcba35",
@@ -12898,7 +12921,7 @@
    "deadline": "",
    "venue": "CGV",
    "summary": "코엔 형제 음악 영화 4K 리마스터링 12/2 CGV 단독 재개봉, OST 5곡 소개",
-   "reason": "리마스터 재개봉, 개봉 D+7에 CGV 단독",
+   "reason": "리마스터 재개봉이지만 개봉한 지 꽤 지났고 CGV 단독 상영",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -12929,7 +12952,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -9,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1f204ca3b24b40",
@@ -13110,7 +13134,7 @@
    "deadline": "",
    "venue": "CGV 단독",
    "summary": "코엔 형제 <인사이드 르윈> 12/2 4K 리마스터링 CGV 단독 재개봉, 흑백 앙상블 포스터 공개",
-   "reason": "리마스터 재개봉이나 D+7, CGV 단독",
+   "reason": "리마스터 재개봉이지만 개봉한 지 꽤 지났고 CGV 단독 상영",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -13141,7 +13165,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -9,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1f0f03171b106c",
@@ -13613,7 +13638,7 @@
    "deadline": "2026-12-02",
    "venue": "CGV 용산아이파크몰 4관",
    "summary": "12/16 개봉 <어벤져스: 둠스데이> 오늘 오후 2시 풋티지 시사회, 리뷰 엠바고 12/4 18:40",
-   "reason": "초대형 IP지만 신청 12/2 마감·KFMA 매체만 입장",
+   "reason": "초대형 IP지만 이미 지난 행사이고, 신청이 마감된 데다 KFMA 매체만 입장 가능했음",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -13649,7 +13674,8 @@
    "hot_new": false,
    "miss": null,
    "decision": null,
-   "d_day": -8
+   "d_day": -8,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a20abf8ec49334f",
@@ -13671,7 +13697,7 @@
    "deadline": "2026-12-02",
    "venue": "CGV 용산아이파크몰 4관",
    "summary": "<어벤져스: 둠스데이> 12/3 풋티지 시사회 초대(정보 변경), 12/16 개봉·12/7부터 크리스 에반스 등 내한",
-   "reason": "풋티지 시사회는 지났으나 12/16 개봉 대형 IP",
+   "reason": "풋티지 시사회는 지났지만 개봉이 임박한 초대형 IP",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -13707,7 +13733,8 @@
    "hot_new": false,
    "miss": null,
    "d_day": -8,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a22fd1d33845d00",
@@ -14820,22 +14847,22 @@
    ],
    "total": 98,
    "ai_status": "후보",
-   "status": "보류",
+   "status": "검수",
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
    "d_day": -2,
    "decision": {
-    "at": "2026-12-09T06:23:51.126Z",
-    "action": "hold",
-    "note": "[삭제]",
+    "at": "2026-12-10T23:46:35.887Z",
+    "action": "make",
+    "note": "",
     "link": "",
-    "who": "",
+    "who": "이다은",
     "files": []
    },
    "card": {
     "template": "person",
-    "template_v": "2026-12-03c",
+    "template_v": "2026-12-10b",
     "slides": [
      "data/drafts/1a258cc3ba03a994/slide_01.jpg",
      "data/drafts/1a258cc3ba03a994/slide_02.jpg",
@@ -14877,7 +14904,7 @@
     "feedback": "",
     "feedback_reply": [],
     "n_photos": 12,
-    "created_at": "2026-12-09T13:57:33+09:00",
+    "created_at": "2026-12-11T08:47:02+09:00",
     "caption": "이번 주 개봉작은? 👀 카메라 앞의 사기꾼, 우리는 무엇을 믿을 수 있을까요? 〈유 캔 씨 에브리씽〉. 🎥\n\n'제2의 스티브 잡스'에서 희대의 사기꾼으로 추락한 테라노스 창업자 엘리자베스 홈즈. 교도소 입소를 34일 앞두고 그녀는 다큐멘터리 제작진을 자신의 집으로 초대합니다.\n\n〈유 캔 씨 에브리씽〉은 사기 사건의 기록을 넘어, 카메라 앞에서 자신을 드러내는 피사체와 그 진짜 얼굴을 쫓는 감독 사이의 긴장을 담아내며 다큐멘터리라는 형식 자체에 질문을 던집니다.\n\n보이는 것과 믿을 수 있는 것 사이의 거리. 우리가 본 것은 진실이었을까요, 또 하나의 연출이었을까요?",
     "hashtags": [
      "유캔씨에브리씽",
@@ -14889,8 +14916,7 @@
     "post_text": "이번 주 개봉작은? 👀 카메라 앞의 사기꾼, 우리는 무엇을 믿을 수 있을까요? 〈유 캔 씨 에브리씽〉. 🎥\n'제2의 스티브 잡스'에서 희대의 사기꾼으로 추락한 테라노스 창업자 엘리자베스 홈즈. 교도소 입소를 34일 앞두고 그녀는 다큐멘터리 제작진을 자신의 집으로 초대합니다.\n〈유 캔 씨 에브리씽〉은 사기 사건의 기록을 넘어, 카메라 앞에서 자신을 드러내는 피사체와 그 진짜 얼굴을 쫓는 감독 사이의 긴장을 담아내며 다큐멘터리라는 형식 자체에 질문을 던집니다.\n보이는 것과 믿을 수 있는 것 사이의 거리. 우리가 본 것은 진실이었을까요, 또 하나의 연출이었을까요?\n🖋️ Curated by 이자연 기자\n#유캔씨에브리씽 #소니픽쳐스 #A24 #다큐멘터리 #라이프플러스TV #plus",
     "caption_v": "2026-12-02"
    },
-   "reason_v": "2026-12-11",
-   "planner_note": "[삭제]"
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a2591a8ae7d8302",
@@ -16513,7 +16539,7 @@
    "deadline": "",
    "venue": "극장",
    "summary": "감독 출연·밀착 촬영·4:3 화면비 등 연출 포인트 3가지 공개. 12/9 개봉",
-   "reason": "같은 영화 후속 자료(NEWS.08), 11/30 것과 중복",
+   "reason": "상영 중인 같은 영화의 후속 자료라 앞서 받은 것과 중복",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -16548,7 +16574,8 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -2
+   "d_day": -2,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a25e8b152d0175e",
@@ -17538,22 +17565,22 @@
    ],
    "total": 100,
    "ai_status": "후보",
-   "status": "보류",
+   "status": "검수",
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
    "decision": {
-    "at": "2026-12-09T06:23:57.429Z",
-    "action": "hold",
-    "note": "[삭제]",
+    "at": "2026-12-10T23:46:02.922Z",
+    "action": "make",
+    "note": "",
     "link": "",
-    "who": "",
+    "who": "이다은",
     "files": []
    },
    "d_day": 5,
    "card": {
     "template": "person",
-    "template_v": "2026-12-03c",
+    "template_v": "2026-12-10b",
     "slides": [
      "data/drafts/1a23901a19eff432/slide_01.jpg",
      "data/drafts/1a23901a19eff432/slide_02.jpg",
@@ -17595,7 +17622,7 @@
     "feedback": "",
     "feedback_reply": [],
     "n_photos": 12,
-    "created_at": "2026-12-09T13:58:54+09:00",
+    "created_at": "2026-12-11T08:47:03+09:00",
     "caption": "이번 주 화제작은? 👀 모든 세계가 무너질 때, 영웅들은 어떻게 하나가 되는가? 〈어벤져스: 둠스데이〉. ⚡\n\n천재 과학자 '빅터'가 신의 경지에 오른 '닥터 둠'으로 거듭나며 '둠'의 시대가 열립니다. 이에 맞서 서로 다른 세계의 히어로들이 새로운 '어벤져스'로 다시 뭉칩니다.\n\n〈어벤져스: 둠스데이〉는 원년 멤버에 '판타스틱 4', '엑스맨', '와칸다'의 히어로까지 한 팀으로 묶으며, 영웅의 귀환을 넘어 서로 다른 세계가 연대해야 하는 이유를 묻습니다.\n\n신이 된 빌런과 흩어진 세계의 연합. 모든 것이 걸린 전쟁 앞에서 영웅들은 무엇을 지키려 할까요?",
     "hashtags": [
      "어벤져스둠스데이",
@@ -17607,8 +17634,7 @@
     "post_text": "이번 주 화제작은? 👀 모든 세계가 무너질 때, 영웅들은 어떻게 하나가 되는가? 〈어벤져스: 둠스데이〉. ⚡\n천재 과학자 '빅터'가 신의 경지에 오른 '닥터 둠'으로 거듭나며 '둠'의 시대가 열립니다. 이에 맞서 서로 다른 세계의 히어로들이 새로운 '어벤져스'로 다시 뭉칩니다.\n〈어벤져스: 둠스데이〉는 원년 멤버에 '판타스틱 4', '엑스맨', '와칸다'의 히어로까지 한 팀으로 묶으며, 영웅의 귀환을 넘어 서로 다른 세계가 연대해야 하는 이유를 묻습니다.\n신이 된 빌런과 흩어진 세계의 연합. 모든 것이 걸린 전쟁 앞에서 영웅들은 무엇을 지키려 할까요?\n🖋️ Curated by 이자연 기자\n#어벤져스둠스데이 #월트디즈니컴퍼니코리아 #마블 #액션블록버스터 #라이프플러스TV #plus",
     "caption_v": "2026-12-02"
    },
-   "reason_v": "2026-12-11",
-   "planner_note": "[삭제]"
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a239c35161a6cd0",
@@ -20393,7 +20419,7 @@
    "rules_version": "0.3",
    "card": {
     "template": "person",
-    "template_v": "2026-12-03c",
+    "template_v": "2026-12-10b",
     "slides": [
      "data/drafts/1a234f825462c806/slide_01.jpg",
      "data/drafts/1a234f825462c806/slide_02.jpg",
@@ -20433,7 +20459,7 @@
     ],
     "warnings": [],
     "n_photos": 12,
-    "created_at": "2026-12-03T14:42:16+09:00",
+    "created_at": "2026-12-11T08:47:03+09:00",
     "caption": "이번 주 화제작은? 👀 구원자는 어떻게 폭군이 되었을까? 〈듄: 파트 3〉. 🏜️\n\n황제의 자리에 올라 절대 권력을 쥐게 된 폴. 그의 이름으로 시작된 전쟁이 온 우주를 위험에 빠뜨리고, 한때 사랑을 약속한 챠니마저 그와 맞서기 시작합니다.\n\n〈듄: 파트 3〉는 영웅의 탄생을 그려온 시리즈를 권력의 그림자로 끝맺으며, 익숙한 배우들의 재회를 낯선 대립의 관계로 바꿔 놓습니다.\n\n예언이 만든 구원자, 권력이 만든 폭군. 사랑했던 두 사람은 어떤 결말을 마주하게 될까요?",
     "hashtags": [
      "듄파트3",
@@ -20446,11 +20472,11 @@
     "caption_v": "2026-12-02"
    },
    "decision": {
-    "at": "2026-12-09T00:36:13.835Z",
-    "action": "hold",
-    "note": "[삭제]",
+    "at": "2026-12-10T23:46:40.378Z",
+    "action": "make",
+    "note": "",
     "link": "",
-    "who": "",
+    "who": "이다은",
     "files": []
    },
    "category": "프리뷰",
@@ -20489,13 +20515,12 @@
    "bonus": [],
    "total": 96,
    "ai_status": "후보",
-   "status": "보류",
+   "status": "검수",
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "reason_v": "2026-12-11",
-   "planner_note": "[삭제]"
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a252c60f633b3ff",
@@ -23175,13 +23200,77 @@
    "bonus": [],
    "total": 100,
    "ai_status": "후보",
-   "status": "후보",
+   "status": "검수",
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
    "d_day": 7,
-   "decision": null,
-   "reason_v": "2026-12-11"
+   "decision": {
+    "at": "2026-12-10T23:46:26.427Z",
+    "action": "make",
+    "note": "",
+    "link": "",
+    "who": "이다은",
+    "files": []
+   },
+   "reason_v": "2026-12-11",
+   "card": {
+    "template": "person",
+    "template_v": "2026-12-10b",
+    "slides": [
+     "data/drafts/1a253163f3f1a144/slide_01.jpg",
+     "data/drafts/1a253163f3f1a144/slide_02.jpg",
+     "data/drafts/1a253163f3f1a144/slide_03.jpg",
+     "data/drafts/1a253163f3f1a144/slide_04.jpg",
+     "data/drafts/1a253163f3f1a144/slide_05.jpg",
+     "data/drafts/1a253163f3f1a144/slide_06.jpg",
+     "data/drafts/1a253163f3f1a144/slide_07.jpg"
+    ],
+    "outside_facts": [],
+    "checks": [
+     {
+      "item": "스틸 사용 조건",
+      "result": "확인 필요",
+      "note": "보도자료에 '출처: 쿠팡플레이' 표기만 있고 SNS 사용 범위는 명시돼 있지 않습니다. 홍보사(딜라이트 02-517-3550)에 확인이 필요합니다."
+     },
+     {
+      "item": "엠바고",
+      "result": "통과",
+      "note": "엠바고 표기가 없고, 12월 8일에 이미 공개된 캐릭터 포스터 보도자료입니다. 작품 공개일은 12월 18일 저녁 8시입니다."
+     },
+     {
+      "item": "팩트",
+      "result": "통과",
+      "note": "공개일 12/18(금) 저녁 8시, 작가·감독 김정민, 출연진, 배역명, 대사 카피를 보도자료 08·06·03차와 대조했습니다. '광인고 입학', '형수님·되련님' 호칭은 06차 자료, 영수의 미소는 03차 자료에서 가져왔습니다."
+     },
+     {
+      "item": "크레딧",
+      "result": "통과",
+      "note": "모든 스틸의 출처가 쿠팡플레이로 표기돼 있어 ©쿠팡플레이로 넣었습니다. 로고 이미지(0), 자막이 들어간 예고편 썸네일(1), 글자가 많은 포스터(10, 11)는 쓰지 않았습니다."
+     },
+     {
+      "item": "톤",
+      "result": "통과",
+      "note": "'역대급', '최강 빌런', '시선 압도' 같은 보도자료 표현은 빼고 해설하는 칼럼 톤으로 썼습니다. 감탄사와 이모지는 넣지 않았습니다."
+     }
+    ],
+    "warnings": [],
+    "feedback": "",
+    "feedback_reply": [],
+    "n_photos": 12,
+    "created_at": "2026-12-11T08:48:25+09:00",
+    "caption": "다음 주 공개작은? 👀 엄마가 지키던 가족은, 이제 누구를 지킬까요? 〈가족계획 시즌2〉. 🔪\n\n새로운 도시에서 과거를 감춘 채 살아가던 영수네 가족. 과거의 진실을 마주한 엄마 영수와 함께 악의 근원을 추격하며 두 번째 작전을 시작합니다.\n\n〈가족계획 시즌2〉는 엄마 혼자 가족을 지키던 구도를 뒤집어, 온 가족이 엄마를 지키는 이야기로 나아갑니다. 새장 속 영수네와 화투패 위 광인 가족의 대비는 가족이라는 이름의 두 얼굴을 보여 줍니다.\n\n서로를 지키는 방식으로서의 가족. 우리는 누구를, 어떻게 지키며 살아가고 있을까요?",
+    "hashtags": [
+     "가족계획시즌2",
+     "가족계획",
+     "쿠팡플레이",
+     "쿠팡플레이시리즈",
+     "배두나"
+    ],
+    "comment": "📌 저장해두고 〈가족계획 시즌2〉가 그려낸 서로를 지키는 가족, 그리고 새장과 화투패가 맞붙는 두 가족의 대결을 함께 만나보세요.",
+    "post_text": "다음 주 공개작은? 👀 엄마가 지키던 가족은, 이제 누구를 지킬까요? 〈가족계획 시즌2〉. 🔪\n새로운 도시에서 과거를 감춘 채 살아가던 영수네 가족. 과거의 진실을 마주한 엄마 영수와 함께 악의 근원을 추격하며 두 번째 작전을 시작합니다.\n〈가족계획 시즌2〉는 엄마 혼자 가족을 지키던 구도를 뒤집어, 온 가족이 엄마를 지키는 이야기로 나아갑니다. 새장 속 영수네와 화투패 위 광인 가족의 대비는 가족이라는 이름의 두 얼굴을 보여 줍니다.\n서로를 지키는 방식으로서의 가족. 우리는 누구를, 어떻게 지키며 살아가고 있을까요?\n🖋️ Curated by 이자연 기자\n#가족계획시즌2 #가족계획 #쿠팡플레이 #쿠팡플레이시리즈 #배두나 #라이프플러스TV #plus",
+    "caption_v": "2026-12-02"
+   }
   },
   {
    "id": "1a233f7988fd047d",
@@ -23581,7 +23670,7 @@
    "deadline": "",
    "venue": "남한산성역사문화관",
    "summary": "12/20(일) 10~17시 남한산성역사문화관 동지·크리스마스 가족행사. 산타 캐럴 공연, 만들기 체험 4종, 윷점·타로, 팥죽 나눔 등 10종 무료, 신청 없이 현장 참여.",
-   "reason": "D-10 무료 가족행사지만 지역 단일 장소라 화제성 낮음",
+   "reason": "곧 열리는 무료 가족행사지만 지역 한 곳에서만 열려 화제성이 낮음",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -23612,7 +23701,8 @@
    "hot_new": false,
    "miss": null,
    "d_day": 9,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a20abf0e6a99fb7",
@@ -24726,7 +24816,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "앵그리 패밀리 캐릭터 소개 NEWS.05 최초 발송본(이미지·링크 없음).",
-   "reason": "D-22 개봉 대형 IP, NEWS.05 원본이나 자료 없음",
+   "reason": "곧 개봉하는 대형 IP지만 최초 발송본이라 쓸 자료가 없음",
    "scores": {
     "timeliness": {
      "score": 15,
@@ -24756,7 +24846,8 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 13
+   "d_day": 13,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a22a9fd4d240769",
@@ -24836,7 +24927,7 @@
    "deadline": "",
    "venue": "아트선재센터",
    "summary": "고이즈미 메이로·최하늘·버티컬즈 전시 12/27 종료, 12/13 버티컬즈 토크, 12/10~13 차경과 내경",
-   "reason": "전시 종료 D-18, 연계 토크 12/13 예정",
+   "reason": "전시 마무리를 앞두고 있고 연계 토크도 예정됨",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -24867,7 +24958,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 16,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a210e03ee088bf3",
@@ -25486,7 +25578,7 @@
    "deadline": "",
    "venue": "극장",
    "summary": "라이카 스튜디오 스톱모션 판타지 '와일드우드' 2027년 1월 6일 더빙·자막 동시 개봉, 더빙판 메인 예고편 공개.",
-   "reason": "코렐라인 제작진 신작, D-30 더빙판 예고편",
+   "reason": "코렐라인 제작진의 스톱모션 신작, 개봉을 앞두고 더빙판 예고편까지 나옴",
    "scores": {
     "timeliness": {
      "score": 15,
@@ -25517,7 +25609,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 26,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a25e1be465dcb21",
@@ -25593,7 +25686,7 @@
    "deadline": "",
    "venue": "Apple TV",
    "summary": "휴 로리 주연·총괄제작 범죄 스릴러, 1/6 첫 2편 공개 후 2/17까지 매주 공개",
-   "reason": "D-27 공개, 휴 로리 주연 해외 OTT 신작",
+   "reason": "공개를 앞둔 해외 OTT 신작, 휴 로리가 주연과 총괄제작을 맡은 범죄 스릴러",
    "scores": {
     "timeliness": {
      "score": 15,
@@ -25624,7 +25717,8 @@
    "hot_new": false,
    "miss": "저장/공유 부족",
    "d_day": 26,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a234ec27e745640",
@@ -25677,7 +25771,8 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 26
+   "d_day": 26,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a2298d9ec7019b5",
@@ -26184,7 +26279,7 @@
    "deadline": "",
    "venue": "Apple TV",
    "summary": "레이첼 브로스나한·매튜 리스 주연 법정 스릴러 시즌 2, 2027년 2월 19일 공개 확정, 첫 스틸 공개. 4/2까지 매주 공개.",
-   "reason": "에미상 배우 주연이나 공개 D-72로 이름",
+   "reason": "에미상 배우 주연 시리즈지만 공개까지 멀어 아직 이른 편",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -26215,7 +26310,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": 70,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a233d6544c2dfd6",
@@ -26238,7 +26334,7 @@
    "deadline": "",
    "venue": "Apple TV",
    "summary": "에미상 휩쓴 Apple TV 코미디 '더 스튜디오' 시즌 2가 2027년 3월 17일 공개, 티저 예고편도 나옴. 마돈나·엠마 스톤 등이 게스트로 출연.",
-   "reason": "에미상 휩쓴 화제작이지만 공개까지 D-105로 멂",
+   "reason": "에미상을 휩쓴 화제작이지만 공개까지 멀어 아직 이른 편",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -26268,7 +26364,8 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 96
+   "d_day": 96,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a234e8fadf34e03",
@@ -26348,7 +26445,7 @@
    "deadline": "",
    "venue": "Apple TV",
    "summary": "제니퍼 애니스톤·리즈 위더스푼 주연 '더 모닝 쇼' 마지막 시즌 5가 2027년 3월 31일 Apple TV에서 공개를 확정하고 첫 스틸을 냈다(10부작, 매주 공개).",
-   "reason": "대형 IP지만 공개가 D-117이라 지금은 이르다",
+   "reason": "대형 IP 피날레 시즌이지만 공개까지 한참 남아 아직 이른 편",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -26379,7 +26476,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": 110,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a23e2341e55e203",
@@ -26401,7 +26499,7 @@
    "deadline": "",
    "venue": "Apple TV",
    "summary": "제니퍼 애니스톤·리즈 위더스푼 주연 '더 모닝 쇼' 마지막 시즌 5가 2027/3/31 공개 확정, 첫 스틸 공개. 5/26까지 매주 1편씩 공개.",
-   "reason": "스타 시리즈 피날레지만 공개까지 D-117",
+   "reason": "스타 시리즈의 마지막 시즌이지만 공개까지 멀어 아직 이른 편",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -26432,7 +26530,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": 110,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1f7decf9442067",
@@ -27497,7 +27596,7 @@
    "deadline": "",
    "venue": "Apple TV",
    "summary": "Apple TV 연말 추천작 묶음. 크리스 프랫 '워리어 키드', 션 헤이더 '나는, 휴먼', 브로드웨이 실황 '컴 프롬 어웨이'를 모두 지금 볼 수 있음.",
-   "reason": "12/1 08:00 메일 재발송분, 중복 표시",
+   "reason": "앞서 받은 메일의 재발송분이라 중복으로 표시",
    "scores": {
     "timeliness": {
      "score": 15,
@@ -27532,7 +27631,8 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": null
+   "d_day": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1d313e6b80ba05",
@@ -28364,7 +28464,7 @@
    "deadline": "",
    "venue": "Apple TV",
    "summary": "Apple TV 신규·재가입자 6개월 월 2,900원 할인 프로모션, 11월 30일 종료",
-   "reason": "구독 할인 홍보이며 이미 11/30 종료",
+   "reason": "구독 할인 홍보이고 프로모션도 이미 종료됨",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -28395,7 +28495,8 @@
    "hot_new": false,
    "miss": null,
    "d_day": null,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a23a2c6928e20bd",
