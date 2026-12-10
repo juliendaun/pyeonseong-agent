@@ -145,6 +145,15 @@ details.more[open]>summary::before{content:"▾ ";}
 .dv .judge{padding:16px 18px;border-radius:14px;background:#eef4ff;border:1px solid #d9e5fb}
 .dv .judge .jl{font-size:12px;font-weight:700;color:#2f5bc4;margin-bottom:6px;letter-spacing:.01em}
 .dv .judge p{margin:0;font-size:16px;line-height:1.65;font-weight:600;color:#14213d;letter-spacing:-.02em}
+.dv .why{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.dv .why>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px 16px;border-top:1px solid var(--line2)}
+.dv .why>div:first-child{border-top:0}
+.dv .why .q{font-size:12.5px;font-weight:800;color:var(--ink2);padding-top:1px}
+.dv .why .a{font-size:14px;line-height:1.65;color:var(--ink)}
+.dv .why .a b{font-weight:700}
+.dv .why .a .ok{color:#1f8a4c;font-weight:700}.dv .why .a .no{color:#c4281c;font-weight:700}
+.dv .why .a small{display:block;color:var(--sub);font-size:12.5px;margin-top:3px}
+@media(max-width:560px){.dv .why>div{grid-template-columns:1fr;gap:4px}}
 .dv .why{margin:0;padding:12px 14px;border-left:3px solid var(--line);background:#fbfaf8;border-radius:0 10px 10px 0;font-size:14px;color:var(--ink2)}
 .dv .axes{display:grid;gap:0;background:#fafaf8;border:1px solid var(--line2);border-radius:12px;padding:4px 14px}
 .dv .ax{display:grid;grid-template-columns:72px 104px minmax(0,1fr);gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #efede8;line-height:1.45}
@@ -669,6 +678,47 @@ function pubTag(it){
 const slideName = (c, i) => i === 0 ? "커버" : ["new", "expert"].includes(c.template) && i === c.slides.length - 1 ? "마지막 장" : `${i + 1}장`;
 const btn = (act, id, label, cls="") => `<button class="btn ${cls}" data-act="${act}" data-id="${id}" ${decOn() ? "" : "disabled"}>${label}</button>`;
 
+/* 점수 이유 보기: 우리 선별 기준, 왜 지금인지, 같은 작품 메일이 또 오면 어떻게 하는지 (데이터로 계산) */
+function whyNow(it, sibs){
+  if (it.not_news) return "";
+  const pass = DB.candidate_total || 70, sc = it.scores || {}, t = sc.timeliness?.score ?? 0;
+  const yes = (c, txt) => `<span class="${c ? "ok" : "no"}">${c ? "✓" : "✗"}</span> ${txt}`;
+  const crit = `<b>총점 ${pass}점 이상이면 추천</b>해요. 다섯 항목 중 특히 <b>시의성</b>(지금이 소개할 때인가)과 <b>저장/공유</b>(독자가 저장해 두고 친구에게 보낼 만한가)를 봅니다.
+    <small>${yes(it.total >= pass, `총점 ${it.total}점`)} · ${yes(t >= 25, `시의성 ${t}/25`)} · ${yes((sc.save_share?.score ?? 0) >= 15, `저장/공유 ${sc.save_share?.score ?? 0}/25`)}</small>`;
+  const kd = it.key_date, n = ddayOf(kd), ty = it.key_date_type || "행사";
+  const addD = (d, k) => { const x = new Date(d + "T00:00:00+09:00"); x.setDate(x.getDate() + k); return `${x.getMonth() + 1}/${x.getDate()}` };
+  const endN = it.end_date ? ddayOf(it.end_date) : null;
+  let now;
+  if (!kd) now = `메일에 날짜가 없어 시의성을 낮게 봤어요. 날짜가 확인되면 다시 판단해야 해요.`;
+  else if (n > 30) now = `${ty}까지 ${dday(n)}로 아직 일러요. <b>${addD(kd, -21)}(D-21)부터</b> 소개하기 좋은 때로 봅니다.`;
+  else if (n > 21) now = `${ty} ${dday(n)}로 조금 일러요. <b>${addD(kd, -21)}(D-21)부터</b> 시의성 만점이에요.`;
+  else if (n > 0) now = `<b>${ty} ${dday(n)}</b>. 보러 갈지 정하는 시기라 '이번 달 볼 것'으로 저장되기 좋은 때예요.
+    <small>우리 기준 적기는 ${ty} 3주 전(${addD(kd, -21)})부터 ${ty} 후 3일(${addD(kd, 3)})까지예요. 그 뒤엔 시의성이 떨어져 추천에서 빠져요.</small>`;
+  else if (n >= -3) now = `<b>${ty} 직후(${dday(n)})</b>라 아직 소개하기 좋은 때예요. <small>${addD(kd, 3)}이 지나면 시의성이 떨어져요.</small>`;
+  else if (endN != null && endN >= 0) now = `지금 진행 중이에요 (${md(it.end_date)}까지, ${dday(endN)}).`;
+  else now = `${ty}(${md(kd)})이 지나 시의성이 낮아요.`;
+  const all = [it, ...sibs].filter(x => x.received_at).sort((a, b) => a.received_at < b.received_at ? -1 : 1);
+  let mails = "";
+  if (all.length > 1){
+    const first = all[0].received_at.slice(0, 10), last = all.at(-1).received_at.slice(0, 10);
+    const gap = (a, b) => Math.round((new Date(a) - new Date(b)) / 864e5);
+    const fn0 = kd ? gap(kd, first) : null;
+    const inWin = kd ? all.filter(x => gap(kd, x.received_at.slice(0, 10)) <= 21).length : 0;
+    mails = `<b>${md(first)}부터 ${md(last)}까지 ${all.length}통</b> 받았어요.`
+      + (kd && fn0 != null && fn0 > 21 ? ` 처음 메일은 ${ty} ${fn0}일 전이라 이르다고 봤고, 적기(D-21)에 들어온 건 그중 ${inWin}통이에요.` : "")
+      + `<small>메일 하나하나가 아니라 <b>작품 하나</b>를 소재로 봐요. 같은 작품 메일은 이 카드 하나로 묶고, 그중 점수가 가장 높은 메일로 판단해요.</small>`;
+  }
+  const g = [it, ...sibs], made = g.some(x => ["제작","수정 중","검수","발행"].includes(eff(x))), pub = g.some(x => eff(x) === "발행");
+  const next = pub ? `이미 발행했어요. 앞으로 오는 같은 작품 메일은 이 카드에 쌓이기만 하고 <b>다시 추천하지 않아요</b>.`
+    : made ? `시안을 이미 만들었어요. 앞으로 오는 같은 작품 메일은 이 카드에 쌓이기만 하고 <b>새 소재로 다시 올라오지 않아요</b>.`
+    : `같은 작품 메일은 이 카드에 쌓여요. <b>한 작품은 한 번만 올리고</b>, 올린 뒤에는 다시 추천하지 않아요.`;
+  return `<div><div class="lbl">왜 이 소재를, 왜 지금?</div><div class="why">
+    <div><span class="q">우리 선별 기준</span><span class="a">${crit}</span></div>
+    <div><span class="q">왜 지금</span><span class="a">${now}</span></div>
+    ${mails ? `<div><span class="q">같은 작품 메일</span><span class="a">${mails}</span></div>` : ""}
+    <div><span class="q">또 메일이 오면</span><span class="a">${next}<small>새 스틸·예매 기록 같은 후속 메일은 같은 소식으로 봐요. 시사회·GV 초대처럼 직접 갈 수 있는 행사 소식이 오면 사람이 따로 판단해 주세요.</small></span></div>
+  </div></div>`;
+}
 function detailHTML(it, sibs){
   const t = it.total >= 85 ? "t1" : it.total >= 70 ? "t2" : "";
   const hero = it.not_news ? "" : `<div class="hero"><div class="tot ${t}">${it.total ?? "–"}<small>/ 100</small></div>
@@ -680,7 +730,8 @@ function detailHTML(it, sibs){
   return `<div class="dv">
     ${hero}
     <div class="judge"><div class="jl">💡 AI 판단 · 이 점수를 준 이유</div><p>${esc(it.reason)}</p></div>
-    ${it.summary ? `<div><div class="lbl">내용 요약</div><p class="sum">${esc(it.summary)}</p></div>` : ""}
+    ${whyNow(it, sibs)}
+    ${it.summary ? `<div><div class="lbl">보도자료 내용 요약 <span class="hint" title="이 메일이 무엇을 알리는지 요약한 것이에요. 고른 이유는 위에 있어요.">ⓘ</span></div><p class="sum">${esc(it.summary)}</p></div>` : ""}
     ${axes}
     <div class="srcfold">
       <button class="srchead" data-srcfold="${esc(it.id)}"><span class="ic">📄</span><span class="tx"><small>보도자료 원문${sibs.length ? ` · 메일 ${sibs.length + 1}통` : ""}</small><b>${esc(it.subject)}</b></span><span class="chev">펼치기</span></button>
