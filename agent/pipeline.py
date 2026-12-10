@@ -786,7 +786,10 @@ def main():
     # 날짜, D-day, '오늘' 이 들어간 옛 '이유' 한 줄은 시점 뉘앙스 문장으로 다시 쓴다 (한 번에 40건씩)
     old = [it for it in items.values() if not stop and not it.get("not_news") and it.get("reason")
            and it.get("reason_v") != llm.REASON_VERSION
-           and re.search(r"D[-+]\d|D-?DAY|오늘|내일|\d{1,2}/\d{1,2}", it["reason"], re.I)][:40]
+           and re.search(r"D[-+]\d|D-?DAY|오늘|내일|\d{1,2}/\d{1,2}", it["reason"], re.I)]
+    old.sort(key=lambda it: it.get("received_at", ""), reverse=True)   # 최근 받은 것부터
+    old.sort(key=lambda it: it.get("ai_status") != "후보")                 # AI 추천 먼저 (정렬 순서 유지)
+    old = old[:40]
     if old:
         try:
             new = llm.rewrite_reasons(SETTINGS["model"], [{k: it.get(k, "") for k in
