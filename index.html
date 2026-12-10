@@ -263,13 +263,13 @@ body:has(.modal.on), body:has(.light.on){overflow:hidden}
 .dsec small{font-size:12.5px;font-weight:500;color:var(--sub)}
 .draft.open{box-shadow:0 2px 4px rgba(0,0,0,.05),0 12px 30px rgba(0,0,0,.12);border-color:#cfccc6}
 .draft.folded .fph{width:44px;height:55px;border-radius:6px;flex:none;background:#f1efeb;display:grid;place-items:center}
-.verdict{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:11px 14px;border-radius:12px;background:#f6f5f2;font-size:15px;line-height:1.55;color:var(--ink)}
-.verdict b{flex:none;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:#e4e2dd;color:var(--ink2);margin-top:2px}
-.verdict.rec{background:#fff6ec}.verdict.rec b{background:#e5322d;color:#fff}
-.verdict span{font-weight:700;letter-spacing:-.02em}
-.verdict>div{flex:1;min-width:0}
-.verdict ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px;font-size:13.5px;line-height:1.5;color:var(--ink2)}
-.verdict li.no{color:#b4441f}.verdict li.sm{color:var(--sub)}
+.verdict{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding:10px 12px 10px 10px;border-radius:12px;background:#f5f4f1}
+.verdict b{flex:none;font-size:11.5px;font-weight:800;letter-spacing:.02em;padding:3px 9px;border-radius:6px;background:#dddad4;color:var(--ink2)}
+.verdict p{flex:1;min-width:0;margin:0;font-size:15px;font-weight:600;line-height:1.45;letter-spacing:-.025em;color:var(--ink)}
+.verdict em{flex:none;font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.verdict em.ok{color:#1f7a44;border-color:#cfe8d8}.verdict em.no{color:#b4441f;border-color:#f2d3c6}
+.verdict.rec{background:#fff4ee}.verdict.rec b{background:#e5322d;color:#fff}
+@media(max-width:560px){.verdict{flex-wrap:wrap}.verdict p{flex-basis:100%;order:3}}
 .draft{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:14px;box-shadow:var(--shadow)}
 .draft .head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
 .draft .head .ttl{flex:1}
@@ -883,29 +883,17 @@ function loadInline(id, body, scroll){
   });
 }
 /* 뉴스레터 카드의 결론: 추천/보류 + 이유 한 줄 + 근거 (시점, 강점/약점, 무슨 소식인지) */
-function timeShort(it){
-  const kd = it.key_date, n = ddayOf(kd), ty = it.key_date_type || "행사", e = it.end_date ? ddayOf(it.end_date) : null;
-  if (!kd) return ["no", "날짜 없음. 시점을 판단하기 어려워요"];
-  if (n > 21) return ["no", `${ty} ${dday(n)}. 아직 일러요 (D-21부터 적기)`];
-  if (n > 0) return ["ok", `${ty} ${dday(n)}. 소개하기 좋은 때예요`];
-  if (n >= -3) return ["ok", `${ty} 직후(${dday(n)}). 아직 좋은 때예요`];
-  if (e != null && e >= 0) return ["ok", `진행 중 (${md(it.end_date)}까지)`];
-  return ["no", `${ty}이 지났어요`];
+function timeShort(it){                               // 시점 한 단어 (날짜, D-day 는 위 태그에 이미 있다)
+  const n = ddayOf(it.key_date), e = it.end_date ? ddayOf(it.end_date) : null;
+  if (!it.key_date) return ["no", "날짜 없음"];
+  if (n > 21) return ["no", "아직 이름"];
+  if (n >= -3 || (e != null && e >= 0)) return ["ok", "지금이 적기"];
+  return ["no", "시기 지남"];
 }
 function verdictHTML(it){
   const rec = it.ai_status === "후보" && !it.not_news;
-  const head = `<b>${it.not_news ? "제외" : rec ? "추천" : "보류"}</b>`;
-  if (it.not_news || !it.scores) return `<div class="verdict">${head}<div><span>${esc(it.reason || it.summary)}</span></div></div>`;
-  const sc = it.scores, ax = AX.filter(([k]) => sc[k]);
-  const top = ax.reduce((a, b) => sc[b[0]].score > sc[a[0]].score ? b : a), low = ax.reduce((a, b) => sc[b[0]].score < sc[a[0]].score ? b : a);
-  const [tk, tt] = timeShort(it);
-  const li = [
-    `<li class="${tk}">⏱ ${esc(tt)}</li>`,
-    `<li class="ok">👍 ${top[1]}: ${esc(sc[top[0]].reason)}</li>`,
-    sc[low[0]].score <= 15 ? `<li class="no">⚠ ${low[1]}: ${esc(sc[low[0]].reason)}</li>` : "",
-    it.summary ? `<li class="sm">📰 ${esc(it.summary)}</li>` : "",
-  ].join("");
-  return `<div class="verdict ${rec ? "rec" : ""}">${head}<div><span>${esc(it.reason)}</span><ul>${li}</ul></div></div>`;
+  const [tk, tt] = it.not_news ? ["", ""] : timeShort(it);
+  return `<div class="verdict ${rec ? "rec" : ""}"><b>${it.not_news ? "제외" : rec ? "추천" : "보류"}</b><p>${esc(it.reason || it.summary)}</p>${tt ? `<em class="${tk}">${tt}</em>` : ""}</div>`;
 }
 function infoCard(g, {cls = "", id, tags = "", lead = "", row = ""}){
   const it = g.rep;
