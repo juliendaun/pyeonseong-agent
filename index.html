@@ -87,7 +87,7 @@ nav.tabs .util:hover{color:var(--ink);background:#fff}
 nav.tabs .util.on{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:none}
 
 .tabhelp{font-size:13.5px;line-height:28px;min-height:28px;color:var(--sub);margin:2px 4px 18px}
-.tabhelp .btn{height:28px;padding:0 12px;font-size:12.5px;line-height:26px;margin-left:8px;vertical-align:top}
+.tabhelp .btn{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 14px!important;font-size:12.5px;line-height:1;margin-left:8px;vertical-align:middle}
 .tabhelp b{color:var(--ink2)}
 
 /* 거르기 */
@@ -564,7 +564,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .snscore{position:fixed;right:24px;bottom:206px;z-index:21;background:#1b1b1b;color:#f4e3b8;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
 .snpuff{position:fixed;z-index:21;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #dfe6ee;pointer-events:none;animation:puff .7s ease-out forwards}
 @keyframes puff{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
-.gflake{position:fixed;top:-40px;z-index:22;width:34px;height:34px;border:0;padding:0;background:none;cursor:pointer;font-size:28px;line-height:34px;color:#c9a96a;text-shadow:0 0 10px rgba(255,214,140,.9);animation:gfall linear forwards}
+.gflake{position:fixed;top:-60px;z-index:60;width:56px;height:56px;border:0;padding:0;background:none;cursor:pointer;font-size:30px;line-height:56px;text-align:center;touch-action:none;color:#c9a96a;text-shadow:0 0 10px rgba(255,214,140,.9);animation:gfall linear forwards}
 .gflake.got{animation:gpop .35s ease-out forwards!important;pointer-events:none}
 @keyframes gfall{to{transform:translate(var(--sway),calc(100vh + 80px)) rotate(var(--rot))}}
 @keyframes gpop{to{transform:scale(2.2);opacity:0}}
@@ -1301,7 +1301,7 @@ try{ SRC = localStorage.getItem("pyeonseong_src") || "mail" }catch{}
 const srcOf = it => it.source === "manual" ? "manual" : "mail";
 function setSrc(v){ SRC = v; try{ localStorage.setItem("pyeonseong_src", v) }catch{} }
 // 시안 탭 목록 단계: 컨펌 대기 → 만드는 중 → 반려 → 발행 대기
-const PHASES = [["confirm", "PO 컨펌 대기", "눌러서 시안을 보고 OK 또는 반려"], ["busy", "만드는 중", "다 되면 컨펌 대기로 올라와요"],
+const PHASES = [["busy", "만드는 중", "다 되면 아래 PO 컨펌 대기로 내려가요"], ["confirm", "PO 컨펌 대기", "시안을 보고 OK 또는 반려"],
   ["reject", "반려", "수정 요청을 넣으면 다시 만들어져요"], ["ok", "컨펌 OK · 발행 대기", "발행하기를 누르세요"]];
 const phaseOf = g => g.st === "검수" ? poOf(g.rep) : g.st === "발행" ? "done" : "busy";
 function phased(gs, fn){
@@ -1329,7 +1329,7 @@ function render(){
   // 직접 만들기: 맥이 아직 받지 않은 자료는 '시안' 탭의 직접 만든 시안 칸에 '자료 받는 중'으로 보여 준다
   const waiting = Object.values(MANUAL).filter(m => !DB.items.some(it => it.id === m.id))
     .map(m => `<div class="item" style="display:flex;align-items:center;gap:10px;padding:14px 18px"><h2 style="font-size:16px;margin:0">${esc(m.title)}</h2><span class="tag blue">자료 받는 중</span><span class="meta" style="margin:0">${fmt(m.at)} 요청, 3~5분 뒤 시안이 저절로 올라옵니다</span></div>`).join("");
-  const poRank = g => g.st === "검수" ? {confirm: 0, reject: 2, ok: 3}[poOf(g.rep)] : 1;
+  const poRank = g => g.st === "검수" ? {confirm: 1, reject: 2, ok: 3}[poOf(g.rep)] : 0;
   by.draft.sort((a,b) => poRank(a) - poRank(b) || ((a.rep.key_date || "9999") < (b.rep.key_date || "9999") ? -1 : 1));
   const nConf = by.draft.filter(g => g.st === "검수" && poOf(g.rep) === "confirm").length;
   $("#n-draft").textContent = nConf ? `컨펌 ${nConf}` : by.draft.length || "";
@@ -1826,7 +1826,7 @@ addEventListener("hashchange", () => { if (location.hash === "#select") location
   const now = new Date(Date.now() + 9 * 3600e3), m = now.getUTCMonth() + 1, d = now.getUTCDate();
   if (!(m === 12 || (m === 1 && d <= 15))) return;
   const btn = $("#seasonBtn"); btn.hidden = false;
-  let on = true; try{ on = localStorage.getItem("pyeonseong_snow") !== "off" }catch{}
+  let on = true; try{ on = localStorage.getItem("pyeonseong_snow2") !== "off" }catch{}
   // 전구: 34px 간격, 전선 곡선을 따라 살짝 내려앉게, 천천히 엇갈려 깜빡임
   const L = $("#lights");
   const drawLights = () => { const gap = 34, n = Math.ceil(innerWidth / gap), W = innerWidth;
@@ -1881,9 +1881,9 @@ addEventListener("hashchange", () => { if (location.hash === "#select") location
     const tick = setInterval(() => { left--; sc.textContent = `✨ ${score}  ·  ${left}초`; if (left <= 0) end() }, 1000);
     const spawn = setInterval(() => {
       const f = document.createElement("button"); f.className = "gflake"; f.textContent = "❄"; f.setAttribute("aria-label", "눈송이");
-      const dur = 3.2 + Math.random() * 2.6;
+      const dur = 5 + Math.random() * 3;               // 천천히 (움직이는 걸 클릭하기 쉽게)
       f.style.cssText = `left:${20 + Math.random() * (innerWidth - 80)}px;animation-duration:${dur}s;--sway:${(Math.random() - .5) * 160}px;--rot:${(Math.random() - .5) * 540}deg;font-size:${22 + Math.random() * 14}px`;
-      f.onclick = ev => { ev.stopPropagation(); score++; sc.textContent = `✨ ${score}  ·  ${left}초`; f.classList.add("got"); puff(ev.clientX, ev.clientY, 6); setTimeout(() => f.remove(), 350) };
+      f.onpointerdown = ev => { ev.preventDefault(); ev.stopPropagation(); if (f.classList.contains("got")) return; score++; sc.textContent = `✨ ${score}  ·  ${left}초`; f.classList.add("got"); puff(ev.clientX, ev.clientY, 6); setTimeout(() => f.remove(), 350) };
       f.addEventListener("animationend", () => { if (!f.classList.contains("got")) f.remove() });
       document.body.appendChild(f);
     }, 420);
@@ -1896,7 +1896,7 @@ addEventListener("hashchange", () => { if (location.hash === "#select") location
       setTimeout(() => sc.hidden = true, 4500);
     }
   }
-  btn.onclick = () => { on = !on; try{ localStorage.setItem("pyeonseong_snow", on ? "on" : "off") }catch{} apply() };
+  btn.onclick = () => { on = !on; try{ localStorage.setItem("pyeonseong_snow2", on ? "on" : "off") }catch{} apply() };
   addEventListener("resize", () => { if (on){ size() } });
   document.addEventListener("visibilitychange", () => { if (on && !document.hidden && !still){ cancelAnimationFrame(raf); draw() } else cancelAnimationFrame(raf) });
   apply();
