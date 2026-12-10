@@ -75,9 +75,9 @@ nav.tabs .grp .sl{cursor:pointer}
 nav.tabs .arr{color:#b3b0aa;font-size:18px;font-weight:700;padding:0 2px;flex:none}
 nav.tabs .util{height:42px;box-sizing:border-box;padding:0 16px;border-radius:999px;font-size:13.5px;line-height:1;color:#77746e}
 /* 뉴스레터 | 직접 만들기: 스위치. 검정 손잡이가 고른 쪽으로 미끄러진다 (그림자 없음) */
-nav.tabs .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:3px;border-radius:999px;background:#dedbd5}
-nav.tabs .seg::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:#fff;border:1px solid #cfccc6;box-sizing:border-box;transition:transform .25s cubic-bezier(.4,0,.2,1),background .2s,border-color .2s}
-nav.tabs .seg.r::before{transform:translateX(100%)}
+nav.tabs .seg{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;padding:3px;border-radius:999px;background:#dedbd5}
+nav.tabs .seg::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px) / 3);border-radius:999px;background:#fff;border:1px solid #cfccc6;box-sizing:border-box;transition:transform .25s cubic-bezier(.4,0,.2,1),background .2s,border-color .2s}
+nav.tabs .seg[data-pos="1"]::before{transform:translateX(100%)}nav.tabs .seg[data-pos="2"]::before{transform:translateX(200%)}
 nav.tabs .grp.on .seg::before{background:#111;border-color:#111}
 nav.tabs .seg button{position:relative;z-index:1;height:30px;padding:0 14px;font-size:13.5px;font-weight:700;line-height:1;border-radius:999px;background:transparent!important;color:#77746e;border:0;box-shadow:none!important;justify-content:center;transition:color .2s}
 nav.tabs .seg button:hover{color:var(--ink)}
@@ -523,17 +523,12 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .xmas .snowman{display:block}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 .xmas header{position:relative}
-/* 헤더 아래 솔잎 가랜드 + 금빛 전구, 헤더 가운데 리스 */
-.xmas header .wrap{padding-bottom:30px}
-.lights{display:none;position:absolute;left:0;right:0;bottom:2px;height:34px;pointer-events:none;z-index:5}
+/* 헤더 맨 아래 가는 금빛 전선 + 작은 전구 (헤더 높이는 그대로) */
+.lights{display:none;position:absolute;left:0;right:0;bottom:0;height:12px;pointer-events:none;z-index:5;overflow:hidden}
 .xmas .lights{display:block}
-.lights svg.gar{position:absolute;inset:0 0 auto 0;width:100%;height:30px}
-.lights i{position:absolute;width:7px;height:10px;margin-left:-3.5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 40% 35%,#fffbe8,#ffd98a 55%,#f0b44c);box-shadow:0 0 6px 2px rgba(255,214,140,.95),0 0 18px 6px rgba(255,190,100,.45);animation:twinkle 2.8s ease-in-out infinite}
-.lights i::before{content:"";position:absolute;left:1.5px;top:-3px;width:4px;height:4px;border-radius:1px;background:#3d4a3a}
-@keyframes twinkle{0%,100%{opacity:1;filter:brightness(1.1)}50%{opacity:.6;filter:brightness(.85)}}
-.wreath{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%);pointer-events:none}
-.xmas .wreath{display:block}
-@media (max-width:900px){.wreath{display:none!important}}
+.lights::before{content:"";position:absolute;left:0;right:0;top:-4px;height:8px;border-bottom:1px solid rgba(214,190,140,.28);border-radius:0 0 50% 50%/0 0 100% 100%}
+.lights i{position:absolute;width:4px;height:5px;margin-left:-2px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#ffe2a6;box-shadow:0 0 3px 1px rgba(255,214,150,.75),0 0 8px 2px rgba(255,196,120,.25);animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.95}50%{opacity:.4}}
 .seasonbtn{margin-left:auto;display:flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 6px;border:1px solid #2c2c2c;background:#1b1b1b;color:#d6d6d6;border-radius:999px;font-size:12.5px;font-weight:600}
 .seasonbtn:hover{border-color:#444;color:#fff}
 .seasonbtn .sw{position:relative;width:34px;height:20px;border-radius:999px;background:#3a3a3a;transition:background .25s}
@@ -564,6 +559,23 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 @keyframes gpop{to{transform:scale(2.2);opacity:0}}
 @media (max-width:1380px){.snowman{width:84px;right:8px}.snbubble{right:88px;bottom:104px}.snscore{right:10px;bottom:118px}}
 @media (max-width:760px){.snowman{width:64px;right:4px}.snbubble{right:66px;bottom:80px}.snscore{bottom:94px}}
+/* 행사: 편성 에이전트 롱리스트 불러오기 */
+.evpick{margin:0 0 22px;padding:0 0 20px;border-bottom:1px solid var(--line2)}
+.evbar{display:flex;gap:10px;align-items:center}
+.evbar input[type=search]{flex:1;height:42px;border:1px solid var(--line);border-radius:999px;padding:0 18px;font:inherit;font-size:14.5px;background:#fafaf8}
+.evbar input[type=search]:focus{outline:0;border-color:#111;background:#fff}
+.evpast{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--sub);white-space:nowrap}
+.evlist{margin-top:10px;max-height:330px;overflow-y:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+.evlist .evmsg{padding:18px;color:var(--sub);font-size:13.5px;text-align:center}
+.evrow{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line2);background:#fff;padding:10px 16px;font:inherit;cursor:pointer}
+.evrow:first-child{border-top:0}
+.evrow:hover{background:#faf7ef}
+.evrow .d{font-size:12.5px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
+.evrow .t{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evrow .t small{display:block;font-size:12px;font-weight:500;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evrow .c{font-size:11.5px;font-weight:700;color:var(--sub);background:#efede8;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.evsel{margin-top:12px;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:#faf7ef;font-size:14px}
+.evsel b{flex:1;min-width:0}
 /* 모든 버튼은 둥근 알약 모양 */
 .btn,.btn.sm,.fbtn,.whybtn,.filters button,.filters .sortdd>button,.tabhelp .btn,.sedit,.modal button:not(.x){border-radius:999px!important}
 .btn.sm{padding:5px 12px}.btn{padding-left:18px;padding-right:18px}.btn.ghost{padding-left:12px;padding-right:12px}
@@ -586,13 +598,6 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
   <h1>인스타그램 콘텐츠 에이전트<small id="gen">불러오는 중</small></h1></div>
   <button class="seasonbtn" id="seasonBtn" hidden><span class="sw"><i></i></span><span class="lb">눈 내리기</span></button>
   <span class="live" id="live"><i></i><span id="liveTxt">연결 확인 중</span></span>
-<svg class="wreath" viewBox="0 0 100 100" aria-hidden="true">
-  <g id="wrLeaf"><ellipse cx="0" cy="-34" rx="7" ry="12" fill="#3d7550"/><ellipse cx="5" cy="-30" rx="5" ry="10" fill="#5a9468" transform="rotate(25 5 -30)"/><ellipse cx="-5" cy="-31" rx="5" ry="9" fill="#2f5e3e" transform="rotate(-25 -5 -31)"/></g>
-  <g transform="translate(50 52)" id="wrRing"></g>
-  <g transform="translate(50 52)"><circle cx="-22" cy="20" r="3.6" fill="#b3263a"/><circle cx="-17" cy="23" r="3.2" fill="#c9364a"/><circle cx="25" cy="-16" r="3.4" fill="#b3263a"/><circle cx="29" cy="-11" r="3" fill="#c9364a"/><circle cx="-26" cy="-14" r="2.8" fill="#d9b46a"/><circle cx="24" cy="22" r="2.8" fill="#d9b46a"/></g>
-  <g transform="translate(50 84)"><path d="M0 0 C-14 -12 -22 -4 -16 4 C-12 9 -4 4 0 0Z" fill="#9e2534"/><path d="M0 0 C14 -12 22 -4 16 4 C12 9 4 4 0 0Z" fill="#9e2534"/>
-    <path d="M-2 2 L-9 16 L-4 14 L-2 18Z M2 2 L9 16 L4 14 L2 18Z" fill="#86202d"/><circle r="4" fill="#b8323f"/></g>
-</svg>
 </div><div class="lights" id="lights"></div></header>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="snbubble" id="snBubble" hidden></div>
@@ -635,7 +640,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 
   <div class="tabsbar"><nav class="tabs flow" id="tabs">
     <div class="stp grp on" data-step="make"><span class="no" data-tab="pick">1</span><span class="sl" data-tab="pick" style="cursor:pointer">소재 준비</span>
-      <div class="seg"><button data-tab="pick" class="on last">📬 뉴스레터</button><button data-tab="manual">🧩 트라이브</button></div></div>
+      <div class="seg"><button data-tab="pick" class="on last">📬 뉴스레터</button><button data-tab="manual">🧩 트라이브</button><button data-tab="event">🎪 행사</button></div></div>
     <span class="arr">›</span>
     <button class="stp" data-tab="draft"><span class="no">2</span>시안 · PO 컨펌 <span class="n" id="n-draft"></span></button>
     <span class="arr">›</span>
@@ -649,6 +654,12 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
   <section id="pick"></section>
   <section id="manual" hidden>
     <form class="mform" id="mform">
+      <div class="evpick" id="evPick" hidden>
+        <p class="step">🎪 편성 에이전트에서 불러오기</p>
+        <div class="evbar"><input id="evQ" type="search" placeholder="행사명, 장소, 분류로 찾기 (예: 오페라, 국립극장, 축제)" autocomplete="off"><label class="evpast"><input type="checkbox" id="evPast"> 지난 일정도</label></div>
+        <div class="evlist" id="evList"><div class="evmsg">불러오는 중…</div></div>
+        <div class="evsel" id="evSel" hidden></div>
+      </div>
       <p class="step">어떤 콘텐츠를 만들까요?</p>
       <div class="seg" role="radiogroup">
         <label><input type="radio" name="template" value="person" checked><span>🔎 화제작 / 화제인물 (월)</span></label>
@@ -1245,6 +1256,7 @@ function rulesHTML(){
 const HELP = {
   pick: "AI가 채점한 보도자료 목록이에요. 올릴 소재는 <b>🎨 시안 만들기</b>를 누르세요.",
   manual: "트라이브 콘텐츠 자료(링크, 글, 사진)를 넣으면 같은 형식의 시안을 만들어요.",
+  event: "편성 에이전트 롱리스트에서 행사를 불러오면 글이 채워져요. 사진은 주관사에서 받은 것을 넣어 주세요.",
   draft: "완성된 시안을 PO님이 <b>컨펌 OK</b> 또는 <b>반려</b>해요. OK 난 시안만 발행할 수 있어요. <button class=\"btn sm\" data-share>🔗 PO 컨펌 링크 복사</button>",
   done: "인스타그램에 올린 콘텐츠예요. 눌러서 펼쳐 보세요.",
   rules: "AI가 소재 점수를 매기는 기준이에요.",
@@ -1308,7 +1320,7 @@ function render(){
   $("#filters").innerHTML = TAB === "pick" ? VIEWS.map(([v, name]) =>
     `<button data-view="${v}" class="${VIEW === v ? "on" : ""}">${name} <span class="c">${cnt[v] || 0}</span></button>`).join("")
       + `<div class="sortdd"><button data-sortdd="1">${SORTS.find(([v]) => v === SORT)[1]} ▾</button>${SORT_OPEN ? `<div class="menu">${SORTS.map(([v, name]) => `<button data-sort="${v}" class="${SORT === v ? "on" : ""}">${name}</button>`).join("")}</div>` : ""}</div>`
-    : TAB === "draft" || TAB === "done" ? [["mail", "📬 뉴스레터 시안"], ["manual", "🧩 트라이브 시안"]].map(([v, name]) =>
+    : TAB === "draft" || TAB === "done" ? [["mail", "📬 뉴스레터 시안"], ["manual", "🧩 트라이브 · 🎪 행사 시안"]].map(([v, name]) =>
     `<button data-src="${v}" class="${SRC === v ? "on" : ""}">${name} <span class="c">${srcCnt[v]}</span></button>`).join("") : "";
   const shown = mail.filter(g => VIEW === "all" ? true : viewOf(g) === VIEW);
   // 정렬: 최근 받은 순 / 개봉·오픈 임박 순 / AI 점수 순 (같으면 최근 받은 순)
@@ -1333,7 +1345,7 @@ function render(){
     done: split(pub, g => draftHTML(g), "", ["아직 발행한 뉴스레터 콘텐츠가 없습니다.", "아직 발행한 트라이브 콘텐츠가 없습니다."]),
     rules: rulesHTML(),
   };
-  if (TAB === "manual") return;                       // 직접 만들기 탭은 입력 양식만 있다
+  if (TAB === "manual" || TAB === "event") return;                       // 직접 만들기 탭은 입력 양식만 있다
   const key = TAB + "\u0000" + html[TAB];
   if (key === LAST_HTML) return;                       // 바뀐 게 없으면 화면을 건드리지 않는다
   LAST_HTML = key;
@@ -1356,12 +1368,14 @@ function showTab(t){
   if (t !== TAB) VIEW = "all";
   TAB = t; CAT = ""; HOT = false; LAST_HTML = "";
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  $("#tabs .grp").classList.toggle("on", t === "pick" || t === "manual");
-  if (t === "pick" || t === "manual"){                  // 스위치 손잡이 위치 (다른 단계에 있을 땐 마지막으로 고른 쪽)
-    $("#tabs .seg").classList.toggle("r", t === "manual");
+  const sub = ["pick", "manual", "event"];
+  $("#tabs .grp").classList.toggle("on", sub.includes(t));
+  if (sub.includes(t)){                                 // 스위치 손잡이 위치 (다른 단계에 있을 땐 마지막으로 고른 쪽)
+    $("#tabs .seg").dataset.pos = sub.indexOf(t);
+    setEventMode(t === "event");
     document.querySelectorAll("#tabs .seg button").forEach(b => b.classList.toggle("last", b.dataset.tab === t));
   }
-  ["pick","manual","draft","done","rules"].forEach(s => $("#" + s).hidden = s !== t);
+  ["pick","manual","draft","done","rules"].forEach(s => $("#" + s).hidden = !(s === t || (s === "manual" && t === "event")));
   render();
 }
 
@@ -1569,6 +1583,51 @@ document.addEventListener("click", e => {
   }
 });
 
+/* ── 행사: 편성 에이전트 롱리스트(공개 데이터 파일)에서 골라 글 칸을 채운다. 사진은 직접 넣는다 ── */
+const EV_SRC = "https://parkmuseong.github.io/pyeonseong_eval/longlist_new_data.js";
+let EV = null, EV_PICK = null, EV_MODE = false;
+function setEventMode(on){
+  EV_MODE = on;
+  $("#evPick").hidden = !on;
+  if (on && !EV){
+    EV = [];
+    fetch(EV_SRC + "?v=" + new Date().toISOString().slice(0, 10)).then(r => r.text()).then(t => {
+      const j = JSON.parse(t.slice(t.indexOf("{", t.indexOf("window.LONGLIST")), t.lastIndexOf("}") + 1));
+      EV = (j.works || []).filter(w => w["제목"]);
+      $("#evQ").placeholder = `행사명, 장소, 분류로 찾기 · ${EV.length.toLocaleString("ko")}건 (${j.generated_at} 기준)`;
+      evList();
+    }).catch(() => { $("#evList").innerHTML = `<div class="evmsg">편성 에이전트 목록을 불러오지 못했어요. 아래 칸에 직접 넣어도 돼요.</div>` });
+  }
+}
+const evDate = w => (w["공개일_정규화"] || w["공개일"] || "").slice(0, 10);
+function evList(){
+  if (!EV || !EV.length) return;
+  const q = $("#evQ").value.trim().toLowerCase(), past = $("#evPast").checked;
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const hit = EV.filter(w => (past || !/^\d{4}-\d\d-\d\d$/.test(evDate(w)) || evDate(w) >= today)
+    && (!q || [w["제목"], w["국가"], w["카테고리"], w["장르"], w["감독"]].join(" ").toLowerCase().includes(q)))
+    .sort((a, b) => (evDate(a) || "9999") < (evDate(b) || "9999") ? -1 : 1).slice(0, 80);
+  $("#evList").innerHTML = hit.map(w => `<button type="button" class="evrow" data-ev="${esc(w.id)}"><span class="d">${esc(evDate(w) ? mdw(evDate(w)) : "날짜 미정")}</span>
+    <span class="t">${esc(w["제목"])}<small>${esc(w["국가"] || "")}</small></span><span class="c">${esc(w["카테고리"] || "")}</span></button>`).join("")
+    || `<div class="evmsg">찾는 행사가 없어요. 아래 칸에 직접 넣어도 돼요.</div>`;
+}
+$("#evQ").addEventListener("input", evList);
+$("#evPast").addEventListener("change", evList);
+$("#evList").addEventListener("click", e => {
+  const b = e.target.closest("[data-ev]"); if (!b) return;
+  const w = EV.find(x => x.id === b.dataset.ev); if (!w) return;
+  EV_PICK = w;
+  const el = $("#mform").elements, line = (k, v) => v ? `${k}: ${v}` : "";
+  el.text.value = [w["제목"], line("일정", w["공개일"]), line("장소", w["국가"]), line("분류", [w["카테고리"], w["장르"]].filter(Boolean).join(" / ")),
+    line("티켓", w["편성"]), line("출연·참여", w["출연"]), line("주최·제작", w["감독"]), "", w["줄거리"] || ""].filter((x, i) => x || i === 7).join("\n").trim();
+  el.links.value = String(w.URL || "").split(/\s*;\s*/).filter(Boolean).join("\n");
+  if (!el.credit.value && w["감독"]) el.credit.value = String(w["감독"]).split(/[(,/]/)[0].trim();
+  $("#evSel").hidden = false;
+  $("#evSel").innerHTML = `<span>✓</span><b>${esc(w["제목"])}</b><span class="tag">${esc(evDate(w) ? mdw(evDate(w)) : "날짜 미정")}</span><button type="button" class="btn ghost sm" id="evClear">지우기</button>`;
+  toast("글 칸을 채웠어요. 주관사에서 받은 사진을 넣고 시안 만들기를 누르세요.");
+  el.text.scrollIntoView({block: "center", behavior: "smooth"});
+});
+$("#evSel").addEventListener("click", e => { if (e.target.id === "evClear"){ EV_PICK = null; $("#evSel").hidden = true; const el = $("#mform").elements; el.text.value = ""; el.links.value = ""; el.credit.value = "" } });
 /* ── 직접 만들기 ── */
 let PHOTOS = [];
 function showThumbs(){
@@ -1657,6 +1716,8 @@ $("#mform").onsubmit = async e => {
   const links = f.links.split(/\s+/).filter(u => /^https?:\/\//.test(u));
   const auto = (f.text.trim().split("\n").find(l => l.trim()) || PHOTOS[0]?.name || links[0] || "").trim().slice(0, 40);
   f.title = `${{new: "신작 소개", expert: "전문가 픽"}[f.template] || "화제작"} / ${auto || new Date().toLocaleDateString("ko")}`;
+  if (EV_MODE) f.title = `행사 / ${(EV_PICK?.["제목"] || auto || new Date().toLocaleDateString("ko")).slice(0, 40)}`;
+  const evd = EV_MODE && EV_PICK && /^\d{4}-\d\d-\d\d$/.test(evDate(EV_PICK)) ? evDate(EV_PICK) : "";
   const cards = [];      // 12/10: 첫 화면은 글, 사진 통으로만. 작품별 수정은 시안이 나온 뒤 카드마다 한다
   if (!links.length && !f.text.trim() && !PHOTOS.length && !cards.length) return toast("링크, 글, 사진 중 하나 이상 넣어 주세요");
   const nFiles = PHOTOS.length + cards.reduce((n, c) => n + c.photos.length + (c.logo ? 1 : 0), 0);
@@ -1693,11 +1754,11 @@ $("#mform").onsubmit = async e => {
     const tplSend = f.template === "expert" ? "person" : f.template;
     if (f.template === "expert") f.text = (f.text || "") + "\n\n<<TEMPLATE>>expert";
     st.textContent = "자료 저장 중…";
-    const r = await post({action: "manual", id, template: tplSend, title: f.title.trim(), kind: {new: "신작", expert: "전문가 픽"}[f.template] || "화제작", date: "", date_type: "",
+    const r = await post({action: "manual", id, template: tplSend, title: f.title.trim(), kind: EV_MODE ? "행사" : {new: "신작", expert: "전문가 픽"}[f.template] || "화제작", date: evd, date_type: evd ? (EV_PICK["카테고리"] === "전시" ? "오픈" : "행사") : "",
       links, text: f.text, credit: f.credit.trim(), note: f.note.trim(), files});
     MANUAL[id] = {id, title: f.title.trim(), at: r.at}; setSrc("manual");
     (DEC[id] = DEC[id] || []).push({at: r.at, action: "make", note: "", link: "", who: ""});
-    e.target.reset(); PHOTOS = []; showThumbs(); tplChanged();
+    e.target.reset(); PHOTOS = []; showThumbs(); tplChanged(); EV_PICK = null; $("#evSel").hidden = true;
     st.textContent = "링크, 글, 사진 중 하나 이상 넣어 주세요.";
     LAST_HTML = ""; render();
     toast("시안 만들기 요청됨. 보통 3~5분 뒤 '시안 / 발행 대기' 탭에 저절로 올라옵니다.");
@@ -1731,21 +1792,12 @@ addEventListener("hashchange", () => { if (location.hash === "#select") location
   if (!(m === 12 || (m === 1 && d <= 15))) return;
   const btn = $("#seasonBtn"); btn.hidden = false;
   let on = true; try{ on = localStorage.getItem("pyeonseong_snow") !== "off" }catch{}
-  // 리스: 잎 묶음을 둥글게 돌려 붙인다
-  const ring = $("#wrRing"); if (ring && !ring.childNodes.length) ring.innerHTML = Array.from({length: 14}, (_, k) => `<use href="#wrLeaf" transform="rotate(${k * 360 / 14})"/>`).join("");
-  // 솔잎 가랜드: 120px 마다 늘어진 줄, 줄마다 금빛 전구 4개 (천천히 엇갈려 깜빡임)
-  const L = $("#lights"), SW = 120;
-  const drawGarland = () => {
-    const W = innerWidth, n = Math.ceil(W / SW) + 1, y = t => 3 + 15 * Math.sin(Math.PI * t);
-    let d = "", bulbs = "";
-    for (let k = 0; k < n; k++){ const x0 = k * SW;
-      d += `M${x0} 3 Q${x0 + SW / 2} 33 ${x0 + SW} 3 `;
-      [.2, .4, .6, .8].forEach((t, j) => bulbs += `<i style="left:${x0 + SW * t}px;top:${y(t) + 3}px;animation-delay:${((k * 4 + j) * 7 % 13) * .23}s"></i>`);
-    }
-    L.innerHTML = `<svg class="gar" viewBox="0 0 ${W} 30" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#24442e" stroke-width="7" stroke-linecap="round"/>
-      <path d="${d}" fill="none" stroke="#3d7550" stroke-width="4.5" stroke-dasharray="2 3" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#6aa77a" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/></svg>` + bulbs;
-  };
-  drawGarland(); addEventListener("resize", drawGarland);
+  // 전구: 34px 간격, 전선 곡선을 따라 살짝 내려앉게, 천천히 엇갈려 깜빡임
+  const L = $("#lights");
+  const drawLights = () => { const gap = 34, n = Math.ceil(innerWidth / gap), W = innerWidth;
+    L.innerHTML = Array.from({length: n}, (_, i) => { const x = i * gap + 12, t = x / W;
+      return `<i style="left:${x}px;top:${1 + 5 * Math.sin(Math.PI * t)}px;animation-delay:${((i * 7) % 13) * .31}s"></i>` }).join("") };
+  drawLights(); addEventListener("resize", drawLights);
   const cv = $("#snow"), ctx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let W, H, flakes = [], raf = 0;
   const size = () => { const r = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0) };
