@@ -940,7 +940,7 @@ function rulesHTML(){
 
 /* ── 그리기 ── */
 const HELP = {
-  pick: "만들고 싶은 소재는 <b>☐ 선별 담기</b>로 담아 PO 컨펌을 받으세요.",
+  pick: "",
   select: "뉴스레터에서 담은 소재를 PO님께 컨펌받고, OK 난 것만 시안으로 만듭니다. <b>컨펌 페이지 링크</b>를 보내면 PO님은 선별한 소재 전체를 이 화면으로 보고 OK 또는 반려를 누를 수 있어요.",
   manual: "뉴스레터가 아닌 자료(트라이브 콘텐츠 등)로 시안을 만듭니다. 링크, 글, 사진을 넣고 <b>시안 만들기</b>를 누르면 같은 형식(커버 1장 + 내지 4~6장, 본문, 댓글)으로 만들어집니다.",
   draft: "위에서 <b>뉴스레터 시안</b> / <b>직접 만든 시안</b>을 골라 보세요. 시안을 확인하고 <b>수정 요청</b> 또는 <b>발행하기</b>를 누르세요. 카드 오른쪽 위 <b>접기</b>로 접어 둘 수 있어요.",
@@ -985,7 +985,7 @@ function render(){
   by.draft.sort((a,b) => (a.rep.key_date || "9999") < (b.rep.key_date || "9999") ? -1 : 1);
   ["draft","done"].forEach(k => $("#n-" + k).textContent = by[k].length);
 
-  $("#tabhelp").innerHTML = HELP[TAB];
+  $("#tabhelp").innerHTML = HELP[TAB]; $("#tabhelp").hidden = !HELP[TAB];
   $("#filters").hidden = !["pick", "draft", "done"].includes(TAB);
   const srcList = TAB === "done" ? by.done : by.draft;
   const nWait = TAB === "draft" ? Object.values(MANUAL).filter(m => !DB.items.some(it => it.id === m.id)).length : 0;
