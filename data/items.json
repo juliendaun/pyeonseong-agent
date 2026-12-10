@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T11:15+09:00",
+ "generated_at": "2026-12-10T11:28+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -32602,6 +32602,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a25dbae5abaafaa",
+   "source": "gmail",
+   "subject": "Washington Gets Ready for Senator A.O.C.",
+   "sender": "The New Yorker Daily <newyorker@newsletter.newyorker.com>",
+   "received_at": "2026-12-10T02:14:18+00:00",
+   "n_images": 0,
+   "n_web": 52,
+   "scored_at": "2026-12-10T11:28+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Washington Gets Ready for Senator A.O.C.",
+   "publisher": "The New Yorker",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "뉴요커 구독 뉴스레터. AOC 상원 기사, 낸 골딘 '성적 의존의 발라드' 45주년 비평 등 기사 모음",
+   "reason": "구독 뉴스레터로 보도자료 아님, 경험할 행사 없음",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
