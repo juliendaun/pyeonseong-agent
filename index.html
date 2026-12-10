@@ -6,6 +6,7 @@
 <title>LIFEPLUS TV 인스타그램 콘텐츠 에이전트</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
 <script src="site-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
 <style>
@@ -167,7 +168,11 @@ details.more[open]>summary::before{content:"▾ ";}
 .srcfold.open .srchead .chev{font-size:0}
 .srcfold.open .srchead .chev::before{content:"접기";font-size:12.5px}
 .srcfold.open .srchead .chev::after{font-size:12.5px;transform:rotate(180deg)}
-.srcbody{padding:18px 20px 6px;border-top:1px solid var(--line2);display:grid;gap:16px;animation:fade .2s ease-out}
+.srcbody{padding:22px 24px 10px;border-top:1px solid #e6dcc4;display:grid;gap:16px;animation:fade .2s ease-out;background-color:#f8f3e6;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .25  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");box-shadow:inset 0 6px 10px -8px rgba(90,70,30,.25)}
+.srcfold.open{border-color:#e6dcc4}
+.srcfold.open .srchead{background:#f3ecdb}
+#dmodal.src .box{background-color:#f8f3e6;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .25  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#dmodal.src .head h3{font-family:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif}
 .srcwrap{display:grid;gap:16px}
 .dv .mail{font-size:13.5px;color:var(--sub);line-height:1.6}
 .dv .mail b{display:block;color:var(--ink);font-size:14px;font-weight:700}
@@ -211,7 +216,7 @@ details.more[open]>summary::before{content:"▾ ";}
 .srcmeta a{color:var(--faint)}
 .srcnav{display:grid;gap:6px}
 .srcnav .lbl{margin-bottom:2px}
-.srcnav button{display:flex;gap:10px;align-items:baseline;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srcnav button{background:rgba(255,255,255,.7)!important;display:flex;gap:10px;align-items:baseline;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .srcnav button span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .srcnav button b{flex:none;font-size:12px;color:var(--faint);font-weight:600}
 .srcnav button:hover{border-color:#cfccc6}
@@ -220,14 +225,16 @@ details.more[open]>summary::before{content:"▾ ";}
 .srcimgs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
 .srcimgs:empty{display:none}
 .srcimgs img{height:92px;border-radius:8px;cursor:zoom-in;flex:none}
-.srcdoc{font-size:15px;line-height:1.85;color:#333;word-break:keep-all;letter-spacing:-.01em;max-width:62ch}
+.srcdoc{font-family:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;font-size:15.5px;line-height:1.9;color:#2e2a22;word-break:keep-all;letter-spacing:-.01em;max-width:62ch}
 .srcdoc p{margin:0 0 16px}
 .srcdoc h4{margin:26px 0 8px;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.5}
 .srcdoc h4+h4{margin-top:0}
-.srcdoc .att{margin:30px 0 16px;padding:8px 12px;border-radius:8px;background:#f4f2ee;font-size:12.5px;font-weight:700;color:var(--sub)}
-.srcdoc .facts{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.srcdoc .att{font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif;margin:30px 0 16px;padding:8px 12px;border-radius:8px;background:rgba(120,95,40,.08);font-size:12.5px;font-weight:700;color:var(--sub)}
+.srcdoc .facts{font-family:inherit;background:rgba(255,255,255,.55);border:1px solid #e3d8bf;border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:13.5px;line-height:1.75;color:var(--ink2)}
 #dmodal.src .box{width:min(760px,100%)}
-#dmodal .box{width:min(680px,100%);max-height:88vh;overflow:auto}
+#dmodal .box{width:min(680px,100%);max-height:88vh;overflow:auto;overscroll-behavior:contain}
+.modal{overscroll-behavior:contain}
+body:has(.modal.on), body:has(.light.on){overflow:hidden}
 #dmodal .head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
 #dmodal .head h3{flex:1;margin:0;font-size:19px}
 .sibs{margin:0;padding-left:18px;color:var(--sub)}
