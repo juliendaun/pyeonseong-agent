@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T15:56+09:00",
+ "generated_at": "2026-12-10T17:13+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -3835,6 +3835,58 @@
    "miss": "저장/공유 부족",
    "d_day": -22,
    "decision": null
+  },
+  {
+   "id": "1a25ef7b0775b4e0",
+   "source": "gmail",
+   "subject": "December Newsletter: What's on Now",
+   "sender": "Meyer Riegger Wolff <info@meyer-riegger-wolff.com>",
+   "received_at": "2026-12-10T08:00:19+00:00",
+   "n_images": 0,
+   "n_web": 30,
+   "scored_at": "2026-12-10T17:13+09:00",
+   "rules_version": "0.3",
+   "category": "알림",
+   "kind": "전시",
+   "title": "Anna Lea Hucht — A Body of Works",
+   "publisher": "Meyer Riegger Wolff",
+   "key_date": "2026-11-18",
+   "key_date_type": "오픈",
+   "end_date": "2027-02-05",
+   "deadline": "",
+   "venue": "Meyer Riegger Wolff, Seoul",
+   "summary": "갤러리 월간 뉴스레터. 안나 레아 후흐트의 아시아 첫 개인전 «A Body of Works»(서울)가 2027-02-05까지 연장됨. 그 밖에 베를린·카를스루에·파리 전시와 강지웅 작가 관련 서적 소식도 담김.",
+   "reason": "서울에서 전시 중이고 연장됐지만 신인 작가 소형 갤러리전이라 독자 관심은 적음",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "지금 진행 중, 2/5까지 연장(D-57)"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "국내에 거의 알려지지 않은 작가, 아시아 첫 개인전"
+    },
+    "experience": {
+     "score": 10,
+     "reason": "서울의 갤러리 한 곳에서만 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "본문에 설치 전경 이미지가 있으나 사용 조건은 없음"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "미술 애호가 말고는 저장·공유할 동기가 약함"
+    }
+   },
+   "bonus": [],
+   "total": 48,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "스토리",
+   "hot_new": false,
+   "miss": "저장/공유 부족",
+   "d_day": -22
   },
   {
    "id": "1a1f62f6af0a5293",
