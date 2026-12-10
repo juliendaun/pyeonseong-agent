@@ -582,6 +582,54 @@ def render_expert_page(c, page):
     return cv
 
 
+def render_experts(c):
+    """전문가 픽 마지막 장: 필진 소개. 배경 사진(장마다 바뀜) + 짙은 음영 위에 반투명 패널, 이름 / 한 줄 소개."""
+    cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    place(cv, c.get("end_image") or c["cover_image"], (0, 0, W, H))
+    shade(cv, 0.55)
+    gradient(cv, 0, H, 0.55)
+    experts = [e for e in c.get("experts", []) if (e.get("name") or "").strip()][:7]
+    f_lab, f_head = font("SemiBold", 24), font("Bold", 50)
+    f_name, f_intro = font("Bold", 34), font("Regular", 25)
+    px0, px1, pad, row = 110, 970, 44, 96
+    n = max(1, len(experts))
+    panel_h = pad * 2 + row * n - (row - 52)
+    block_h = 40 + 34 + 64 + 56 + panel_h
+    top = max(150, (H - 170 - block_h) // 2)
+    d = ImageDraw.Draw(cv)
+    lab = "S E L E C T E D   B Y"
+    put(d, (W - text_width(lab, f_lab)) / 2, top, lab, f_lab, 0, (255, 255, 255, 190))
+    head = "이번 픽을 고른 사람들"
+    with_shadow(cv, lambda dd, fill: put(dd, (W - text_width(head, f_head, -0.02)) / 2, top + 58, head, f_head, -0.02, fill),
+                radius=8, alpha=90)
+    y0 = top + 58 + 64 + 56
+    box = (px0, y0, px1, y0 + panel_h)                 # 패널 뒤 사진은 흐리게 (유리 느낌), 글씨가 사진에 묻히지 않게
+    m = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(m).rounded_rectangle(box, radius=28, fill=255)
+    cv.paste(cv.filter(ImageFilter.GaussianBlur(22)), (0, 0), m)
+    panel = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(panel).rounded_rectangle(box, radius=28, fill=(12, 12, 12, 120), outline=(255, 255, 255, 60), width=1)
+    cv.alpha_composite(panel)
+    d = ImageDraw.Draw(cv)
+    y = y0 + pad
+    for k, e in enumerate(experts):
+        name, intro = e["name"].strip(), (e.get("intro") or "").strip()
+        put(d, px0 + 48, y, name, f_name, -0.01, WHITE)
+        if intro:
+            while text_width(intro, f_intro) > (px1 - px0) - 96 - text_width(name, f_name) - 40 and len(intro) > 4:
+                intro = intro[:-2] + "…"
+            put(d, px1 - 48 - text_width(intro, f_intro), y + 7, intro, f_intro, 0, (255, 255, 255, 175))
+        if k < len(experts) - 1:
+            ly = y + 52 + (row - 52) // 2
+            d.line([(px0 + 48, ly), (px1 - 48, ly)], fill=(255, 255, 255, 55), width=1)
+        y += row
+    if not experts:
+        t = "LIFEPLUS TV 필진"
+        put(d, (W - text_width(t, f_name)) / 2, y, t, f_name, 0, WHITE)
+    logo(cv, 0, S["cover_logo_y"], center=True)
+    return cv
+
+
 def render_curator(cur):
     k = S["curator"]
     cv = paper()
@@ -624,7 +672,7 @@ def render(content_path, out_dir):
         slides = [render_cover(c)] + [render_work(c, w) for w in c["works"]] + [render_follow(c)]
     elif c.get("template") == "expert":                # 전문가 픽: 커버 + 해설 장 + 마지막 고정 장(배경 사진만 바뀜)
         slides = [render_cover(c)] + [render_expert_page(c, p) for p in c["pages"]]
-        slides.append(render_follow(dict(c, cover_image=c.get("end_image") or c["cover_image"], credit="")))
+        slides.append(render_experts(c))
     else:
         slides = [render_cover(c)] + [render_page(c, p) for p in c["pages"]]
         if c.get("curator"):

@@ -399,22 +399,25 @@ caption:
 hashtags: 박진영, 박진영필모그래피, 박진영작품, 갓세븐, GOT7, 드림하이2, 악마판사, 유미의세포들2, 크리스마스캐럴, 미지의서울, 샤이닝, 100일의거짓말, 사토히데오, 영화추천, 드라마추천, 정주행추천
 comment: 💬 여러분이 가장 좋아하는 박진영의 얼굴은 어떤 작품인가요?"""
 
+_EXPERT = {"type": "object", "properties": {"name": {"type": "string"}, "intro": {"type": "string"}},
+           "required": ["name", "intro"], "additionalProperties": False}
 _CAP = {"type": "object", "properties": {"image": {"type": "integer"}, "caption_title": {"type": "string"},
                                           "caption_sub": {"type": "string"}},
         "required": ["image", "caption_title", "caption_sub"], "additionalProperties": False}
 EXPERT_SCHEMA = {
     "type": "object",
     "properties": dict(_COMMON, work_title={"type": "string"}, end_image={"type": "integer"}, end_focus=_FOCUS,
+                       experts={"type": "array", "items": _EXPERT},
                        pages={"type": "array", "items": {
                            "type": "object",
                            "properties": {"body": {"type": "string"}, "images": {"type": "array", "items": _CAP}},
                            "required": ["body", "images"], "additionalProperties": False}}),
-    "required": list(_COMMON) + ["work_title", "end_image", "end_focus", "pages"],
+    "required": list(_COMMON) + ["work_title", "end_image", "end_focus", "experts", "pages"],
     "additionalProperties": False,
 }
 
 EXPERT_RULES = f"""템플릿: 전문가 픽 (전문가들이 고른 한 인물·한 주제의 작품들을 따라가는 캐러셀. 예: 배우의 필모그래피)
-구성: 커버 1장 + 해설 장 3~7장(pages) + 마지막 고정 장(자동: "뭘 볼지 고민이라면? 팔로우하고…" 문구, 배경 사진만 end_image).
+구성: 커버 1장 + 해설 장 3~7장(pages) + 마지막 필진 소개 장(자동: "SELECTED BY / 이번 픽을 고른 사람들" + 필진 이름과 한 줄 소개, 배경 사진만 end_image).
 
 장별 규칙과 글자 수 (넘치면 카드 밖으로 잘립니다)
 - cover_title(헤드카피): 자료를 읽고 직접 짓습니다. 두 줄, 줄을 나눌 곳에 쉼표, 공백 포함 18자 이내. 예 "얼굴은 첫사랑, 연기는 인생작".
@@ -428,7 +431,10 @@ EXPERT_RULES = f"""템플릿: 전문가 픽 (전문가들이 고른 한 인물·
     그 장에서 처음 소개하는 작품명은 **〈작품명〉** 처럼 별표 두 개로 감싸 굵게(첫 소개 장 제외). 연도는 "2012년 **〈드림하이 2〉**에서" 처럼.
   - images: [{{"image": 번호, "caption_title": "〈드림하이 2〉, 2012", "caption_sub": "| 이응복, 모완일 감독"}}]. 2장이면 글에 나온 순서대로(왼쪽, 오른쪽).
     사진은 잘리지 않고 비율 그대로 들어갑니다. 그 작품 속 인물이 잘 보이는 스틸을 고릅니다.
-- end_image/end_focus: 마지막 고정 장 배경 사진(인물 사진, 커버와 다른 것이면 좋음).
+- end_image/end_focus: 마지막 필진 소개 장 배경 사진(인물 사진, 커버와 다른 것이면 좋음. 어둡게 깔리고 가운데는 흐려집니다).
+- experts: 이 픽을 고른 필진(전문가). 자료의 "필진", "Selected by", "선정" 부분에서 찾습니다. 최대 7명, 자료에 적힌 순서대로.
+  name: 이름 또는 활동명 그대로. intro: 한 줄 소개 16자 이내(예 "영화 평론가", "유튜브 영화 리뷰 채널"). 자료에 소개가 없으면 "".
+  자료에 필진이 없으면 []. 지어내지 않습니다.
 {_CHECK_RULES}
 
 {_IMAGE_RULES}

@@ -249,8 +249,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .seg input:checked+span{background:var(--ink);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .seg input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
 .seg-desc{font-size:13.5px;color:var(--sub);margin:10px 0 22px}
-.mform.is-new .p-only,.mform.is-expert .p-only{display:none}
-.mform:not(.is-expert) .x-only{display:none}
+.mform .p-only{display:none}      /* 12/10: 세 템플릿 모두 같은 입력 (종류, 날짜 없음) */
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;border-top:1px solid var(--line2);padding-top:20px}
 .mgrid label{display:flex;flex-direction:column;gap:7px;font-size:13.5px;font-weight:700;color:#333}
 .mgrid label.full{grid-column:1/-1}
@@ -379,7 +378,6 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
           <div class="drop" id="drop"><input type="file" id="files" accept="image/*" multiple><span>여기를 눌러 고르거나 사진을 끌어다 놓으세요</span></div>
           <div class="thumbs" id="thumbs"></div></label>
         <label>자료 / 이미지 제공 (크레딧)<input name="credit" placeholder="예: ㈜마노엔터테인먼트"></label>
-        <label class="x-only">Selected by (전문가) <span class="hint">본문 끝에 "Selected by …"로 들어가요</span><input name="selected" placeholder="예: 김동진, J-Hyun, 인앤아웃, 문산, 영소남"></label>
         <label>요청 사항 (선택)<input name="note" placeholder="예: 커버는 2번 사진, 따뜻한 톤으로"></label>
       </div>
       <div class="row"><button class="btn ok" id="mSubmit">시안 만들기</button><span class="decided" id="mStatus">링크, 글, 사진 중 하나 이상 넣어 주세요.</span></div>
@@ -747,7 +745,8 @@ const delBtn = (it, st) => ["검수", "발행"].includes(st) && decOn()
 
 /* 인스타 본문 완성본 (예전 시안은 본문, 해시태그만 있음) */
 // 문단 사이 빈 줄 없이 줄바꿈 한 번만 (12/3 요청)
-function postText(c){ return (c.post_text || `${c.caption}\n${(c.hashtags || []).map(h => "#" + h).join(" ")}`).replace(/\n\s*\n+/g, "\n").replace(/\s+\u00b7\s+/g, " / ").replace(/\u00b7/g, ", ") }
+function postText(c){ const t = (c.post_text || `${c.caption}\n${(c.hashtags || []).map(h => "#" + h).join(" ")}`);
+  return (c.template === "expert" ? t.replace(/\n{3,}/g, "\n\n") : t.replace(/\n\s*\n+/g, "\n")).replace(/\s+\u00b7\s+/g, " / ").replace(/\u00b7/g, ", ") }
 
 /* 전체 내려받기: 시안 장들을 zip 하나로 */
 async function downloadZip(it, btnEl){
@@ -1097,7 +1096,7 @@ async function post(body){
 const TPL_HINT = {
   new: {desc: "여러 작품을 한 장씩 소개해요. 커버 + 작품마다 1장 + 팔로우 장", text: "작품마다 제목, 종류(영화/시리즈), 공개일, 출연, 감독, 줄거리를 붙여 넣으세요. 트라이브 소개 글 그대로 붙여도 돼요",
         photo: "작품 순서대로 올려 주세요 (작품마다 1~2장, 세로로 잘라도 괜찮은 장면)"},
-  expert: {desc: "전문가들이 고른 한 인물(주제)의 작품들을 따라가요. 커버 + 해설 3~7장(위 글, 아래 사진과 캡션) + 마지막 고정 장", text: "인물 소개, 작품별 설명(연도, 감독, 배역)을 붙여 넣으세요. 원고가 있으면 그대로 붙여도 돼요",
+  expert: {desc: "전문가들이 고른 한 인물(주제)의 작품들을 따라가요. 커버 + 해설 3~7장(위 글, 아래 사진과 캡션) + 마지막 필진 소개 장", text: "인물 소개, 작품별 설명(연도, 감독, 배역), 필진 이름과 한 줄 소개(예: 필진: 김동진 영화 평론가, 문산 영화 칼럼니스트)를 붙여 넣으세요",
            photo: "인물 사진(커버, 마지막 장 배경용)과 작품별 스틸을 작품 순서대로 올려 주세요"},
   person: {desc: "한 작품, 한 인물을 깊게 읽어요. 커버 + 해설 4~6장 + Curated by", text: "소개 글, 보도자료, 칼럼 원고를 붙여 넣으세요",
            photo: "여러 장 한꺼번에. 스틸 컷 위주로 5장 이상이면 좋아요"},
@@ -1151,9 +1150,9 @@ $("#mform").onsubmit = async e => {
     if (cardMeta.length) f.text = (f.text || "") + "\n\n<<CARDS>>" + JSON.stringify(cardMeta);
     // 전문가 픽: 앱스 스크립트는 화제작으로 저장하고, 글 맨 끝 표시로 템플릿과 Selected by 를 에이전트에 넘긴다
     const tplSend = f.template === "expert" ? "person" : f.template;
-    if (f.template === "expert") f.text = (f.text || "") + `\n\n<<SELECTED>>${(f.selected || "").trim()}<<TEMPLATE>>expert`;
+    if (f.template === "expert") f.text = (f.text || "") + "\n\n<<TEMPLATE>>expert";
     st.textContent = "자료 저장 중…";
-    const r = await post({action: "manual", id, template: tplSend, title: f.title.trim(), kind: {new: "신작", expert: "전문가 픽"}[f.template] || f.kind, date: f.date, date_type: f.date ? f.date_type : "",
+    const r = await post({action: "manual", id, template: tplSend, title: f.title.trim(), kind: {new: "신작", expert: "전문가 픽"}[f.template] || "화제작", date: "", date_type: "",
       links, text: f.text, credit: f.credit.trim(), note: f.note.trim(), files});
     MANUAL[id] = {id, title: f.title.trim(), at: r.at}; setSrc("manual");
     (DEC[id] = DEC[id] || []).push({at: r.at, action: "make", note: "", link: "", who: ""});

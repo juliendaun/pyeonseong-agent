@@ -156,6 +156,7 @@ def to_render_content(d, images, template="person"):
     if template == "expert":
         c["work_title"] = d["work_title"]
         c["end_image"] = img(d["end_image"], d["end_focus"])
+        c["experts"] = d.get("experts", [])
         c["pages"] = [{"body": p["body"], "images": [dict(img(im["image"], [0.5, 0.5]), caption_title=im["caption_title"],
                                                            caption_sub=im["caption_sub"]) for im in p["images"][:2]]}
                       for p in d["pages"]]
@@ -287,7 +288,9 @@ def save_attachments(item, files):
     return got
 
 
-COVER_KEYS = ("cover_title", "cover_sub", "cover_image", "cover_focus", "cover_zoom", "credit", "end_image", "end_focus")
+COVER_KEYS = ("cover_title", "cover_sub", "cover_image", "cover_focus", "cover_zoom", "credit", "end_image", "end_focus",
+              "experts")
+CAPTION_KEYS = ("caption", "hashtags", "comment")
 
 
 def keep_other_slides(d, prev, template, feedback):
@@ -299,6 +302,10 @@ def keep_other_slides(d, prev, template, feedback):
     old, new = prev.get(key) or [], d.get(key) or []
     last = len(old) + 2                                   # 신작 마지막 팔로우 장 (커버 사진을 같이 씀)
     cover_hit = 1 in want or (template in ("new", "expert") and last in want)
+    if not re.search(r"본문|캡션|댓글|해시태그|태그", feedback):   # 장만 고칠 때 인스타 본문, 댓글도 그대로
+        for k in CAPTION_KEYS:
+            if k in prev:
+                d[k] = prev[k]
     if not cover_hit:
         for k in COVER_KEYS:
             if k in prev:
@@ -375,7 +382,8 @@ def make_card(llm, item, feedback=None, siblings=(), files=()):
         "n_photos": len(images),
         "created_at": datetime.now(TZ).isoformat(timespec="seconds"),
     }
-    set_caption(item["card"], d, llm, mail.get("selected_by", ""))
+    selected = mail.get("selected_by") or ", ".join(e["name"] for e in d.get("experts", []) if e.get("name"))
+    set_caption(item["card"], d, llm, selected)
     if item.get("source") == "manual":   # 직접 만들기는 제목 칸이 없다: AI가 지은 이름으로 목록 제목을 바꾼다
         item["title"] = d.get("work_title") or d["cover_title"].replace(",", "").strip()
     item.pop("card_error", None)
