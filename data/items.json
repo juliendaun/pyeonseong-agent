@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T08:50+09:00",
+ "generated_at": "2026-12-11T08:51+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -6424,7 +6424,7 @@
    "deadline": "",
    "venue": "극장",
    "summary": "디즈니 애니 <헥스: 마녀왕국> 엔딩곡 리센느 'With' MV 티저 공개. 11/25 개봉.",
-   "reason": "개봉 D+15, MV 티저 소식도 지난 자료",
+   "reason": "디즈니 애니지만 개봉한 지 꽤 지났고 엔딩곡 MV 티저 소식도 이미 지난 자료",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -6460,7 +6460,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -16,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a20fca06e670a53",
@@ -12180,7 +12181,7 @@
    "deadline": "",
    "venue": "극장",
    "summary": "토니 길로이 감독·페드로 파스칼 주연, 영화음악 세계를 그린 영화. 뉴욕·런던 영화제 호평, 12/2 개봉.",
-   "reason": "개봉 D+8로 프리뷰 시점 지남, 11/9 수신 자료",
+   "reason": "페드로 파스칼 주연 화제작이지만 이미 상영 중이라 프리뷰로는 늦었고 받은 자료도 오래됨",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -12216,7 +12217,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -9,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a20faf650e5674e",
