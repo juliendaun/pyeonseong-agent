@@ -136,6 +136,16 @@ details.more[open]>summary::before{content:"▾ ";}
 .detail td{padding:8px 10px 8px 0;vertical-align:top;border-bottom:1px solid var(--line2)}
 .detail td:first-child{white-space:nowrap;font-weight:700;width:1%}
 .detail td.n{text-align:right;width:1%;font-variant-numeric:tabular-nums;font-weight:800}
+.pbrief{margin:14px 0 0;padding:12px 14px;background:#f7f6f3;border-radius:12px;font-size:14px;line-height:1.55;display:grid;gap:5px}
+.pbrief .k{display:inline-block;min-width:84px;font-weight:700;color:var(--ink2)}
+.pbrief .src{justify-self:start;margin-top:4px}
+.pimgs{display:flex;gap:6px;margin-top:10px;overflow-x:auto}
+.pimgs:empty{display:none}
+.pimgs img{height:104px;border-radius:8px;cursor:zoom-in;flex:none;background:#eee}
+.srcmeta{font-size:13px;color:var(--sub)}
+.srcimgs{display:flex;flex-wrap:wrap;gap:6px}
+.srcimgs img{height:120px;border-radius:8px;cursor:zoom-in}
+.srctext{white-space:pre-wrap;font-size:14px;line-height:1.75;background:#faf9f7;border:1px solid var(--line2);border-radius:10px;padding:14px 16px;word-break:keep-all}
 #dmodal .box{width:min(680px,100%);max-height:88vh;overflow:auto}
 #dmodal .head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
 #dmodal .head h3{flex:1;margin:0;font-size:19px}
@@ -542,7 +552,7 @@ function detailHTML(it, sibs){
     ${rows}
     ${it.deadline ? `<div><div class="lbl">마감 (RSVP, 엠바고)</div>${esc(it.deadline)}</div>` : ""}
     <div><div class="lbl">받은 메일</div>${esc(it.subject)}<br><span style="color:var(--sub)">${esc(it.sender)} / ${fmt(it.received_at)} / 첨부 사진 ${it.n_images}장${it.n_web ? ` / 본문 이미지, 링크 ${it.n_web}개` : ""}</span><br>
-      <a href="#" data-mail="${esc(it.id)}">메일함에서 원문 열기 ↗</a></div>
+      <a href="#" data-srcview="${esc(it.id)}">📄 여기서 원문 보기</a> · <a href="#" data-mail="${esc(it.id)}">메일함에서 열기 ↗</a></div>
     ${sibs.length ? `<div><div class="lbl">같은 작품으로 온 다른 메일 ${sibs.length}통</div><ul class="sibs">${sibs.map(s => `<li><a href="#" data-mail="${esc(s.id)}">${esc(s.subject)}</a> (${fmt(s.received_at)})</li>`).join("")}</ul></div>` : ""}
   </div>`;
 }
@@ -583,6 +593,49 @@ function itemHTML(g){
     row: acts || lastDec(it) ? `<div class="row">${acts}${decidedLine(it)}</div>` : ""});
 }
 /* 뉴스레터 탭과 선별 / 컨펌 탭이 같이 쓰는 소재 카드 (제목, 분류, 날짜, 요약, AI 판단, 점수, 자세히 보기) */
+/* PO 컨펌 판단용: 보도자료 원문(data/sources/<id>/mail.json)과 사진을 메일함 없이 바로 본다 */
+const SRCC = {};
+const srcData = id => SRCC[id] ||= fetch(`data/sources/${encodeURIComponent(id)}/mail.json`).then(r => r.ok ? r.json() : null).catch(() => null);
+const srcImgs = m => [...(m.images || []), ...(m.image_urls || [])].filter(u => !/\.gif(\?|$)/i.test(u)).slice(0, 14);
+const ddayOf = d => d ? Math.round((new Date(d + "T00:00:00+09:00") - new Date(new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10) + "T00:00:00+09:00")) / 864e5) : null;
+function brief(it){
+  const sc = it.scores || {}, lines = [];
+  if (it.key_date) lines.push(["📅 언제", `${esc(it.key_date_type)} ${md(it.key_date)}${it.end_date ? "~" + md(it.end_date) : ""} (${dday(ddayOf(it.key_date))})${it.venue ? `, ${esc(it.venue)}` : ""}`]);
+  else if (it.venue) lines.push(["📍 어디", esc(it.venue)]);
+  const good = AX.filter(([k]) => (sc[k]?.score || 0) >= 20).map(([k, n]) => `${n}: ${esc(sc[k].reason)}`);
+  const bad = AX.filter(([k]) => sc[k] && sc[k].score <= 15).map(([k, n]) => `${n}: ${esc(sc[k].reason)}`);
+  if (good.length) lines.push(["👍 좋은 점", good.join("<br>")]);
+  if (bad.length) lines.push(["⚠️ 걸리는 점", bad.join("<br>")]);
+  if (it.deadline) lines.push(["⏰ 마감", esc(it.deadline)]);
+  return `<div class="pbrief">${lines.map(([k, v]) => `<div><span class="k">${k}</span>${v}</div>`).join("")}
+    <button class="btn sm src" data-srcview="${esc(it.id)}">📄 보도자료 원문 보기</button></div>
+    <div class="pimgs" data-psrc="${esc(it.id)}"></div>`;
+}
+function hydrateSrc(){
+  document.querySelectorAll(".pimgs[data-psrc]:not([data-done])").forEach(el => {
+    el.dataset.done = 1;
+    srcData(el.dataset.psrc).then(m => { if (m) el.innerHTML = srcImgs(m).map(u => `<img loading="lazy" src="${esc(u)}" data-pimg alt="" onload="if(this.naturalWidth<300||this.naturalHeight<200)this.remove()" onerror="this.remove()">`).join("") });
+  });
+}
+function openSource(id){
+  const g = groups().find(g => g.rep.id === id || g.sibs.some(s => s.id === id));
+  const it = g ? [g.rep, ...g.sibs].find(x => x.id === id) : null;
+  $("#dTitle").textContent = "보도자료 원문" + (g ? ` · ${g.rep.title}` : "");
+  $("#dBody").innerHTML = `<div class="detail"><div class="srcmeta">불러오는 중…</div></div>`;
+  $("#dmodal").classList.add("on");
+  srcData(id).then(m => {
+    if (!m){ $("#dBody").innerHTML = `<div class="detail"><div class="srcmeta">원문을 불러오지 못했어요.</div></div>`; return }
+    const text = (m.text || "").replace(/\r/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+    const others = g ? [g.rep, ...g.sibs].filter(x => x.id !== id) : [];
+    $("#dBody").innerHTML = `<div class="detail">
+      <div class="srcmeta"><b style="color:var(--ink)">${esc(m.subject)}</b><br>${esc(m.sender)} / ${fmt(m.received_at)}</div>
+      <div class="srcimgs">${srcImgs(m).map(u => `<img loading="lazy" src="${esc(u)}" data-pimg alt="" onload="if(this.naturalWidth<300||this.naturalHeight<200)this.remove()" onerror="this.remove()">`).join("")}</div>
+      <div class="srctext">${esc(text)}</div>
+      ${others.length ? `<div><div class="lbl">같은 작품으로 온 다른 메일</div>${others.map(o => `<div><a href="#" data-srcview="${esc(o.id)}">${esc(o.subject)}</a> (${fmt(o.received_at)})</div>`).join("")}</div>` : ""}
+    </div>`;
+    $("#dmodal .box").scrollTop = 0;
+  });
+}
 function infoCard(g, {cls = "", id, tags = "", lead = "", row = ""}){
   const it = g.rep;
   const meta = [esc(it.category), esc(it.kind), esc(it.publisher), it.venue ? esc(it.venue) : ""].filter(Boolean).join(`<span class="dot">/</span>`);
@@ -669,7 +722,7 @@ function slCard(g, step){
     const tags = [dateTag(it), it.deadline ? `<span class="tag red">마감 ${md(it.deadline)}</span>` : "",
       g.sibs.length ? `<span class="tag">같은 작품 메일 ${g.sibs.length + 1}통</span>` : ""].join("");
     return infoCard(g, {cls: "slitem " + step, id: "sl-" + it.id, tags, lead: check,
-      row: `<div class="row slrow">${status}<span class="sp"></span>${acts}</div>`});
+      row: brief(it) + `<div class="row slrow">${status}<span class="sp"></span>${acts}</div>`});
   }
   return `<div class="slcard ${step}" id="sl-${esc(it.id)}">
     ${check}${thumb}
@@ -909,6 +962,7 @@ function render(){
   const open = [...document.querySelectorAll("details[open]")].map(d => [d.closest("article")?.id, [...d.classList].map(c => "." + c).join("")]);
   const y = scrollY;
   $("#" + TAB).innerHTML = html[TAB];
+  hydrateSrc();
   open.forEach(([id, cls]) => id && document.querySelector(`[id="${id}"] details${cls}`)?.setAttribute("open", ""));
   scrollTo(0, y);
 }
@@ -1027,7 +1081,7 @@ document.addEventListener("click", e => {
   if (SORT_OPEN && !e.target.closest(".sortdd")){ SORT_OPEN = false; LAST_HTML = ""; render() }
   const ml = e.target.closest("[data-mail]");
   if (ml){ e.preventDefault(); openMail(ml.dataset.mail); return }
-  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-share],[data-del],[data-fold],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],img[data-id]");
+  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-share],[data-del],[data-fold],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],img[data-pimg],img[data-id]");
   if (!t) return;
   if (t.dataset.sl){
     const st = t.dataset.sl, id = t.dataset.id;
@@ -1057,6 +1111,8 @@ document.addEventListener("click", e => {
     LAST_HTML = ""; render(); return;
   }
   if (t.dataset.src){ setSrc(t.dataset.src); LAST_HTML = ""; render(); return }
+  if (t.dataset.srcview){ e.preventDefault(); openSource(t.dataset.srcview); return }
+  if (t.matches("img[data-pimg]")){ const all = [...t.parentElement.querySelectorAll("img[data-pimg]")]; openLight(all.map(x => x.src), all.indexOf(t)); return }
   if (t.dataset.detail) openDetail(t.dataset.detail);
   if (t.dataset.goto){ const it = DB.items.find(x => x.id === t.dataset.goto); setSrc(srcOf(it)); delete FOLD[it.id]; showTab(tabOf(eff(it))); document.getElementById(it.id)?.scrollIntoView({block:"center"}) }
   if (t.dataset.dclose !== undefined) $("#dmodal").classList.remove("on");
