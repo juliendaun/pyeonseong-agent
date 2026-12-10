@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T14:57+09:00",
+ "generated_at": "2026-12-10T14:59+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -23041,15 +23041,15 @@
    "bonus": [],
    "total": 0,
    "ai_status": "직접",
-   "status": "검수",
+   "status": "직접",
    "format": "",
    "hot_new": false,
    "miss": null,
    "template": "person",
    "decision": {
-    "at": "2026-12-10T05:56:14.206Z",
-    "action": "redo",
-    "note": "전체적으로 이미지가 잘려서 보이는데 잘려보이지 않도록 수정해줘.",
+    "at": "2026-12-10T05:58:55.090Z",
+    "action": "undo",
+    "note": "",
     "link": "",
     "who": "",
     "files": []
