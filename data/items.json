@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T10:23+09:00",
+ "generated_at": "2026-12-10T10:25+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -848,7 +848,8 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -43
+   "d_day": -43,
+   "decision": null
   },
   {
    "id": "1a1c8c718e4ae073",
@@ -1218,7 +1219,8 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -43
+   "d_day": -43,
+   "decision": null
   },
   {
    "id": "1a1e6beb6b32671d",
@@ -2804,7 +2806,8 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -27
+   "d_day": -27,
+   "decision": null
   },
   {
    "id": "1a214f07cca70da2",
@@ -8051,7 +8054,8 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -10
+   "d_day": -10,
+   "decision": null
   },
   {
    "id": "1a1e81c5e821c93f",
@@ -8108,7 +8112,8 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -10
+   "d_day": -10,
+   "decision": null
   },
   {
    "id": "1a21a4d6f3b40137",
@@ -10583,7 +10588,8 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -8
+   "d_day": -8,
+   "decision": null
   },
   {
    "id": "1a24da527ac5d3e2",
@@ -19707,7 +19713,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 6
+   "d_day": 6,
+   "decision": null
   },
   {
    "id": "1a234f825462c806",
@@ -20457,7 +20464,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 6
+   "d_day": 6,
+   "decision": null
   },
   {
    "id": "1a205db27c626102",
@@ -26182,7 +26190,8 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": null
+   "d_day": null,
+   "decision": null
   },
   {
    "id": "1a24f1ec3524fd8a",
@@ -26610,7 +26619,8 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": null
+   "d_day": null,
+   "decision": null
   },
   {
    "id": "1a233fb3e9a532cc",
@@ -27202,7 +27212,8 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": null
+   "d_day": null,
+   "decision": null
   },
   {
    "id": "1a22772a8a6b6574",
@@ -32399,7 +32410,8 @@
    "hot_new": false,
    "miss": null,
    "not_news": true,
-   "d_day": null
+   "d_day": null,
+   "decision": null
   },
   {
    "id": "1a20aeaf7efb31d4",
@@ -32431,7 +32443,8 @@
    "hot_new": false,
    "miss": null,
    "not_news": true,
-   "d_day": null
+   "d_day": null,
+   "decision": null
   },
   {
    "id": "1a20b14fe0767ef0",
@@ -32463,7 +32476,8 @@
    "hot_new": false,
    "miss": null,
    "not_news": true,
-   "d_day": null
+   "d_day": null,
+   "decision": null
   },
   {
    "id": "1a1e84398a001ea0",
@@ -32495,7 +32509,8 @@
    "hot_new": false,
    "miss": null,
    "not_news": true,
-   "d_day": null
+   "d_day": null,
+   "decision": null
   }
  ]
 }
