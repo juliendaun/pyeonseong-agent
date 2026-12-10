@@ -431,10 +431,14 @@ def ts(s):
 
 def apply_decision(it, hist):
     """페이지 버튼 기록 → 상태. 카드를 (다시) 만들어야 하면 (True, 피드백) 을 돌려준다."""
-    last = hist[-1] if hist else None
+    it["decision"] = hist[-1] if hist else None
+    # 되돌리기: 되돌린 기록과 짝을 지워, 그 앞의 상태로 돌아간다 (되돌리기를 연달아 눌러도 한 단계씩)
+    i = len(hist) - 1
+    while i >= 0 and hist[i]["action"] == "undo":
+        i -= 2
+    last = hist[i] if i >= 0 else None
     a = last["action"] if last else None
     card = it.get("card")
-    it["decision"] = last
     it.pop("planner_note", None)
     it.pop("prod", None)
     if a in ("make", "redo"):
@@ -453,6 +457,8 @@ def apply_decision(it, hist):
         ig = (card or {}).get("ig") or {}
         it["prod"] = {"발행일": ts(last["at"]).astimezone(TZ).date().isoformat(),
                       "게시물 링크": last["link"] or ig.get("permalink", "")}
+    elif card and it.get("source") == "manual":   # 직접 만든 시안은 되돌려도 시안 탭에 남는다
+        it["status"] = "검수"
     else:
         it["status"] = it["ai_status"]
     return False, None

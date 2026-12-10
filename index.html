@@ -593,9 +593,16 @@ const passLine = () => DB.axis_pass || 15;
 // 시안 삭제: 따로 버튼 기록을 만들지 않고 '보류 + [삭제]' 로 남긴다 (앱스 스크립트 다시 배포할 필요 없음)
 const DEL = "[삭제]";
 function lastDec(it){ const h = DEC[it.id]; return h && h.length ? h[h.length - 1] : (it.decision || null) }
+// 되돌리기는 바로 앞 기록 하나를 지운 것처럼 본다 (연달아 누르면 한 단계씩 더)
+function effDec(it){
+  const h = DEC[it.id] && DEC[it.id].length ? DEC[it.id] : it.decision ? [it.decision] : [];
+  let i = h.length - 1;
+  while (i >= 0 && h[i].action === "undo") i -= 2;
+  return i >= 0 ? h[i] : null;
+}
 function eff(it){
-  const d = lastDec(it), card = it.card;
-  if (!d || d.action === "undo") return it.ai_status || it.status;
+  const d = effDec(it), card = it.card;
+  if (!d) return it.source === "manual" && card ? "검수" : it.ai_status || it.status;
   if (d.action === "make") return card ? "검수" : "제작";
   if (d.action === "redo") return card && new Date(card.created_at) >= new Date(d.at) ? "검수" : "수정 중";
   // 시안을 지운 뉴스레터는 흔적 없이 처음 받은 상태로 보인다 (직접 만든 시안은 목록에서 사라진다)
