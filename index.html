@@ -874,7 +874,7 @@ function slCard(g, step){
       <p class="sum">${esc(it.summary || it.reason)}</p>
       ${points(it)}
       <div class="pimgs" data-pstrip="${esc(it.id)}"></div>
-      <div class="row"><a href="#" class="lnk" data-srcview="${esc(it.id)}">📄 보도자료 원문 보기</a><span class="sp"></span>${status}${acts}</div>
+      <div class="row">${status}<span class="sp"></span>${acts}</div>
     </div>
     <div class="pside">${scoreBox(it)}${bars(it)}<button class="whybtn" data-detail="${esc(it.id)}"><span>점수 이유 보기</span><i>›</i></button></div>
   </div>`;
