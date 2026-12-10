@@ -1,0 +1,36 @@
+{
+ "template": "new",
+ "credit": "티빙",
+ "cover_sub_line": "새로 나온 작품 한 편",
+ "cover_title": "이번 주 눈여겨볼, 신작 1선",
+ "cover_image": {
+  "file": "data/sources/4a54e567a9918741/img_01.jpg",
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "zoom": 1.4
+ },
+ "works": [
+  {
+   "title": "또잉또잉",
+   "kind": "신작",
+   "date_text": "",
+   "platform": "",
+   "people": [],
+   "synopsis": "뚜잉뚜잉",
+   "credit": "티빙",
+   "logo": {
+    "file": "data/sources/4a54e567a9918741/logo_01.png"
+   },
+   "image": {
+    "file": "data/sources/4a54e567a9918741/img_01.jpg",
+    "focus": [
+     0.5,
+     0.38
+    ],
+    "zoom": 1.4
+   }
+  }
+ ]
+}
