@@ -62,25 +62,23 @@ nav.tabs button .n:empty{display:none}
 nav.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 nav.tabs button.on .n{background:var(--ink);color:#fff}
 nav.tabs .sep{flex:1}
-/* 흐름형 탭: 1 만들기(뉴스레터 | 직접 만들기) › 2 시안 / PO 컨펌 › 3 발행 완료. 그림자 없이 선과 굵기로만 구분 */
-nav.tabs.flow{align-items:center;gap:2px;padding:0;background:transparent;border-radius:0;border-bottom:1px solid var(--line)}
-nav.tabs .stp{position:relative;display:flex;align-items:center;gap:8px;height:52px;box-sizing:border-box;padding:0 14px;border-radius:0;background:transparent;font-size:15px;font-weight:600;line-height:1;color:#8c8983;flex:none;box-shadow:none}
-nav.tabs .stp .no{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;background:transparent;border:1.5px solid #c9c6c0;color:#a29f99;box-sizing:border-box;flex:none}
-nav.tabs button.stp:hover{background:transparent;color:var(--ink)}
-nav.tabs .stp.on{background:transparent;color:var(--ink);font-weight:800;box-shadow:none}
-nav.tabs .stp.on::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;background:var(--ink);border-radius:2px}
-nav.tabs .stp.on .no{background:#e5322d;border-color:#e5322d;color:#fff}
-nav.tabs button.stp .n{font-size:11.5px;font-weight:700;background:#efede8;color:var(--sub);padding:2px 7px}
-nav.tabs button.stp.on .n{background:var(--ink);color:#fff}
-nav.tabs .grp{gap:10px;padding-right:6px}
-nav.tabs .grp.on::after{right:6px}
+/* 흐름형 탭: 1 만들기(뉴스레터 | 직접 만들기) › 2 시안 / PO 컨펌 › 3 발행 완료
+   단계(1, 2, 3)는 글자 + 번호, 만들기 안의 두 가지는 늘 버튼으로 보이게 (흰 칩, 고른 것은 검정) */
+nav.tabs.flow{align-items:center;gap:6px;padding:6px;background:#ecebe7}
+nav.tabs .stp{display:flex;align-items:center;gap:8px;height:42px;box-sizing:border-box;border-radius:11px;padding:0 16px 0 10px;font-size:14px;font-weight:700;line-height:1;color:#77746e;flex:none;background:transparent}
+nav.tabs .stp .no{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:#cfccc6;color:#fff;flex:none}
+nav.tabs button.stp:hover{background:rgba(255,255,255,.6);color:var(--ink)}
+nav.tabs .stp.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+nav.tabs .stp.on .no{background:#e5322d}
+nav.tabs .grp{padding:0 5px 0 10px;gap:10px}
 nav.tabs .grp .sl{cursor:pointer}
-nav.tabs .seg{display:flex;gap:2px;padding:3px;border-radius:10px;background:#efede8}
-nav.tabs .seg button{height:30px;padding:0 13px;font-size:13.5px;font-weight:600;line-height:1;border-radius:8px;background:transparent;color:#6f6c66;border:0;box-shadow:none}
-nav.tabs .seg button:hover{color:var(--ink);background:rgba(255,255,255,.6)}
-nav.tabs .seg button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 0 0 1px #dcd9d3}
-nav.tabs .arr{color:#c9c6c0;font-size:16px;font-weight:600;padding:0 2px;flex:none}
-nav.tabs .util{height:34px;box-sizing:border-box;padding:0 12px;font-size:13px;font-weight:600;line-height:1;color:#8c8983;border:1px solid var(--line);border-radius:9px;background:#fff;box-shadow:none}
+nav.tabs .seg{display:flex;gap:4px}
+nav.tabs .seg button{height:32px;padding:0 14px;font-size:13.5px;font-weight:700;line-height:1;border-radius:8px;background:#fff;color:#5b5b5b;border:1px solid #dcd9d3;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+nav.tabs .seg button:hover{color:var(--ink);border-color:#bdb9b2;background:#fff}
+nav.tabs .seg button.on{background:#111;color:#fff;border-color:#111;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+nav.tabs .grp.on .seg button:not(.on){background:#f6f5f2}
+nav.tabs .arr{color:#b3b0aa;font-size:18px;font-weight:700;padding:0 2px;flex:none}
+nav.tabs .util{height:42px;box-sizing:border-box;padding:0 14px;font-size:13.5px;line-height:1;color:#77746e}
 nav.tabs .util:hover{color:var(--ink);background:#fff}
 nav.tabs .util.on{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:none}
 
