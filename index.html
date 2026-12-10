@@ -315,7 +315,18 @@ body:has(.modal.on), body:has(.light.on){overflow:hidden}
 .draft .head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
 .draft .head .ttl{flex:1}
 .fbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600;color:var(--sub);cursor:pointer;white-space:nowrap}
-.btn.del{margin-left:auto;color:#b42318}
+.btn.del{color:#b42318}
+.btn.line{background:#fff;border:1px solid var(--line);color:var(--ink2);font-weight:600}
+.btn.line:hover{border-color:#bdb9b2;color:var(--ink);background:#fff}
+.btn.line.del{color:#b42318}.btn.line.del:hover{border-color:#f0b8b0;background:#fff7f6}
+.drow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+.drow .dmain,.drow .dside{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dlog{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line2);font-size:12.5px;color:var(--faint)}
+.dlog .decided{font-size:12.5px;color:var(--faint);margin:0}
+.dlog .btn{height:26px;padding:0 10px!important;font-size:12px;border:1px solid var(--line);background:#fff;color:var(--sub)}
+.slides .sdel{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(17,17,17,.38);color:#fff;font-size:12px;line-height:26px;padding:0;cursor:pointer;opacity:.55;transition:opacity .15s,background .15s,transform .15s}
+.slides .sw:hover .sdel{opacity:1;background:rgba(17,17,17,.78)}
+.slides .sdel:hover{background:#d93025!important;transform:scale(1.08)}
 .draft.folded .btn.del{margin-left:0}
 .btn.pickon{background:#1f1f1f;border-color:#1f1f1f;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 6px rgba(0,0,0,.18)}
 .item.picked{border-color:#e5483a;transform:translateY(-3px);box-shadow:0 0 0 1px #e5483a,0 2px 4px rgba(0,0,0,.06),0 14px 32px rgba(0,0,0,.16)}
@@ -1087,6 +1098,12 @@ function infoCard(g, {cls = "", id, tags = "", lead = "", row = ""}){
 }
 
 /* ── 시안 카드 ── */
+// 장 하나 빼기: 커버, 마지막 고정 장(팔로우, 필진, Curated by)은 못 뺀다. 내지는 한 장은 남긴다
+function canDrop(it, c, i){
+  const n = c.slides.length, fixedLast = ["new", "expert"].includes(c.template) || (it.source === "manual" && it.kind !== "행사" && c.template !== "new");
+  const inner = n - 1 - (fixedLast ? 1 : 0);
+  return i >= 1 && i <= inner && inner > 1;
+}
 // PO 컨펌: 시안이 완성되면 컨펌 대기. OK/반려 뒤에 시안을 다시 만들거나 고치면 다시 컨펌 대기
 const poOf = it => { const s = SL[it.id], c = it.card;
   return c && s && ["ok", "reject"].includes(s.state) && new Date(c.created_at) <= new Date(s.at) ? s.state : "confirm" };
@@ -1094,7 +1111,7 @@ function draftHTML(g, warn){
   const it = g.rep, c = it.card, st = g.st, d = lastDec(it);
   const failed = it.card_error && !(d && new Date(d.at) > new Date(it.card_error_at || 0));
   const body = c && st !== "수정 중"
-    ? `<div class="slides">${c.slides.map((s,i) => `<div class="sw"><img loading="lazy" src="${esc(s)}?v=${esc(c.v || c.created_at)}" data-id="${it.id}" data-i="${i}" alt="${i+1}번째 장">${st === "검수" && decOn() ? `<button class="sedit" data-sedit="${it.id}" data-i="${i}">✏️ 수정</button>` : ""}</div>`).join("")}</div>`
+    ? `<div class="slides">${c.slides.map((s,i) => `<div class="sw"><img loading="lazy" src="${esc(s)}?v=${esc(c.v || c.created_at)}" data-id="${it.id}" data-i="${i}" alt="${i+1}번째 장">${st === "검수" && decOn() && !SHARE && canDrop(it, c, i) ? `<button class="sdel" data-sdel="${it.id}" data-i="${i}" title="${i + 1}장 빼기" aria-label="${i + 1}장 빼기">✕</button>` : ""}${st === "검수" && decOn() ? `<button class="sedit" data-sedit="${it.id}" data-i="${i}">✏️ 수정</button>` : ""}</div>`).join("")}</div>`
     : `<div class="wait">${failed ? `⚠️ ${esc(it.card_error)}` : `<span class="spin"></span>${st === "수정 중" ? "수정 요청을 반영해 다시 만드는 중" : "카드 시안 만드는 중"} (보통 2~4분). 다 되면 새로고침 없이 바로 바뀝니다`}</div>`;
   const tplName = {new: "🎬 신작 소개", person: "🔎 화제작 / 화제인물", expert: "🎓 전문가 픽"}[c?.template];
   const warnChecks = (c?.checks || []).filter(k => k.result !== "통과");
@@ -1126,10 +1143,12 @@ function draftHTML(g, warn){
     </div>
     <div class="meta">${esc(it.category)}<span class="dot">/</span>발행처 ${esc(it.publisher)}${c ? `<span class="dot">/</span>만든 시각 ${fmt(c.created_at)}` : ""}</div>
     ${body}
-    <div class="row">${acts}${it.source !== "manual" && it.scores ? `<button class="btn ghost sm" data-detail="${it.id}">자세히 보기</button>` : ""}${link}${po === "ok" || po === "reject" ? poBy : ""}${SHARE ? "" : decidedLine(it) + delBtn(it, st)}
-      ${c && !busy ? `<span class="sp" style="flex:1"></span><button class="fbtn" data-more="${esc(it.id)}">본문 · 댓글 · 내려받기 ${more ? "▴" : "▾"}</button>` : ""}</div>
-    ${c && more ? `<div class="dl"><button class="btn ok sm" data-zip="${it.id}">⬇ 전체 내려받기 (${c.slides.length}장)</button>
-        ${c.slides.map((s,i) => `<a class="btn sm" href="${esc(s)}?v=${esc(c.v || c.created_at)}" download="${esc(it.title)}_${i+1}.jpg">${i ? i + "장" : "커버"}</a>`).join("")}</div>
+    <div class="drow">
+      <div class="dmain">${acts}${it.source !== "manual" && it.scores ? `<button class="btn sm line" data-detail="${it.id}">자세히 보기</button>` : ""}${link}</div>
+      <div class="dside">${c && !busy ? `<button class="btn sm line" data-zip="${it.id}">⬇ 전체 내려받기</button><button class="btn sm line" data-more="${esc(it.id)}">본문 · 댓글 ${more ? "▴" : "▾"}</button>` : ""}${SHARE ? "" : delBtn(it, st)}</div>
+    </div>
+    ${(po === "ok" || po === "reject") || (!SHARE && decidedLine(it)) ? `<div class="dlog">${po === "ok" || po === "reject" ? `PO ${po === "ok" ? "컨펌 OK" : "반려"} · ${poBy}` : ""}${SHARE ? "" : decidedLine(it)}</div>` : ""}
+    ${c && more ? `
       <div class="texttabs" data-tt="${it.id}">
         <div class="tt"><button class="on" data-tt-show="post">인스타 본문</button><button data-tt-show="comment">댓글</button></div>
         <div class="pane" data-pane="post"><pre class="cap">${esc(postText(c))}</pre>
@@ -1187,7 +1206,7 @@ function optsHTML(c, facts){
 
 /* 완성된 시안(시안 완성, 발행 완료)은 목록에서 지울 수 있다 */
 const delBtn = (it, st) => ["검수", "발행"].includes(st) && decOn()
-  ? `<button class="btn ghost sm del" data-del="${esc(it.id)}" title="목록에서 삭제">🗑 삭제</button>` : "";
+  ? `<button class="btn sm line del" data-del="${esc(it.id)}" title="이 시안을 목록에서 삭제">🗑 삭제</button>` : "";
 
 /* 인스타 본문 완성본 (예전 시안은 본문, 해시태그만 있음) */
 // 문단 사이 빈 줄 없이 줄바꿈 한 번만 (12/3 요청)
@@ -1521,7 +1540,7 @@ document.addEventListener("click", e => {
   if (SORT_OPEN && !e.target.closest(".sortdd")){ SORT_OPEN = false; LAST_HTML = ""; render() }
   const ml = e.target.closest("[data-mail]");
   if (ml){ e.preventDefault(); openMail(ml.dataset.mail); return }
-  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-share],[data-del],[data-fold],[data-more],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
+  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-share],[data-del],[data-fold],[data-more],[data-sdel],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
   if (!t) return;
   if (t.dataset.sl){
     const st = t.dataset.sl, id = t.dataset.id;
@@ -1549,6 +1568,12 @@ document.addEventListener("click", e => {
     const it = DB.items.find(x => x.id === t.dataset.fold);
     OPEN = OPEN === it.id ? "" : it.id;
     keepPlace(it.id); return;
+  }
+  if (t.dataset.sdel){
+    const i = +t.dataset.i;
+    if (confirm(`${i + 1}장을 시안에서 뺄까요?\n나머지 장은 그대로 두고 1~2분 뒤 다시 그려져요.`))
+      record({action: "redo", id: t.dataset.sdel, note: `[${i + 1}장 삭제]`});
+    return;
   }
   if (t.dataset.more){ const id = t.dataset.more; MORE.has(id) ? MORE.delete(id) : MORE.add(id); keepPlace(id); return }
   if (t.dataset.src){ setSrc(t.dataset.src); LAST_HTML = ""; render(); return }

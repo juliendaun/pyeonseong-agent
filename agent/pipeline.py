@@ -418,6 +418,32 @@ def rerender(item):
         traceback.print_exc()
 
 
+def drop_slide(item, n):
+    """[N장 삭제]: AI를 부르지 않고 그 장(내지)만 빼고 다시 그린다. 커버, 마지막 고정 장은 빼지 않는다."""
+    out = DATA / "drafts" / item["id"]
+    content, draft = load(out / "content.json", None), load(out / "draft.json", None)
+    if not content:
+        return False
+    key = "works" if content.get("template") == "new" else "pages"
+    j = n - 2                                           # 1장=커버, 2장=첫 내지
+    lst = content.get(key) or []
+    if not (0 <= j < len(lst)) or len(lst) <= 1:
+        return False
+    lst.pop(j)
+    save(out / "content.json", content)
+    if draft and len(draft.get(key) or []) == len(lst) + 1:
+        draft[key].pop(j)
+        save(out / "draft.json", draft)
+    for old in out.glob("slide_*.jpg"):
+        old.unlink()
+    slides = render_cards.render(out / "content.json", out)
+    item["card"].update({"slides": [str(Path("data") / p.relative_to(DATA)) for p in slides],
+                         "created_at": datetime.now(TZ).isoformat(timespec="seconds"), "card_error": ""})
+    item.pop("card_error", None)
+    print(f"{n}장 빼고 다시 그림:", item["title"])
+    return True
+
+
 def wants_curator(item):
     """기자(Curated by) 장은 트라이브 시안에만. 뉴스레터, 행사 시안에는 넣지 않는다 (12/11)."""
     return item.get("source") == "manual" and item.get("kind") != "행사"
@@ -723,6 +749,13 @@ def main():
             sibs = [x["id"] for x in items.values() if x["id"] != it["id"] and not x.get("not_news")
                     and (re.sub(r"[\W_]+", "", x["title"]).lower(), x["kind"]) == key]
             try:
+                m = re.fullmatch(r"\[(\d+)장 삭제\]", (fb or "").strip())
+                if m and it.get("card"):                 # 장 하나 빼기는 AI 없이 바로
+                    if not drop_slide(it, int(m.group(1))):   # 뺄 수 없는 장이면 다시 시도하지 않게 표시만
+                        it["card_error"], it["card_error_at"] = "그 장은 뺄 수 없어요 (커버, 마지막 장, 남은 내지 1장)", now.isoformat(timespec="seconds")
+                    it["status"] = "검수"
+                    made += 1
+                    continue
                 files = ((it.get("decision") or {}).get("files") or []) if fb else []
                 make_card(llm, it, fb, sibs, files)
                 made += 1
