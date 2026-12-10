@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T09:54+09:00",
+ "generated_at": "2026-12-10T10:01+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -24219,6 +24219,58 @@
    "miss": null,
    "d_day": 38,
    "decision": null
+  },
+  {
+   "id": "1a25d76c05ff023c",
+   "source": "gmail",
+   "subject": "[21세기북스] \"서울대 토론 대회 창시자 × 반전 수사학자\" 김종영 교수님의 출연 제안드립니다.",
+   "sender": "\"김주현\" <cuk4surang@naver.com>",
+   "received_at": "2026-12-10T09:59:45+09:00",
+   "n_images": 0,
+   "n_web": 1,
+   "scored_at": "2026-12-10T10:01+09:00",
+   "rules_version": "0.3",
+   "category": "회신",
+   "kind": "서적",
+   "title": "말의 힘은 어디에서 오는가",
+   "publisher": "21세기북스",
+   "key_date": "2027-02-03",
+   "key_date_type": "출간",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "21세기북스가 2027.2.3 출간 예정인 『말의 힘은 어디에서 오는가』(서가명강 50)의 저자 김종영 교수(전 한국수사학회 회장)를 채널 인터뷰 게스트로 제안함",
+   "reason": "저자 출연 제안이라 회신 대상, 출간은 D-55",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "출간 예정일 2027-02-03, D-55"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "정통 수사학자지만 대중 인지도는 낮음"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "출간 전이며, 인터뷰 촬영은 일정 협의가 필요"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "본문 이미지 1개·소개 PDF 있음, 사용 조건 없음"
+    },
+    "save_share": {
+     "score": 10,
+     "reason": "말하기에 관심 있는 사람이면 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 40,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": 55
   },
   {
    "id": "1a20561b189f70dc",
