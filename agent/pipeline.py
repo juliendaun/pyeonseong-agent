@@ -126,6 +126,7 @@ def to_render_content(d, images, template="person"):
         works = []
         for w in d["works"]:
             x = {k: w[k] for k in ("title", "kind", "date_text", "platform", "people", "synopsis")}
+            x["credit"] = w.get("credit", "")
             x["image"] = img(w["image"], w["focus"], w.get("zoom"))
             if w["image2"] >= 0 and len(images) > 1 and w["image2"] % len(images) != w["image"] % len(images):
                 x["image2"] = img(w["image2"], w["focus2"], w.get("zoom2"))
@@ -277,6 +278,24 @@ def make_card(llm, item, feedback=None, siblings=(), files=()):
         item["title"] = d.get("work_title") or d["cover_title"].replace(",", "").strip()
     item.pop("card_error", None)
     item.pop("card_error_at", None)
+
+
+def rerender(item):
+    """템플릿(그림 틀)이 바뀌었을 때: AI를 다시 부르지 않고 저장된 content.json 으로 장만 다시 그린다."""
+    import llm
+    out = DATA / "drafts" / item["id"]
+    if not (out / "content.json").exists():
+        return
+    try:
+        for old in out.glob("slide_*.jpg"):
+            old.unlink()
+        slides = render_cards.render(out / "content.json", out)
+        item["card"].update({"template_v": llm.TEMPLATE_VERSION,
+                             "slides": [str(Path("data") / p.relative_to(DATA)) for p in slides],
+                             "created_at": datetime.now(TZ).isoformat(timespec="seconds")})
+        print("새 그림 틀로 다시 그림:", item["title"])
+    except Exception:
+        traceback.print_exc()
 
 
 # ── 메인 ───────────────────────────────────────────────────────
@@ -488,7 +507,7 @@ def main():
                 todo.append((it, fb))
             elif (it.get("card") and it["status"] == "검수" and not it.get("card_error")
                   and it["card"].get("template_v") != llm.TEMPLATE_VERSION):
-                todo.append((it, None))      # 템플릿이 바뀌었으면 발행 전 시안을 새 템플릿으로 다시 만든다
+                rerender(it)                 # 그림 틀만 바뀌었으면 글과 사진 선택은 그대로 두고 다시 그리기만 한다
         todo.sort(key=lambda x: x[0].get("card") is not None and x[1] is None and
                   x[0]["status"] == "검수")      # 사람이 누른 요청(시안 만들기·수정 요청)을 먼저
         for it, fb in todo:

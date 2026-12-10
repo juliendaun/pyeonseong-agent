@@ -177,7 +177,7 @@ def caption_only(model, mail, item, slides_text, template="person"):
 
 
 # ── 2. 캐러셀 문구: 템플릿 두 가지 (12/3 담당자 샘플 기준) ─────────
-TEMPLATE_VERSION = "2026-12-03c"  # 그림 틀만 바뀌면 올리지 않고 그대로 다시 그린다
+TEMPLATE_VERSION = "2026-12-10a"  # 그림 틀만 바뀌면 올리지 않고 그대로 다시 그린다
 TEMPLATES = {"person": "화제작·화제인물", "new": "신작 소개"}
 
 NEW_CAPTION_GUIDE = """인스타 본문(caption)·해시태그(hashtags)·댓글(comment) 가이드 — 신작 소개(여러 작품 모음)
@@ -232,10 +232,11 @@ NEW_SCHEMA = {
         "type": "object",
         "properties": {"title": {"type": "string"}, "kind": {"type": "string"}, "date_text": {"type": "string"},
                        "platform": {"type": "string", "enum": ["", "티빙", "유튜브"]},
+                       "credit": {"type": "string"},
                        "people": _PAIRS, "synopsis": {"type": "string"},
                        "image": {"type": "integer"}, "focus": _FOCUS, "zoom": _ZOOM,
                        "image2": {"type": "integer"}, "focus2": _FOCUS, "zoom2": _ZOOM},
-        "required": ["title", "kind", "date_text", "platform", "people", "synopsis", "image", "focus", "zoom", "image2", "focus2", "zoom2"],
+        "required": ["title", "kind", "date_text", "platform", "credit", "people", "synopsis", "image", "focus", "zoom", "image2", "focus2", "zoom2"],
         "additionalProperties": False}}),
     "required": list(_COMMON) + ["works"],
     "additionalProperties": False,
@@ -262,13 +263,13 @@ NEW_EXAMPLE = json.dumps({
  "cover_sub": "영화·시리즈·유튜브까지",
  "credit": "TMDB",
  "works": [
-  {"title": "헥스: 마녀왕국", "kind": "영화", "date_text": "11.25 개봉", "platform": "",
+  {"title": "헥스: 마녀왕국", "kind": "영화", "date_text": "11.25 개봉", "platform": "", "credit": "TMDB",
    "people": [{"label": "출연", "value": "헤일리 스타인펠드, 라시다 존스, 조디 포스터, 월턴 고긴스"}, {"label": "감독", "value": "폰 비라선손, 제이슨 핸드"}],
    "synopsis": "충동적이고 남들과 조금 다른 십 대 소녀 빌리는 자신에게 숨겨진 마법 능력을 발견하고 마녀들의 세계 헥스로 향한다. 조심스러운 성격의 엄마 앨리스와 함께 낯선 마법 세계를 탐험하던 빌리는 마녀 세계 전체를 뒤바꿀 수 있는 가족의 오랜 비밀과 마주한다."},
-  {"title": "대리수능", "kind": "시리즈", "date_text": "11.23 공개", "platform": "티빙",
+  {"title": "대리수능", "kind": "시리즈", "date_text": "11.23 공개", "platform": "티빙", "credit": "티빙",
    "people": [{"label": "출연", "value": "배현성, 차강윤, 박윤호, 엄지원, 박혁권, 백지원"}, {"label": "연출", "value": "박소연"}],
    "synopsis": "부유한 학생들이 다니는 사립고에서 전교 1등을 놓치지 않는 특별 장학생 강건태. 모든 것을 가진 모범생 남재엽은 건태의 약점을 쥐고 자신의 수능을 대신 치러 달라는 제안을 건넨다. 단 하루의 시험을 둘러싼 거래는 결핍과 욕망, 배신이 얽히며 돌이킬 수 없는 범죄로 향한다."},
-  {"title": "라플위클리 TALK", "kind": "토크쇼", "date_text": "11.27 공개", "platform": "유튜브",
+  {"title": "라플위클리 TALK", "kind": "토크쇼", "date_text": "11.27 공개", "platform": "유튜브", "credit": "LIFEPLUS TV",
    "people": [{"label": "출연", "value": "이동진, 궤도, 안현모"}],
    "synopsis": "아메리칸 드림, 현실은 어땠을까요? 3MC가 고향을 떠나 살아가는 사람들의 다양한 이야기를 살펴보고, 낯선 곳에 정착한 이들의 치열한 삶과 심리, 타향살이의 진정한 의미를 이야기합니다."}
  ]
@@ -335,11 +336,15 @@ NEW_RULES = f"""템플릿: 신작 소개 (여러 작품을 한 장씩 소개하�
 장별 규칙과 글자 수 (넘치면 카드 밖으로 잘립니다)
 - cover_title(헤드카피): 담당자는 제목을 주지 않습니다. 자료를 읽고 직접 짓습니다. 공백 포함 18자 이내, 두 줄(줄을 나누고 싶은 곳에 쉼표). 작품 수를 넣습니다. 예 "이번 주 뭐 볼지, 고민될 때 7선".
 - cover_sub(서브카피): 제목 아래 한 줄. 모음의 범위. 예 "영화·시리즈·유튜브까지". 18자 이내.
-- credit: 이미지 제공처 이름만(예 "TMDB"). 장마다 오른쪽 위 "© TMDB".
+- credit: 커버 사진의 제공처 이름만(예 "TMDB"). 커버와 마지막 팔로우 장 오른쪽 위에 "© TMDB".
+- 출처 가이드: 신작 소개는 모든 장의 오른쪽 위 같은 자리에 "© 제공처"가 들어갑니다. 사진을 고를 때 그 자리(오른쪽 위 모서리)에
+  중요한 얼굴이나 글자가 오지 않게 focus 를 잡습니다.
 - works: 작품마다
   - title: 공식 한글 제목. kind: "영화"/"시리즈"/"예능"/"전시"/"공연"/"토크쇼" 등 짧게("LIFEPLUS TV"는 쓰지 않음).
   - date_text: "11.25 개봉", "11.23 공개", "12.1~1.5" 처럼 월.일. 모르면 "".
   - platform: 티빙 작품이면 "티빙", 유튜브 영상이면 "유튜브", 그 밖에는 "" (아이콘으로 들어감).
+  - credit: 그 작품 사진의 제공처(배급사, 플랫폼, 채널 이름. 예 "넷플릭스", "티빙", "롯데엔터테인먼트", "TMDB").
+    자료에 나온 제공처를 쓰고, 모르면 "TMDB". 작품마다 다를 수 있습니다.
   - people: [{{"label":"출연","value":"이름, 이름"}}, {{"label":"감독" 또는 "연출","value":"이름"}}]. 자료에 없으면 그 줄은 뺍니다.
   - synopsis: 줄거리 3줄 이내, 공백 포함 100~130자. '~한다' 평서문(유튜브·자체 콘텐츠는 '~합니다'도 가능).
   - image/focus/zoom: 그 작품의 사진(두 장일 때는 아래쪽). image2/focus2/zoom2: 같은 작품 사진을 위아래 두 장으로 쓸 때만(위쪽 사진), 아니면 image2 = -1, focus2 = [0.5, 0.5], zoom2 = 1.

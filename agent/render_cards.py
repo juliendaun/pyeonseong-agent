@@ -235,6 +235,29 @@ def credit_label(c):
     return (c.get("credit") or "").replace("©", "").strip()
 
 
+def draw_credit(cv, who, top=None):
+    """출처 '© 제공처'. 신작 소개는 모든 장(커버, 작품, 팔로우)에서 오른쪽 위 같은 자리.
+    밝은 사진에서도 읽히도록 옅은 그림자를 깐다 (가이드: 출처 자리에는 항상 글씨가 보여야 함)."""
+    who = (who or "").replace("©", "").strip()
+    if not who:
+        return
+    cs = S["new_credit"]
+    fc = spec_font(cs)
+    s = f"© {who}"
+    x = cs["right"] - text_width(s, fc)
+    y = cs["top"] if top is None else top
+    # 글씨 뒤 오른쪽 위 모서리만 은은하게 어둡게 (사진 내용은 그대로 보이도록 가장자리로 갈수록 투명)
+    pw, ph = int(W - x + 80), int(y + 70)
+    m = Image.new("L", (pw, ph), 0)
+    md = m.load()
+    for j in range(ph):
+        for i in range(pw):
+            md[i, j] = int(120 * min(1, i / 90) * max(0, 1 - j / ph) ** 0.8)
+    cv.alpha_composite(Image.merge("RGBA", (*Image.new("RGB", (pw, ph), (0, 0, 0)).split(), m)), (W - pw, 0))
+    with_shadow(cv, lambda d, fill: put(d, x, cs["top"] if top is None else top, s, fc, 0, fill), radius=4, alpha=150)
+    put(ImageDraw.Draw(cv), x, cs["top"] if top is None else top, s, fc, 0, (235, 235, 235))
+
+
 # ── 커버 (공통, 이전 버전 레이아웃) ─────────────────────────────────
 def split_title(text, f, track, width):
     """큰 제목 줄 나누기: 줄바꿈 표시 > 쉼표 > 두 줄 고르게."""
@@ -298,7 +321,9 @@ def render_cover(c):
         draw_tracked(d, ((W - text_width(sub, fs, sb["track"])) / 2, sb["y"]), sub, fs, sb["track"], WHITE)
     logo(cv, 0, S["cover_logo_y"], center=True)
     who = credit_label(c)
-    if who:
+    if c.get("template") == "new":                  # 12/10: 신작은 커버도 오른쪽 위 (모든 장 같은 자리)
+        draw_credit(cv, c.get("cover_credit") or who)
+    elif who:
         cs = S["cover_credit"]
         fc = spec_font(cs)
         txt = f"© {who}"                     # 12/3: 나머지 장과 같은 '© 제공처' 모양
@@ -337,13 +362,8 @@ def render_work(c, w):
     else:
         place(cv, w["image"], (0, 0, W, H))
     gradient(cv, 520, 1180, 1.0)
-    d = ImageDraw.Draw(cv)          # 가이드: 내지에는 로고 없음
-    who = credit_label(c)
-    if who:
-        cs = S["new_credit"]
-        fc = spec_font(cs)
-        s = f"© {who}"
-        put(d, cs["right"] - text_width(s, fc), cs["top"], s, fc, 0, (200, 200, 200))
+    draw_credit(cv, w.get("credit") or credit_label(c))   # 작품마다 그 사진의 제공처. 가이드: 내지에는 로고 없음
+    d = ImageDraw.Draw(cv)
     pf = PLATFORM.get((w.get("platform") or "").strip().lower())
     if pf:                                             # 티빙·유튜브 아이콘
         icon = Image.open(ASSETS / pf).convert("RGBA")
@@ -401,6 +421,7 @@ def render_follow(c):
     with_shadow(cv, draw, radius=8, alpha=80)
     cv.alpha_composite(Image.open(ASSETS / "follow_pill.png").convert("RGBA"), S["follow_pill"])
     logo(cv, 0, S["cover_logo_y"], center=True)     # 12/3: 마지막 팔로우 장은 커버와 같은 자리에 로고
+    draw_credit(cv, c.get("cover_credit") or credit_label(c))   # 커버와 같은 사진이라 같은 출처
     return cv
 
 
