@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T15:01+09:00",
+ "generated_at": "2026-12-10T15:46+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -16332,6 +16332,58 @@
    "hot_new": true,
    "miss": null,
    "d_day": -1
+  },
+  {
+   "id": "1a25e8b152d0175e",
+   "source": "gmail",
+   "subject": "[보도자료/주요작품 소개] 서울시립 북서울미술관, 국제교류전 《사운드는 언제나 살아있다》 개최",
+   "sender": "\"권대희\" <kwon.daehee@seoul.go.kr>",
+   "received_at": "2026-12-10T15:00:41+09:00",
+   "n_images": 0,
+   "n_web": 3,
+   "scored_at": "2026-12-10T15:46+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "전시",
+   "title": "사운드는 언제나 살아있다",
+   "publisher": "서울시립미술관",
+   "key_date": "2026-12-10",
+   "key_date_type": "오픈",
+   "end_date": "2027-03-21",
+   "deadline": "",
+   "venue": "서울시립 북서울미술관 전시실 1, 2, 3, 4",
+   "summary": "한국·폴란드·독일 작가 19팀이 110여 점을 선보이는 국제 사운드 전시. 폴란드 라디오 실험 스튜디오의 유산, 군사 노래방·청력 측정 같은 참여형 작품이 나온다.",
+   "reason": "오늘 개막한 장기 전시이고 참여형 작품이 있음. 사진 링크도 있음",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "오늘(12/10) 개막해 2027-03-21까지 진행 중"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "김 크리스틴 선, 베니스 비엔날레 작가 오픈 그룹 참여"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "서울 공립미술관에서 3개월간 열리나 서울 한 곳에서만 열림"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진 드라이브 링크는 있으나 사용 조건이 적혀 있지 않음"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "군사 노래방·청감 ID 카드 등 같이 체험하러 갈 만함"
+    }
+   },
+   "bonus": [],
+   "total": 76,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 0
   },
   {
    "id": "1a239185e62ed341",
