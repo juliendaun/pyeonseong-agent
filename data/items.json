@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T08:43+09:00",
+ "generated_at": "2026-12-11T08:45+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -5541,7 +5541,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "디즈니 애니 <헥스: 마녀왕국>, <겨울왕국>과 닮은 흥행 포인트 3가지 공개. 리센느 'With' 엔딩곡. 11/25 개봉",
-   "reason": "디즈니 신작이지만 개봉 D+14로 시의성 떨어짐",
+   "reason": "디즈니 애니 신작이지만 개봉한 지 꽤 지나 시의성이 떨어짐",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -5577,7 +5577,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -16,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1c8c49dd987dea",
@@ -5599,7 +5600,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "디즈니 애니 신작, 민애니 작가×리센느 특별 아트워크 공개",
-   "reason": "디즈니 대형 IP지만 개봉 D+14로 시기 지남",
+   "reason": "디즈니 대형 IP지만 개봉한 지 꽤 지나 소개 시기를 놓침",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -5635,7 +5636,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -16,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a20598f22998099",
@@ -9656,7 +9658,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "토니 길로이 연출, 페드로 파스칼 첼리스트 주연 음악 영화. 첼로 변신 영상 공개, 오스카 후보 거론. 12/2 개봉",
-   "reason": "페드로 파스칼 오스카 화제작, 개봉 D+7",
+   "reason": "상영 중, 페드로 파스칼이 첼리스트로 변신해 오스카 후보로 거론되는 화제작",
    "scores": {
     "timeliness": {
      "score": 10,
@@ -9692,7 +9694,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -9,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a233bbb15df26a4",
@@ -10050,7 +10053,7 @@
    "deadline": "",
    "venue": "",
    "summary": "토니 길로이 감독, 페드로 파스칼 주연 첼리스트 영화. 보도스틸 8종 공개, 12/2 개봉",
-   "reason": "페드로 파스칼 신작이지만 개봉 D+7로 시점이 약간 지남",
+   "reason": "페드로 파스칼 신작이지만 개봉한 지 좀 지나 시점이 아쉬움",
    "scores": {
     "timeliness": {
      "score": 15,
@@ -10086,7 +10089,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": -9,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a22aa67afa1a969",
@@ -10611,7 +10615,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "토니 길로이 연출·페드로 파스칼 주연 <베헤모스!>, 할리우드 음악감독 9인 협업 영화음악 소개. 12/2 개봉",
-   "reason": "화제성 높으나 개봉 D+7로 시의성 낮음",
+   "reason": "화제성은 높지만 개봉한 지 좀 지나 시의성이 떨어지는 페드로 파스칼 영화",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -10647,7 +10651,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -9,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a20abf8f5c1189f",
@@ -10999,7 +11004,7 @@
    "deadline": "",
    "venue": "CGV 단독",
    "summary": "코엔 형제 첫 음악영화 <인사이드 르윈> 12/2 CGV 단독 4K 재개봉. 라라랜드·원스에 이은 음악영화 재개봉 릴레이.",
-   "reason": "코엔 리마스터 재개봉 D+7, CGV 단독·이동진 만점",
+   "reason": "재개봉해 상영 중, 이동진 만점을 받은 코엔 형제 작품 CGV 단독 4K판",
    "scores": {
     "timeliness": {
      "score": 15,
@@ -11035,7 +11040,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": -9,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1c8d816d6cf073",
@@ -11057,7 +11063,7 @@
    "deadline": "",
    "venue": "극장 개봉(배급 NEW)",
    "summary": "'오.세.이.사' 미키 타카히로 감독 신작, 하마베 미나미·메구로 렌 주연. 티저 포스터·메인 예고편 공개, 12/2 개봉.",
-   "reason": "상영 중인 오세이사 감독 신작, 개봉 D+7",
+   "reason": "상영 중, '오세이사' 감독 신작에 하마베 미나미·메구로 렌 주연",
    "scores": {
     "timeliness": {
      "score": 15,
@@ -11088,7 +11094,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": -9,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1c3ae3a29d0d12",
@@ -11110,7 +11117,7 @@
    "deadline": "",
    "venue": "CGV 단독",
    "summary": "코엔 형제 <인사이드 르윈> 4K 리마스터 12/2 CGV 단독 재개봉. 놀란 <오디세이>와의 연결고리 소개",
-   "reason": "이동진 만점작 4K 재개봉, CGV 단독 D+8",
+   "reason": "재개봉해 상영 중, 이동진 만점을 받은 코엔 형제 작품 CGV 단독 4K판",
    "scores": {
     "timeliness": {
      "score": 15,
@@ -11146,7 +11153,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": -9,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a23e23b919057f1",
@@ -16229,7 +16237,7 @@
    "deadline": "",
    "venue": "극장",
    "summary": "A24 제작, 네이선 필더·랜스 오펜하임 공동 연출. 엘리자베스 홈즈 다큐, 오늘 국내 개봉",
-   "reason": "오늘 개봉, A24·네이선 필더·해외 호평",
+   "reason": "막 개봉한 A24·네이선 필더 다큐, 해외 호평까지 받은 화제작",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -16260,7 +16268,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": -2,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1ebc2b179b55c2",
@@ -16282,7 +16291,7 @@
    "deadline": "",
    "venue": "극장",
    "summary": "A24 제작, 네이선 필더·랜스 오펜하임 공동연출 엘리자베스 홈즈 다큐, 메인 포스터·예고편 공개, 12/9 개봉",
-   "reason": "오늘 개봉, A24·네이선 필더 화제작",
+   "reason": "막 개봉해 상영 중인 A24·네이선 필더 화제작, 엘리자베스 홈즈 다큐",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -16313,7 +16322,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": -2,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a22fc68ff774185",
@@ -16936,7 +16946,7 @@
    "deadline": "",
    "venue": "경기도박물관 기증실",
    "summary": "경기도박물관이 12/11 기증실 새단장과 함께 조선 공신 초상을 다루는 무장애 기증 특별전을 연다. 이중로 초상 등 보물과 출토 단령, 촉지물, 수어 영상을 선보인다.",
-   "reason": "D-1 오픈 전시지만 지역 박물관이라 화제성이 낮음",
+   "reason": "막 오픈한 조선 공신 초상 전시지만 지역 박물관이라 화제성이 낮음",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -16967,7 +16977,8 @@
    "hot_new": false,
    "miss": "저장/공유 부족",
    "d_day": 0,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a24ea8d970c6619",
@@ -18150,7 +18161,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "루소 형제 연출 MCU 대작, 엔드게임 이후 이야기로 12/16 개봉",
-   "reason": "D-7 개봉 대형 IP, 디즈니 후속",
+   "reason": "개봉 임박, 루소 형제가 연출한 대형 IP 어벤져스이자 디즈니 후속작",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -18186,7 +18197,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1e698ac31ff119",
@@ -18208,7 +18220,7 @@
    "deadline": "",
    "venue": "",
    "summary": "로버트 다우니 주니어의 빌런 '닥터 둠' 캐릭터를 소개하는 12/16 개봉작 보도자료",
-   "reason": "D-7 초대형 IP 개봉, 디즈니 후속",
+   "reason": "개봉 임박, 로다주 빌런 닥터 둠을 내세운 초대형 IP 디즈니 후속작",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -18244,7 +18256,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a262320c2f430b4",
@@ -19503,7 +19516,7 @@
    "deadline": "",
    "venue": "",
    "summary": "로버트 다우니 주니어가 '닥터 둠'으로 돌아오는 루소 형제 연출 마블 블록버스터. 12월 16일 개봉",
-   "reason": "초대형 IP, 개봉 D-7로 지금 소개할 때",
+   "reason": "개봉 임박, 로다주 닥터 둠이 나오는 초대형 IP라 지금 소개할 때",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -19539,7 +19552,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1ebc10f4e74c35",
@@ -19561,7 +19575,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "루소 형제 연출, 로버트 다우니 주니어가 닥터 둠으로 나오는 어벤져스 신작. 엔드게임 이후 이야기. 12/16 개봉",
-   "reason": "초대형 IP, 개봉 D-7로 지금 소개 적기",
+   "reason": "개봉 임박, 로다주가 닥터 둠으로 나오는 초대형 IP라 소개하기 좋은 때",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -19597,7 +19611,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1e285283359184",
@@ -19619,7 +19634,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "12/16 개봉하는 어벤져스: 둠스데이, 닥터 둠과 히어로 연합을 담은 보도스틸 7종 공개",
-   "reason": "D-7 개봉하는 초대형 IP, 스틸·포스터도 풍부",
+   "reason": "개봉 임박한 초대형 IP, 보도스틸 7종 등 스틸·포스터 자료가 풍부",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -19655,7 +19670,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1e6b2bd815e5b0",
@@ -19713,7 +19729,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1e1711efd7bbed",
@@ -19735,7 +19752,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "루소 형제 연출 MCU 신작, 닥터 둠 등장 보도스틸 7종 공개, 12/16 개봉",
-   "reason": "초대형 IP 개봉 D-7, 디즈니 후속",
+   "reason": "개봉 임박, 닥터 둠이 등장하는 루소 형제 MCU 신작이자 디즈니 후속",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -19771,7 +19788,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1cdecd4af2b9de",
@@ -19793,7 +19811,7 @@
    "deadline": "",
    "venue": "",
    "summary": "루소 형제 연출, 로버트 다우니 주니어가 닥터 둠으로 나오는 어벤져스 신작. 12/16 개봉",
-   "reason": "D-7 개봉, 연말 최대 블록버스터",
+   "reason": "개봉 임박, 로다주가 닥터 둠으로 나오는 연말 최대 블록버스터",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -19829,7 +19847,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1d1fe3fe0441a6",
@@ -19851,7 +19870,7 @@
    "deadline": "",
    "venue": "전국 극장 (그린카펫 12/8 장충체육관, 종료)",
    "summary": "루소 형제의 어벤져스 신작이 12/16 개봉. 12/8 장충체육관 그린카펫에 크리스 에반스·크리스 헴스워스·케빈 파이기가 참석했다(이미 지남).",
-   "reason": "D-7 개봉 대형 IP, 그린카펫은 이미 지남",
+   "reason": "개봉 임박한 대형 IP, 다만 내한 그린카펫은 이미 지난 행사",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -19887,7 +19906,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1c7b3f45abc459",
@@ -19909,7 +19929,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "로버트 다우니 주니어가 닥터 둠으로 돌아오는 루소 형제의 어벤져스 신작, 12/16 개봉.",
-   "reason": "D-7 개봉하는 초대형 IP, 디즈니 후속",
+   "reason": "개봉 임박, 로다주가 닥터 둠으로 돌아오는 초대형 IP이자 디즈니 후속",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -19945,7 +19965,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1c8c4f528e47b5",
@@ -19967,7 +19988,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "로버트 다우니 주니어가 닥터 둠으로 MCU 복귀, 루소 형제 연출, 12/16 극장 개봉",
-   "reason": "D-7 개봉 초대형 IP, 연말 필수 관람 리스트감",
+   "reason": "개봉 임박, 로다주의 MCU 복귀작이라 연말 필수 관람 리스트에 넣을 만함",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -20003,7 +20024,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1ccda9ca410345",
@@ -20025,7 +20047,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "루소 형제 연출, 로버트 다우니 주니어가 닥터 둠으로 나오는 어벤져스 신작. 12/16 개봉",
-   "reason": "D-7 초대형 IP 개봉, 연말 필수 소재",
+   "reason": "개봉 임박, 로다주 닥터 둠이 나오는 초대형 IP로 연말 필수 소재",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -20061,7 +20083,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1be79174b35347",
@@ -20083,7 +20106,7 @@
    "deadline": "",
    "venue": "극장",
    "summary": "루소 형제 연출 MCU 대작, 12/16 개봉. IMDb 기대작 1위, 북미 사전판매 5천만 달러 돌파.",
-   "reason": "D-6 개봉 초대형 IP, 연말 최대 화제작",
+   "reason": "개봉 임박, IMDb 기대작 1위에 오른 연말 최대 화제작 초대형 IP",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -20119,7 +20142,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a25a68330258209",
@@ -20259,7 +20283,7 @@
    "deadline": "",
    "venue": "전국 극장 (그린카펫: 장충체육관, 12/8 종료)",
    "summary": "12/8 장충체육관에서 크리스 에반스·크리스 헴스워스·케빈 파이기 내한 그린카펫이 열렸고, 영화는 12/16 극장 개봉한다.",
-   "reason": "그린카펫은 끝났지만 12/16 개봉 D-6 대형 IP",
+   "reason": "그린카펫은 끝났지만 개봉이 임박한 대형 IP, 크리스 에반스 등 내한 화제",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -20295,7 +20319,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a25e1cda22d37d7",
@@ -21032,7 +21057,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "드니 빌뇌브 <듄: 파트 3> 보도스틸 12종 공개. 티모시 샬라메·젠데이아·로버트 패틴슨. 12/16 국내 세계 최초 개봉",
-   "reason": "대형 IP 피날레, 개봉 D-7로 최적 시점",
+   "reason": "개봉 임박, 샬라메·젠데이아 출연 대형 IP 피날레로 소개하기 좋은 때",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -21063,7 +21088,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1e7b9019053738",
@@ -21085,7 +21111,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "드니 빌뇌브 감독 <듄: 파트 3>가 12/16 전 세계 최초로 국내 개봉. 보도스틸 12종 공개.",
-   "reason": "D-6 대형 IP 피날레, 스틸·포스터 다운로드 가능",
+   "reason": "개봉 임박한 대형 IP 피날레, 보도스틸 12종과 포스터를 받을 수 있음",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -21116,7 +21142,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a205db27c626102",
@@ -21957,7 +21984,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "드니 빌뇌브 듄 3부작 완결편, 12/16 세계 최초 국내 개봉, 폴·챠니 관계 변천사 공개",
-   "reason": "D-7 개봉, 대형 IP 완결편",
+   "reason": "개봉 임박, 드니 빌뇌브 듄 3부작을 마무리하는 대형 IP 완결편",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -21988,7 +22015,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1e28db98f5fe87",
@@ -22010,7 +22038,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "<듄: 파트 3> 12/16 국내 세계 최초 개봉. 11/20 MAMA에서 엔하이픈과 시네마틱 스테이지(이미 지남).",
-   "reason": "대형 IP 피날레 개봉 D-7, MAMA 무대 소식은 지남",
+   "reason": "개봉 임박한 대형 IP 피날레, 함께 담긴 MAMA 무대 소식은 이미 지난 일",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -22041,7 +22069,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1e1876e0c44014",
@@ -22063,7 +22092,7 @@
    "deadline": "",
    "venue": "국내 극장",
    "summary": "<듄: 파트 3> 엔하이픈과 MAMA 시네마틱 스테이지(11/20) 협업, 12/16 국내 세계 최초 개봉",
-   "reason": "대형 IP 피날레, 개봉 D-7로 지금 소개 적기",
+   "reason": "개봉 임박, 세계 최초 국내 개봉하는 대형 IP 피날레라 지금 소개하기 좋음",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -22094,7 +22123,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1ccdf0df548418",
@@ -22116,7 +22146,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "<듄: 파트 3> 12/16 국내 전 세계 최초 개봉, 티모시 샬라메 '폴' 6년 여정 조명",
-   "reason": "D-7 개봉 초대형 IP, 세계 최초 국내 개봉",
+   "reason": "개봉 임박, 세계 최초 국내 개봉하는 초대형 IP로 샬라메 6년 여정을 조명",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -22147,7 +22177,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1cdf5a370e3469",
@@ -22169,7 +22200,7 @@
    "deadline": "",
    "venue": "",
    "summary": "드니 빌뇌브 듄 3부작 완결편. 티모시 샬라메가 삭발하고 황제 폴로 변신, 12/16 한국에서 세계 최초 개봉",
-   "reason": "D-7, 세계 최초 국내 개봉하는 대형 IP",
+   "reason": "개봉 임박, 세계 최초로 국내 개봉하는 대형 IP에 삭발한 샬라메가 화제",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -22200,7 +22231,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1c7c1d0ad4121b",
@@ -22222,7 +22254,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "드니 빌뇌브 듄 시리즈 피날레, 12/16 세계 최초 국내 개봉. 시리즈 흥행·오스카 기록을 정리했다.",
-   "reason": "D-7 개봉하는 메가 IP 피날레",
+   "reason": "개봉 임박, 흥행·오스카 기록을 쌓아 온 메가 IP 듄의 피날레",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -22253,7 +22285,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a1c8d4ceba21775",
@@ -22275,7 +22308,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "드니 빌뇌브 듄 시리즈 피날레, 흥행 11억 달러·오스카 8개 기록 정리, 12/16 전 세계 최초 국내 개봉",
-   "reason": "D-7 세계 최초 개봉 대형 IP, 저장·공유 가치 높음",
+   "reason": "개봉 임박한 세계 최초 개봉 대형 IP, 흥행·오스카 기록을 정리해 저장·공유 가치 높음",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -22306,7 +22339,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a25a04ed4f3eb7e",
@@ -22382,7 +22416,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "<듄> IMAX 재개봉(11/11~17, 종료) 안내와 함께 <듄: 파트 3> 12/16 세계 최초 국내 개봉, 파트2 12월 재개봉 예고",
-   "reason": "대형 IP 완결편 개봉 D-6, 재개봉 건은 이미 끝남",
+   "reason": "개봉 임박한 대형 IP 완결편, 함께 실린 IMAX 재개봉은 이미 끝남",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -22413,7 +22447,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a25d13c925efa6a",
@@ -23276,7 +23311,7 @@
    "deadline": "",
    "venue": "쿠팡플레이",
    "summary": "배두나 주연 쿠팡플레이 첫 시즌제 시리즈, 12/18 저녁 8시 공개 확정, 티저 포스터·예고편 공개",
-   "reason": "D-9 공개, 시즌1 흥행 1위 후속",
+   "reason": "곧 공개, 흥행 1위였던 배두나 주연 시즌1을 잇는 후속 시즌",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -23307,7 +23342,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 7,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a23e2d7d3a18fa3",
@@ -24907,7 +24943,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "'코렐라인' 라이카 스튜디오 스톱모션 신작 <와일드우드> 1/6 개봉 확정, 론칭 포스터 공개",
-   "reason": "라이카 신작, RT 97%·시체스 관객상, D-28",
+   "reason": "개봉 앞둔 '코렐라인' 라이카 신작, RT 97%에 시체스 관객상 수상",
    "scores": {
     "timeliness": {
      "score": 15,
@@ -24938,7 +24974,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 26,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a2591a174ec34f4",
@@ -25502,7 +25539,7 @@
    "deadline": "",
    "venue": "Apple TV",
    "summary": "휴 로리 주연·총괄 제작의 Apple TV 범죄 스릴러가 1월 6일 공개를 확정하고 예고편을 냈다. 8부작이며 2월 17일까지 매주 공개된다.",
-   "reason": "D-27 OTT 신작, 휴 로리 주연, 스틸 링크 있음",
+   "reason": "곧 공개될 휴 로리 주연 Apple TV 범죄 스릴러, 스틸 링크도 있음",
    "scores": {
     "timeliness": {
      "score": 15,
@@ -25533,7 +25570,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 26,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a25d095fe1f2c53",
@@ -25826,7 +25864,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "1월 13일 개봉을 확정했다. 시리즈 처음으로 한국어 더빙판을 내며, 김민과 정상훈이 각각 드웨인 존슨·케빈 하트 역의 목소리를 맡는다.",
-   "reason": "D-34 대형 IP, 아직 이른 시점",
+   "reason": "한국어 더빙판까지 내는 대형 IP지만 개봉까지는 아직 이른 편",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -25857,7 +25895,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": 33,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a21a9ab0df1a108",
@@ -26038,7 +26077,7 @@
    "deadline": "",
    "venue": "",
    "summary": "21세기북스가 2027.2.3 출간 예정인 『말의 힘은 어디에서 오는가』(서가명강 50)의 저자 김종영 교수(전 한국수사학회 회장)를 채널 인터뷰 게스트로 제안함",
-   "reason": "저자 출연 제안이라 회신 대상, 출간은 D-55",
+   "reason": "저자 출연 제안이라 회신이 필요하지만 출간까지는 아직 이른 편",
    "scores": {
     "timeliness": {
      "score": 5,
@@ -26069,7 +26108,8 @@
    "hot_new": false,
    "miss": null,
    "d_day": 54,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11"
   },
   {
    "id": "1a20561b189f70dc",
