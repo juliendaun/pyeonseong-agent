@@ -146,7 +146,7 @@ def logo_file(w, images):
     return None
 
 
-def to_render_content(d, images, template="person"):
+def to_render_content(d, images, template="person", curator=True):
     def img(i, focus, zoom=1.0):
         f = (list(focus) + [0.5, 0.4])[:2]
         return {"file": images[i % len(images)], "focus": [min(max(v, 0), 1) for v in f],
@@ -182,7 +182,7 @@ def to_render_content(d, images, template="person"):
                        "image": img(p["image"], p["focus"], p.get("zoom")), "info": p["info"] if i == 0 else []}
                       for i, p in enumerate(d["pages"])]
         cur = SETTINGS.get("curator")
-        if cur and cur.get("name"):
+        if curator and cur and cur.get("name"):            # 12/11: 뉴스레터 시안에는 Curated by(기자) 장을 넣지 않는다
             c["curator"] = dict(cur, photo={"file": cur["photo"], "focus": [0.5, 0.4]})
     return c
 
@@ -235,7 +235,7 @@ FIXED_TAGS = ["라이프플러스TV", "plus"]
 EXPERT_TAGS = ["플러스", "PLUS", "라이프플러스티비", "lifeplustv", "콘텐츠큐레이션"]
 
 
-def post_text(caption, hashtags, template="person", selected=""):
+def post_text(caption, hashtags, template="person", selected="", curator=True):
     """인스타 본문 완성본: 본문 + Curated by + 해시태그 (샘플 형식).
     전문가 픽: 문단 사이 빈 줄 그대로 + Selected by 전문가들 + 고정 태그 5개 뒤에 주제 태그 (12/10 발행본 형식)."""
     tags = [t.lstrip("#").replace(" ", "") for t in hashtags if t.strip()]
@@ -244,14 +244,14 @@ def post_text(caption, hashtags, template="person", selected=""):
         tags = EXPERT_TAGS + [t for t in tags if t not in EXPERT_TAGS][:16]
         return body + (f"\n\nSelected by {selected}" if selected else "") + "\n\n" + " ".join("#" + t for t in tags)
     tags = [t for t in tags if t not in FIXED_TAGS][:5] + FIXED_TAGS
-    cur = SETTINGS.get("curator", {}).get("name", "")
+    cur = SETTINGS.get("curator", {}).get("name", "") if curator else ""
     body = re.sub(r"\n\s*\n+", "\n", caption.strip())     # 문단 사이 빈 줄 없이 줄바꿈 한 번만
     return body + (f"\n🖋️ Curated by {cur}" if cur else "") + "\n" + " ".join("#" + t for t in tags)
 
 
-def set_caption(card, d, llm, selected=""):
+def set_caption(card, d, llm, selected="", curator=True):
     card.update({"caption": d["caption"], "hashtags": d["hashtags"], "comment": d["comment"],
-                 "post_text": post_text(d["caption"], d["hashtags"], card.get("template", "person"), selected),
+                 "post_text": post_text(d["caption"], d["hashtags"], card.get("template", "person"), selected, curator),
                  "caption_v": llm.CAPTION_VERSION})
 
 
@@ -260,7 +260,8 @@ def refresh_caption(llm, item):
     mail = load(DATA / "sources" / item["id"] / "mail.json", None)
     content = load(DATA / "drafts" / item["id"] / "content.json", {})
     set_caption(item["card"], llm.caption_only(SETTINGS["model"], mail, item, slides_text(content),
-                                               content.get("template", "person")), llm, (mail or {}).get("selected_by", ""))
+                                               content.get("template", "person")), llm, (mail or {}).get("selected_by", ""),
+                item.get("source") == "manual")
 
 
 def save_attachments(item, files):
@@ -376,7 +377,7 @@ def make_card(llm, item, feedback=None, siblings=(), files=()):
         d["brand_logo"] = prev["brand_logo"]
     for old in out.glob("slide_*.jpg"):
         old.unlink()
-    save(out / "content.json", to_render_content(d, images, template))
+    save(out / "content.json", to_render_content(d, images, template, item.get("source") == "manual"))
     save(out / "draft.json", d)
     slides = render_cards.render(out / "content.json", out)
     item["card"] = {
@@ -392,7 +393,7 @@ def make_card(llm, item, feedback=None, siblings=(), files=()):
         "created_at": datetime.now(TZ).isoformat(timespec="seconds"),
     }
     selected = mail.get("selected_by") or ", ".join(e["name"] for e in d.get("experts", []) if e.get("name"))
-    set_caption(item["card"], d, llm, selected)
+    set_caption(item["card"], d, llm, selected, item.get("source") == "manual")
     if item.get("source") == "manual":   # 직접 만들기는 제목 칸이 없다: AI가 지은 이름으로 목록 제목을 바꾼다
         item["title"] = d.get("work_title") or d["cover_title"].replace(",", "").strip()
     item.pop("card_error", None)
@@ -413,6 +414,27 @@ def rerender(item):
                              "slides": [str(Path("data") / p.relative_to(DATA)) for p in slides],
                              "created_at": datetime.now(TZ).isoformat(timespec="seconds")})
         print("새 그림 틀로 다시 그림:", item["title"])
+    except Exception:
+        traceback.print_exc()
+
+
+def strip_curator(item):
+    """12/11: 이미 만든 뉴스레터 시안에서 Curated by(기자) 장과 본문 끝 Curated by 줄을 뺀다.
+    만든 시각(created_at)은 그대로 둬서 PO 컨펌 상태가 흔들리지 않게 하고, 이미지 새로고침용 v 만 바꾼다."""
+    out = DATA / "drafts" / item["id"]
+    content = load(out / "content.json", None)
+    card = item["card"]
+    try:
+        if content and content.pop("curator", None) is not None:
+            save(out / "content.json", content)
+            for old in out.glob("slide_*.jpg"):
+                old.unlink()
+            slides = render_cards.render(out / "content.json", out)
+            card["slides"] = [str(Path("data") / p.relative_to(DATA)) for p in slides]
+        if card.get("caption"):
+            card["post_text"] = post_text(card["caption"], card.get("hashtags", []), card.get("template", "person"), "", False)
+        card.update({"no_curator": True, "v": datetime.now(TZ).isoformat(timespec="seconds")})
+        print("기자 장 빼고 다시 그림:", item["title"])
     except Exception:
         traceback.print_exc()
 
@@ -682,6 +704,9 @@ def main():
             elif (it.get("card") and it["status"] == "검수" and not it.get("card_error")
                   and it["card"].get("template_v") != llm.TEMPLATE_VERSION):
                 rerender(it)                 # 그림 틀만 바뀌었으면 글과 사진 선택은 그대로 두고 다시 그리기만 한다
+            elif (it.get("card") and it["status"] == "검수" and it.get("source") != "manual"
+                  and not it["card"].get("no_curator")):
+                strip_curator(it)
         todo.sort(key=lambda x: x[0].get("card") is not None and x[1] is None and
                   x[0]["status"] == "검수")      # 사람이 누른 요청(시안 만들기·수정 요청)을 먼저
         for it, fb in todo:

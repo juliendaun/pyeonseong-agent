@@ -1090,7 +1090,7 @@ function draftHTML(g, warn){
   const it = g.rep, c = it.card, st = g.st, d = lastDec(it);
   const failed = it.card_error && !(d && new Date(d.at) > new Date(it.card_error_at || 0));
   const body = c && st !== "수정 중"
-    ? `<div class="slides">${c.slides.map((s,i) => `<div class="sw"><img loading="lazy" src="${esc(s)}?v=${esc(c.created_at)}" data-id="${it.id}" data-i="${i}" alt="${i+1}번째 장">${st === "검수" && decOn() ? `<button class="sedit" data-sedit="${it.id}" data-i="${i}">✏️ 수정</button>` : ""}</div>`).join("")}</div>`
+    ? `<div class="slides">${c.slides.map((s,i) => `<div class="sw"><img loading="lazy" src="${esc(s)}?v=${esc(c.v || c.created_at)}" data-id="${it.id}" data-i="${i}" alt="${i+1}번째 장">${st === "검수" && decOn() ? `<button class="sedit" data-sedit="${it.id}" data-i="${i}">✏️ 수정</button>` : ""}</div>`).join("")}</div>`
     : `<div class="wait">${failed ? `⚠️ ${esc(it.card_error)}` : `<span class="spin"></span>${st === "수정 중" ? "수정 요청을 반영해 다시 만드는 중" : "카드 시안 만드는 중"} (보통 2~4분). 다 되면 새로고침 없이 바로 바뀝니다`}</div>`;
   const tplName = {new: "🎬 신작 소개", person: "🔎 화제작 / 화제인물", expert: "🎓 전문가 픽"}[c?.template];
   const warnChecks = (c?.checks || []).filter(k => k.result !== "통과");
@@ -1110,7 +1110,7 @@ function draftHTML(g, warn){
   const busy = ["제작","수정 중"].includes(st);
   const rowTag = busy ? (failed ? `<span class="tag red">⚠️ 만들지 못함</span>` : `<span class="tag blue"><span class="spin sm"></span> ${st === "수정 중" ? "고치는 중" : "만드는 중"} (2~4분)</span>`) : stTag;
   if (isFolded(it, st)) return `<article class="draft folded" id="${esc(it.id)}" data-fold="${esc(it.id)}">
-    ${c && !busy ? `<img class="fthumb" loading="lazy" src="${esc(c.slides[0])}?v=${esc(c.created_at)}" alt="">` : `<span class="fph">${busy && !failed ? `<span class="spin"></span>` : "🎨"}</span>`}
+    ${c && !busy ? `<img class="fthumb" loading="lazy" src="${esc(c.slides[0])}?v=${esc(c.v || c.created_at)}" alt="">` : `<span class="fph">${busy && !failed ? `<span class="spin"></span>` : "🎨"}</span>`}
     <div class="ttl"><h2>${esc(it.title)}</h2>${rowTag}${dateTag(it)}${link}</div>
     <span class="meta">${c && !busy ? `${c.slides.length}장 / ${fmt(c.created_at)}` : ""}</span>
     <span class="fbtn">${busy ? "보기" : "시안 보기"} ▾</span></article>`;
@@ -1125,7 +1125,7 @@ function draftHTML(g, warn){
     <div class="row">${acts}${it.source !== "manual" && it.scores ? `<button class="btn ghost sm" data-detail="${it.id}">자세히 보기</button>` : ""}${link}${po === "ok" || po === "reject" ? poBy : ""}${SHARE ? "" : decidedLine(it) + delBtn(it, st)}
       ${c && !busy ? `<span class="sp" style="flex:1"></span><button class="fbtn" data-more="${esc(it.id)}">본문 · 댓글 · 내려받기 ${more ? "▴" : "▾"}</button>` : ""}</div>
     ${c && more ? `<div class="dl"><button class="btn ok sm" data-zip="${it.id}">⬇ 전체 내려받기 (${c.slides.length}장)</button>
-        ${c.slides.map((s,i) => `<a class="btn sm" href="${esc(s)}?v=${esc(c.created_at)}" download="${esc(it.title)}_${i+1}.jpg">${i ? i + "장" : "커버"}</a>`).join("")}</div>
+        ${c.slides.map((s,i) => `<a class="btn sm" href="${esc(s)}?v=${esc(c.v || c.created_at)}" download="${esc(it.title)}_${i+1}.jpg">${i ? i + "장" : "커버"}</a>`).join("")}</div>
       <div class="texttabs" data-tt="${it.id}">
         <div class="tt"><button class="on" data-tt-show="post">인스타 본문</button><button data-tt-show="comment">댓글</button></div>
         <div class="pane" data-pane="post"><pre class="cap">${esc(postText(c))}</pre>
@@ -1198,7 +1198,7 @@ async function downloadZip(it, btnEl){
     if (!window.JSZip) throw new Error("zip");
     const zip = new JSZip();
     await Promise.all(c.slides.map(async (s, i) => {
-      const b = await (await fetch(`${s}?v=${encodeURIComponent(c.created_at)}`)).blob();
+      const b = await (await fetch(`${s}?v=${encodeURIComponent(c.v || c.created_at)}`)).blob();
       zip.file(`${String(i + 1).padStart(2, "0")}_${i ? "내지" + i : "커버"}.jpg`, b);
     }));
     zip.file("인스타_본문.txt", postText(c));
@@ -1441,7 +1441,7 @@ function ask(act, id, slide = null){
   $("#mNote").value = ""; $("#mLink").value = "";
   $("#mHelp").textContent = act === "hold" ? "사유를 고르거나 적어 주세요. AI가 다음 채점 때 참고합니다 (선택)."
     : act === "redo" ? "무엇을 고칠지 적어 주세요. 사진을 바꾸려면 아래에 새 사진을 첨부하고 어디에 넣을지 적어 주세요. 예: 첨부 1번 사진을 커버로, 첨부 2번을 4장 위쪽 사진으로" : "확인을 누르면 이 시안이 본문, 첫 댓글과 함께 인스타그램 계정에 바로 올라갑니다. 이미 앱에서 직접 올렸다면 아래에 게시물 링크만 붙여 주세요 (그러면 올리지 않고 기록만 합니다).";
-  if (slide != null) $("#mHelp").innerHTML = `<img class="mslide" src="${esc(it.card.slides[slide])}?v=${esc(it.card.created_at)}" alt="">`
+  if (slide != null) $("#mHelp").innerHTML = `<img class="mslide" src="${esc(it.card.slides[slide])}?v=${esc(it.card.v || it.card.created_at)}" alt="">`
     + `<span><b>이 장만</b> 고치고 나머지 장은 그대로 둡니다. 바꿀 영역에만 사진이나 글을 넣어 주세요.${it.card?.template === "new" ? " 한 번 넣은 앱 아이콘은 저장돼서 다음엔 이름만 적어도 들어가요." : ""}</span>`;
   $("#mReasons").innerHTML = act === "hold" ? (DB.hold_reasons || []).map(r => `<button type="button" data-reason="${esc(r)}">${esc(r)}</button>`).join("") : "";
   $("#modal").classList.add("on");
@@ -1579,7 +1579,7 @@ document.addEventListener("click", e => {
   }
   if (t.matches("img[data-id]")){                     // 크게 보기도 최신 시안으로 (주소에 만든 시각을 붙여 예전 그림을 쓰지 않게)
     const c = DB.items.find(it => it.id === t.dataset.id).card;
-    openLight(c.slides.map(s => `${s}?v=${encodeURIComponent(c.created_at)}`), +t.dataset.i);
+    openLight(c.slides.map(s => `${s}?v=${encodeURIComponent(c.v || c.created_at)}`), +t.dataset.i);
   }
 });
 
