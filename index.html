@@ -136,16 +136,25 @@ details.more[open]>summary::before{content:"▾ ";}
 .detail td{padding:8px 10px 8px 0;vertical-align:top;border-bottom:1px solid var(--line2)}
 .detail td:first-child{white-space:nowrap;font-weight:700;width:1%}
 .detail td.n{text-align:right;width:1%;font-variant-numeric:tabular-nums;font-weight:800}
-.pbrief{margin:14px 0 0;padding:12px 14px;background:#f7f6f3;border-radius:12px;font-size:14px;line-height:1.55;display:grid;gap:5px}
-.pbrief .k{display:inline-block;min-width:84px;font-weight:700;color:var(--ink2)}
-.pbrief .src{justify-self:start;margin-top:4px}
-.pimgs{display:flex;gap:6px;margin-top:10px;overflow-x:auto}
-.pimgs:empty{display:none}
-.pimgs img{height:104px;border-radius:8px;cursor:zoom-in;flex:none;background:#eee}
-.srcmeta{font-size:13px;color:var(--sub)}
-.srcimgs{display:flex;flex-wrap:wrap;gap:6px}
-.srcimgs img{height:120px;border-radius:8px;cursor:zoom-in}
-.srctext{white-space:pre-wrap;font-size:14px;line-height:1.75;background:#faf9f7;border:1px solid var(--line2);border-radius:10px;padding:14px 16px;word-break:keep-all}
+.slcard .pthumb{width:72px;height:90px;border-radius:8px;flex:none;overflow:hidden;background:#f1efeb}
+.slcard .pthumb:empty{display:none}
+.slcard .pthumb img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.slmain .pts{margin:0 0 8px;display:grid;gap:2px;font-size:13px;color:var(--ink2)}
+.slmain .pts div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slmain .pts .k{color:var(--sub);font-weight:700;margin-right:6px}
+.slmain .lnk{font-size:12.5px;font-weight:600;color:var(--sub);text-decoration:none;padding:4px 6px;border-radius:6px}
+.slmain .lnk:hover{color:var(--ink);background:#f4f2ee}
+.srcmeta{font-size:13px;color:var(--sub);line-height:1.5}
+.srcmeta b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.srcimgs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.srcimgs:empty{display:none}
+.srcimgs img{height:92px;border-radius:8px;cursor:zoom-in;flex:none}
+.srcdoc{font-size:15px;line-height:1.8;color:var(--ink2);word-break:keep-all;letter-spacing:-.01em}
+.srcdoc p{margin:0 0 14px}
+.srcdoc h4{margin:22px 0 8px;font-size:15.5px;color:var(--ink);letter-spacing:-.02em}
+.srcdoc .att{margin:26px 0 14px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--sub)}
+.srcdoc .facts{background:#f7f6f3;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:13.5px;line-height:1.7}
+#dmodal.src .box{width:min(760px,100%)}
 #dmodal .box{width:min(680px,100%);max-height:88vh;overflow:auto}
 #dmodal .head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
 #dmodal .head h3{flex:1;margin:0;font-size:19px}
@@ -159,8 +168,8 @@ details.more[open]>summary::before{content:"▾ ";}
 .btn.del{margin-left:auto;color:#b42318}
 .draft.folded .btn.del{margin-left:0}
 .btn.pickon{background:#1f1f1f;border-color:#1f1f1f;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 6px rgba(0,0,0,.18)}
-.item.picked{border-color:#2b2b2b;transform:translateY(-3px);box-shadow:0 0 0 1px #2b2b2b,0 2px 4px rgba(0,0,0,.06),0 14px 32px rgba(0,0,0,.16)}
-.item.picked:hover{box-shadow:0 0 0 1px #2b2b2b,0 2px 4px rgba(0,0,0,.06),0 18px 38px rgba(0,0,0,.2)}
+.item.picked{border-color:#e5483a;transform:translateY(-3px);box-shadow:0 0 0 1px #e5483a,0 2px 4px rgba(0,0,0,.06),0 14px 32px rgba(0,0,0,.16)}
+.item.picked:hover{box-shadow:0 0 0 1px #e5483a,0 2px 4px rgba(0,0,0,.06),0 18px 38px rgba(0,0,0,.2)}
 .slbar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;background:var(--ink);color:#fff;border-radius:999px;padding:8px 8px 8px 20px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .slbar .btn{background:#fff;color:var(--ink);border-color:#fff;border-radius:999px}
 .stepper{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:18px;box-shadow:var(--shadow)}
@@ -573,6 +582,7 @@ function openDetail(id){
   if (!g) return;
   $("#dTitle").textContent = g.rep.title;
   $("#dBody").innerHTML = detailHTML(g.rep, g.sibs);
+  $("#dmodal").classList.remove("src");
   $("#dmodal").classList.add("on");
 }
 function itemHTML(g){
@@ -599,39 +609,70 @@ const SRCC = {};
 const srcData = id => SRCC[id] ||= fetch(`data/sources/${encodeURIComponent(id)}/mail.json`).then(r => r.ok ? r.json() : null).catch(() => null);
 const srcImgs = m => [...(m.images || []), ...(m.image_urls || [])].filter(u => !/\.gif(\?|$)/i.test(u)).slice(0, 14);
 const ddayOf = d => d ? Math.round((new Date(d + "T00:00:00+09:00") - new Date(new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10) + "T00:00:00+09:00")) / 864e5) : null;
-function brief(it){
-  const sc = it.scores || {}, lines = [];
-  if (it.key_date) lines.push(["📅 언제", `${esc(it.key_date_type)} ${md(it.key_date)}${it.end_date ? "~" + md(it.end_date) : ""} (${dday(ddayOf(it.key_date))})${it.venue ? `, ${esc(it.venue)}` : ""}`]);
-  else if (it.venue) lines.push(["📍 어디", esc(it.venue)]);
-  const good = AX.filter(([k]) => (sc[k]?.score || 0) >= 20).map(([k, n]) => `${n}: ${esc(sc[k].reason)}`);
-  const bad = AX.filter(([k]) => sc[k] && sc[k].score <= 15).map(([k, n]) => `${n}: ${esc(sc[k].reason)}`);
-  if (good.length) lines.push(["👍 좋은 점", good.join("<br>")]);
-  if (bad.length) lines.push(["⚠️ 걸리는 점", bad.join("<br>")]);
-  if (it.deadline) lines.push(["⏰ 마감", esc(it.deadline)]);
-  return `<div class="pbrief">${lines.map(([k, v]) => `<div><span class="k">${k}</span>${v}</div>`).join("")}
-    <button class="btn sm src" data-srcview="${esc(it.id)}">📄 보도자료 원문 보기</button></div>
-    <div class="pimgs" data-psrc="${esc(it.id)}"></div>`;
+function points(it){
+  const sc = it.scores || {}, ax = AX.filter(([k]) => sc[k]);
+  if (!ax.length) return "";
+  const top = ax.reduce((a, b) => sc[b[0]].score > sc[a[0]].score ? b : a), low = ax.reduce((a, b) => sc[b[0]].score < sc[a[0]].score ? b : a);
+  const row = (k, [key, name]) => `<div title="${esc(name + ": " + sc[key].reason)}"><span class="k">${k}</span>${esc(sc[key].reason)}</div>`;
+  return `<div class="pts">${row("👍", top)}${sc[low[0]].score <= 15 ? row("⚠️", low) : ""}</div>`;
 }
+const okImg = `onload="if(this.naturalWidth<300||this.naturalHeight<200)this.remove()" onerror="this.remove()"`;
 function hydrateSrc(){
-  document.querySelectorAll(".pimgs[data-psrc]:not([data-done])").forEach(el => {
+  document.querySelectorAll(".pthumb[data-psrc]:not([data-done])").forEach(el => {
     el.dataset.done = 1;
-    srcData(el.dataset.psrc).then(m => { if (m) el.innerHTML = srcImgs(m).map(u => `<img loading="lazy" src="${esc(u)}" data-pimg alt="" onload="if(this.naturalWidth<300||this.naturalHeight<200)this.remove()" onerror="this.remove()">`).join("") });
+    srcData(el.dataset.psrc).then(m => { if (!m) return;
+      // 작은 그림(로고, 아이콘)은 빼고 첫 번째 큰 사진 하나만 썸네일로
+      const urls = srcImgs(m); let k = 0;
+      const next = () => { if (k >= urls.length){ el.remove(); return }
+        const im = new Image(); im.onload = () => im.naturalWidth >= 300 && im.naturalHeight >= 200
+          ? (el.innerHTML = `<img src="${esc(urls[k])}" data-srcview="${esc(el.dataset.psrc)}" alt="">`) : (k++, next());
+        im.onerror = () => { k++; next() }; im.src = urls[k] };
+      next();
+    });
   });
+}
+/* 원문 읽기 좋게: 메일 본문과 첨부 PDF를 나누고, PDF의 줄 끊김(낱말 중간에서 끊긴 줄)을 이어 문단으로 만든다 */
+function readable(raw){
+  const parts = raw.replace(/\r/g, "").split(/\n?\[첨부[^:\n]*:\s*([^\n]*)\][ \t]*\n?/);
+  let out = "";
+  for (let p = 0; p < parts.length; p += 2){
+    if (p) out += `<div class="att">📎 첨부 보도자료${parts[p - 1] ? " · " + esc(parts[p - 1].replace(/^\d+_/, "")) : ""}</div>`;
+    const lines = parts[p].split("\n").map(l => l.replace(/ /g, " ").replace(/\s+$/, s => s ? " " : ""));
+    const paras = []; let cur = "", facts = [];
+    const flush = () => { if (facts.length){ paras.push({facts}); facts = [] } if (cur.trim()){ paras.push({t: cur.trim()}) } cur = "" };
+    for (const raw of lines){
+      const l = raw.trim();
+      if (!l){ flush(); continue }
+      if (/^\d{1,3}$/.test(l)) continue;                                  // PDF 쪽 번호
+      if (/^[|∥■●▶※·\-–•]/.test(l) || /^\[.*\]$/.test(l) && l.length < 80 && l.includes("|")){ if (cur) flush(); facts.push(l.replace(/^[|∥]\s*/, "")); continue }
+      if (facts.length) flush();
+      if (!cur){ cur = l; if (raw.endsWith(" ")) cur += " "; continue }
+      const prev = cur.replace(/\s+$/, ""), sp = /\s$/.test(cur);
+      const ended = /[.!?。:]$|[다요죠까]$/.test(prev);
+      if (ended || prev.length < 28 && !sp){ flush(); cur = l }               // 문장이 끝났거나 짧은 줄(소제목)은 끊는다
+      else cur = prev + (sp ? " " : "") + l;                                  // 낱말 중간에서 끊긴 줄은 붙인다
+      if (raw.endsWith(" ")) cur += " ";
+    }
+    flush();
+    out += paras.map(x => x.facts ? `<div class="facts">${x.facts.map(esc).join("<br>")}</div>`
+      : x.t.length < 34 && !/[.!?]$/.test(x.t) ? `<h4>${esc(x.t)}</h4>` : `<p>${esc(x.t).replace(/ {2,}/g, " ")}</p>`).join("");
+  }
+  return out || `<p>(본문이 없습니다)</p>`;
 }
 function openSource(id){
   const g = groups().find(g => g.rep.id === id || g.sibs.some(s => s.id === id));
   const it = g ? [g.rep, ...g.sibs].find(x => x.id === id) : null;
-  $("#dTitle").textContent = "보도자료 원문" + (g ? ` · ${g.rep.title}` : "");
+  $("#dTitle").textContent = g ? g.rep.title : "보도자료 원문";
+  $("#dmodal").classList.add("src");
   $("#dBody").innerHTML = `<div class="detail"><div class="srcmeta">불러오는 중…</div></div>`;
   $("#dmodal").classList.add("on");
   srcData(id).then(m => {
     if (!m){ $("#dBody").innerHTML = `<div class="detail"><div class="srcmeta">원문을 불러오지 못했어요.</div></div>`; return }
-    const text = (m.text || "").replace(/\r/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
     const others = g ? [g.rep, ...g.sibs].filter(x => x.id !== id) : [];
     $("#dBody").innerHTML = `<div class="detail">
-      <div class="srcmeta"><b style="color:var(--ink)">${esc(m.subject)}</b><br>${esc(m.sender)} / ${fmt(m.received_at)}</div>
-      <div class="srcimgs">${srcImgs(m).map(u => `<img loading="lazy" src="${esc(u)}" data-pimg alt="" onload="if(this.naturalWidth<300||this.naturalHeight<200)this.remove()" onerror="this.remove()">`).join("")}</div>
-      <div class="srctext">${esc(text)}</div>
+      <div class="srcmeta"><b>${esc(m.subject)}</b>${esc((m.sender || "").replace(/<[^>]*>|"/g, "").trim())} · ${fmt(m.received_at)}</div>
+      <div class="srcimgs">${srcImgs(m).map(u => `<img loading="lazy" src="${esc(u)}" data-pimg alt="" ${okImg}>`).join("")}</div>
+      <div class="srcdoc">${readable(m.text || "")}</div>
       ${others.length ? `<div><div class="lbl">같은 작품으로 온 다른 메일</div>${others.map(o => `<div><a href="#" data-srcview="${esc(o.id)}">${esc(o.subject)}</a> (${fmt(o.received_at)})</div>`).join("")}</div>` : ""}
     </div>`;
     $("#dmodal .box").scrollTop = 0;
@@ -719,12 +760,15 @@ function slCard(g, step){
   const thumb = step === "made" && c && !["제작","수정 중"].includes(g.st)
     ? `<img class="slthumb" src="${esc(c.slides[0])}?v=${esc(c.created_at)}" data-id="${it.id}" data-i="0" alt="">` : "";
   const check = step === "ok" ? `<input type="checkbox" class="slchk" data-slchk="${it.id}" ${SL_CHECK[it.id] !== false ? "checked" : ""}>` : "";
-  if (step !== "made"){
-    const tags = [dateTag(it), it.deadline ? `<span class="tag red">마감 ${md(it.deadline)}</span>` : "",
-      g.sibs.length ? `<span class="tag">같은 작품 메일 ${g.sibs.length + 1}통</span>` : ""].join("");
-    return infoCard(g, {cls: "slitem " + step, id: "sl-" + it.id, tags, lead: check,
-      row: brief(it) + `<div class="row slrow">${status}<span class="sp"></span>${acts}</div>`});
-  }
+  if (step !== "made") return `<div class="slcard ${step}" id="sl-${esc(it.id)}">
+    ${check}<div class="pthumb" data-psrc="${esc(it.id)}"></div>
+    <div class="slmain">
+      <div class="ttl"><h3>${esc(it.title)}</h3>${dateTag(it)}${it.deadline ? `<span class="tag red">마감 ${md(it.deadline)}</span>` : ""}<span class="sc">${it.total}점</span></div>
+      <div class="meta">${[esc(it.kind), esc(it.publisher), it.venue ? esc(it.venue) : ""].filter(Boolean).join(`<span class="dot">/</span>`)}</div>
+      <p class="sum">${esc(it.summary || it.reason)}</p>
+      ${points(it)}
+      <div class="row"><a href="#" class="lnk" data-srcview="${esc(it.id)}">📄 보도자료 원문</a><a href="#" class="lnk" data-detail="${esc(it.id)}">점수 자세히</a>${g.sibs.length ? `<span class="tag">메일 ${g.sibs.length + 1}통</span>` : ""}<span class="sp"></span>${status}${acts}</div>
+    </div></div>`;
   return `<div class="slcard ${step}" id="sl-${esc(it.id)}">
     ${check}${thumb}
     <div class="slmain">
@@ -1114,7 +1158,7 @@ document.addEventListener("click", e => {
   if (t.dataset.src){ setSrc(t.dataset.src); LAST_HTML = ""; render(); return }
   if (t.dataset.srcview){ e.preventDefault(); openSource(t.dataset.srcview); return }
   if (t.matches("img[data-pimg]")){ const all = [...t.parentElement.querySelectorAll("img[data-pimg]")]; openLight(all.map(x => x.src), all.indexOf(t)); return }
-  if (t.dataset.detail) openDetail(t.dataset.detail);
+  if (t.dataset.detail){ e.preventDefault(); openDetail(t.dataset.detail) }
   if (t.dataset.goto){ const it = DB.items.find(x => x.id === t.dataset.goto); setSrc(srcOf(it)); delete FOLD[it.id]; showTab(tabOf(eff(it))); document.getElementById(it.id)?.scrollIntoView({block:"center"}) }
   if (t.dataset.dclose !== undefined) $("#dmodal").classList.remove("on");
   if (t.dataset.tab) showTab(t.dataset.tab);
