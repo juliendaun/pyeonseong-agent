@@ -199,6 +199,7 @@ body.share .tabsbar, body.share #tabhelp, body.share #filters{display:none}
 @media (max-width:700px){.draft.folded .meta{display:none}}
 .slides{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 2px 8px;margin:0 -2px}
 .slides img{width:184px;aspect-ratio:4/5;object-fit:cover;border-radius:10px;scroll-snap-align:start;cursor:zoom-in;flex:none;background:#e5e3df;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:transform .15s,box-shadow .15s}
+.shint{margin:14px 0 -8px;font-size:12.5px;color:var(--sub)}
 .slides .sw{position:relative;flex:none;scroll-snap-align:start}
 .slides .sedit{position:absolute;left:8px;bottom:8px;border:0;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font:inherit;font-size:12px;font-weight:700;padding:5px 10px;cursor:pointer;opacity:.9}
 .slides .sedit:hover{opacity:1;background:#111}
@@ -268,16 +269,6 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .thumbs span{position:absolute;top:4px;left:4px;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;font-size:11px;padding:0 5px}
 .thumbs button{position:absolute;top:3px;right:3px;border:0;background:rgba(0,0,0,.65);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;line-height:1;padding:0}
 .mform:not(.is-new) .n-only{display:none}
-.mgrid details.cards{grid-column:1/-1;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fafaf8}
-.mgrid details.cards summary{cursor:pointer;font-size:13.5px;font-weight:800}
-#cardList{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:12px 0}
-#cardList .wcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
-#cardList .chead{display:flex;align-items:center;gap:6px;font-size:13.5px}
-#cardList .chead button{margin-left:auto;border:0;background:none;color:var(--sub);cursor:pointer;font:inherit;font-size:12px}
-#cardList .cpair{display:flex;gap:6px}#cardList .cpair input{flex:1;min-width:0}
-#cardList .cfiles{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.mgrid #cardList label.mini{display:inline-flex;flex-direction:row;border:1px dashed #cfcac3;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;cursor:pointer;background:#fafaf8}
-#cardList .thumbs img{width:64px;height:64px}
 .mform .row{border-top:1px solid var(--line2);padding-top:18px;margin-top:22px}
 .empty{padding:56px 20px;text-align:center;color:var(--sub);background:#fff;border:1.5px dashed var(--line);border-radius:var(--r)}
 .banner{background:var(--amber-bg);color:var(--amber);padding:11px 15px;border-radius:12px;margin-top:18px;font-size:14px}
@@ -385,12 +376,6 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
         <label class="full">사진 <span class="hint" id="hPhoto">여러 장 한꺼번에. 스틸 컷 위주로 5장 이상이면 좋아요</span>
           <div class="drop" id="drop"><input type="file" id="files" accept="image/*" multiple><span>여기를 눌러 고르거나 사진을 끌어다 놓으세요</span></div>
           <div class="thumbs" id="thumbs"></div></label>
-        <details class="full n-only cards" id="cardsBox">
-          <summary>🗂 작품별로 나눠 넣기 <span class="hint">선택. 작품마다 사진, 로고(앱 아이콘), 출처를 정확히 정하고 싶을 때만</span></summary>
-          <p class="hint" style="margin:10px 0 0">작품 순서대로 카드가 만들어져요 (작품 1 = 2장). 비운 칸은 위의 글과 사진에서 AI가 채워요.</p>
-          <div id="cardList"></div>
-          <button type="button" class="btn sm" id="addCard">+ 작품 추가</button>
-        </details>
         <label>자료 / 이미지 제공 (크레딧)<input name="credit" placeholder="예: ㈜마노엔터테인먼트"></label>
         <label>요청 사항 (선택)<input name="note" placeholder="예: 커버는 2번 사진, 따뜻한 톤으로"></label>
       </div>
@@ -613,7 +598,8 @@ function draftHTML(g, warn){
   const it = g.rep, c = it.card, st = g.st, d = lastDec(it);
   const failed = it.card_error && !(d && new Date(d.at) > new Date(it.card_error_at || 0));
   const body = c && st !== "수정 중"
-    ? `<div class="slides">${c.slides.map((s,i) => `<div class="sw"><img loading="lazy" src="${esc(s)}?v=${esc(c.created_at)}" data-id="${it.id}" data-i="${i}" alt="${i+1}번째 장">${st === "검수" && decOn() ? `<button class="sedit" data-sedit="${it.id}" data-i="${i}">✏️ ${slideName(c, i)} 수정</button>` : ""}</div>`).join("")}</div>`
+    ? (st === "검수" && decOn() ? `<p class="shint">✏️ 카드마다 따로 수정 요청할 수 있어요. 요청한 장만 바뀌고 나머지는 그대로예요.</p>` : "")
+      + `<div class="slides">${c.slides.map((s,i) => `<div class="sw"><img loading="lazy" src="${esc(s)}?v=${esc(c.created_at)}" data-id="${it.id}" data-i="${i}" alt="${i+1}번째 장">${st === "검수" && decOn() ? `<button class="sedit" data-sedit="${it.id}" data-i="${i}">✏️ ${slideName(c, i)} 수정</button>` : ""}</div>`).join("")}</div>`
     : `<div class="wait">${failed ? `⚠️ ${esc(it.card_error)}` : `<span class="spin"></span>${st === "수정 중" ? "수정 요청을 반영해 다시 만드는 중" : "카드 시안 만드는 중"} (보통 2~4분). 다 되면 새로고침 없이 바로 바뀝니다`}</div>`;
   const tplName = {new: "🎬 신작 소개", person: "🔎 화제작 / 화제인물"}[c?.template];
   const warnChecks = (c?.checks || []).filter(k => k.result !== "통과");
@@ -1074,37 +1060,6 @@ document.addEventListener("click", e => {
 
 /* ── 직접 만들기 ── */
 let PHOTOS = [];
-/* 신작: 작품별로 나눠 넣기 (선택). 작품마다 제목, 글, 출처, 사진 1~2장, 로고(앱 아이콘) */
-let CARDS = [];
-const newCard = () => ({title: "", text: "", credit: "", logoName: "", photos: [], logo: null});
-function showCards(){
-  $("#cardList").innerHTML = CARDS.map((c, i) => `<div class="wcard" data-ci="${i}">
-    <div class="chead"><b>작품 ${i + 1}</b><span class="hint">(${i + 2}장)</span><button type="button" data-crm="${i}">✕ 빼기</button></div>
-    <input data-cf="title" placeholder="작품 제목 (예: 기프트)" value="${esc(c.title)}">
-    <textarea data-cf="text" rows="3" placeholder="소개 글, 출연, 공개일 (비우면 위의 '글'에서 찾아요)">${esc(c.text)}</textarea>
-    <div class="cpair"><input data-cf="credit" placeholder="출처 (예: 티빙)" value="${esc(c.credit)}"><input data-cf="logoName" placeholder="로고 이름 (예: 티빙)" value="${esc(c.logoName)}"></div>
-    <div class="cfiles">
-      <label class="mini">📷 사진 1~2장<input type="file" accept="image/*" multiple data-cphoto="${i}" hidden></label>
-      <label class="mini">🏷 로고 / 앱 아이콘<input type="file" accept="image/*" data-clogo="${i}" hidden></label>
-    </div>
-    <div class="thumbs">${c.photos.map((f, k) => `<div><img src="${URL.createObjectURL(f)}" alt=""><span>사진 ${k + 1}</span><button type="button" data-cpx="${i}:${k}">✕</button></div>`).join("")}${c.logo ? `<div><img src="${URL.createObjectURL(c.logo)}" alt="" style="object-fit:contain;background:#333"><span>로고</span><button type="button" data-clx="${i}">✕</button></div>` : ""}</div>
-  </div>`).join("");
-}
-$("#addCard").onclick = () => { CARDS.push(newCard()); showCards() };
-$("#cardList").addEventListener("input", e => { const ci = e.target.closest("[data-ci]"), k = e.target.dataset.cf; if (ci && k) CARDS[+ci.dataset.ci][k] = e.target.value });
-$("#cardList").addEventListener("change", e => {
-  const imgs = [...(e.target.files || [])].filter(f => f.type.startsWith("image/"));
-  if (e.target.dataset.cphoto){ const c = CARDS[+e.target.dataset.cphoto]; c.photos = [...c.photos, ...imgs].slice(0, 2); showCards() }
-  if (e.target.dataset.clogo && imgs[0]){ CARDS[+e.target.dataset.clogo].logo = imgs[0]; showCards() }
-});
-$("#cardList").addEventListener("click", e => {
-  const b = e.target.closest("[data-crm],[data-cpx],[data-clx]"); if (!b) return;
-  if (b.dataset.crm){ CARDS.splice(+b.dataset.crm, 1) }
-  else if (b.dataset.cpx){ const [i, k] = b.dataset.cpx.split(":").map(Number); CARDS[i].photos.splice(k, 1) }
-  else CARDS[+b.dataset.clx].logo = null;
-  showCards();
-});
-$("#cardsBox").addEventListener("toggle", () => { if ($("#cardsBox").open && !CARDS.length){ CARDS = [newCard(), newCard()]; showCards() } });
 function showThumbs(){
   $("#thumbs").innerHTML = PHOTOS.map((f, i) => `<div><img src="${URL.createObjectURL(f)}"><span>${i + 1}</span><button type="button" data-rm="${i}">✕</button></div>`).join("");
 }
@@ -1156,7 +1111,7 @@ $("#mform").onsubmit = async e => {
   const links = f.links.split(/\s+/).filter(u => /^https?:\/\//.test(u));
   const auto = (f.text.trim().split("\n").find(l => l.trim()) || PHOTOS[0]?.name || links[0] || "").trim().slice(0, 40);
   f.title = `${f.template === "new" ? "신작 소개" : "화제작"} / ${auto || new Date().toLocaleDateString("ko")}`;
-  const cards = f.template === "new" ? CARDS.filter(c => c.title.trim() || c.text.trim() || c.photos.length || c.logo || c.credit.trim()) : [];
+  const cards = [];      // 12/10: 첫 화면은 글, 사진 통으로만. 작품별 수정은 시안이 나온 뒤 카드마다 한다
   if (!links.length && !f.text.trim() && !PHOTOS.length && !cards.length) return toast("링크, 글, 사진 중 하나 이상 넣어 주세요");
   const nFiles = PHOTOS.length + cards.reduce((n, c) => n + c.photos.length + (c.logo ? 1 : 0), 0);
   if (nFiles > 20) return toast(`사진은 모두 합쳐 20장까지예요 (지금 ${nFiles}장)`);
@@ -1193,7 +1148,7 @@ $("#mform").onsubmit = async e => {
       links, text: f.text, credit: f.credit.trim(), note: f.note.trim(), files});
     MANUAL[id] = {id, title: f.title.trim(), at: r.at}; setSrc("manual");
     (DEC[id] = DEC[id] || []).push({at: r.at, action: "make", note: "", link: "", who: ""});
-    e.target.reset(); PHOTOS = []; showThumbs(); CARDS = []; showCards(); $("#cardsBox").open = false; tplChanged();
+    e.target.reset(); PHOTOS = []; showThumbs(); tplChanged();
     st.textContent = "링크, 글, 사진 중 하나 이상 넣어 주세요.";
     LAST_HTML = ""; render();
     toast("시안 만들기 요청됨. 보통 3~5분 뒤 '시안 / 발행 대기' 탭에 저절로 올라옵니다.");
