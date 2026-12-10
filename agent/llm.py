@@ -23,7 +23,13 @@ class UsageLimit(LLMError):
     """구독 사용량 한도 등으로 이번 실행에서는 더 부를 수 없음."""
 
 
+def _clean(s):
+    """메일, PDF 글에 섞인 널 문자(\\x00) 등 제어 문자는 실행 인자로 넘길 수 없어 지운다 (줄바꿈, 탭은 둔다)."""
+    return "".join(ch for ch in s if ch in "\n\t" or ord(ch) >= 32)
+
+
 def _call(model, system, prompt, schema, images=None, timeout=900):
+    prompt, system = _clean(prompt), _clean(system)
     cmd = [CLAUDE, "-p", prompt,
            "--model", model,
            "--system-prompt", system,
