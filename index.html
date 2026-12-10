@@ -1539,12 +1539,18 @@ async function boot(){
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(true) });
   setInterval(renderLive, 30000);
   // 페이지(index.html)가 새로 올라오면 브라우저에 남은 예전 화면 대신 저절로 새 화면으로 바꾼다
-  const pageSig = async () => { const t = await (await fetch(location.pathname + "?v=" + Date.now(), {cache: "no-store"})).text(); return sha256(t) };
-  let SIG = null; pageSig().then(x => SIG = x).catch(() => {});
-  setInterval(async () => {
-    if (document.hidden || !SIG || $("#modal").classList.contains("on")) return;
-    try{ if (await pageSig() !== SIG) location.reload() }catch{}
-  }, 60000);
+  // 새 버전 확인: 지금 돌고 있는 스크립트와 서버의 최신 스크립트를 비교한다
+  // (전에는 처음 열 때 서버 것을 기준으로 삼아, 브라우저가 옛 페이지를 캐시에서 열면 영영 안 바뀌었다)
+  const scriptOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).reduce((a, b) => b.length > a.length ? b : a, "");
+  const MINE = sha256([...document.scripts].filter(x => !x.src).map(x => x.textContent).reduce((a, b) => b.length > a.length ? b : a, ""));
+  const check = async () => {
+    if (document.hidden || $("#modal").classList.contains("on")) return;
+    try{
+      const t = await (await fetch(location.pathname + "?v=" + Date.now(), {cache: "no-store"})).text();
+      if (await sha256(scriptOf(t)) !== await MINE) location.reload();
+    }catch{}
+  };
+  check(); setInterval(check, 60000);
 }
 (async () => {
   let saved = ""; try{ saved = sessionStorage.getItem("pyeonseong_pw") || "" }catch{}
