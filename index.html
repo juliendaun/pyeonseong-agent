@@ -136,6 +136,21 @@ details.more[open]>summary::before{content:"▾ ";}
 .detail td{padding:8px 10px 8px 0;vertical-align:top;border-bottom:1px solid var(--line2)}
 .detail td:first-child{white-space:nowrap;font-weight:700;width:1%}
 .detail td.n{text-align:right;width:1%;font-variant-numeric:tabular-nums;font-weight:800}
+.pocard{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;box-shadow:var(--shadow)}
+.pocard.ok{border-color:#cde9d6}.pocard.reject{opacity:.75}
+.pocard .ttl .slchk{width:18px;height:18px;accent-color:#111;flex:none;margin:0 2px 0 0}
+.pocard .slmain .sum{margin:6px 0 6px}
+.pocard .pimgs{display:flex;gap:6px;margin:8px 0 10px;overflow-x:auto;max-width:100%}
+.pocard .pimgs:empty{display:none}
+.pocard .pimgs img{height:78px;border-radius:7px;cursor:zoom-in;flex:none;background:#eee}
+.pocard .pside{border-left:1px solid var(--line2);padding-left:16px;display:flex;flex-direction:column;gap:9px}
+.pocard .score b{font-size:32px}
+.pocard .score span{font-size:12px}
+.pocard .bars{gap:5px}
+.pocard .bars .b{grid-template-columns:54px minmax(0,1fr) 20px;gap:7px;font-size:11.5px}
+.pocard .bars .tr{height:6px}
+.pocard .pside .lnk{align-self:flex-start;margin-left:-6px}
+@media(max-width:760px){.pocard{grid-template-columns:minmax(0,1fr)}.pocard .pside{border-left:0;padding-left:0;border-top:1px solid var(--line2);padding-top:10px}}
 .slcard .pthumb{width:72px;height:90px;border-radius:8px;flex:none;overflow:hidden;background:#f1efeb}
 .slcard .pthumb:empty{display:none}
 .slcard .pthumb img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
@@ -618,6 +633,10 @@ function points(it){
 }
 const okImg = `onload="if(this.naturalWidth<300||this.naturalHeight<200)this.remove()" onerror="this.remove()"`;
 function hydrateSrc(){
+  document.querySelectorAll(".pimgs[data-pstrip]:not([data-done])").forEach(el => {
+    el.dataset.done = 1;
+    srcData(el.dataset.pstrip).then(m => { if (m) el.innerHTML = srcImgs(m).slice(0, 8).map(u => `<img loading="lazy" src="${esc(u)}" data-pimg alt="" ${okImg}>`).join("") });
+  });
   document.querySelectorAll(".pthumb[data-psrc]:not([data-done])").forEach(el => {
     el.dataset.done = 1;
     srcData(el.dataset.psrc).then(m => { if (!m) return;
@@ -760,15 +779,17 @@ function slCard(g, step){
   const thumb = step === "made" && c && !["제작","수정 중"].includes(g.st)
     ? `<img class="slthumb" src="${esc(c.slides[0])}?v=${esc(c.created_at)}" data-id="${it.id}" data-i="0" alt="">` : "";
   const check = step === "ok" ? `<input type="checkbox" class="slchk" data-slchk="${it.id}" ${SL_CHECK[it.id] !== false ? "checked" : ""}>` : "";
-  if (step !== "made") return `<div class="slcard ${step}" id="sl-${esc(it.id)}">
-    ${check}<div class="pthumb" data-psrc="${esc(it.id)}"></div>
+  if (step !== "made") return `<div class="pocard ${step}" id="sl-${esc(it.id)}">
     <div class="slmain">
-      <div class="ttl"><h3>${esc(it.title)}</h3>${dateTag(it)}${it.deadline ? `<span class="tag red">마감 ${md(it.deadline)}</span>` : ""}<span class="sc">${it.total}점</span></div>
+      <div class="ttl">${check}<h3>${esc(it.title)}</h3>${dateTag(it)}${it.deadline ? `<span class="tag red">마감 ${md(it.deadline)}</span>` : ""}${g.sibs.length ? `<span class="tag">메일 ${g.sibs.length + 1}통</span>` : ""}</div>
       <div class="meta">${[esc(it.kind), esc(it.publisher), it.venue ? esc(it.venue) : ""].filter(Boolean).join(`<span class="dot">/</span>`)}</div>
       <p class="sum">${esc(it.summary || it.reason)}</p>
       ${points(it)}
-      <div class="row"><a href="#" class="lnk" data-srcview="${esc(it.id)}">📄 보도자료 원문</a><a href="#" class="lnk" data-detail="${esc(it.id)}">점수 자세히</a>${g.sibs.length ? `<span class="tag">메일 ${g.sibs.length + 1}통</span>` : ""}<span class="sp"></span>${status}${acts}</div>
-    </div></div>`;
+      <div class="pimgs" data-pstrip="${esc(it.id)}"></div>
+      <div class="row"><a href="#" class="lnk" data-srcview="${esc(it.id)}">📄 보도자료 원문 보기</a><span class="sp"></span>${status}${acts}</div>
+    </div>
+    <div class="pside">${scoreBox(it)}${bars(it)}<a href="#" class="lnk" data-detail="${esc(it.id)}">점수 이유 보기 →</a></div>
+  </div>`;
   return `<div class="slcard ${step}" id="sl-${esc(it.id)}">
     ${check}${thumb}
     <div class="slmain">
