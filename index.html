@@ -194,6 +194,13 @@ details.more[open]>summary::before{content:"▾ ";}
 .slmain .lnk{font-size:12.5px;font-weight:600;color:var(--sub);text-decoration:none;padding:4px 6px;border-radius:6px}
 .slmain .lnk:hover{color:var(--ink);background:#f4f2ee}
 .srcmeta{font-size:13px;color:var(--sub);line-height:1.5}
+.srcnav{display:grid;gap:6px}
+.srcnav .lbl{margin-bottom:2px}
+.srcnav button{display:flex;gap:10px;align-items:baseline;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srcnav button span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.srcnav button b{flex:none;font-size:12px;color:var(--faint);font-weight:600}
+.srcnav button:hover{border-color:#cfccc6}
+.srcnav button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink);font-weight:600}
 .srcmeta b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
 .srcimgs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
 .srcimgs:empty{display:none}
@@ -719,16 +726,16 @@ function openSource(id){
   const it = g ? [g.rep, ...g.sibs].find(x => x.id === id) : null;
   $("#dTitle").textContent = g ? g.rep.title : "보도자료 원문";
   $("#dmodal").classList.add("src");
-  $("#dBody").innerHTML = `<div class="detail"><div class="srcmeta">불러오는 중…</div></div>`;
+  if (!$("#dBody .srcnav")) $("#dBody").innerHTML = `<div class="detail"><div class="srcmeta">불러오는 중…</div></div>`;
   $("#dmodal").classList.add("on");
   srcData(id).then(m => {
     if (!m){ $("#dBody").innerHTML = `<div class="detail"><div class="srcmeta">원문을 불러오지 못했어요.</div></div>`; return }
-    const others = g ? [g.rep, ...g.sibs].filter(x => x.id !== id) : [];
+    const all = g ? [g.rep, ...g.sibs].sort((a, b) => a.received_at < b.received_at ? 1 : -1) : [];
     $("#dBody").innerHTML = `<div class="detail">
+      ${all.length > 1 ? `<div class="srcnav"><div class="lbl">이 작품으로 온 메일 ${all.length}통</div>${all.map((o, n) => `<button class="${o.id === id ? "on" : ""}" data-srcview="${esc(o.id)}"><b>${fmt(o.received_at)}</b><span>${esc(o.subject)}</span></button>`).join("")}</div>` : ""}
       <div class="srcmeta"><b>${esc(m.subject)}</b>${esc((m.sender || "").replace(/<[^>]*>|"/g, "").trim())} · ${fmt(m.received_at)}${SHARE ? "" : ` · <a href="#" data-mail="${esc(id)}" style="color:var(--faint)">받은 메일함에서 열기</a>`}</div>
       <div class="srcimgs">${srcImgs(m).map(u => `<img loading="lazy" src="${esc(u)}" data-pimg alt="" ${okImg}>`).join("")}</div>
       <div class="srcdoc">${readable(m.text || "")}</div>
-      ${others.length ? `<div><div class="lbl">같은 작품으로 온 다른 메일</div>${others.map(o => `<div><a href="#" data-srcview="${esc(o.id)}">${esc(o.subject)}</a> (${fmt(o.received_at)})</div>`).join("")}</div>` : ""}
     </div>`;
     $("#dmodal .box").scrollTop = 0;
   });
