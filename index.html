@@ -141,17 +141,21 @@ details.more[open]>summary::before{content:"▾ ";}
 .dv .hero .tot.t1{color:var(--green)}.dv .hero .tot.t2{color:var(--blue)}
 .dv .hero .hs{flex:1;min-width:0;font-size:14px;color:var(--ink2)}
 .dv .hero .hs .tag{margin-bottom:4px}
-.dv .sum{font-size:15.5px;line-height:1.7;color:var(--ink);margin:0}
+.dv .sum{font-size:14.5px;line-height:1.7;color:var(--ink2);margin:0}
+.dv .judge{padding:16px 18px;border-radius:14px;background:#eef4ff;border:1px solid #d9e5fb}
+.dv .judge .jl{font-size:12px;font-weight:700;color:#2f5bc4;margin-bottom:6px;letter-spacing:.01em}
+.dv .judge p{margin:0;font-size:16px;line-height:1.65;font-weight:600;color:#14213d;letter-spacing:-.02em}
 .dv .why{margin:0;padding:12px 14px;border-left:3px solid var(--line);background:#fbfaf8;border-radius:0 10px 10px 0;font-size:14px;color:var(--ink2)}
-.dv .axes{display:grid;gap:0;border-top:1px solid var(--line2)}
-.dv .ax{display:grid;grid-template-columns:84px 110px minmax(0,1fr);gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line2)}
+.dv .axes{display:grid;gap:0;background:#fafaf8;border:1px solid var(--line2);border-radius:12px;padding:4px 14px}
+.dv .ax{display:grid;grid-template-columns:72px 104px minmax(0,1fr);gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #efede8;line-height:1.45}
+.dv .ax:last-child{border-bottom:0}
 .dv .ax .nm{font-weight:700;color:var(--ink);font-size:14px}
 .dv .ax .sv{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-weight:800;font-size:14px;color:var(--ink)}
 .dv .ax .sv small{color:var(--faint);font-weight:600;font-size:12px}
 .dv .ax .tr{flex:1;height:5px;background:#efede9;border-radius:5px;overflow:hidden}
 .dv .ax .tr i{display:block;height:100%;background:var(--blue);border-radius:5px}
 .dv .ax.low .tr i{background:#cdc9c3}.dv .ax.low .sv{color:var(--sub)}
-.dv .ax .rs{font-size:13.5px;color:var(--ink2)}
+.dv .ax .rs{font-size:13px;color:var(--ink2)}
 .dv .bonus{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .dv .bonus span{font-size:12.5px;padding:4px 10px;border-radius:999px;background:#eef4ff;color:#2f5bc4;font-weight:600}
 .dv .bonus span.minus{background:#fdeeee;color:#c0281f}
@@ -642,8 +646,8 @@ function detailHTML(it, sibs){
     ${(it.bonus || []).length ? `<div class="bonus">${it.bonus.map(b => `<span class="${b.points < 0 ? "minus" : ""}">${b.points > 0 ? "+" : ""}${b.points} ${esc(b.rule)}</span>`).join("")}</div>` : ""}</div>`;
   return `<div class="dv">
     ${hero}
-    ${it.summary ? `<p class="sum">${esc(it.summary)}</p>` : ""}
-    <div><div class="lbl">AI 판단</div><p class="why">${esc(it.reason)}</p></div>
+    <div class="judge"><div class="jl">💡 AI 판단 · 이 점수를 준 이유</div><p>${esc(it.reason)}</p></div>
+    ${it.summary ? `<div><div class="lbl">내용 요약</div><p class="sum">${esc(it.summary)}</p></div>` : ""}
     ${axes}
     <div class="srcfold">
       <button class="srchead" data-srcfold="${esc(it.id)}"><span class="ic">📄</span><span class="tx"><small>보도자료 원문${sibs.length ? ` · 메일 ${sibs.length + 1}통` : ""}</small><b>${esc(it.subject)}</b></span><span class="chev">펼치기</span></button>
