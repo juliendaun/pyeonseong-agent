@@ -291,12 +291,17 @@ body:has(.modal.on), body:has(.light.on){overflow:hidden}
 .verdict .pts div{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:baseline;gap:8px;min-width:0}
 .verdict .pts .k{justify-self:start;font-size:11px;font-weight:800;padding:2px 8px;border-radius:5px;background:#ebe9e4;color:var(--ink2)}
 .verdict .pts .v{min-width:0}
-.when{display:flex;align-items:baseline;gap:8px;margin-top:12px;font-size:14px;line-height:20px}
-.when .wk{font-size:12px;font-weight:700;color:var(--sub);min-width:28px}
-.when b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
-.when b.none{color:var(--faint);font-weight:600}
-.when .wl{font-size:12.5px;font-weight:700;color:var(--sub);padding:1px 8px;border-radius:999px;background:#efede8}
-.when .wl.soon{background:#fdeceb;color:#c4281c}.when .wl.past{color:var(--faint)}
+.ihead{display:flex;align-items:center;gap:14px}
+.ihead .it{min-width:0;flex:1}
+.ihead .meta{margin-top:4px}
+.cal{flex:none;width:64px;border-radius:12px;border:1px solid var(--line);background:#fff;text-align:center;overflow:hidden;line-height:1}
+.cal small{display:block;font-size:11px;font-weight:700;color:#fff;background:#8f8b84;padding:4px 0}
+.cal b{display:block;font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--ink);padding:7px 0 2px;font-variant-numeric:tabular-nums}
+.cal b i{display:block;font-style:normal;font-size:10.5px;font-weight:600;color:var(--sub);margin-top:3px;letter-spacing:0}
+.cal em{display:block;font-style:normal;font-size:11px;font-weight:700;color:var(--sub);padding:3px 0 6px}
+.cal.soon small{background:#e5322d}.cal.soon em{color:#c4281c}
+.cal.past{opacity:.6}
+.cal.none small{background:#c9c6c0}.cal.none b{color:var(--faint);font-size:14px;padding:10px 0 4px}
 .tagrow{margin-top:10px}
 .verdict .pts .k.bad{background:#fdeceb;color:#c4281c}
 .verdict .pts i{flex:none;font-style:normal;font-weight:700;color:var(--ink);font-size:13px}
@@ -701,9 +706,11 @@ function dateTag(it){
   const w = whenOf(it);
   return w ? `<span class="tag ${w.cls === "soon" ? "dday" : ""}">${esc(w.ty)} ${w.date} · ${w.left}</span>` : "";
 }
-function whenRow(it){
+function calTile(it){                                  // 제목 왼쪽 달력 칸: 어떤 일정인지, 날짜, 남은 날을 늘 같은 자리에
   const w = whenOf(it);
-  return `<div class="when">${w ? `<span class="wk">${esc(w.ty)}</span><b>${w.date}</b><span class="wl ${w.cls}">${w.left}</span>` : `<span class="wk">일정</span><b class="none">날짜 미정</b>`}</div>`;
+  if (!w) return `<div class="cal none"><small>일정</small><b>미정</b><em>&nbsp;</em></div>`;
+  const x = new Date(it.key_date + "T00:00:00+09:00"), wd = WD[(x.getUTCDay() + (x.getUTCHours() >= 15 ? 1 : 0)) % 7];
+  return `<div class="cal ${w.cls}" title="${esc(w.ty)} ${w.date}"><small>${esc(w.ty)}${it.end_date ? " 기간" : ""}</small><b>${md(it.key_date)}<i>${wd}</i></b><em>${w.left.replace("진행 중, ", "")}</em></div>`;
 }
 // AI 이유 문장의 상대 표현(D-6, 오늘)은 채점한 날 기준이라 시간이 지나면 틀린다 → 실제 날짜(12/16)로 바꿔 보여 준다
 function cleanReason(it){
@@ -954,9 +961,9 @@ function infoCard(g, {cls = "", id, tags = "", lead = "", row = ""}){
   const meta = [esc(it.category), esc(it.kind), esc(it.publisher), it.venue ? esc(it.venue) : ""].filter(Boolean).join(`<span class="dot">/</span>`);
   return `<article class="item ${cls}" id="${esc(id)}">
     <div>
-      <div class="ttl">${lead}<h2>${esc(it.title)}</h2></div>
-      <div class="meta">${meta}</div>
-      ${it.not_news ? "" : whenRow(it)}
+      <div class="ihead">${it.not_news ? "" : calTile(it)}<div class="it">
+        <div class="ttl">${lead}<h2>${esc(it.title)}</h2></div>
+        <div class="meta">${meta}${it.end_date ? `<span class="dot">/</span>${mdw(it.key_date)} ~ ${mdw(it.end_date)}` : ""}</div></div></div>
       ${verdictHTML(it)}
       ${tags ? `<div class="row tagrow">${tags}</div>` : ""}
       ${row}
