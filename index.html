@@ -62,6 +62,20 @@ nav.tabs button .n:empty{display:none}
 nav.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 nav.tabs button.on .n{background:var(--ink);color:#fff}
 nav.tabs .sep{flex:1}
+/* 흐름형 탭: 1 만들기(뉴스레터 | 직접 만들기) › 2 시안 / PO 컨펌 › 3 발행 완료 */
+nav.tabs.flow{align-items:center;gap:4px;padding:6px}
+nav.tabs .stp{display:flex;align-items:center;gap:8px;border-radius:11px;padding:6px 16px 6px 8px;font-weight:700;font-size:14px;color:#5b5b5b;flex:none}
+nav.tabs .stp .no{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:#d6d4cf;color:#fff;flex:none}
+nav.tabs .stp.on,nav.tabs .grp.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+nav.tabs .stp.on .no,nav.tabs .grp.on .no{background:#e5322d}
+nav.tabs .grp{padding:4px 4px 4px 8px}
+nav.tabs .grp .sl{margin-right:2px}
+nav.tabs .seg{display:flex;gap:2px;background:#e9e8e4;border-radius:9px;padding:3px}
+nav.tabs .grp.on .seg{background:#f1f0ec}
+nav.tabs .seg button{padding:6px 12px;font-size:13px;border-radius:7px}
+nav.tabs .seg button.on{background:#111;color:#fff;box-shadow:none}
+nav.tabs .arr{color:#b3b0aa;font-size:18px;font-weight:700;padding:0 2px;flex:none}
+nav.tabs .util{font-size:13px;padding:8px 14px}
 .tabhelp{font-size:13.5px;line-height:1.6;color:var(--sub);margin:2px 4px 18px}
 .tabhelp b{color:var(--ink2)}
 
@@ -263,13 +277,16 @@ body:has(.modal.on), body:has(.light.on){overflow:hidden}
 .dsec small{font-size:12.5px;font-weight:500;color:var(--sub)}
 .draft.open{box-shadow:0 2px 4px rgba(0,0,0,.05),0 12px 30px rgba(0,0,0,.12);border-color:#cfccc6}
 .draft.folded .fph{width:44px;height:55px;border-radius:6px;flex:none;background:#f1efeb;display:grid;place-items:center}
-.verdict{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding:10px 12px 10px 10px;border-radius:12px;background:#f5f4f1}
-.verdict b{flex:none;font-size:11.5px;font-weight:800;letter-spacing:.02em;padding:3px 9px;border-radius:6px;background:#dddad4;color:var(--ink2)}
-.verdict p{flex:1;min-width:0;margin:0;font-size:15px;font-weight:600;line-height:1.45;letter-spacing:-.025em;color:var(--ink)}
-.verdict em{flex:none;font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#fff;border:1px solid var(--line)}
-.verdict em.ok{color:#1f7a44;border-color:#cfe8d8}.verdict em.no{color:#b4441f;border-color:#f2d3c6}
+.verdict{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#f5f4f1}
+.verdict .vh{display:flex;align-items:flex-start;gap:10px}
+.verdict b{flex:none;font-size:11.5px;font-weight:800;letter-spacing:.02em;padding:3px 9px;border-radius:6px;background:#dddad4;color:var(--ink2);margin-top:1px}
+.verdict p{flex:1;min-width:0;margin:0;font-size:15.5px;font-weight:700;line-height:1.45;letter-spacing:-.03em;color:var(--ink)}
 .verdict.rec{background:#fff4ee}.verdict.rec b{background:#e5322d;color:#fff}
-@media(max-width:560px){.verdict{flex-wrap:wrap}.verdict p{flex-basis:100%;order:3}}
+.verdict .pts{display:grid;gap:5px;margin:10px 0 0;padding-top:10px;border-top:1px solid rgba(0,0,0,.06);font-size:13.5px;line-height:1.5;color:var(--ink2)}
+.verdict .pts div{display:flex;align-items:baseline;gap:8px;min-width:0}
+.verdict .pts .k{flex:none;font-size:11px;font-weight:800;padding:2px 8px;border-radius:5px;background:#e3f3e8;color:#1f7a3f}
+.verdict .pts .k.bad{background:#fdeceb;color:#c4281c}
+.verdict .pts i{flex:none;font-style:normal;font-weight:700;color:var(--ink);font-size:13px}
 .draft{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:14px;box-shadow:var(--shadow)}
 .draft .head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
 .draft .head .ttl{flex:1}
@@ -499,13 +516,15 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
   <div class="banner" id="noDecisions" hidden>버튼 기록 장치가 연결되지 않아 지금은 보기만 할 수 있습니다.</div>
 
 
-  <div class="tabsbar"><nav class="tabs" id="tabs">
-    <button data-tab="pick" class="on">📬 뉴스레터</button>
-    <button data-tab="manual">✍️ 직접 만들기</button>
-    <button data-tab="draft">🎨 시안 / PO 컨펌 <span class="n" id="n-draft"></span></button>
-    <button data-tab="done">✅ 발행 완료 <span class="n" id="n-done"></span></button>
+  <div class="tabsbar"><nav class="tabs flow" id="tabs">
+    <div class="stp grp" data-step="make"><span class="no" data-tab="pick">1</span><span class="sl" data-tab="pick" style="cursor:pointer">만들기</span>
+      <div class="seg"><button data-tab="pick" class="on">📬 뉴스레터</button><button data-tab="manual">✍️ 직접 만들기</button></div></div>
+    <span class="arr">›</span>
+    <button class="stp" data-tab="draft"><span class="no">2</span>시안 / PO 컨펌 <span class="n" id="n-draft"></span></button>
+    <span class="arr">›</span>
+    <button class="stp" data-tab="done"><span class="no">3</span>발행 완료 <span class="n" id="n-done"></span></button>
     <span class="sep"></span>
-    <button data-tab="rules">📐 채점 기준</button>
+    <button class="util" data-tab="rules">📐 채점 기준</button>
   </nav></div>
   <div class="tabhelp" id="tabhelp"></div>
   <div class="filters" id="filters"></div>
@@ -791,11 +810,13 @@ const SRCC = {};
 const srcData = id => SRCC[id] ||= fetch(`data/sources/${encodeURIComponent(id)}/mail.json`).then(r => r.ok ? r.json() : null).catch(() => null);
 const srcImgs = m => [...(m.images || []), ...(m.image_urls || [])].filter(u => !/\.gif(\?|$)/i.test(u)).slice(0, 14);
 const ddayOf = d => d ? Math.round((new Date(d + "T00:00:00+09:00") - new Date(new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10) + "T00:00:00+09:00")) / 864e5) : null;
+// 좋은 점 / 걸리는 점: 다섯 항목 중 가장 높은 것과 가장 낮은 것 (같으면 시의성은 뒤로 미뤄 한 항목에 쏠리지 않게)
+const PT_ORDER = ["buzz", "save_share", "experience", "assets", "timeliness"];
 function points(it){
-  const sc = it.scores || {}, ax = AX.filter(([k]) => sc[k]);
+  const sc = it.scores || {}, ax = PT_ORDER.filter(k => sc[k]).map(k => AX.find(a => a[0] === k));
   if (!ax.length) return "";
-  const top = ax.reduce((a, b) => sc[b[0]].score > sc[a[0]].score ? b : a), low = ax.reduce((a, b) => sc[b[0]].score < sc[a[0]].score ? b : a);
-  const row = (k, cls, [key, name]) => `<div title="${esc(name + ": " + sc[key].reason)}"><span class="k ${cls}">${k}</span>${esc(sc[key].reason)}</div>`;
+  const top = ax.reduce((a, b) => sc[b[0]].score > sc[a[0]].score ? b : a), low = ax.reduceRight((a, b) => sc[b[0]].score < sc[a[0]].score ? b : a);
+  const row = (k, cls, [key, name]) => `<div title="${esc(name + ": " + sc[key].reason)}"><span class="k ${cls}">${k}</span><i>${name}</i>${esc(sc[key].reason)}</div>`;
   return `<div class="pts">${row("좋은 점", "", top)}${sc[low[0]].score <= 15 ? row("걸리는 점", "bad", low) : ""}</div>`;
 }
 const okImg = `onload="if(this.naturalWidth<300||this.naturalHeight<200)this.remove()" onerror="this.remove()"`;
@@ -883,17 +904,9 @@ function loadInline(id, body, scroll){
   });
 }
 /* 뉴스레터 카드의 결론: 추천/보류 + 이유 한 줄 + 근거 (시점, 강점/약점, 무슨 소식인지) */
-function timeShort(it){                               // 시점 한 단어 (날짜, D-day 는 위 태그에 이미 있다)
-  const n = ddayOf(it.key_date), e = it.end_date ? ddayOf(it.end_date) : null;
-  if (!it.key_date) return ["no", "날짜 없음"];
-  if (n > 21) return ["no", "아직 이름"];
-  if (n >= -3 || (e != null && e >= 0)) return ["ok", "지금이 적기"];
-  return ["no", "시기 지남"];
-}
 function verdictHTML(it){
   const rec = it.ai_status === "후보" && !it.not_news;
-  const [tk, tt] = it.not_news ? ["", ""] : timeShort(it);
-  return `<div class="verdict ${rec ? "rec" : ""}"><b>${it.not_news ? "제외" : rec ? "추천" : "보류"}</b><p>${esc(it.reason || it.summary)}</p>${tt ? `<em class="${tk}">${tt}</em>` : ""}</div>`;
+  return `<div class="verdict ${rec ? "rec" : ""}"><div class="vh"><b>${it.not_news ? "제외" : rec ? "추천" : "보류"}</b><p>${esc(it.reason || it.summary)}</p></div>${it.not_news ? "" : points(it)}</div>`;
 }
 function infoCard(g, {cls = "", id, tags = "", lead = "", row = ""}){
   const it = g.rep;
@@ -1198,6 +1211,7 @@ function showTab(t){
   if (t !== TAB) VIEW = "all";
   TAB = t; CAT = ""; HOT = false; LAST_HTML = "";
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  $("#tabs .grp").classList.toggle("on", t === "pick" || t === "manual");
   ["pick","manual","draft","done","rules"].forEach(s => $("#" + s).hidden = s !== t);
   render();
 }
