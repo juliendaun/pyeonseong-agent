@@ -199,6 +199,10 @@ body.share .tabsbar, body.share #tabhelp, body.share #filters{display:none}
 @media (max-width:700px){.draft.folded .meta{display:none}}
 .slides{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 2px 8px;margin:0 -2px}
 .slides img{width:184px;aspect-ratio:4/5;object-fit:cover;border-radius:10px;scroll-snap-align:start;cursor:zoom-in;flex:none;background:#e5e3df;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:transform .15s,box-shadow .15s}
+.slides .sw{position:relative;flex:none;scroll-snap-align:start}
+.slides .sedit{position:absolute;left:8px;bottom:8px;border:0;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font:inherit;font-size:12px;font-weight:700;padding:5px 10px;cursor:pointer;opacity:.9}
+.slides .sedit:hover{opacity:1;background:#111}
+#mHelp .mslide{display:block;width:120px;aspect-ratio:4/5;object-fit:cover;border-radius:8px;margin:8px 0 4px}
 .slides img:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .wait{margin-top:14px;border:1.5px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--sub);font-size:14px;background:#fbfbfa}
 .wait .spin{display:inline-block;width:14px;height:14px;border:2px solid #ccc;border-top-color:var(--ink);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:6px}
@@ -511,6 +515,8 @@ function pubTag(it){
   if (!igWait(it)) return `<span class="tag red">⚠️ 인스타에 올리지 못함: ${esc(c.ig_error)} (되돌리기 후 다시 발행하기)</span>`;
   return `<span class="tag blue"><span class="spin sm"></span> 인스타에 올리는 중 (1~2분)</span>`;
 }
+/* 장 이름: 1장 커버, 신작 마지막은 팔로우 장, 나머지는 N장 */
+const slideName = (c, i) => i === 0 ? "커버" : c.template === "new" && i === c.slides.length - 1 ? "팔로우 장" : `${i + 1}장`;
 const btn = (act, id, label, cls="") => `<button class="btn ${cls}" data-act="${act}" data-id="${id}" ${decOn() ? "" : "disabled"}>${label}</button>`;
 
 function detailHTML(it, sibs){
@@ -590,7 +596,7 @@ function draftHTML(g, warn){
   const it = g.rep, c = it.card, st = g.st, d = lastDec(it);
   const failed = it.card_error && !(d && new Date(d.at) > new Date(it.card_error_at || 0));
   const body = c && st !== "수정 중"
-    ? `<div class="slides">${c.slides.map((s,i) => `<img loading="lazy" src="${esc(s)}?v=${esc(c.created_at)}" data-id="${it.id}" data-i="${i}" alt="${i+1}번째 장">`).join("")}</div>`
+    ? `<div class="slides">${c.slides.map((s,i) => `<div class="sw"><img loading="lazy" src="${esc(s)}?v=${esc(c.created_at)}" data-id="${it.id}" data-i="${i}" alt="${i+1}번째 장">${st === "검수" && decOn() ? `<button class="sedit" data-sedit="${it.id}" data-i="${i}">✏️ ${slideName(c, i)} 수정</button>` : ""}</div>`).join("")}</div>`
     : `<div class="wait">${failed ? `⚠️ ${esc(it.card_error)}` : `<span class="spin"></span>${st === "수정 중" ? "수정 요청을 반영해 다시 만드는 중" : "카드 시안 만드는 중"} (보통 2~4분). 다 되면 새로고침 없이 바로 바뀝니다`}</div>`;
   const tplName = {new: "🎬 신작 소개", person: "🔎 화제작 / 화제인물"}[c?.template];
   const warnChecks = (c?.checks || []).filter(k => k.result !== "통과");
@@ -931,15 +937,18 @@ async function record(d){
   }catch(e){ toast("기록하지 못했습니다: " + (e.message || "연결 오류")) }
 }
 let PEND = null;
-function ask(act, id){
+function ask(act, id, slide = null){
   const it = DB.items.find(x => x.id === id);
-  PEND = {action: act, id};
-  $("#mTitle").textContent = `${act === "published" ? "발행하기" : ACT[act]} (${undot(it.title)})`;
+  PEND = {action: act, id, slide};
+  $("#mTitle").textContent = `${act === "published" ? "발행하기" : ACT[act]} (${undot(it.title)}${slide != null ? `, ${slideName(it.card, slide)}` : ""})`;
   $("#mNote").hidden = act === "published"; $("#mLink").hidden = act !== "published";
   $("#mImgs").hidden = act !== "redo"; RPHOTOS = []; showRThumbs();
   $("#mNote").value = ""; $("#mLink").value = "";
   $("#mHelp").textContent = act === "hold" ? "사유를 고르거나 적어 주세요. AI가 다음 채점 때 참고합니다 (선택)."
     : act === "redo" ? "무엇을 고칠지 적어 주세요. 사진을 바꾸려면 아래에 새 사진을 첨부하고 어디에 넣을지 적어 주세요. 예: 첨부 1번 사진을 커버로, 첨부 2번을 4장 위쪽 사진으로" : "확인을 누르면 이 시안이 본문, 첫 댓글과 함께 인스타그램 계정에 바로 올라갑니다. 이미 앱에서 직접 올렸다면 아래에 게시물 링크만 붙여 주세요 (그러면 올리지 않고 기록만 합니다).";
+  if (slide != null) $("#mHelp").innerHTML = `<img class="mslide" src="${esc(it.card.slides[slide])}?v=${esc(it.card.created_at)}" alt="">`
+    + `<b>이 장만</b> 고치고 나머지 장은 그대로 둡니다. 로고나 앱 아이콘을 넣으려면 아래에 첨부하고 "제목 위에 넷플릭스 로고"처럼 적어 주세요. `
+    + `한 번 넣은 로고는 저장돼서 다음에는 "넷플릭스 로고 넣어줘"처럼 이름만 적어도 들어가요.`;
   $("#mReasons").innerHTML = act === "hold" ? (DB.hold_reasons || []).map(r => `<button type="button" data-reason="${esc(r)}">${esc(r)}</button>`).join("") : "";
   $("#modal").classList.add("on");
   if (act !== "published") $("#mNote").focus();
@@ -947,14 +956,16 @@ function ask(act, id){
 $("#mOk").onclick = async () => {
   let note = $("#mNote").value.trim();
   if (PEND.action === "redo" && !note && !RPHOTOS.length) return toast("고칠 내용을 적어 주세요");
-  if (PEND.action === "redo" && !note) note = "첨부한 사진으로 알맞은 장의 사진을 바꿔 주세요";
+  if (PEND.action === "redo" && !note) note = PEND.slide != null ? "첨부한 사진으로 이 장의 사진을 바꿔 주세요" : "첨부한 사진으로 알맞은 장의 사진을 바꿔 주세요";
+  if (PEND.action === "redo" && PEND.slide != null) note = `[${PEND.slide + 1}장 수정] ` + note;
   const okBtn = $("#mOk"), files = [];
   if (PEND.action === "redo" && RPHOTOS.length){
     okBtn.disabled = true;
     try{
       for (const [i, f] of RPHOTOS.entries()){
         okBtn.textContent = `사진 올리는 중 ${i + 1}/${RPHOTOS.length}`;
-        files.push((await post({action: "upload", id: PEND.id, name: f.name, mime: "image/jpeg", data: await shrink(f)})).file);
+        const png = f.type === "image/png";            // 로고, 아이콘은 투명 배경을 살려 PNG 그대로
+        files.push((await post({action: "upload", id: PEND.id, name: f.name, mime: png ? "image/png" : "image/jpeg", data: await shrink(f, png)})).file);
       }
     }catch(e){ okBtn.disabled = false; okBtn.textContent = "확인"; return toast("사진을 올리지 못했습니다: " + (e.message || "연결 오류")) }
     okBtn.disabled = false; okBtn.textContent = "확인";
@@ -985,7 +996,7 @@ document.addEventListener("click", e => {
   if (e.target.id === "dmodal") $("#dmodal").classList.remove("on");
   const ml = e.target.closest("[data-mail]");
   if (ml){ e.preventDefault(); openMail(ml.dataset.mail); return }
-  const t = e.target.closest("[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-share],[data-del],[data-fold],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],img[data-id]");
+  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-share],[data-del],[data-fold],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],img[data-id]");
   if (!t) return;
   if (t.dataset.sl){
     const st = t.dataset.sl, id = t.dataset.id;
@@ -1022,6 +1033,7 @@ document.addEventListener("click", e => {
   if (t.dataset.cat !== undefined){ CAT = t.dataset.cat; LAST_HTML = ""; render() }
   if (t.dataset.view){ VIEW = t.dataset.view; LAST_HTML = ""; render(); scrollTo(0, 0) }
   if (t.dataset.hot !== undefined){ HOT = !HOT; LAST_HTML = ""; render() }
+  if (t.dataset.sedit){ ask("redo", t.dataset.sedit, +t.dataset.i); return }
   if (t.dataset.act){
     const a = t.dataset.act, id = t.dataset.id;
     if (a === "make" || a === "undo") record({action: a, id}); else ask(a, id);
@@ -1056,15 +1068,15 @@ $("#thumbs").onclick = e => { const b = e.target.closest("[data-rm]"); if (b){ P
 $("#drop").addEventListener("drop", e => addPhotos(e.dataTransfer.files));
 
 /* 사진은 긴 변 1800px JPEG 로 줄여서 올린다 */
-function shrink(file){
+function shrink(file, png = false){
   return new Promise((ok, bad) => {
     const img = new Image();
     img.onload = () => {
-      const k = Math.min(1, 1800 / Math.max(img.width, img.height));
+      const k = Math.min(1, (png ? 1200 : 1800) / Math.max(img.width, img.height));
       const cv = document.createElement("canvas");
       cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
       cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
-      ok(cv.toDataURL("image/jpeg", 0.9).split(",")[1]);
+      ok((png ? cv.toDataURL("image/png") : cv.toDataURL("image/jpeg", 0.9)).split(",")[1]);
     };
     img.onerror = bad;
     img.src = URL.createObjectURL(file);

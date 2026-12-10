@@ -177,7 +177,7 @@ def caption_only(model, mail, item, slides_text, template="person"):
 
 
 # ── 2. 캐러셀 문구: 템플릿 두 가지 (12/3 담당자 샘플 기준) ─────────
-TEMPLATE_VERSION = "2026-12-10a"  # 그림 틀만 바뀌면 올리지 않고 그대로 다시 그린다
+TEMPLATE_VERSION = "2026-12-10b"  # 그림 틀만 바뀌면 올리지 않고 그대로 다시 그린다
 TEMPLATES = {"person": "화제작·화제인물", "new": "신작 소개"}
 
 NEW_CAPTION_GUIDE = """인스타 본문(caption)·해시태그(hashtags)·댓글(comment) 가이드 — 신작 소개(여러 작품 모음)
@@ -233,10 +233,11 @@ NEW_SCHEMA = {
         "properties": {"title": {"type": "string"}, "kind": {"type": "string"}, "date_text": {"type": "string"},
                        "platform": {"type": "string", "enum": ["", "티빙", "유튜브"]},
                        "credit": {"type": "string"},
+                       "logo": {"type": "integer"}, "logo_label": {"type": "string"},
                        "people": _PAIRS, "synopsis": {"type": "string"},
                        "image": {"type": "integer"}, "focus": _FOCUS, "zoom": _ZOOM,
                        "image2": {"type": "integer"}, "focus2": _FOCUS, "zoom2": _ZOOM},
-        "required": ["title", "kind", "date_text", "platform", "credit", "people", "synopsis", "image", "focus", "zoom", "image2", "focus2", "zoom2"],
+        "required": ["title", "kind", "date_text", "platform", "credit", "logo", "logo_label", "people", "synopsis", "image", "focus", "zoom", "image2", "focus2", "zoom2"],
         "additionalProperties": False}}),
     "required": list(_COMMON) + ["works"],
     "additionalProperties": False,
@@ -263,13 +264,13 @@ NEW_EXAMPLE = json.dumps({
  "cover_sub": "영화·시리즈·유튜브까지",
  "credit": "TMDB",
  "works": [
-  {"title": "헥스: 마녀왕국", "kind": "영화", "date_text": "11.25 개봉", "platform": "", "credit": "TMDB",
+  {"title": "헥스: 마녀왕국", "kind": "영화", "date_text": "11.25 개봉", "platform": "", "credit": "TMDB", "logo": -1, "logo_label": "",
    "people": [{"label": "출연", "value": "헤일리 스타인펠드, 라시다 존스, 조디 포스터, 월턴 고긴스"}, {"label": "감독", "value": "폰 비라선손, 제이슨 핸드"}],
    "synopsis": "충동적이고 남들과 조금 다른 십 대 소녀 빌리는 자신에게 숨겨진 마법 능력을 발견하고 마녀들의 세계 헥스로 향한다. 조심스러운 성격의 엄마 앨리스와 함께 낯선 마법 세계를 탐험하던 빌리는 마녀 세계 전체를 뒤바꿀 수 있는 가족의 오랜 비밀과 마주한다."},
-  {"title": "대리수능", "kind": "시리즈", "date_text": "11.23 공개", "platform": "티빙", "credit": "티빙",
+  {"title": "대리수능", "kind": "시리즈", "date_text": "11.23 공개", "platform": "티빙", "credit": "티빙", "logo": -1, "logo_label": "",
    "people": [{"label": "출연", "value": "배현성, 차강윤, 박윤호, 엄지원, 박혁권, 백지원"}, {"label": "연출", "value": "박소연"}],
    "synopsis": "부유한 학생들이 다니는 사립고에서 전교 1등을 놓치지 않는 특별 장학생 강건태. 모든 것을 가진 모범생 남재엽은 건태의 약점을 쥐고 자신의 수능을 대신 치러 달라는 제안을 건넨다. 단 하루의 시험을 둘러싼 거래는 결핍과 욕망, 배신이 얽히며 돌이킬 수 없는 범죄로 향한다."},
-  {"title": "라플위클리 TALK", "kind": "토크쇼", "date_text": "11.27 공개", "platform": "유튜브", "credit": "LIFEPLUS TV",
+  {"title": "라플위클리 TALK", "kind": "토크쇼", "date_text": "11.27 공개", "platform": "유튜브", "credit": "LIFEPLUS TV", "logo": -1, "logo_label": "",
    "people": [{"label": "출연", "value": "이동진, 궤도, 안현모"}],
    "synopsis": "아메리칸 드림, 현실은 어땠을까요? 3MC가 고향을 떠나 살아가는 사람들의 다양한 이야기를 살펴보고, 낯선 곳에 정착한 이들의 치열한 삶과 심리, 타향살이의 진정한 의미를 이야기합니다."}
  ]
@@ -301,6 +302,8 @@ _IMAGE_RULES = _DESIGN_GUIDE + """
   사진 속 글자를 지우는 기능은 없습니다. 잘라내거나 다른 사진으로 바꿔서 해결합니다.
 
 수정 요청이 있을 때
+- 요청 앞에 [N장 수정] 이 붙어 있으면 그 장만 고칩니다 (1장 = 커버. 신작은 2장부터 작품 순서대로, 마지막 팔로우 장은 커버와 같은 사진.
+  화제작은 2장부터 내지 순서대로). 다른 장의 글, 사진 번호, focus, zoom 은 [이전 시안]과 한 글자도 다르지 않게 그대로 둡니다.
 - [이전 시안]이 주어지면 그것을 바탕으로, 요청한 부분만 고치고 나머지(제목, 문구, 사진 선택)는 그대로 둡니다.
 - feedback_reply: 수정 요청을 항목별로 나눠 하나씩 적습니다. done=true 면 how에 무엇을 어떻게 바꿨는지 짧게.
   글, 사진 선택, focus, zoom 으로 할 수 없는 것(배치, 글꼴, 로고 위치, 크레딧 모양 등 디자인 틀)은 done=false, how에 "디자인 틀 변경이 필요해 담당 개발자에게 전달" 처럼 적습니다.
@@ -345,6 +348,11 @@ NEW_RULES = f"""템플릿: 신작 소개 (여러 작품을 한 장씩 소개하�
   - platform: 티빙 작품이면 "티빙", 유튜브 영상이면 "유튜브", 그 밖에는 "" (아이콘으로 들어감).
   - credit: 그 작품 사진의 제공처(배급사, 플랫폼, 채널 이름. 예 "넷플릭스", "티빙", "롯데엔터테인먼트", "TMDB").
     자료에 나온 제공처를 쓰고, 모르면 "TMDB". 작품마다 다를 수 있습니다.
+  - logo / logo_label: 제목 위 가운데에 넣는 브랜드 로고나 앱 아이콘(넷플릭스, 쿠팡플레이, 라플위클리 Talk 로고 등).
+    담당자가 로고·아이콘 사진을 첨부하고 그 작품에 넣으라고 하면 logo = 그 첨부 사진 번호, logo_label = 로고 이름(예 "넷플릭스").
+    첨부 없이 "넷플릭스 아이콘 넣어줘"처럼 요청하면 [저장된 로고] 목록에 있는 이름을 logo_label 에 쓰고 logo = -1.
+    로고를 넣지 않으면 logo = -1, logo_label = "". 로고가 들어가면 platform 아이콘 대신 그 로고가 들어갑니다.
+    요청이 없으면 이전 시안의 로고를 그대로 둡니다.
   - people: [{{"label":"출연","value":"이름, 이름"}}, {{"label":"감독" 또는 "연출","value":"이름"}}]. 자료에 없으면 그 줄은 뺍니다.
   - synopsis: 줄거리 3줄 이내, 공백 포함 100~130자. '~한다' 평서문(유튜브·자체 콘텐츠는 '~합니다'도 가능).
   - image/focus/zoom: 그 작품의 사진(두 장일 때는 아래쪽). image2/focus2/zoom2: 같은 작품 사진을 위아래 두 장으로 쓸 때만(위쪽 사진), 아니면 image2 = -1, focus2 = [0.5, 0.5], zoom2 = 1.
@@ -373,6 +381,9 @@ def draft(model, mail, item, images, feedback=None, link_text="", template="pers
     if feedback and previous:
         prompt += ("\n\n[이전 시안] (이미지 번호는 위 목록 기준. 요청한 부분만 고치고 나머지는 그대로)\n"
                    + json.dumps(previous, ensure_ascii=False)[:12000])
+    if template == "new":
+        logos = sorted(p.stem for p in (ROOT / "data" / "logos").glob("*.png"))
+        prompt += f"\n\n[저장된 로고] {', '.join(logos) if logos else '(아직 없음)'}"
     if feedback:
         prompt += f"\n\n[담당자 수정 요청]\n{feedback}"
     return _call(model, system, prompt, schema, images=images)

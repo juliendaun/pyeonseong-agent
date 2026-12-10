@@ -350,6 +350,18 @@ def fit_people(people, f_label, f_value, width, gap):
     return [(lb, ", ".join(ns) + (" 등" if cut else "")) for (lb, ns), cut in zip(groups, cuts)]
 
 
+def logo_icon(path, max_h=92, max_w=300):
+    """로고·앱 아이콘을 제목 위 자리에 맞게 줄인다. 투명 배경이 없는 정사각형 아이콘은 모서리를 둥글게 깎는다."""
+    im = Image.open(ROOT / path).convert("RGBA")
+    k = min(max_h / im.height, max_w / im.width)
+    im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
+    if im.getextrema()[3][0] == 255 and 0.85 <= im.width / im.height <= 1.18:
+        m = Image.new("L", im.size, 0)
+        ImageDraw.Draw(m).rounded_rectangle((0, 0, im.width - 1, im.height - 1), radius=round(im.width * 0.22), fill=255)
+        im.putalpha(m)
+    return im
+
+
 PLATFORM = {"티빙": "platform_tving.png", "tving": "platform_tving.png",
             "유튜브": "platform_youtube.png", "youtube": "platform_youtube.png"}
 
@@ -365,7 +377,10 @@ def render_work(c, w):
     draw_credit(cv, w.get("credit") or credit_label(c))   # 작품마다 그 사진의 제공처. 가이드: 내지에는 로고 없음
     d = ImageDraw.Draw(cv)
     pf = PLATFORM.get((w.get("platform") or "").strip().lower())
-    if pf:                                             # 티빙·유튜브 아이콘
+    if w.get("logo"):                                  # 첨부하거나 보관함에 있는 로고·앱 아이콘 (티빙·유튜브 아이콘 대신)
+        icon = logo_icon(w["logo"]["file"])
+        cv.alpha_composite(icon, ((W - icon.width) // 2, S["new_platform_bottom"] - icon.height))
+    elif pf:                                           # 티빙·유튜브 아이콘
         icon = Image.open(ASSETS / pf).convert("RGBA")
         cv.alpha_composite(icon, ((W - icon.width) // 2, S["new_platform_bottom"] - icon.height))
     t = S["new_title"]                                 # 제목 (넘치면 글씨를 줄인다)

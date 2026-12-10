@@ -11,3 +11,6 @@ private/
 
 # 카드 만들 때 링크에서 내려받은 원본 사진 (맥에만 둔다)
 data/sources/*/web_*.jpg
+
+# 시안 로고 보관함 (맥에만 둔다)
+data/logos/

@@ -115,6 +115,25 @@ def sub_line(d, template):
     return f"{d['cover_sub']} 《{d['work_title']}》" if d["cover_sub"] else f"《{d['work_title']}》"
 
 
+LOGOS = DATA / "logos"
+
+
+def logo_file(w, images):
+    """작품 장 제목 위 로고: 첨부한 로고면 로고 보관함(data/logos/이름.png)에 저장하고 그 파일을, 이름만 있으면 보관함 파일을 쓴다."""
+    from PIL import Image
+    label = re.sub(r"[\\/:*?\"<>|]", "", (w.get("logo_label") or "").strip())[:40]
+    i = w.get("logo", -1)
+    if isinstance(i, int) and 0 <= i < len(images):
+        if not label:
+            return images[i]
+        LOGOS.mkdir(parents=True, exist_ok=True)
+        Image.open(ROOT / images[i]).convert("RGBA").save(LOGOS / f"{label}.png")
+        return str((LOGOS / f"{label}.png").relative_to(ROOT))
+    if label and (LOGOS / f"{label}.png").exists():
+        return str((LOGOS / f"{label}.png").relative_to(ROOT))
+    return None
+
+
 def to_render_content(d, images, template="person"):
     def img(i, focus, zoom=1.0):
         f = (list(focus) + [0.5, 0.4])[:2]
@@ -127,6 +146,9 @@ def to_render_content(d, images, template="person"):
         for w in d["works"]:
             x = {k: w[k] for k in ("title", "kind", "date_text", "platform", "people", "synopsis")}
             x["credit"] = w.get("credit", "")
+            lg = logo_file(w, images)
+            if lg:
+                x["logo"] = {"file": lg}
             x["image"] = img(w["image"], w["focus"], w.get("zoom"))
             if w["image2"] >= 0 and len(images) > 1 and w["image2"] % len(images) != w["image"] % len(images):
                 x["image2"] = img(w["image2"], w["focus2"], w.get("zoom2"))
@@ -178,7 +200,8 @@ def gather(item, siblings):
     else:
         images = sorted(images, key=lambda p: not landscape(p))[:12]
     # 수정 요청에 첨부한 사진(attach_01.jpg ...)은 항상 맨 뒤에 붙인다 (앞 번호가 바뀌지 않게)
-    images += [str(p.relative_to(ROOT)) for p in sorted((DATA / "sources" / item["id"]).glob("attach_*.jpg"))]
+    images += [str(p.relative_to(ROOT)) for p in sorted((DATA / "sources" / item["id"]).glob("attach_*.*"))
+               if p.suffix in (".jpg", ".png")]
     if len(mails) > 1:   # 같은 작품의 다른 보도자료 글도 참고로
         link_texts += [f"[같은 작품 다른 메일: {m['subject']}]\n{m['text'][:3000]}" for m in mails[1:3]]
     return mail, images, "\n\n".join(link_texts)
@@ -216,18 +239,46 @@ def save_attachments(item, files):
     from PIL import Image
     src = DATA / "sources" / item["id"]
     src.mkdir(parents=True, exist_ok=True)
-    n = len(list(src.glob("attach_*.jpg")))
+    n = len(list(src.glob("attach_*.*")))
     got = []
     for fid in files:
         try:
-            im = Image.open(BytesIO(decisions.file(fid))).convert("RGB")
+            im = Image.open(BytesIO(decisions.file(fid)))
+            im.load()
         except Exception as e:
             print("  첨부 사진을 받지 못함:", e)
             continue
         n += 1
-        im.save(src / f"attach_{n:02d}.jpg", quality=95)
-        got.append(f"attach_{n:02d}.jpg")
+        if im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info):   # 로고·아이콘: 투명 배경 그대로
+            name = f"attach_{n:02d}.png"
+            im.convert("RGBA").save(src / name)
+        else:
+            name = f"attach_{n:02d}.jpg"
+            im.convert("RGB").save(src / name, quality=95)
+        got.append(name)
     return got
+
+
+COVER_KEYS = ("cover_title", "cover_sub", "cover_image", "cover_focus", "cover_zoom", "credit")
+
+
+def keep_other_slides(d, prev, template, feedback):
+    """'[N장 수정]' 요청이면 요청한 장 말고는 이전 시안 그대로 되돌린다 (AI가 다른 장을 건드려도)."""
+    want = {int(n) for n in re.findall(r"\[(\d+)장 수정\]", feedback or "")}
+    if not want:
+        return
+    key = "works" if template == "new" else "pages"
+    old, new = prev.get(key) or [], d.get(key) or []
+    last = len(old) + 2                                   # 신작 마지막 팔로우 장 (커버 사진을 같이 씀)
+    cover_hit = 1 in want or (template == "new" and last in want)
+    if not cover_hit:
+        for k in COVER_KEYS:
+            if k in prev:
+                d[k] = prev[k]
+    if len(old) == len(new):
+        for j in range(len(new)):
+            if j + 2 not in want:
+                new[j] = old[j]
 
 
 def make_card(llm, item, feedback=None, siblings=(), files=()):
@@ -256,6 +307,8 @@ def make_card(llm, item, feedback=None, siblings=(), files=()):
                       "\n".join(([feedback] if feedback else []) + problems), link_text, template, d)
         if feedback and not d.get("feedback_reply"):
             d["feedback_reply"] = reply
+    if feedback and prev:
+        keep_other_slides(d, prev, template, feedback)
     for old in out.glob("slide_*.jpg"):
         old.unlink()
     save(out / "content.json", to_render_content(d, images, template))
