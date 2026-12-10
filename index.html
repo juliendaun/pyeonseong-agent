@@ -318,6 +318,23 @@ body.share .tabsbar, body.share #tabhelp, body.share #filters{display:none}
 .slides .sedit{position:absolute;left:8px;bottom:8px;border:0;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font:inherit;font-size:12px;font-weight:700;padding:5px 10px;cursor:pointer;opacity:.9}
 .slides .sedit:hover{opacity:1;background:#111}
 #mHelp .mslide{display:block;width:120px;aspect-ratio:4/5;object-fit:cover;border-radius:8px;margin:8px 0 4px}
+#modal.regmode .box{width:min(640px,100%);max-height:90vh;overflow:auto;overscroll-behavior:contain}
+#modal.regmode #mHelp{display:flex;gap:14px;align-items:center}
+#modal.regmode #mHelp .mslide{width:84px;margin:6px 0;flex:none}
+.regs{display:grid;gap:0;margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:4px 14px 12px}
+.reg{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line2)}
+.rl b{display:block;font-size:13.5px;color:var(--ink)}
+.rl small{display:block;font-size:12px;color:var(--faint);margin-top:1px}
+.rc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
+.rc input[type=text],.rc textarea{flex:1;min-width:160px;font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;margin:0}
+.rc textarea{min-height:56px;resize:vertical}
+.rpick{position:relative;display:inline-flex;align-items:center;gap:4px;border:1px dashed #cfcac3;border-radius:9px;padding:7px 12px;font-size:13px;font-weight:600;color:var(--ink2);background:#fafaf8;cursor:pointer}
+.rpick:hover{border-color:#9d978d;background:#fff}
+.rpick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.rthumb{display:inline-flex;align-items:center;gap:6px}
+.rthumb img{height:40px;max-width:90px;object-fit:contain;border-radius:6px;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/10px 10px;border:1px solid var(--line)}
+.rthumb button{border:0;background:#eee;border-radius:50%;width:20px;height:20px;font-size:11px;line-height:1;padding:0;color:#555}
+@media(max-width:560px){.reg{grid-template-columns:1fr}}
 .slides img:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .wait{margin-top:14px;border:1.5px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--sub);font-size:14px;background:#fbfbfa}
 .wait .spin{display:inline-block;width:14px;height:14px;border:2px solid #ccc;border-top-color:var(--ink);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:6px}
@@ -506,6 +523,14 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
   <h3 id="mTitle"></h3>
   <div class="note" id="mHelp"></div>
   <div class="reasons" id="mReasons"></div>
+  <div class="regs" id="mRegions" hidden>
+    <div class="reg" data-reg="bg"><div class="rl"><b>🖼 배경 이미지</b><small>이 장의 사진을 바꿔요</small></div><div class="rc"><label class="rpick"><input type="file" accept="image/*" data-regfile="bg">📎 사진 고르기</label><span class="rthumb"></span></div></div>
+    <div class="reg" data-reg="icon"><div class="rl"><b>🔷 앱 아이콘 · 로고</b><small>제목 위에 작게 들어가요</small></div><div class="rc"><label class="rpick"><input type="file" accept="image/*" data-regfile="icon">📎 이미지 고르기</label><span class="rthumb"></span><input type="text" id="rIconName" placeholder="이름 (예: 넷플릭스)"></div></div>
+    <div class="reg"><div class="rl"><b>✍️ 텍스트</b><small>제목, 본문 문구</small></div><div class="rc"><textarea id="rText" placeholder="바꿀 문구를 그대로 적거나, 고칠 점을 적어 주세요"></textarea></div></div>
+    <div class="reg"><div class="rl"><b>© 출처 표기</b><small>오른쪽 위 출처</small></div><div class="rc"><input type="text" id="rCredit" placeholder="예: 넷플릭스, TMDB (© 없이)"></div></div>
+    <div class="reg" data-reg="brand"><div class="rl"><b>▁ 하단 로고</b><small>LIFEPLUS TV 로고 자리</small></div><div class="rc"><label class="rpick"><input type="file" accept="image/*" data-regfile="brand">📎 로고 고르기</label><span class="rthumb"></span></div></div>
+    <div class="rl" style="margin-top:4px"><b>💬 그 밖에 고칠 점</b></div>
+  </div>
   <textarea id="mNote" hidden></textarea>
   <input type="text" id="mLink" hidden placeholder="직접 올렸을 때만: https://www.instagram.com/p/...">
   <div class="rimg" id="mImgs" hidden>
@@ -814,7 +839,7 @@ function draftHTML(g, warn){
   const failed = it.card_error && !(d && new Date(d.at) > new Date(it.card_error_at || 0));
   const body = c && st !== "수정 중"
     ? (st === "검수" && decOn() ? `<p class="shint">✏️ 카드마다 따로 수정 요청할 수 있어요. 요청한 장만 바뀌고 나머지는 그대로예요.</p>` : "")
-      + `<div class="slides">${c.slides.map((s,i) => `<div class="sw"><img loading="lazy" src="${esc(s)}?v=${esc(c.created_at)}" data-id="${it.id}" data-i="${i}" alt="${i+1}번째 장">${st === "검수" && decOn() ? `<button class="sedit" data-sedit="${it.id}" data-i="${i}">✏️ ${slideName(c, i)} 수정</button>` : ""}</div>`).join("")}</div>`
+      + `<div class="slides">${c.slides.map((s,i) => `<div class="sw"><img loading="lazy" src="${esc(s)}?v=${esc(c.created_at)}" data-id="${it.id}" data-i="${i}" alt="${i+1}번째 장">${st === "검수" && decOn() ? `<button class="sedit" data-sedit="${it.id}" data-i="${i}">✏️ 수정</button>` : ""}</div>`).join("")}</div>`
     : `<div class="wait">${failed ? `⚠️ ${esc(it.card_error)}` : `<span class="spin"></span>${st === "수정 중" ? "수정 요청을 반영해 다시 만드는 중" : "카드 시안 만드는 중"} (보통 2~4분). 다 되면 새로고침 없이 바로 바뀝니다`}</div>`;
   const tplName = {new: "🎬 신작 소개", person: "🔎 화제작 / 화제인물", expert: "🎓 전문가 픽"}[c?.template];
   const warnChecks = (c?.checks || []).filter(k => k.result !== "통과");
@@ -1184,19 +1209,39 @@ function ask(act, id, slide = null){
   PEND = {action: act, id, slide};
   $("#mTitle").textContent = `${act === "published" ? "발행하기" : ACT[act]} (${undot(it.title)}${slide != null ? `, ${slideName(it.card, slide)}` : ""})`;
   $("#mNote").hidden = act === "published"; $("#mLink").hidden = act !== "published";
-  $("#mImgs").hidden = act !== "redo"; RPHOTOS = []; showRThumbs();
+  const regMode = act === "redo" && slide != null;
+  $("#modal").classList.toggle("regmode", regMode);
+  $("#mRegions").hidden = !regMode;
+  REG = {}; $("#rText").value = ""; $("#rCredit").value = ""; $("#rIconName").value = ""; showReg();
+  $("#mRegions [data-reg=icon]").hidden = it.card?.template !== "new";
+  $("#mNote").placeholder = regMode ? "예: 사진을 조금 더 아래로, 제목 줄바꿈 바꿔 주세요 (선택)" : "";
+  $("#mImgs").hidden = act !== "redo" || regMode; RPHOTOS = []; showRThumbs();
   $("#mNote").value = ""; $("#mLink").value = "";
   $("#mHelp").textContent = act === "hold" ? "사유를 고르거나 적어 주세요. AI가 다음 채점 때 참고합니다 (선택)."
     : act === "redo" ? "무엇을 고칠지 적어 주세요. 사진을 바꾸려면 아래에 새 사진을 첨부하고 어디에 넣을지 적어 주세요. 예: 첨부 1번 사진을 커버로, 첨부 2번을 4장 위쪽 사진으로" : "확인을 누르면 이 시안이 본문, 첫 댓글과 함께 인스타그램 계정에 바로 올라갑니다. 이미 앱에서 직접 올렸다면 아래에 게시물 링크만 붙여 주세요 (그러면 올리지 않고 기록만 합니다).";
   if (slide != null) $("#mHelp").innerHTML = `<img class="mslide" src="${esc(it.card.slides[slide])}?v=${esc(it.card.created_at)}" alt="">`
-    + `<b>이 장만</b> 고치고 나머지 장은 그대로 둡니다. 로고나 앱 아이콘을 넣으려면 아래에 첨부하고 "제목 위에 넷플릭스 로고"처럼 적어 주세요. `
-    + `한 번 넣은 로고는 저장돼서 다음에는 "넷플릭스 로고 넣어줘"처럼 이름만 적어도 들어가요.`;
+    + `<span><b>이 장만</b> 고치고 나머지 장은 그대로 둡니다. 바꿀 영역에만 사진이나 글을 넣어 주세요.${it.card?.template === "new" ? " 한 번 넣은 앱 아이콘은 저장돼서 다음엔 이름만 적어도 들어가요." : ""}</span>`;
   $("#mReasons").innerHTML = act === "hold" ? (DB.hold_reasons || []).map(r => `<button type="button" data-reason="${esc(r)}">${esc(r)}</button>`).join("") : "";
   $("#modal").classList.add("on");
   if (act !== "published") $("#mNote").focus();
 }
 $("#mOk").onclick = async () => {
   let note = $("#mNote").value.trim();
+  if (PEND.action === "redo" && PEND.slide != null){       // 영역별 수정: 첨부 순서 = 배경, 아이콘, 하단 로고
+    RPHOTOS = ["bg", "icon", "brand"].filter(k => REG[k]).map(k => REG[k]);
+    const no = k => ["bg", "icon", "brand"].filter(x => REG[x]).indexOf(k) + 1;
+    const icon = $("#rIconName").value.trim(), text = $("#rText").value.trim(), credit = $("#rCredit").value.trim().replace(/^©\s*/, "");
+    const lines = [
+      REG.bg ? `- 배경 이미지: 첨부 ${no("bg")}번 사진으로 바꿔 주세요` : "",
+      REG.icon ? `- 제목 위 앱 아이콘·로고: 첨부 ${no("icon")}번 이미지를 넣어 주세요${icon ? ` (로고 이름: ${icon})` : ""}` : icon ? `- 제목 위 앱 아이콘·로고: 저장된 '${icon}' 로고를 넣어 주세요` : "",
+      text ? `- 텍스트: ${text}` : "",
+      credit ? `- 출처 표기: ©${credit} 로 바꿔 주세요` : "",
+      REG.brand ? `- [하단 로고] 첨부 ${no("brand")}번 이미지를 LIFEPLUS TV 하단 로고 자리에 넣어 주세요` : "",
+      note ? `- 그 밖에: ${note}` : "",
+    ].filter(Boolean);
+    if (!lines.length) return toast("바꿀 영역에 사진이나 글을 넣어 주세요");
+    note = lines.join("\n");
+  }
   if (PEND.action === "redo" && !note && !RPHOTOS.length) return toast("고칠 내용을 적어 주세요");
   if (PEND.action === "redo" && !note) note = PEND.slide != null ? "첨부한 사진으로 이 장의 사진을 바꿔 주세요" : "첨부한 사진으로 알맞은 장의 사진을 바꿔 주세요";
   if (PEND.action === "redo" && PEND.slide != null) note = `[${PEND.slide + 1}장 수정] ` + note;
@@ -1222,7 +1267,16 @@ $("#mOk").onclick = async () => {
   $("#modal").classList.remove("on");
 };
 /* 수정 요청에 사진 첨부 */
-let RPHOTOS = [];
+let RPHOTOS = [], REG = {};
+function showReg(){
+  document.querySelectorAll("#mRegions [data-reg]").forEach(r => {
+    const k = r.dataset.reg, f = REG[k];
+    r.querySelector(".rthumb").innerHTML = f ? `<img src="${URL.createObjectURL(f)}" alt=""><button type="button" data-regdel="${k}">✕</button>` : "";
+  });
+}
+$("#mRegions").onchange = e => { const k = e.target.dataset.regfile; if (!k) return;
+  const f = e.target.files[0]; e.target.value = ""; if (f && f.type.startsWith("image/")){ REG[k] = f; showReg() } };
+$("#mRegions").onclick = e => { const b = e.target.closest("[data-regdel]"); if (b){ delete REG[b.dataset.regdel]; showReg() } };
 function showRThumbs(){
   $("#rthumbs").innerHTML = RPHOTOS.map((f, i) => `<div><img src="${URL.createObjectURL(f)}" alt=""><span>첨부 ${i + 1}</span><button type="button" data-rdel="${i}">✕</button></div>`).join("");
 }

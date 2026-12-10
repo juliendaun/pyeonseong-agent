@@ -216,10 +216,24 @@ def paper():
     return _paper.copy()
 
 
+BRAND = None   # 수정 요청으로 하단 로고를 바꾼 시안이면 그 파일 (render()가 정한다)
+
+
 def logo(cv, x, y, width=None, dark=False, center=False):
-    """가로형 LIFEPLUS TV 로고 (template/assets/lifeplus_tv_logo.png)."""
-    lg = Image.open(ASSETS / "lifeplus_tv_logo.png").convert("RGBA")
+    """가로형 LIFEPLUS TV 로고 (template/assets/lifeplus_tv_logo.png). 바꾼 하단 로고가 있으면 그 그림을 색 그대로."""
     width = width or S["logo_w"]
+    if BRAND and Path(BRAND).exists():
+        lg = Image.open(BRAND).convert("RGBA")
+        bb = lg.getchannel("A").getbbox()
+        if bb:
+            lg = lg.crop(bb)
+        sc = min(width * 1.25 / lg.width, 64 / lg.height)
+        lg = lg.resize((max(1, round(lg.width * sc)), max(1, round(lg.height * sc))), Image.LANCZOS)
+        base_h = round(25 * width / 210)                      # 원래 로고 높이에 맞춰 세로 가운데
+        pos = (round((W - lg.width) / 2) if center else x, y + round((base_h - lg.height) / 2))
+        cv.alpha_composite(lg, pos)
+        return
+    lg = Image.open(ASSETS / "lifeplus_tv_logo.png").convert("RGBA")
     if width != lg.width:
         lg = lg.resize((width, round(lg.height * width / lg.width)), Image.LANCZOS)
     a = lg.getchannel("A")
@@ -665,7 +679,9 @@ def render_curator(cur):
 
 # ── 전체 ─────────────────────────────────────────────────────
 def render(content_path, out_dir):
+    global BRAND
     c = json.loads(Path(content_path).read_text(encoding="utf-8"))
+    BRAND = str(ROOT / c["brand_logo"]) if c.get("brand_logo") else None
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     if c.get("template") == "new":

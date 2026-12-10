@@ -153,6 +153,8 @@ def to_render_content(d, images, template="person"):
                 "zoom": min(max(float(zoom or 1.0), 1.0), 2.0)}
     c = {"template": template, "credit": d["credit"], "cover_sub_line": sub_line(d, template),
          "cover_title": d["cover_title"], "cover_image": img(d["cover_image"], d["cover_focus"], d.get("cover_zoom"))}
+    if d.get("brand_logo"):
+        c["brand_logo"] = d["brand_logo"]
     if template == "expert":
         c["work_title"] = d["work_title"]
         c["end_image"] = img(d["end_image"], d["end_focus"])
@@ -336,6 +338,7 @@ def apply_cards(d, cards, images):
 
 
 def make_card(llm, item, feedback=None, siblings=(), files=()):
+    got = []
     if feedback and files:
         got = save_attachments(item, files)
         if got:
@@ -365,6 +368,12 @@ def make_card(llm, item, feedback=None, siblings=(), files=()):
         keep_other_slides(d, prev, template, feedback)
     if template == "new" and not feedback and mail.get("cards"):
         apply_cards(d, mail["cards"], images)
+    # 하단 로고(LIFEPLUS TV 자리)를 바꾸는 요청: AI를 거치지 않고 첨부 파일을 그대로 쓴다. 한 번 바꾸면 다음 수정에도 유지
+    m = re.search(r"\[하단 로고\] 첨부 (\d+)번", feedback or "")
+    if m and 0 < int(m.group(1)) <= len(got):
+        d["brand_logo"] = f"data/sources/{item['id']}/{got[int(m.group(1)) - 1]}"
+    elif prev and prev.get("brand_logo"):
+        d["brand_logo"] = prev["brand_logo"]
     for old in out.glob("slide_*.jpg"):
         old.unlink()
     save(out / "content.json", to_render_content(d, images, template))
