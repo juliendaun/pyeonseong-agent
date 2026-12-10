@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T11:29+09:00",
+ "generated_at": "2026-12-10T12:29+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -16597,6 +16597,58 @@
    "miss": null,
    "d_day": 1,
    "decision": null
+  },
+  {
+   "id": "1a25dfb5808e4e89",
+   "source": "gmail",
+   "subject": "[보도자료 / 배포 즉시 보도] “나라가 그린 초상, 가문이 지켜온 공(功)” - 경기도박물관 무장애 기증 특별전 《공功을 그리다》 개최 -",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-10T12:20:01+09:00",
+   "n_images": 3,
+   "n_web": 6,
+   "scored_at": "2026-12-10T12:29+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "전시",
+   "title": "공功을 그리다",
+   "publisher": "경기문화재단 경기도박물관",
+   "key_date": "2026-12-11",
+   "key_date_type": "오픈",
+   "end_date": "",
+   "deadline": "",
+   "venue": "경기도박물관 기증실",
+   "summary": "경기도박물관이 12/11 기증실 새단장과 함께 조선 공신 초상을 다루는 무장애 기증 특별전을 연다. 이중로 초상 등 보물과 출토 단령, 촉지물, 수어 영상을 선보인다.",
+   "reason": "D-1 오픈 전시지만 지역 박물관이라 화제성이 낮음",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/11 오픈, D-1"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "보물이 포함됐지만 지역 박물관 기증전이라 대중 화제성은 낮음"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "경기도박물관 한 곳에서만 관람 가능, 종료일은 메일에 없음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·유물 사진 다운로드 링크가 있으나 사용 조건은 명시되지 않음"
+    },
+    "save_share": {
+     "score": 10,
+     "reason": "역사·초상화와 무장애 전시에 관심 있는 사람에게만 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 56,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "저장/공유 부족",
+   "d_day": 1
   },
   {
    "id": "1a24ea8d970c6619",
