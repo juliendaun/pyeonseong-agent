@@ -849,7 +849,7 @@ function itemHTML(g){
   const made = ["제작","수정 중","검수","발행"].includes(st);
   const acts = it.not_news ? "" : made ? `<button class="btn" data-goto="${it.id}">시안 보기 →</button>`
     : `<button class="btn ok" data-slmake="${it.id}" ${decOn() ? "" : "disabled"}>🎨 시안 만들기</button>`
-      + (st === "후보" ? btn("hold", it.id, "보류", "bad") : "");
+      + (st === "보류" ? `<button class="btn bad" disabled title="이미 보류된 소재예요">보류</button>` : btn("hold", it.id, "보류", "bad"));
   // 바닥 줄: 왼쪽 태그(같은 작품 메일 N통 등), 오른쪽 버튼. 오른쪽 '자세히 보기'와 같은 바닥선
   return infoCard(g, {cls: "", id: it.id,
     row: `<div class="foot"><div class="ftags">${tags}${decidedLine(it)}</div><div class="facts">${acts}</div></div>`});
