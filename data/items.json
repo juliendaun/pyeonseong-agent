@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T09:50+09:00",
+ "generated_at": "2026-12-10T09:54+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -31652,17 +31652,18 @@
    "bonus": [],
    "total": 0,
    "ai_status": "직접",
-   "status": "검수",
+   "status": "보류",
    "format": "",
    "hot_new": false,
    "miss": null,
    "template": "new",
    "decision": {
-    "at": "2026-12-10T00:49:38.023Z",
-    "action": "make",
-    "note": "",
+    "at": "2026-12-10T00:53:38.511Z",
+    "action": "hold",
+    "note": "[삭제]",
     "link": "",
-    "who": ""
+    "who": "",
+    "files": []
    },
    "card": {
     "template": "new",
@@ -31715,7 +31716,8 @@
     "post_text": "이번 주 뭐 볼지 고민이라면? 👀\n새로 공개되는 작품 한 편을 소개합니다.\n🎬 〈또잉또잉〉 뚜잉뚜잉\n여러분의 이번 주 선택은 무엇인가요?\n🖋️ Curated by 이자연 기자\n#이번주볼만한 #신작추천 #티빙 #라이프플러스TV #plus",
     "caption_v": "2026-12-02"
    },
-   "d_day": null
+   "d_day": null,
+   "planner_note": "[삭제]"
   }
  ]
 }
