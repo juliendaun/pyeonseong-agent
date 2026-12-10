@@ -195,8 +195,8 @@ def gather(item, siblings):
             return w >= h
         except Exception:
             return False
-    if item.get("source") == "manual":      # 직접 만들기: 올린 순서 그대로 (신작 소개는 작품 순서)
-        images = images[:16]
+    if item.get("source") == "manual":      # 직접 만들기: 올린 순서 그대로 (신작 소개는 작품 순서), 로고는 뒤에
+        images = images[:20] + (mail.get("logos") or [])
     else:
         images = sorted(images, key=lambda p: not landscape(p))[:12]
     # 수정 요청에 첨부한 사진(attach_01.jpg ...)은 항상 맨 뒤에 붙인다 (앞 번호가 바뀌지 않게)
@@ -281,6 +281,25 @@ def keep_other_slides(d, prev, template, feedback):
                 new[j] = old[j]
 
 
+def apply_cards(d, cards, images):
+    """직접 만들기에서 작품별로 지정한 사진, 로고, 출처, 제목은 AI 선택보다 우선한다 (처음 만들 때만)."""
+    ix = {p: i for i, p in enumerate(images)}
+    for w, c in zip(d.get("works", []), cards):
+        ph = [ix[p] for p in c.get("photos", []) if p in ix]
+        if len(ph) >= 2:
+            w["image2"], w["image"] = ph[0], ph[1]          # 위 / 아래
+        elif ph:
+            w["image"], w["image2"] = ph[0], -1
+        if c.get("logo") in ix:
+            w["logo"], w["logo_label"] = ix[c["logo"]], c.get("logo_label", "")
+        elif c.get("logo_label"):
+            w["logo_label"] = c["logo_label"]
+        if c.get("credit"):
+            w["credit"] = c["credit"]
+        if c.get("title"):
+            w["title"] = c["title"]
+
+
 def make_card(llm, item, feedback=None, siblings=(), files=()):
     if feedback and files:
         got = save_attachments(item, files)
@@ -309,6 +328,8 @@ def make_card(llm, item, feedback=None, siblings=(), files=()):
             d["feedback_reply"] = reply
     if feedback and prev:
         keep_other_slides(d, prev, template, feedback)
+    if template == "new" and not feedback and mail.get("cards"):
+        apply_cards(d, mail["cards"], images)
     for old in out.glob("slide_*.jpg"):
         old.unlink()
     save(out / "content.json", to_render_content(d, images, template))
@@ -397,18 +418,57 @@ def ingest_manual(decisions, meta, now):
     import web_assets
     mid = meta["id"]
     src = DATA / "sources" / mid
-    images, seen = [], set()
-    for fid in meta.get("files", []):
-        p = web_assets._save(decisions.file(fid), src, len(images) + 1, seen)
+    text = decisions.file(meta["text_file"]).decode("utf-8", "ignore") if meta.get("text_file") else ""
+    # 신작 '작품별로 나눠 넣기': 글 끝 <<CARDS>> 에 작품마다 몇 번째 파일이 사진, 로고인지 적혀 온다
+    cards = []
+    if "<<CARDS>>" in text:
+        text, raw = text.split("<<CARDS>>", 1)
+        try:
+            cards = json.loads(raw)
+        except ValueError:
+            cards = []
+    logo_idx = {c["logo"] for c in cards if isinstance(c.get("logo"), int)}
+    images, logos, seen, by_idx = [], [], set(), {}
+    from io import BytesIO
+    from PIL import Image
+    for k, fid in enumerate(meta.get("files", [])):
+        data = decisions.file(fid)
+        if k in logo_idx:                       # 로고·앱 아이콘: 작아도, 투명 배경이어도 그대로
+            try:
+                im = Image.open(BytesIO(data))
+                im.load()
+            except Exception:
+                continue
+            p = src / f"logo_{len(logos) + 1:02d}.png"
+            src.mkdir(parents=True, exist_ok=True)
+            im.convert("RGBA").save(p)
+            logos.append(str(p.relative_to(ROOT)))
+            by_idx[k] = logos[-1]
+            continue
+        p = web_assets._save(data, src, len(images) + 1, seen)
         if p:
             p = p.rename(src / f"img_{len(images) + 1:02d}.jpg")
             images.append(str(p.relative_to(ROOT)))
-    text = decisions.file(meta["text_file"]).decode("utf-8", "ignore") if meta.get("text_file") else ""
+            by_idx[k] = images[-1]
+    cards = [{"title": c.get("title", ""), "text": c.get("text", ""), "credit": c.get("credit", ""),
+              "logo_label": c.get("logo_label", ""), "photos": [by_idx[i] for i in c.get("photos", []) if i in by_idx],
+              "logo": by_idx.get(c.get("logo"))} for c in cards]
+    if cards:
+        rows = ["[작품별 구성: works 는 이 순서와 개수 그대로 만듭니다. 사진, 로고, 출처는 적힌 대로 씁니다]"]
+        for j, c in enumerate(cards, 1):
+            rows.append(f"작품 {j}: {c['title'] or '(제목은 글에서 찾기)'}"
+                        + (f" / 사진 {', '.join(Path(p).name for p in c['photos'])}" if c["photos"] else "")
+                        + (f" / 로고 {Path(c['logo']).name} (이름 {c['logo_label'] or '없음'})" if c["logo"] else
+                           (f" / 로고 이름 {c['logo_label']}" if c["logo_label"] else ""))
+                        + (f" / 출처 {c['credit']}" if c["credit"] else "")
+                        + (f"\n  글: {c['text']}" if c["text"] else ""))
+        text = "\n".join(rows) + "\n\n" + text.strip()
     if meta.get("note"):
         text = f"[담당자 요청] {meta['note']}\n\n{text}"
     save(src / "mail.json", {
         "id": mid, "subject": meta["title"], "sender": "직접 만들기" + (f" ({meta['who']})" if meta.get("who") else ""),
         "received_at": meta["at"], "text": text[:30000], "images": images, "image_urls": [],
+        "logos": logos, "cards": cards,
         "links": [{"url": u, "text": "직접 넣은 자료 링크"} for u in meta.get("links", []) if u.startswith("http")],
     })
     return {
