@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T10:02+09:00",
+ "generated_at": "2026-12-10T10:23+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -799,6 +799,58 @@
    "decision": null
   },
   {
+   "id": "1a1e7c7858ce3662",
+   "source": "gmail",
+   "subject": "<수능, 출제의 비밀> [대리수능] 수능까지 D-2! 극장과 안방 사로잡을 ‘수능’ 콘텐츠 주목!",
+   "sender": "\"㈜바른손이앤에이/㈜바이포엠스튜디오\" <press@base-camp.co.kr>",
+   "received_at": "2026-11-17T13:14:40+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-10T10:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "수능, 출제의 비밀",
+   "publisher": "바른손이앤에이/바이포엠스튜디오",
+   "key_date": "2026-10-28",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "10/28 개봉한 <수능, 출제의 비밀>과 TVING [대리수능](11/23 공개)을 묶은 수능 시즌 기획 보도.",
+   "reason": "수능 시즌 연계 기획인데 수능이 이미 지나 시의성 소멸",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "개봉 D+43, 수능(D-2)도 이미 지남"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "이선빈·유재명 출연 코미디, 호평 리뷰 다수"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "전국 개봉작이지만 현재 상영 여부는 불확실"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터·스틸 다운로드 가능, 사용 조건은 명시 안 됨"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "수능 시즌이 지나 한 번 보고 넘길 정보"
+    }
+   },
+   "bonus": [],
+   "total": 48,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -43
+  },
+  {
    "id": "1a1c8c718e4ae073",
    "source": "gmail",
    "subject": "<수능, 출제의 비밀> ‘팀 수출비’ 한마음으로 수험생 응원 나섰다! 진심 어린 응원 메시지 눈길!",
@@ -1115,6 +1167,58 @@
    "miss": "시의성 부족",
    "d_day": -43,
    "decision": null
+  },
+  {
+   "id": "1a1d313c2a7a6f6d",
+   "source": "gmail",
+   "subject": "<수능, 출제의 비밀> 영화 미술부터 카메라 연출까지 출제 본부 고증 반영한 웰메이드 제작 비하인드 전격 공개!",
+   "sender": "\"㈜바른손이앤에이/㈜바이포엠스튜디오\" <press@base-camp.co.kr>",
+   "received_at": "2026-11-13T12:46:14+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-10T10:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "수능, 출제의 비밀",
+   "publisher": "㈜바이포엠스튜디오/㈜바른손이앤에이",
+   "key_date": "2026-10-28",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "이선빈·유재명 주연 미션 코미디. 수능 출제 본부를 고증한 미술·촬영 제작 비하인드를 공개했다.",
+   "reason": "10/28 개봉 후 한 달 넘음, 수능 시즌도 지남",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "개봉 D+43, 수능 시즌 지남"
+    },
+    "buzz": {
+     "score": 10,
+     "reason": "알려진 배우 출연, 리뷰 호평 수준"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "11/13 기준 상영 중이었음. 지금 상영관은 불확실"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "제작 비하인드라 한 번 보고 지나갈 정보"
+    }
+   },
+   "bonus": [],
+   "total": 40,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -43
   },
   {
    "id": "1a1e6beb6b32671d",
@@ -2644,6 +2748,63 @@
    "miss": "시의성 부족",
    "d_day": -27,
    "decision": null
+  },
+  {
+   "id": "1a1d311da853a663",
+   "source": "gmail",
+   "subject": "<어벤져스: 엔드게임 앙코르> 바로 오늘(13일) 디즈니+ 공개! #7 #1 #96, 3가지 숫자가 증명한 전 세계 흥행 1위 명작의 압도적 위엄!",
+   "sender": "\"디즈니+\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-13T13:02:05+09:00",
+   "n_images": 0,
+   "n_web": 21,
+   "scored_at": "2026-12-10T10:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 엔드게임 앙코르",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-11-13",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "디즈니+",
+   "summary": "전 세계 흥행 1위 <어벤져스: 엔드게임 앙코르>가 11/13 디즈니+에 공개됐고, 둠스데이로 이어지는 쿠키 영상이 들어 있다.",
+   "reason": "공개 후 27일 지남. 둠스데이 개봉 전 복습용",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "11/13 공개, 오늘로 D+27"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "전 세계 박스오피스 1위 대형 IP"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "디즈니+에서 바로 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진자료 다운로드 링크 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "둠스데이 보기 전 복습용으로 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 73,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -27
   },
   {
    "id": "1a214f07cca70da2",
@@ -7841,6 +8002,115 @@
    "decision": null
   },
   {
+   "id": "1a1e8169c851a75f",
+   "source": "gmail",
+   "subject": "Fwd: [출판사 RHK] ★20년간 천만 관람객과 그림을 연결해 온 국내 대표 도슨트가 고른 명화들★ 《질문하는 그림들》 저자 인터뷰 제안 건",
+   "sender": "\"정민지\" <mjjeong@rhk.co.kr>",
+   "received_at": "2026-11-17T14:59:08+09:00",
+   "n_images": 2,
+   "n_web": 3,
+   "scored_at": "2026-12-10T10:23+09:00",
+   "rules_version": "0.3",
+   "category": "회신",
+   "kind": "서적",
+   "title": "질문하는 그림들",
+   "publisher": "알에이치코리아",
+   "key_date": "2026-11-30",
+   "key_date_type": "출간",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "심성아 도슨트 신간 《질문하는 그림들》 출간에 맞춰 로트렉·발라동 전시장 동행 저자 인터뷰 협업 제안(재발송).",
+   "reason": "저자 인터뷰 협업 제안이라 회신 필요, 출간 D+10",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "발행일 11/30 기준 D+10(본문은 11/19 출간 예정)"
+    },
+    "buzz": {
+     "score": 10,
+     "reason": "화제 전시 해설가지만 대중 인지도는 제한적"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "책은 구매 가능하나 현장 행사는 없음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "표지·보도자료 첨부, 사용 조건은 명시 안 됨"
+    },
+    "save_share": {
+     "score": 10,
+     "reason": "미술 감상에 관심 있는 사람에게는 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 44,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": -10
+  },
+  {
+   "id": "1a1e81c5e821c93f",
+   "source": "gmail",
+   "subject": "*리마인드* [출판사 RHK] ★20년간 천만 관람객과 그림을 연결해 온 국내 대표 도슨트가 고른 명화들★ 《질문하는 그림들》 저자 인터뷰 제안 건",
+   "sender": "\"정민지\" <mjjeong@rhk.co.kr>",
+   "received_at": "2026-11-17T15:05:26+09:00",
+   "n_images": 2,
+   "n_web": 3,
+   "scored_at": "2026-12-10T10:23+09:00",
+   "rules_version": "0.3",
+   "category": "회신",
+   "kind": "서적",
+   "title": "질문하는 그림들",
+   "publisher": "알에이치코리아",
+   "key_date": "2026-11-30",
+   "key_date_type": "출간",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "《질문하는 그림들》 저자 인터뷰 제안 리마인드. 1a1e8169c851a75f와 같은 내용이라 중복.",
+   "reason": "같은 제안의 리마인드 중복, 앞 메일만 남김",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "출간 D+10"
+    },
+    "buzz": {
+     "score": 10,
+     "reason": "화제 전시 해설가지만 대중 인지도는 제한적"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "책은 구매 가능하나 현장 행사는 없음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "표지·보도자료 첨부, 사용 조건은 명시 안 됨"
+    },
+    "save_share": {
+     "score": 10,
+     "reason": "관심층에게는 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": -10,
+     "rule": "같은 행사 리마인드 재발송 (처음 것만 남기고 중복 표시)"
+    }
+   ],
+   "total": 34,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": -10
+  },
+  {
    "id": "1a21a4d6f3b40137",
    "source": "gmail",
    "subject": "[디즈니+ 주간컬렉션] 연말을 즐겁게 보낼 준비는 디즈니+에서! '에스파'의 특별 무대 볼 수 있는 디즈니 스페셜 연말 무대부터 아이들을 위한 <미니특공대> 시리즈까지!",
@@ -10257,6 +10527,63 @@
    "miss": "시의성 부족",
    "d_day": -8,
    "decision": null
+  },
+  {
+   "id": "1a20abf8f5c1189f",
+   "source": "gmail",
+   "subject": "[신청필수] <베헤모스!> 12월 1일(화) 오후 2시 CGV 용산아이파크몰 언론배급시사회에 초대합니다",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-24T08:30:55+09:00",
+   "n_images": 0,
+   "n_web": 47,
+   "scored_at": "2026-12-10T10:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "베헤모스!",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-02",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "2026-11-30",
+   "venue": "CGV 용산아이파크몰 18관(언론배급시사회 12/1, 종료)",
+   "summary": "토니 길로이 연출·페드로 파스칼 주연 음악영화, 12/2 개봉. 12/1 언론시사회는 이미 지남",
+   "reason": "시사회는 끝났고 개봉 D+8, 상영 중인 화제작",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "개봉 D+8, 시사회(12/1)·신청 마감 모두 지남"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "페드로 파스칼·토니 길로이, 해외 호평"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "디즈니 배급 전국 극장 상영 중"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "웹하드로 스틸·포스터 받을 수 있으나 사용 조건 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "영화음악 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 73,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -8
   },
   {
    "id": "1a24da527ac5d3e2",
@@ -19326,6 +19653,63 @@
    "decision": null
   },
   {
+   "id": "1a1d311d8f805942",
+   "source": "gmail",
+   "subject": "<어벤져스: 둠스데이> 12월 8일(화) 그린카펫 개최! 한국 팬들과 더 가까이서 만난다! “드디어 두 크리스가 내한을…!\" 역대급 소식에 뜨거운 환호 폭발!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-11-13T13:02:04+09:00",
+   "n_images": 0,
+   "n_web": 60,
+   "scored_at": "2026-12-10T10:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장 (그린카펫: 장충체육관, 12/8 종료)",
+   "summary": "12/8 장충체육관에서 크리스 에반스·크리스 헴스워스·케빈 파이기 내한 그린카펫이 열렸고, 영화는 12/16 극장 개봉한다.",
+   "reason": "그린카펫은 끝났지만 12/16 개봉 D-6 대형 IP",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 D-6. 그린카펫(12/8)은 이미 끝남"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "어벤져스 대형 IP, 두 크리스 내한으로 화제"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진자료·포스터 다운로드 링크는 있으나 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말에 같이 볼 영화로 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 97,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 6
+  },
+  {
    "id": "1a234f825462c806",
    "source": "gmail",
    "subject": "<듄: 파트 3> 티모시와 두 번째 부부 호흡 맞춘 배우는 누구?! 배우들의 특별한 인연 공개!",
@@ -20022,6 +20406,58 @@
    "miss": null,
    "d_day": 6,
    "decision": null
+  },
+  {
+   "id": "1a1e7b9019053738",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 압도적 스케일, 장대한 피날레 예고하는 보도스틸 12종 공개!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-11-17T13:17:03+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-10T10:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "드니 빌뇌브 감독 <듄: 파트 3>가 12/16 전 세계 최초로 국내 개봉. 보도스틸 12종 공개.",
+   "reason": "D-6 대형 IP 피날레, 스틸·포스터 다운로드 가능",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/16 개봉, 오늘 기준 D-6"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "듄 시리즈 완결편, 샬라메·젠데이아 등 톱 배우"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "스틸·포스터 다운로드 링크 있음, 사용 조건은 명시 안 됨"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "'이번 달 볼 영화'로 저장하고 같이 보러 가자고 보낼 만함"
+    }
+   },
+   "bonus": [],
+   "total": 96,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 6
   },
   {
    "id": "1a205db27c626102",
@@ -25697,6 +26133,58 @@
    "d_day": null
   },
   {
+   "id": "1a1d313e6b80ba05",
+   "source": "gmail",
+   "subject": "전 세계 1위 베스트셀러 원작 <오리샤의 후예: 피와 뼈의 아이들> 2027년 1월 개봉 확정! 1차 포스터&2차 예고편 공개!",
+   "sender": "\"롯데엔터테인먼트\" <press@lotteent.co.kr>",
+   "received_at": "2026-11-13T12:46:23+09:00",
+   "n_images": 0,
+   "n_web": 24,
+   "scored_at": "2026-12-10T10:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "오리샤의 후예: 피와 뼈의 아이들",
+   "publisher": "롯데엔터테인먼트",
+   "key_date": "",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "베스트셀러 원작 판타지 블록버스터가 2027년 1월 개봉(정확한 날짜 미정)을 확정하고 1차 포스터와 2차 예고편을 공개했다.",
+   "reason": "1월 개봉 확정, 정확한 날짜 미정. 원작 팬층 있음",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "2027년 1월 개봉, 정확한 날짜가 없어 D-22 이상"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "NYT 베스트셀러 원작, 바이올라 데이비스 등 출연"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "극장 개봉 예정이나 아직은 볼 수 없음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·다운로드 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "판타지 팬에게는 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 56,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
+  },
+  {
    "id": "1a24f1ec3524fd8a",
    "source": "gmail",
    "subject": "<더 초즌: 그 십자가> 2027년 3월 극장 개봉 확정 및 공식 포스터&예고편 공개! 전 세계적 신드롬 일으킨 화제작, 극장에서 확인하라!",
@@ -26066,6 +26554,63 @@
    "miss": "시의성 부족",
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a1d40a889d1f62b",
+   "source": "gmail",
+   "subject": "[출판사 RHK] ★20년간 천만 관람객과 그림을 연결해 온 국내 대표 도슨트가 고른 명화들★ 《질문하는 그림들》 저자 인터뷰 제안 건",
+   "sender": "\"정민지\" <mjjeong@rhk.co.kr>",
+   "received_at": "2026-11-13T17:33:32+09:00",
+   "n_images": 2,
+   "n_web": 3,
+   "scored_at": "2026-12-10T10:23+09:00",
+   "rules_version": "0.3",
+   "category": "회신",
+   "kind": "서적",
+   "title": "질문하는 그림들",
+   "publisher": "알에이치코리아(RHK)",
+   "key_date": "",
+   "key_date_type": "출간",
+   "end_date": "",
+   "deadline": "",
+   "venue": "<툴루즈 로트렉과 수잔 발라동> 전시장(장소 미기재)",
+   "summary": "RHK가 심성아 도슨트의 신간 출간에 맞춰 로트렉·발라동 전시장을 함께 돌아보는 협업 콘텐츠를 제안했다.",
+   "reason": "출판사 홍보 협업 제안, 출간일 11/19·11/30 엇갈림",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "출간일(11/19 또는 11/30)이 이미 지남"
+    },
+    "buzz": {
+     "score": 10,
+     "reason": "화제 전시의 해설가지만 대중 인지도는 제한적"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "전시 동행 촬영 제안이나 일정·장소 미정"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "표지·보도자료 첨부, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "미술 감상법은 관심층에게 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": -15,
+     "rule": "PPL·바이럴·광고 제안"
+    }
+   ],
+   "total": 33,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": null
   },
   {
    "id": "1a233fb3e9a532cc",
@@ -26606,6 +27151,58 @@
    "miss": null,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a20ac8c0754747c",
+   "source": "gmail",
+   "subject": "[보도자료 / 11월 24일(화) 보도] 경기문화재단, 양대 노조연합 ‘단체협약’ 및 ‘2026년 일반직 무교섭 임금단체협약’ 동시 체결",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-11-24T08:40:07+09:00",
+   "n_images": 2,
+   "n_web": 4,
+   "scored_at": "2026-12-10T10:23+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "경기문화재단 단체협약 및 2026년 일반직 임금협약 체결",
+   "publisher": "경기문화재단",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "경기문화재단이 양대 노조와 단체협약, 무교섭 임금협약을 체결했다는 소식",
+   "reason": "기관 노사협약 소식, 문화 소재 아님",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "이미 지난 체결 결과 보도"
+    },
+    "buzz": {
+     "score": 0,
+     "reason": "화제 요소 없음"
+    },
+    "experience": {
+     "score": 0,
+     "reason": "독자가 경험할 방법 없음"
+    },
+    "assets": {
+     "score": 5,
+     "reason": "hwp 보도자료와 이미지 일부, 쓸 만한 자료 없음"
+    },
+    "save_share": {
+     "score": 0,
+     "reason": "저장·공유할 이유 없음"
+    }
+   },
+   "bonus": [],
+   "total": 4,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": null
   },
   {
    "id": "1a22772a8a6b6574",
@@ -31771,6 +32368,134 @@
    },
    "d_day": null,
    "planner_note": "[삭제]"
+  },
+  {
+   "id": "1a20aeaf4dc670ab",
+   "source": "gmail",
+   "subject": "보안 알림",
+   "sender": "Google <no-reply@accounts.google.com>",
+   "received_at": "2026-11-24T00:18:18+00:00",
+   "n_images": 0,
+   "n_web": 5,
+   "scored_at": "2026-12-10T10:23+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "보안 알림",
+   "publisher": "Google",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "Tiro 앱에 Google 계정 접근을 허용했다는 보안 알림",
+   "reason": "계정 보안 알림으로 보도자료가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a20aeaf7efb31d4",
+   "source": "gmail",
+   "subject": "Bucket Life Plus님, 티로에 오신 것을 환영합니다.",
+   "sender": "Tiro Team <no-reply@tiro.ooo>",
+   "received_at": "2026-11-24T00:18:19+00:00",
+   "n_images": 0,
+   "n_web": 12,
+   "scored_at": "2026-12-10T10:23+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Bucket Life Plus님, 티로에 오신 것을 환영합니다.",
+   "publisher": "Tiro",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "회의록 서비스 티로의 가입 환영·사용 안내 메일",
+   "reason": "서비스 가입 안내 메일로 보도자료가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a20b14fe0767ef0",
+   "source": "gmail",
+   "subject": "ThePlato Inc. 영수증 #2850-9308",
+   "sender": "\"ThePlato Inc.\" <invoice+statements@tiro.ooo>",
+   "received_at": "2026-11-24T01:04:14+00:00",
+   "n_images": 0,
+   "n_web": 8,
+   "scored_at": "2026-12-10T10:23+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "ThePlato Inc. 영수증 #2850-9308",
+   "publisher": "ThePlato Inc.",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "Tiro Pro 구독 US$13 결제 영수증(11/24~12/24 이용 기간)",
+   "reason": "결제 영수증 업무 메일로 보도자료가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a1e84398a001ea0",
+   "source": "gmail",
+   "subject": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 01 – 《파친코》, 《아메리칸 학원》 이민진 작가님 북토크",
+   "sender": "\"김세희\" <lsfx51@witu.co.kr>",
+   "received_at": "2026-11-17T15:48:17+09:00",
+   "n_images": 0,
+   "n_web": 2,
+   "scored_at": "2026-12-10T10:23+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Re: [초청] [LIFEPLUS TV] PLUS CULTURE CLUB 01 – 《파친코》, 《아메리칸 학",
+   "publisher": "윗유",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "자사 북토크에 초청한 크리에이터 쩜의 소속사가 '업로드가 필수 조건인지' 묻는 회신.",
+   "reason": "자사 행사 초청에 대한 업무 회신이고 행사는 이미 끝남",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
