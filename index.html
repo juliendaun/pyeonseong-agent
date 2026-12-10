@@ -519,17 +519,25 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 /* ── 시즌 장식: 겨울/크리스마스 (12/1 ~ 1/15). 눈은 카드 뒤에서만 내리고, 헤더 아래 전구, 오른쪽 아래 눈사람 ── */
 #snow{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .xmas #snow{display:block}#snow{display:none}
-.snowman{position:fixed;right:18px;bottom:0;width:132px;z-index:-1;pointer-events:none;display:none;animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
+.snowman{position:fixed;right:22px;bottom:6px;width:120px;filter:drop-shadow(0 6px 14px rgba(40,60,90,.12));z-index:-1;pointer-events:none;display:none;animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
 .xmas .snowman{display:block}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 .xmas header{position:relative}
 .lights{display:none;position:absolute;left:0;right:0;bottom:-9px;height:14px;pointer-events:none;z-index:5;overflow:hidden}
 .xmas .lights{display:block}
-.lights::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-bottom:1.5px solid #2c3b2f;border-radius:0 0 50% 50%/0 0 100% 100%}
-.lights i{position:absolute;top:4px;width:7px;height:10px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:twinkle 1.6s ease-in-out infinite}
-@keyframes twinkle{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.45;filter:brightness(.8)}}
-.seasonbtn{margin-left:8px;border:1px solid #333;background:transparent;color:#cfcfcf;border-radius:999px;height:30px;padding:0 12px;font-size:12.5px;font-weight:600}
-.seasonbtn:hover{color:#fff;border-color:#555}
+.lights::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;border-bottom:1px solid rgba(214,190,140,.35);border-radius:0 0 50% 50%/0 0 100% 100%}
+.lights i{position:absolute;top:5px;width:5px;height:7px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#ffe3a3;box-shadow:0 0 4px 1px rgba(255,214,140,.85),0 0 12px 3px rgba(255,196,110,.35);animation:twinkle 3.2s ease-in-out infinite}
+.lights i::before{content:"";position:absolute;left:1px;top:-2px;width:3px;height:3px;border-radius:1px;background:#b8a27a}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
+.seasonbtn{margin-left:auto;display:flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 6px;border:1px solid #2c2c2c;background:#1b1b1b;color:#d6d6d6;border-radius:999px;font-size:12.5px;font-weight:600}
+.seasonbtn:hover{border-color:#444;color:#fff}
+.seasonbtn .sw{position:relative;width:34px;height:20px;border-radius:999px;background:#3a3a3a;transition:background .25s}
+.seasonbtn .sw i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:10px;font-style:normal;transition:transform .3s cubic-bezier(.4,1.4,.6,1)}
+.seasonbtn .sw i::before{content:"❄";color:#9aa7b4;font-size:10px;line-height:1}
+.xmas .seasonbtn .sw{background:#c9a96a}
+.xmas .seasonbtn .sw i{transform:translateX(14px)}
+.xmas .seasonbtn .sw i::before{color:#b08a3e}
+.live{margin-left:10px}
 @media (max-width:760px){.snowman{width:88px;right:6px;opacity:.85}}
 @media (prefers-reduced-motion:reduce){.snowman,.lights i{animation:none}}
 /* 모든 버튼은 둥근 알약 모양 */
@@ -552,24 +560,40 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 <header><div class="wrap">
   <div class="brand" id="home" title="처음 화면으로"><a class="home" href="./"><img src="template/assets/lifeplus_tv_logo.png" alt="LIFEPLUS TV"></a><span class="bar"></span>
   <h1>인스타그램 콘텐츠 에이전트<small id="gen">불러오는 중</small></h1></div>
+  <button class="seasonbtn" id="seasonBtn" hidden><span class="sw"><i></i></span><span class="lb">눈 내리기</span></button>
   <span class="live" id="live"><i></i><span id="liveTxt">연결 확인 중</span></span>
-  <button class="seasonbtn" id="seasonBtn" hidden>❄️ 눈 끄기</button>
 </div><div class="lights" id="lights"></div></header>
 <canvas id="snow" aria-hidden="true"></canvas>
-<svg class="snowman" viewBox="0 0 140 190" aria-hidden="true">
-  <ellipse cx="70" cy="183" rx="58" ry="7" fill="#000" opacity=".06"/>
-  <circle cx="70" cy="140" r="44" fill="#fff" stroke="#e4e1db" stroke-width="2"/>
-  <circle cx="70" cy="78" r="31" fill="#fff" stroke="#e4e1db" stroke-width="2"/>
-  <path d="M38 96 Q70 112 102 96 L100 106 Q70 120 40 106Z" fill="#d6312b"/>
-  <path d="M88 102 l10 26 l-12 2 l-6 -24z" fill="#b8241f"/>
-  <circle cx="70" cy="128" r="4" fill="#2b2b2b"/><circle cx="70" cy="146" r="4" fill="#2b2b2b"/>
-  <circle cx="59" cy="72" r="3.6" fill="#2b2b2b"/><circle cx="81" cy="72" r="3.6" fill="#2b2b2b"/>
-  <path d="M70 79 l20 5 l-20 3z" fill="#f08a24"/>
-  <path d="M60 89 q10 7 20 0" stroke="#2b2b2b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-  <path d="M40 56 Q70 22 100 56Z" fill="#d6312b"/><rect x="36" y="52" width="68" height="9" rx="4.5" fill="#fff" stroke="#e4e1db"/>
-  <circle cx="98" cy="30" r="7" fill="#fff" stroke="#e4e1db"/><path d="M70 30 Q86 24 98 30" stroke="#d6312b" stroke-width="10" fill="none" stroke-linecap="round"/>
-  <path d="M28 128 L4 108 M12 114 l-6 -8 M12 114 l-9 1" stroke="#6b4a2f" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-  <path d="M112 128 L136 108 M128 114 l6 -8 M128 114 l9 1" stroke="#6b4a2f" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+<svg class="snowman" viewBox="0 0 160 200" aria-hidden="true">
+  <defs>
+    <radialGradient id="snB" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#f3f6fa"/><stop offset="1" stop-color="#d9e2ec"/></radialGradient>
+    <radialGradient id="snC" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f4a3a8" stop-opacity=".75"/><stop offset="1" stop-color="#f4a3a8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="snH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e2a35"/><stop offset="1" stop-color="#6f1f29"/></linearGradient>
+  </defs>
+  <ellipse cx="80" cy="192" rx="54" ry="6" fill="#1b2a3a" opacity=".08"/>
+  <path d="M33 132 Q14 120 8 104" stroke="#7a5a43" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M14 112 l-9 -4 M12 108 l-1 -9" stroke="#7a5a43" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M127 132 Q146 120 152 104" stroke="#7a5a43" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M146 112 l9 -4 M148 108 l1 -9" stroke="#7a5a43" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="80" cy="150" rx="50" ry="44" fill="url(#snB)"/>
+  <circle cx="80" cy="84" r="34" fill="url(#snB)"/>
+  <circle cx="80" cy="140" r="3.4" fill="#3a3f47"/><circle cx="80" cy="158" r="3.4" fill="#3a3f47"/>
+  <path d="M50 104 Q80 120 110 104 Q112 112 108 116 Q80 130 52 116 Q48 112 50 104Z" fill="url(#snH)"/>
+  <path d="M60 110 Q80 118 100 110" stroke="#e9d8b4" stroke-width="2" fill="none" stroke-dasharray="4 4" opacity=".9"/>
+  <path d="M96 114 l6 30 l-14 -2 l-2 -26Z" fill="url(#snH)"/>
+  <path d="M90 140 l1 6 M95 141 l1 5 M100 141 l0 5" stroke="#e9d8b4" stroke-width="1.6" stroke-linecap="round"/>
+  <ellipse cx="62" cy="92" rx="7" ry="4.5" fill="url(#snC)"/><ellipse cx="98" cy="92" rx="7" ry="4.5" fill="url(#snC)"/>
+  <ellipse cx="68" cy="80" rx="3.6" ry="4.4" fill="#2b2f36"/><ellipse cx="92" cy="80" rx="3.6" ry="4.4" fill="#2b2f36"/>
+  <circle cx="69.3" cy="78.4" r="1.3" fill="#fff"/><circle cx="93.3" cy="78.4" r="1.3" fill="#fff"/>
+  <path d="M79 87 Q90 88 97 91 Q89 93 79 92Z" fill="#ef8a3a"/>
+  <path d="M72 97 Q80 102 88 97" stroke="#2b2f36" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M46 66 Q50 34 80 32 Q110 34 114 66Z" fill="url(#snH)"/>
+  <path d="M60 46 Q80 40 100 46" stroke="#a63a46" stroke-width="2" fill="none" opacity=".7"/>
+  <path d="M55 56 Q80 50 105 56" stroke="#a63a46" stroke-width="2" fill="none" opacity=".7"/>
+  <rect x="42" y="60" width="76" height="13" rx="6.5" fill="#efe6d2"/>
+  <path d="M48 66 h64" stroke="#e0d3b6" stroke-width="2" stroke-dasharray="3 3"/>
+  <circle cx="80" cy="28" r="9" fill="#f4ede0"/><circle cx="77" cy="25" r="3" fill="#fff" opacity=".8"/>
+  <path d="M124 70 l2.2 4.6 5 .7 -3.6 3.5 .9 5 -4.5 -2.4 -4.5 2.4 .9 -5 -3.6 -3.5 5 -.7Z" fill="#d9b46a" opacity=".9"/>
 </svg>
 
 <main class="wrap">
@@ -1674,9 +1698,8 @@ addEventListener("hashchange", () => { if (location.hash === "#select") location
   if (!(m === 12 || (m === 1 && d <= 15))) return;
   const btn = $("#seasonBtn"); btn.hidden = false;
   let on = true; try{ on = localStorage.getItem("pyeonseong_snow") !== "off" }catch{}
-  const L = $("#lights"), C = ["#ff5a4f", "#ffd24a", "#4fd17a", "#5ab4ff", "#ff8ad8"];
-  const n = Math.ceil(innerWidth / 46);
-  L.innerHTML = Array.from({length: n}, (_, i) => `<i style="left:${i * 46 + 18}px;background:${C[i % C.length]};box-shadow:0 0 8px ${C[i % C.length]};animation-delay:${(i % 4) * .4}s"></i>`).join("");
+  const L = $("#lights"), gap = 38, n = Math.ceil(innerWidth / gap);   // 따뜻한 금빛 전구 한 가지 색, 천천히 엇갈려 깜빡임
+  L.innerHTML = Array.from({length: n}, (_, i) => `<i style="left:${i * gap + 14}px;animation-delay:${((i * 7) % 11) * .29}s"></i>`).join("");
   const cv = $("#snow"), ctx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let W, H, flakes = [], raf = 0;
   const size = () => { const r = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0) };
@@ -1691,7 +1714,7 @@ addEventListener("hashchange", () => { if (location.hash === "#select") location
   };
   const apply = () => {
     document.body.classList.toggle("xmas", on);
-    btn.textContent = on ? "❄️ 눈 끄기" : "❄️ 눈 켜기";
+    btn.title = on ? "눈 끄기" : "눈 켜기"; btn.setAttribute("aria-pressed", on);
     cancelAnimationFrame(raf);
     if (on){ size(); flakes = Array.from({length: Math.min(140, Math.round(W * H / 11000))}, () => make()); draw() }
   };
