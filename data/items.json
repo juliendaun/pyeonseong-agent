@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T08:22+09:00",
+ "generated_at": "2026-12-11T08:23+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -14929,6 +14929,63 @@
    "decision": null
   },
   {
+   "id": "1a2623182739dea3",
+   "source": "gmail",
+   "subject": "<유 캔 씨 에브리씽> 관객을 사로잡은 화제의 장면은? 팽팽한 기싸움부터 희대의 사기꾼이 보인 뜻밖의 반응까지!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-11T07:57:25+09:00",
+   "n_images": 0,
+   "n_web": 69,
+   "scored_at": "2026-12-11T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "유 캔 씨 에브리씽",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2026-12-09",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "네이선 필더 감독이 엘리자베스 홈즈를 3년간 기록한 A24 다큐멘터리의 화제 장면 BEST 3 공개. 전국 극장 상영 중이며 티저 포스터도 공개.",
+   "reason": "이동진 올해의 외국영화 5위, 상영 중인 화제의 A24 다큐",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 직후 상영 중"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "이동진 BEST10, 해외 연말 결산 1위권, 다수 수상"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 상영 중"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "본문 이미지·포스터는 있으나 다운로드·사용 조건 미확인"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "영화 애호가에게 '같이 보자'고 권할 만한 문제작"
+    }
+   },
+   "bonus": [
+    {
+     "points": 10,
+     "rule": "3MC·코치가 참여하거나 언급 가능 (예: 이동진이 평한 감독의 신작)"
+    }
+   ],
+   "total": 98,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -2
+  },
+  {
    "id": "1a257ea5686828e4",
    "source": "gmail",
    "subject": "<유 캔 씨 에브리씽> 이동진 평론가 선정 외화 BEST 10부터, 해외 유력 매체 선정 올해의 영화 선정까지! 최고의 화제작 드디어 오늘 개봉!",
@@ -16546,6 +16603,58 @@
    "decision": null
   },
   {
+   "id": "1a2622fa2d3a9dfa",
+   "source": "gmail",
+   "subject": "'저스틴 팀버레이크'에 대해 우리가 몰랐던 모든 이야기! 바로 오늘 공개 & 티저 예고편 공개!",
+   "sender": "Apple TV <press@eye-scream.co.kr>",
+   "received_at": "2026-12-11T08:00:05+09:00",
+   "n_images": 0,
+   "n_web": 21,
+   "scored_at": "2026-12-11T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "저스틴 팀버레이크 (TIMBERLAKE)",
+   "publisher": "Apple TV",
+   "key_date": "2026-12-11",
+   "key_date_type": "공개",
+   "end_date": "2026-12-23",
+   "deadline": "",
+   "venue": "Apple TV",
+   "summary": "피셔 스티븐스 감독의 Apple TV 4부작 다큐로, 12/11 1·2화를 공개하고 12/18 3화, 12/23 마지막 화를 공개. 티저 예고편도 함께 공개",
+   "reason": "브리트니 고백 담긴 팝스타 다큐, OTT로 바로 시청",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "오늘 공개 시작, 마지막 화까지 순차 공개 중"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "세계적 팝스타 저스틴 팀버레이크, 브리트니 연애사 화제"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "Apple TV로 누구나 시청 가능"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸·포스터·예고편 다운로드 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "팝 팬에게 공유할 만한 연말 정주행 다큐"
+    }
+   },
+   "bonus": [],
+   "total": 88,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 0
+  },
+  {
    "id": "1a24eb27db288a59",
    "source": "gmail",
    "subject": "<듄: 파트 3> 아라키스 사막, 서울에 상륙하다! 12/11(금) 특별 행사 '아라키스의 밤' 개최!",
@@ -18018,6 +18127,120 @@
    "miss": null,
    "d_day": 5,
    "decision": null
+  },
+  {
+   "id": "1a262320c2f430b4",
+   "source": "gmail",
+   "subject": "<어벤져스: 둠스데이> 오직 한국만을 위한 코리아 스페셜 예고편 공개! 가면 뒤에 감춰진 ‘닥터 둠’의 진짜 얼굴 드러날 것인가? 궁금증 증폭!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-11T08:02:56+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-11T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "한국 팬만을 위한 코리아 스페셜 예고편 공개. 스티브 로저스·토르·엑스맨이 닥터 둠과 맞서는 장면 담겨. 전 세계 최초 개봉, 149분.",
+   "reason": "예매 열풍 속 마블 최대 이벤트, 연말 극장가 필수 관람작",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉까지 21일 이내"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "초대형 IP, 톱 배우 총출동, 예매 상승세"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장·특별관 개봉"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터·보도스틸·프레스킷 다운로드, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "'같이 보러 가자'고 보낼 연말 대작"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 100,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 5
+  },
+  {
+   "id": "1a262356d2424689",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> #압도적 피날레 #완벽한 앙상블 #시네마틱 체험, 필수 관람 포인트 공개!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-11T08:06:40+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-11T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아㈜",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장 (IMAX·돌비 시네마·4DX·MX4D 특별관)",
+   "summary": "드니 빌뇌브 감독의 <듄> 3부작 완결편이 국내에서 전 세계 최초로 개봉한다. 배급사는 압도적 피날레, 티모시 샬라메·젠데이아·로버트 패틴슨 등 배우들의 앙상블, IMAX 필름 촬영과 한스 짐머 음악을 관람 포인트 3가지로 공개했다.",
+   "reason": "아카데미 8관왕 시리즈 완결편, 연말 극장가 최고 기대작",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉까지 5일 남아 D-21 이내"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "대형 IP에 톱 배우 출연, 시리즈 역대 최고 사전 예매량"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉, 특별관 관람 가능"
+    },
+    "assets": {
+     "score": 18,
+     "reason": "본문에 포스터·스틸 다운로드 링크 있으나 사용 조건은 명시 안 됨"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말에 친구와 같이 볼 영화로 저장·공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 10,
+     "rule": "3MC·코치가 참여하거나 언급 가능 (예: 이동진이 평한 감독의 신작)"
+    }
+   ],
+   "total": 100,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 5
   },
   {
    "id": "1a22fc3b4e6178e9",
@@ -22131,6 +22354,58 @@
    "decision": null
   },
   {
+   "id": "1a2623567b23183f",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 마침내 완성된 3부작의 장대한 마침표! 필수 관람 포인트 3 공개!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-11T08:06:38+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-11T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장(IMAX·돌비 시네마·4DX 등)",
+   "summary": "드니 빌뇌브 3부작 완결편 관람 포인트 3가지(피날레, 배우 앙상블, IMAX 필름·한스 짐머 음악) 공개. 전 세계 최초 국내 개봉, 150분.",
+   "reason": "시리즈 최고 사전 예매 기록 완결편, 특별관 관람 추천작",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉까지 21일 이내"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "아카데미 8관왕 시리즈 완결, 사전 예매 신기록"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장·IMAX 등 특별관"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "다운로드 목록은 있으나 미디어패스 경유, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "특별관 함께 갈 연말 필람 리스트감"
+    }
+   },
+   "bonus": [],
+   "total": 92,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 5
+  },
+  {
    "id": "1a254df1d82455da",
    "source": "gmail",
    "subject": "<어벤져스: 둠스데이> 개봉 D-8 사전 예매량 70만 장 돌파! <어벤져스: 인피니티 워>보다 2배 가까이 빠르다! 내한 열기에 예매 질주 가속화!",
@@ -23510,6 +23785,58 @@
    "decision": null
   },
   {
+   "id": "1a26231517fd7929",
+   "source": "gmail",
+   "subject": "<앵그리버드 3: 버드 아일랜드를 지켜라!> <겨울왕국> 올라프부터 <웬즈데이> 배우까지! 최강 보이스 캐스트들이 소개하는 '마이크 짹! 군단' 영상 공개!",
+   "sender": "\"롯데엔터테인먼트\" <press@lotteent.co.kr>",
+   "received_at": "2026-12-11T07:57:12+09:00",
+   "n_images": 0,
+   "n_web": 58,
+   "scored_at": "2026-12-11T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "앵그리버드 3: 버드 아일랜드를 지켜라!",
+   "publisher": "롯데엔터테인먼트",
+   "key_date": "2026-12-24",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "올라프 배우 조시 게드·웬즈데이 에마 마이어스 등 보이스 캐스트가 캐릭터와 녹음 현장을 소개하는 '마이크 짹! 군단' 영상 공개. 지수 참여 OST, 전체관람가 98분.",
+   "reason": "지수 OST 화제의 인기 시리즈, 크리스마스 가족 관람작",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉까지 21일 이내"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "잘 알려진 게임 IP 시리즈에 지수 OST 참여"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉, 전체관람가"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터·스틸 다운로드 링크 있음, 사용 조건은 명시 안 됨"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "연말 가족·아이와 볼 영화로 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 88,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 13
+  },
+  {
    "id": "1a25d0f38e00998c",
    "source": "gmail",
    "subject": "<앵그리버드 3: 버드 아일랜드를 지켜라!> '새'네마 천국 포스터 공개! 연말 극장가를 찾아온 유일무이 크리스마스 패밀리 무비!",
@@ -24414,6 +24741,58 @@
    "miss": null,
    "d_day": 26,
    "decision": null
+  },
+  {
+   "id": "1a262317821da3df",
+   "source": "gmail",
+   "subject": "<와일드우드> 개봉 3주 전 국내 최초 시사회 개최! 개봉일까지 자신만만 대규모 시사회 진행 화제!",
+   "sender": "\"롯데엔터테인먼트/로커스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-11T07:57:23+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-11T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "와일드우드",
+   "publisher": "로커스·롯데엔터테인먼트",
+   "key_date": "2027-01-06",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "'코렐라인' 라이카 스튜디오 신작 스톱모션 판타지. 12/15 국내 첫 시사회를 시작으로 개봉일까지 3,000여 석 규모 시사회 진행. 골든글로브 후보, 로튼토마토 97%.",
+   "reason": "골든글로브 후보 라이카 신작, 연말 감성 애니 팬 취향",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "개봉까지 22~30일 사이"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "라이카 신작, 골든글로브 후보·아카데미 숏리스트·로튼 97%"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉 예정, 일반 시사회도 다수"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터·스틸·예고편 다운로드 있음, 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "신년 기대작 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 80,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 26
   },
   {
    "id": "1a20fcc7182dada2",
@@ -33345,6 +33724,134 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a26080461fe249a",
+   "source": "gmail",
+   "subject": "Don’t Miss Our Holiday Sale",
+   "sender": "The New Yorker <newyorker@newsletter.newyorker.com>",
+   "received_at": "2026-12-10T15:09:09+00:00",
+   "n_images": 0,
+   "n_web": 30,
+   "scored_at": "2026-12-11T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Don’t Miss Our Holiday Sale",
+   "publisher": "The New Yorker",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "뉴요커 주 50센트 구독 할인과 한정 토트백 증정 광고 메일",
+   "reason": "구독 할인 광고라 보도자료가 아니고 문화 소재도 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a26086a741e8e7c",
+   "source": "gmail",
+   "subject": "Spotify for Developers — new tiers, and updated Terms",
+   "sender": "Spotify <no-reply@legal.spotify.com>",
+   "received_at": "2026-12-10T15:16:06+00:00",
+   "n_images": 0,
+   "n_web": 21,
+   "scored_at": "2026-12-11T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Spotify for Developers — new tiers, and updated Terms",
+   "publisher": "Spotify",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "스포티파이 개발자 등급 개편과 개발자 약관·정책 개정 안내",
+   "reason": "개발자 약관 변경 업무 안내라 문화 소재 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a260a55db64b4ad",
+   "source": "gmail",
+   "subject": "OK, so that sounds kinda weird 🎵",
+   "sender": "Musicbed <hello@musicbed.com>",
+   "received_at": "2026-12-10T09:49:39-06:00",
+   "n_images": 0,
+   "n_web": 39,
+   "scored_at": "2026-12-11T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "OK, so that sounds kinda weird 🎵",
+   "publisher": "Musicbed",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "음악 라이선스 업체 Musicbed의 독특한 곡 플레이리스트 홍보 메일",
+   "reason": "음악 라이선스 판매 마케팅이라 보도자료가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a262009c75ee2e4",
+   "source": "gmail",
+   "subject": "A Medicaid Scandal in Ohio",
+   "sender": "The New Yorker Daily <newyorker@newsletter.newyorker.com>",
+   "received_at": "2026-12-10T22:08:56+00:00",
+   "n_images": 0,
+   "n_web": 47,
+   "scored_at": "2026-12-11T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "A Medicaid Scandal in Ohio",
+   "publisher": "The New Yorker",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "오하이오 메디케이드 사기 의혹 르포 등을 소개한 뉴요커 데일리 뉴스레터",
+   "reason": "시사 매체 구독 뉴스레터로 보도자료가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
