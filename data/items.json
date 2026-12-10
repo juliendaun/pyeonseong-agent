@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T10:46+09:00",
+ "generated_at": "2026-12-10T11:13+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -32569,6 +32569,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a25db77fde555b0",
+   "source": "gmail",
+   "subject": "[폴인] 개인정보 이용내역 안내",
+   "sender": "\"폴인\" <folin@folin.co>",
+   "received_at": "2026-12-10T11:10:36+09:00",
+   "n_images": 0,
+   "n_web": 11,
+   "scored_at": "2026-12-10T11:13+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "[폴인] 개인정보 이용내역 안내",
+   "publisher": "폴인(중앙일보)",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "폴인이 개인정보보호법에 따라 연 1회 보내는 개인정보 이용내역 통지 메일",
+   "reason": "보도자료 아닌 개인정보 이용내역 법정 통지 메일",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
