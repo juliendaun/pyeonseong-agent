@@ -51,33 +51,34 @@ header h1 small{display:block;font-size:12px;color:#8d8d8d;font-weight:500;lette
 .stat .busy{font-size:11.5px;color:var(--blue);font-weight:700}
 
 /* 탭 */
-.tabsbar{padding:22px 0 8px}
-nav.tabs{display:flex;gap:4px;overflow-x:auto;background:#e9e8e4;border-radius:14px;padding:4px;scrollbar-width:none}
+.tabsbar{padding:28px 0 14px}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;background:#e9e8e4;border-radius:14px;padding:5px;scrollbar-width:none}
 nav.tabs::-webkit-scrollbar{display:none}
-nav.tabs button{flex:none;display:flex;align-items:center;gap:7px;background:transparent;border:0;border-radius:10px;padding:9px 15px;font-weight:700;font-size:14px;color:#5b5b5b;transition:background .15s,color .15s}
+nav.tabs button{flex:none;display:flex;align-items:center;gap:7px;background:transparent;border:0;border-radius:10px;padding:10px 18px;font-weight:700;font-size:14px;color:#5b5b5b;transition:background .15s,color .15s}
 nav.tabs button:hover{color:var(--ink);background:rgba(255,255,255,.55)}
 nav.tabs button .n{background:rgba(0,0,0,.07);color:inherit;border-radius:999px;padding:0 7px;font-size:12px;min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
 nav.tabs button .n:empty{display:none}
 nav.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 nav.tabs button.on .n{background:var(--ink);color:#fff}
 nav.tabs .sep{flex:1}
-.tabhelp{font-size:13px;line-height:1.5;color:var(--sub);margin:4px 2px 12px}
+.tabhelp{font-size:13.5px;line-height:1.6;color:var(--sub);margin:2px 4px 18px}
 .tabhelp b{color:var(--ink2)}
 
 /* 거르기 */
-.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
-.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600;color:var(--sub);transition:all .15s}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:600;color:var(--sub);transition:all .15s}
 .filters button:hover{border-color:#cfccc6;color:var(--ink)}
 .filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .filters .sortdd{margin-left:auto;position:relative}
-.filters .sortdd>button{border:0;background:none;padding:5px 4px;font-size:13px;font-weight:600;color:var(--sub)}
-.filters .sortdd>button:hover{color:var(--ink);border:0}
+.filters .sortdd>button{background:#fff;border:1px solid var(--line);padding:7px 14px;font-size:13px;font-weight:600;color:var(--ink2);border-radius:10px}
+.filters .sortdd>button::before{content:"정렬  ";color:var(--faint);font-weight:500;white-space:pre}
+.filters .sortdd>button:hover{color:var(--ink);border-color:#cfccc6}
 .filters .sortdd .menu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.1);padding:6px;min-width:170px}
 .filters .sortdd .menu button{display:block;width:100%;text-align:left;border:0;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:500;color:var(--ink2);background:none}
 .filters .sortdd .menu button:hover{background:#f4f2ee}
 .filters .sortdd .menu button.on{font-weight:700;color:var(--ink)}
 .filters .sortdd .menu button.on::after{content:" ✓"}
-.filters button .c{font-size:12px;opacity:.65;margin-left:2px;font-variant-numeric:tabular-nums}
+.filters button .c{font-size:12px;opacity:.65;margin-left:4px;font-variant-numeric:tabular-nums}
 
 /* 소재 카드 */
 .item{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:28px;box-shadow:var(--shadow);transition:box-shadow .22s,transform .22s,border-color .22s}
@@ -974,7 +975,7 @@ function rulesHTML(){
 
 /* ── 그리기 ── */
 const HELP = {
-  pick: "",
+  pick: "메일함에 온 보도자료를 AI가 채점한 목록이에요. 만들 소재는 <b>☐ 선별 담기</b>로 담아 PO 컨펌을 받으세요.",
   select: "뉴스레터에서 담은 소재를 PO님께 컨펌받고, OK 난 것만 시안으로 만듭니다. <b>컨펌 페이지 링크</b>를 보내면 PO님은 선별한 소재 전체를 이 화면으로 보고 OK 또는 반려를 누를 수 있어요.",
   manual: "뉴스레터가 아닌 자료(트라이브 콘텐츠 등)로 시안을 만듭니다. 링크, 글, 사진을 넣고 <b>시안 만들기</b>를 누르면 같은 형식(커버 1장 + 내지 4~6장, 본문, 댓글)으로 만들어집니다.",
   draft: "위에서 <b>뉴스레터 시안</b> / <b>직접 만든 시안</b>을 골라 보세요. 시안을 확인하고 <b>수정 요청</b> 또는 <b>발행하기</b>를 누르세요. 카드 오른쪽 위 <b>접기</b>로 접어 둘 수 있어요.",
