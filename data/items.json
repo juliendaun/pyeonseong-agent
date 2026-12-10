@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T08:49+09:00",
+ "generated_at": "2026-12-10T09:03+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -31593,6 +31593,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a25d40ebe4b139d",
+   "source": "gmail",
+   "subject": "일 얘기하던 폴인이 왜 소개팅을?",
+   "sender": "\"folin 폴인\" <folin@folin.co>",
+   "received_at": "2026-12-10T09:01:03+09:00",
+   "n_images": 0,
+   "n_web": 15,
+   "scored_at": "2026-12-10T09:03+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "일 얘기하던 폴인이 왜 소개팅을?",
+   "publisher": "폴인(fol:in)",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "폴인이 구독자 대상 뉴스레터로 첫 오프라인 소개팅 '폴인러브'(2027-01-09, 남녀 30명 선정) 참가 신청을 안내함",
+   "reason": "구독자 대상 마케팅 뉴스레터, 문화 보도자료 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
