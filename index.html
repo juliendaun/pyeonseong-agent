@@ -266,7 +266,10 @@ body:has(.modal.on), body:has(.light.on){overflow:hidden}
 .verdict{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:11px 14px;border-radius:12px;background:#f6f5f2;font-size:15px;line-height:1.55;color:var(--ink)}
 .verdict b{flex:none;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:#e4e2dd;color:var(--ink2);margin-top:2px}
 .verdict.rec{background:#fff6ec}.verdict.rec b{background:#e5322d;color:#fff}
-.verdict span{font-weight:600;letter-spacing:-.02em}
+.verdict span{font-weight:700;letter-spacing:-.02em}
+.verdict>div{flex:1;min-width:0}
+.verdict ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px;font-size:13.5px;line-height:1.5;color:var(--ink2)}
+.verdict li.no{color:#b4441f}.verdict li.sm{color:var(--sub)}
 .draft{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:14px;box-shadow:var(--shadow)}
 .draft .head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
 .draft .head .ttl{flex:1}
@@ -879,6 +882,31 @@ function loadInline(id, body, scroll){
     if (scroll){ const box = $("#dmodal .box"), head = body.closest(".srcfold"); box.scrollTo({top: box.scrollTop + head.getBoundingClientRect().top - box.getBoundingClientRect().top - 16, behavior: "smooth"}) }
   });
 }
+/* 뉴스레터 카드의 결론: 추천/보류 + 이유 한 줄 + 근거 (시점, 강점/약점, 무슨 소식인지) */
+function timeShort(it){
+  const kd = it.key_date, n = ddayOf(kd), ty = it.key_date_type || "행사", e = it.end_date ? ddayOf(it.end_date) : null;
+  if (!kd) return ["no", "날짜 없음. 시점을 판단하기 어려워요"];
+  if (n > 21) return ["no", `${ty} ${dday(n)}. 아직 일러요 (D-21부터 적기)`];
+  if (n > 0) return ["ok", `${ty} ${dday(n)}. 소개하기 좋은 때예요`];
+  if (n >= -3) return ["ok", `${ty} 직후(${dday(n)}). 아직 좋은 때예요`];
+  if (e != null && e >= 0) return ["ok", `진행 중 (${md(it.end_date)}까지)`];
+  return ["no", `${ty}이 지났어요`];
+}
+function verdictHTML(it){
+  const rec = it.ai_status === "후보" && !it.not_news;
+  const head = `<b>${it.not_news ? "제외" : rec ? "추천" : "보류"}</b>`;
+  if (it.not_news || !it.scores) return `<div class="verdict">${head}<div><span>${esc(it.reason || it.summary)}</span></div></div>`;
+  const sc = it.scores, ax = AX.filter(([k]) => sc[k]);
+  const top = ax.reduce((a, b) => sc[b[0]].score > sc[a[0]].score ? b : a), low = ax.reduce((a, b) => sc[b[0]].score < sc[a[0]].score ? b : a);
+  const [tk, tt] = timeShort(it);
+  const li = [
+    `<li class="${tk}">⏱ ${esc(tt)}</li>`,
+    `<li class="ok">👍 ${top[1]}: ${esc(sc[top[0]].reason)}</li>`,
+    sc[low[0]].score <= 15 ? `<li class="no">⚠ ${low[1]}: ${esc(sc[low[0]].reason)}</li>` : "",
+    it.summary ? `<li class="sm">📰 ${esc(it.summary)}</li>` : "",
+  ].join("");
+  return `<div class="verdict ${rec ? "rec" : ""}">${head}<div><span>${esc(it.reason)}</span><ul>${li}</ul></div></div>`;
+}
 function infoCard(g, {cls = "", id, tags = "", lead = "", row = ""}){
   const it = g.rep;
   const meta = [esc(it.category), esc(it.kind), esc(it.publisher), it.venue ? esc(it.venue) : ""].filter(Boolean).join(`<span class="dot">/</span>`);
@@ -887,7 +915,7 @@ function infoCard(g, {cls = "", id, tags = "", lead = "", row = ""}){
       <div class="ttl">${lead}<h2>${esc(it.title)}</h2></div>
       <div class="meta">${meta}</div>
       ${tags ? `<div class="row" style="margin-top:10px">${tags}</div>` : ""}
-      <div class="verdict ${it.ai_status === "후보" && !it.not_news ? "rec" : ""}"><b>${it.not_news ? "제외" : it.ai_status === "후보" ? "추천" : "보류"}</b><span>${esc(it.reason || it.summary)}</span></div>
+      ${verdictHTML(it)}
       ${row}
     </div>
     <div class="side">
@@ -905,8 +933,7 @@ function draftHTML(g, warn){
   const it = g.rep, c = it.card, st = g.st, d = lastDec(it);
   const failed = it.card_error && !(d && new Date(d.at) > new Date(it.card_error_at || 0));
   const body = c && st !== "수정 중"
-    ? (st === "검수" && decOn() ? `<p class="shint">✏️ 카드마다 따로 수정 요청할 수 있어요. 요청한 장만 바뀌고 나머지는 그대로예요.</p>` : "")
-      + `<div class="slides">${c.slides.map((s,i) => `<div class="sw"><img loading="lazy" src="${esc(s)}?v=${esc(c.created_at)}" data-id="${it.id}" data-i="${i}" alt="${i+1}번째 장">${st === "검수" && decOn() ? `<button class="sedit" data-sedit="${it.id}" data-i="${i}">✏️ 수정</button>` : ""}</div>`).join("")}</div>`
+    ? `<div class="slides">${c.slides.map((s,i) => `<div class="sw"><img loading="lazy" src="${esc(s)}?v=${esc(c.created_at)}" data-id="${it.id}" data-i="${i}" alt="${i+1}번째 장">${st === "검수" && decOn() ? `<button class="sedit" data-sedit="${it.id}" data-i="${i}">✏️ 수정</button>` : ""}</div>`).join("")}</div>`
     : `<div class="wait">${failed ? `⚠️ ${esc(it.card_error)}` : `<span class="spin"></span>${st === "수정 중" ? "수정 요청을 반영해 다시 만드는 중" : "카드 시안 만드는 중"} (보통 2~4분). 다 되면 새로고침 없이 바로 바뀝니다`}</div>`;
   const tplName = {new: "🎬 신작 소개", person: "🔎 화제작 / 화제인물", expert: "🎓 전문가 픽"}[c?.template];
   const warnChecks = (c?.checks || []).filter(k => k.result !== "통과");
@@ -930,14 +957,17 @@ function draftHTML(g, warn){
     <div class="ttl"><h2>${esc(it.title)}</h2>${rowTag}${dateTag(it)}${link}</div>
     <span class="meta">${c && !busy ? `${c.slides.length}장 / ${fmt(c.created_at)}` : ""}</span>
     <span class="fbtn">${busy ? "보기" : "시안 보기"} ▾</span></article>`;
-  return `<article class="draft open" id="${esc(it.id)}">
+  const more = MORE.has(it.id);
+  return `<article class="draft" id="${esc(it.id)}">
     <div class="head">
-      <div class="ttl"><h2>${esc(it.title)}</h2>${dateTag(it)}${stTag}${warn ? `<span class="tag amber">⚠ ${esc(warn)}</span>` : ""}</div>
-      <div class="opts">${optsHTML(c, facts)}<button class="fbtn" data-fold="${esc(it.id)}">접기 ▴</button></div>
+      <div class="ttl"><h2>${esc(it.title)}</h2>${rowTag}${dateTag(it)}${warn ? `<span class="tag amber">⚠ ${esc(warn)}</span>` : ""}</div>
+      <div class="opts">${optsHTML(c, facts)}${st === "발행" ? `<button class="fbtn" data-fold="${esc(it.id)}">접기 ▴</button>` : ""}</div>
     </div>
     <div class="meta">${esc(it.category)}<span class="dot">/</span>발행처 ${esc(it.publisher)}${c ? `<span class="dot">/</span>만든 시각 ${fmt(c.created_at)}` : ""}</div>
     ${body}
-    ${c ? `<div class="dl"><button class="btn ok sm" data-zip="${it.id}">⬇ 전체 내려받기 (${c.slides.length}장)</button>
+    <div class="row">${acts}${it.source !== "manual" && it.scores ? `<button class="btn ghost sm" data-detail="${it.id}">자세히 보기</button>` : ""}${link}${po === "ok" || po === "reject" ? poBy : ""}${SHARE ? "" : decidedLine(it) + delBtn(it, st)}
+      ${c && !busy ? `<span class="sp" style="flex:1"></span><button class="fbtn" data-more="${esc(it.id)}">본문 · 댓글 · 내려받기 ${more ? "▴" : "▾"}</button>` : ""}</div>
+    ${c && more ? `<div class="dl"><button class="btn ok sm" data-zip="${it.id}">⬇ 전체 내려받기 (${c.slides.length}장)</button>
         ${c.slides.map((s,i) => `<a class="btn sm" href="${esc(s)}?v=${esc(c.created_at)}" download="${esc(it.title)}_${i+1}.jpg">${i ? i + "장" : "커버"}</a>`).join("")}</div>
       <div class="texttabs" data-tt="${it.id}">
         <div class="tt"><button class="on" data-tt-show="post">인스타 본문</button><button data-tt-show="comment">댓글</button></div>
@@ -946,7 +976,6 @@ function draftHTML(g, warn){
         <div class="pane" data-pane="comment" hidden><pre class="cap">${esc(c.comment || "아직 댓글이 없습니다. 다음 실행 때 만들어집니다.")}</pre>
           <div class="row"><button class="btn sm" data-copy="${it.id}" data-what="comment" ${c.comment ? "" : "disabled"}>댓글 복사</button><span class="decided">게시한 뒤 첫 댓글로 다세요.</span></div></div>
       </div>` : ""}
-    <div class="row">${acts}${it.source !== "manual" && it.scores ? `<button class="btn ghost sm" data-detail="${it.id}">자세히 보기</button>` : ""}${link}${po === "ok" || po === "reject" ? poBy : ""}${SHARE ? "" : decidedLine(it) + delBtn(it, st)}</div>
   </article>`;
 }
 
@@ -1079,7 +1108,7 @@ const SORTS = [["new", "최근 받은 순"], ["soon", "개봉·오픈 임박 순
 let SORT_OPEN = false;
 let SORT = localStorage.getItem("pyeonseong_sort") || "new";
 if (!SORTS.some(([v]) => v === SORT)) SORT = "new";
-const VIEWS = [["all", "전체 받은 메일"], ["rec", "⭐ AI 추천"], ["hold", "보류"], ["made", "시안 / 발행"], ["out", "제외 (보도자료 아님)"]];
+const VIEWS = [["all", "전체 받은 메일"], ["rec", "⭐ AI 추천"], ["hold", "보류"], ["out", "제외 (보도자료 아님)"]];
 function viewOf(g){
   if (g.rep.not_news) return "out";
   const t = tabOf(g.st);
@@ -1106,7 +1135,8 @@ function split(list, fn, waiting, empty){
 // 접어 두기: 카드마다 접고 펼칠 수 있다. 시안 완성, 발행 완료한 것은 처음에 접혀 있다.
 // 시안 탭은 목록으로 접혀 있고, 누른 것 하나만 펼친다
 let OPEN = "";
-const isFolded = it => OPEN !== it.id;
+const MORE = new Set();                                // 본문, 댓글, 내려받기를 펼친 시안
+const isFolded = (it, st) => st === "발행" && OPEN !== it.id;   // 발행 완료만 목록으로 접어 둔다
 function render(){
   const G = groups();
   const by = {pick:[], manual:[], draft:[], done:[]};
@@ -1167,6 +1197,14 @@ function render(){
   hydrateSrc();
   open.forEach(([id, cls]) => id && document.querySelector(`[id="${id}"] details${cls}`)?.setAttribute("open", ""));
   scrollTo(0, y);
+}
+// 펼치고 접을 때 누른 카드가 화면에서 제자리에 있도록 스크롤을 맞춘다
+function keepPlace(id){
+  const top = el => document.getElementById(id)?.getBoundingClientRect().top;
+  const before = top();
+  LAST_HTML = ""; render();
+  const after = top();
+  if (before != null && after != null) scrollBy({top: after - before, behavior: "instant"});
 }
 function showTab(t){
   if (t !== TAB) VIEW = "all";
@@ -1314,7 +1352,7 @@ document.addEventListener("click", e => {
   if (SORT_OPEN && !e.target.closest(".sortdd")){ SORT_OPEN = false; LAST_HTML = ""; render() }
   const ml = e.target.closest("[data-mail]");
   if (ml){ e.preventDefault(); openMail(ml.dataset.mail); return }
-  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-share],[data-del],[data-fold],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
+  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-share],[data-del],[data-fold],[data-more],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
   if (!t) return;
   if (t.dataset.sl){
     const st = t.dataset.sl, id = t.dataset.id;
@@ -1341,10 +1379,9 @@ document.addEventListener("click", e => {
     if (e.target.closest("a")) return;                 // 접힌 카드 안 '게시물 보기' 링크는 그대로 연다
     const it = DB.items.find(x => x.id === t.dataset.fold);
     OPEN = OPEN === it.id ? "" : it.id;
-    LAST_HTML = ""; render();
-    if (OPEN) requestAnimationFrame(() => { const el = document.getElementById(OPEN); if (el){ const y = el.getBoundingClientRect().top + scrollY - 80; scrollTo({top: y, behavior: "smooth"}) } });
-    return;
+    keepPlace(it.id); return;
   }
+  if (t.dataset.more){ const id = t.dataset.more; MORE.has(id) ? MORE.delete(id) : MORE.add(id); keepPlace(id); return }
   if (t.dataset.src){ setSrc(t.dataset.src); LAST_HTML = ""; render(); return }
   if (t.dataset.srcview){ e.preventDefault(); openSource(t.dataset.srcview); return }
   if (t.dataset.srcfold){ e.preventDefault(); foldSource(t.dataset.srcfold, t); return }
