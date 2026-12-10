@@ -542,7 +542,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 
   <div class="tabsbar"><nav class="tabs flow" id="tabs">
     <div class="stp grp on" data-step="make"><span class="no" data-tab="pick">1</span><span class="sl" data-tab="pick" style="cursor:pointer">소재 고르기</span>
-      <div class="seg"><button data-tab="pick" class="on last">📬 뉴스레터</button><button data-tab="manual">🧩 트라이브 소재</button></div></div>
+      <div class="seg"><button data-tab="pick" class="on last">📬 뉴스레터</button><button data-tab="manual">🧩 트라이브</button></div></div>
     <span class="arr">›</span>
     <button class="stp" data-tab="draft"><span class="no">2</span>시안 · PO 컨펌 <span class="n" id="n-draft"></span></button>
     <span class="arr">›</span>
@@ -1236,7 +1236,7 @@ function render(){
     draft: SHARE ? `<div class="sharebanner"><b>📋 PO 컨펌 요청 (${nConf}건)</b><span>시안을 눌러 크게 보고 <b>✅ 컨펌 OK</b> 또는 <b>↩ 반려</b>를 눌러 주세요.</span><a href="${location.pathname}">전체 페이지 열기</a></div>`
         + (phased(by.draft, g => draftHTML(g)) || `<div class="empty">컨펌할 시안이 없습니다.</div>`)
       : split(by.draft, g => draftHTML(g, warn[g.rep.id]), waiting,
-      ["아직 뉴스레터 시안이 없습니다. 뉴스레터에서 <b>시안 만들기</b>를 누르면 여기로 옵니다.", "아직 트라이브 시안이 없습니다. <b>트라이브 소재</b>에서 자료를 올리면 여기로 옵니다."]),
+      ["아직 뉴스레터 시안이 없습니다. 뉴스레터에서 <b>시안 만들기</b>를 누르면 여기로 옵니다.", "아직 트라이브 시안이 없습니다. <b>트라이브</b> 탭에서 자료를 올리면 여기로 옵니다."]),
     done: split(pub, g => draftHTML(g), "", ["아직 발행한 뉴스레터 콘텐츠가 없습니다.", "아직 발행한 트라이브 콘텐츠가 없습니다."]),
     rules: rulesHTML(),
   };
