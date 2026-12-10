@@ -516,6 +516,22 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
   .brand .bar,.brand img{display:none}
   .stat .v{font-size:22px}
 }
+/* ── 시즌 장식: 겨울/크리스마스 (12/1 ~ 1/15). 눈은 카드 뒤에서만 내리고, 헤더 아래 전구, 오른쪽 아래 눈사람 ── */
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.xmas #snow{display:block}#snow{display:none}
+.snowman{position:fixed;right:18px;bottom:0;width:132px;z-index:-1;pointer-events:none;display:none;animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
+.xmas .snowman{display:block}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.xmas header{position:relative}
+.lights{display:none;position:absolute;left:0;right:0;bottom:-9px;height:14px;pointer-events:none;z-index:5;overflow:hidden}
+.xmas .lights{display:block}
+.lights::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-bottom:1.5px solid #2c3b2f;border-radius:0 0 50% 50%/0 0 100% 100%}
+.lights i{position:absolute;top:4px;width:7px;height:10px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:twinkle 1.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.45;filter:brightness(.8)}}
+.seasonbtn{margin-left:8px;border:1px solid #333;background:transparent;color:#cfcfcf;border-radius:999px;height:30px;padding:0 12px;font-size:12.5px;font-weight:600}
+.seasonbtn:hover{color:#fff;border-color:#555}
+@media (max-width:760px){.snowman{width:88px;right:6px;opacity:.85}}
+@media (prefers-reduced-motion:reduce){.snowman,.lights i{animation:none}}
 /* 모든 버튼은 둥근 알약 모양 */
 .btn,.btn.sm,.fbtn,.whybtn,.filters button,.filters .sortdd>button,.tabhelp .btn,.sedit,.modal button:not(.x){border-radius:999px!important}
 .btn.sm{padding:5px 12px}.btn{padding-left:18px;padding-right:18px}.btn.ghost{padding-left:12px;padding-right:12px}
@@ -537,7 +553,24 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
   <div class="brand" id="home" title="처음 화면으로"><a class="home" href="./"><img src="template/assets/lifeplus_tv_logo.png" alt="LIFEPLUS TV"></a><span class="bar"></span>
   <h1>인스타그램 콘텐츠 에이전트<small id="gen">불러오는 중</small></h1></div>
   <span class="live" id="live"><i></i><span id="liveTxt">연결 확인 중</span></span>
-</div></header>
+  <button class="seasonbtn" id="seasonBtn" hidden>❄️ 눈 끄기</button>
+</div><div class="lights" id="lights"></div></header>
+<canvas id="snow" aria-hidden="true"></canvas>
+<svg class="snowman" viewBox="0 0 140 190" aria-hidden="true">
+  <ellipse cx="70" cy="183" rx="58" ry="7" fill="#000" opacity=".06"/>
+  <circle cx="70" cy="140" r="44" fill="#fff" stroke="#e4e1db" stroke-width="2"/>
+  <circle cx="70" cy="78" r="31" fill="#fff" stroke="#e4e1db" stroke-width="2"/>
+  <path d="M38 96 Q70 112 102 96 L100 106 Q70 120 40 106Z" fill="#d6312b"/>
+  <path d="M88 102 l10 26 l-12 2 l-6 -24z" fill="#b8241f"/>
+  <circle cx="70" cy="128" r="4" fill="#2b2b2b"/><circle cx="70" cy="146" r="4" fill="#2b2b2b"/>
+  <circle cx="59" cy="72" r="3.6" fill="#2b2b2b"/><circle cx="81" cy="72" r="3.6" fill="#2b2b2b"/>
+  <path d="M70 79 l20 5 l-20 3z" fill="#f08a24"/>
+  <path d="M60 89 q10 7 20 0" stroke="#2b2b2b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M40 56 Q70 22 100 56Z" fill="#d6312b"/><rect x="36" y="52" width="68" height="9" rx="4.5" fill="#fff" stroke="#e4e1db"/>
+  <circle cx="98" cy="30" r="7" fill="#fff" stroke="#e4e1db"/><path d="M70 30 Q86 24 98 30" stroke="#d6312b" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M28 128 L4 108 M12 114 l-6 -8 M12 114 l-9 1" stroke="#6b4a2f" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  <path d="M112 128 L136 108 M128 114 l6 -8 M128 114 l9 1" stroke="#6b4a2f" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+</svg>
 
 <main class="wrap">
   <div class="banner" id="noDecisions" hidden>버튼 기록 장치가 연결되지 않아 지금은 보기만 할 수 있습니다.</div>
@@ -1635,6 +1668,38 @@ document.addEventListener("keydown", e => {
 // 좌상단 로고(와 제목)를 누르면 처음 화면(뉴스레터 탭)으로 새로 불러온다 (공유 링크 ?po, #소재 도 떼고)
 $("#home").addEventListener("click", e => { e.preventDefault(); window.scrollTo(0, 0); location.replace(location.origin + location.pathname + "?home=" + Date.now()) });
 addEventListener("hashchange", () => { if (location.hash === "#select") location.reload() });
+/* ── 시즌 장식: 12/1 ~ 1/15 겨울(눈, 눈사람, 전구). 헤더의 ❄️ 버튼으로 끄고 켤 수 있다 ── */
+(function season(){
+  const now = new Date(Date.now() + 9 * 3600e3), m = now.getUTCMonth() + 1, d = now.getUTCDate();
+  if (!(m === 12 || (m === 1 && d <= 15))) return;
+  const btn = $("#seasonBtn"); btn.hidden = false;
+  let on = true; try{ on = localStorage.getItem("pyeonseong_snow") !== "off" }catch{}
+  const L = $("#lights"), C = ["#ff5a4f", "#ffd24a", "#4fd17a", "#5ab4ff", "#ff8ad8"];
+  const n = Math.ceil(innerWidth / 46);
+  L.innerHTML = Array.from({length: n}, (_, i) => `<i style="left:${i * 46 + 18}px;background:${C[i % C.length]};box-shadow:0 0 8px ${C[i % C.length]};animation-delay:${(i % 4) * .4}s"></i>`).join("");
+  const cv = $("#snow"), ctx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, flakes = [], raf = 0;
+  const size = () => { const r = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0) };
+  const make = y => ({x: Math.random() * W, y: y ?? Math.random() * H, r: 1 + Math.random() * 2.6, v: .35 + Math.random() * .9, w: Math.random() * 6.28, o: .45 + Math.random() * .5});
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    for (const f of flakes){
+      if (!still){ f.y += f.v; f.w += .012; f.x += Math.sin(f.w) * .45; if (f.y > H + 4){ Object.assign(f, make(-4)) } }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = `rgba(160,190,220,${f.o})`; ctx.fill();
+    }
+    if (!still && on) raf = requestAnimationFrame(draw);
+  };
+  const apply = () => {
+    document.body.classList.toggle("xmas", on);
+    btn.textContent = on ? "❄️ 눈 끄기" : "❄️ 눈 켜기";
+    cancelAnimationFrame(raf);
+    if (on){ size(); flakes = Array.from({length: Math.min(140, Math.round(W * H / 11000))}, () => make()); draw() }
+  };
+  btn.onclick = () => { on = !on; try{ localStorage.setItem("pyeonseong_snow", on ? "on" : "off") }catch{} apply() };
+  addEventListener("resize", () => { if (on){ size() } });
+  document.addEventListener("visibilitychange", () => { if (on && !document.hidden && !still){ cancelAnimationFrame(raf); draw() } else cancelAnimationFrame(raf) });
+  apply();
+})();
 async function boot(){
   $("#noDecisions").hidden = decOn();
   await refresh(true);
