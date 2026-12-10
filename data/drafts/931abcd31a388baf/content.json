@@ -7,9 +7,9 @@
   "file": "data/sources/931abcd31a388baf/web_05.jpg",
   "focus": [
    0.5,
-   0.5
+   0.6
   ],
-  "zoom": 1.1
+  "zoom": 1.2
  },
  "work_title": "파더랜드",
  "pages": [
@@ -21,7 +21,7 @@
     "file": "data/sources/931abcd31a388baf/attach_01.jpg",
     "focus": [
      0.5,
-     0.82
+     0.845
     ],
     "zoom": 1.6
    },
@@ -48,7 +48,7 @@
     "file": "data/sources/931abcd31a388baf/attach_03.jpg",
     "focus": [
      0.5,
-     0.2
+     0.28
     ],
     "zoom": 1.6
    },
@@ -62,7 +62,7 @@
     "file": "data/sources/931abcd31a388baf/attach_05.jpg",
     "focus": [
      0.47,
-     0.23
+     0.28
     ],
     "zoom": 1.6
    },
