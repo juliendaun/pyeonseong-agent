@@ -524,17 +524,17 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
   <div class="note" id="mHelp"></div>
   <div class="reasons" id="mReasons"></div>
   <div class="regs" id="mRegions" hidden>
-    <div class="reg" data-reg="bg"><div class="rl"><b>🖼 배경 이미지</b><small>이 장의 사진을 바꿔요</small></div><div class="rc"><label class="rpick"><input type="file" accept="image/*" data-regfile="bg">📎 사진 고르기</label><span class="rthumb"></span></div></div>
-    <div class="reg" data-reg="icon"><div class="rl"><b>🔷 앱 아이콘 · 로고</b><small>제목 위에 작게 들어가요</small></div><div class="rc"><label class="rpick"><input type="file" accept="image/*" data-regfile="icon">📎 이미지 고르기</label><span class="rthumb"></span><input type="text" id="rIconName" placeholder="이름 (예: 넷플릭스)"></div></div>
+    <div class="reg" data-reg="bg"><div class="rl"><b>🖼 배경 이미지</b><small>이 장의 사진을 바꿔요</small></div><div class="rc"><label class="rpick"><input type="file" accept="image/*,application/pdf,.pdf" data-regfile="bg">📎 사진·PDF 고르기</label><span class="rthumb"></span></div></div>
+    <div class="reg" data-reg="icon"><div class="rl"><b>🔷 앱 아이콘 · 로고</b><small>제목 위에 작게 들어가요</small></div><div class="rc"><label class="rpick"><input type="file" accept="image/*,application/pdf,.pdf" data-regfile="icon">📎 이미지·PDF 고르기</label><span class="rthumb"></span><input type="text" id="rIconName" placeholder="이름 (예: 넷플릭스)"></div></div>
     <div class="reg"><div class="rl"><b>✍️ 텍스트</b><small>제목, 본문 문구</small></div><div class="rc"><textarea id="rText" placeholder="바꿀 문구를 그대로 적거나, 고칠 점을 적어 주세요"></textarea></div></div>
     <div class="reg"><div class="rl"><b>© 출처 표기</b><small>오른쪽 위 출처</small></div><div class="rc"><input type="text" id="rCredit" placeholder="예: 넷플릭스, TMDB (© 없이)"></div></div>
-    <div class="reg" data-reg="brand"><div class="rl"><b>▁ 하단 로고</b><small>LIFEPLUS TV 로고 자리</small></div><div class="rc"><label class="rpick"><input type="file" accept="image/*" data-regfile="brand">📎 로고 고르기</label><span class="rthumb"></span></div></div>
+    <div class="reg" data-reg="brand"><div class="rl"><b>▁ 하단 로고</b><small>LIFEPLUS TV 로고 자리</small></div><div class="rc"><label class="rpick"><input type="file" accept="image/*,application/pdf,.pdf" data-regfile="brand">📎 로고·PDF 고르기</label><span class="rthumb"></span></div></div>
     <div class="rl" style="margin-top:4px"><b>💬 그 밖에 고칠 점</b></div>
   </div>
   <textarea id="mNote" hidden></textarea>
   <input type="text" id="mLink" hidden placeholder="직접 올렸을 때만: https://www.instagram.com/p/...">
   <div class="rimg" id="mImgs" hidden>
-    <div class="drop sm" id="rdrop"><input type="file" id="rfiles" accept="image/*" multiple><span>📎 바꿔 넣을 사진 첨부 (선택), 눌러서 고르거나 끌어다 놓기</span></div>
+    <div class="drop sm" id="rdrop"><input type="file" id="rfiles" accept="image/*,application/pdf,.pdf" multiple><span>📎 바꿔 넣을 사진이나 PDF 첨부 (선택), 눌러서 고르거나 끌어다 놓기</span></div>
     <div class="thumbs" id="rthumbs"></div>
   </div>
   <div class="row"><button class="btn ghost" data-close>취소</button><button class="btn ok" id="mOk">확인</button></div>
@@ -1258,7 +1258,7 @@ $("#mOk").onclick = async () => {
     try{
       for (const [i, f] of RPHOTOS.entries()){
         okBtn.textContent = `사진 올리는 중 ${i + 1}/${RPHOTOS.length}`;
-        const png = f.type === "image/png";            // 로고, 아이콘은 투명 배경을 살려 PNG 그대로
+        const png = f.type === "image/png" && !f.asPhoto;            // 로고, 아이콘은 투명 배경을 살려 PNG 그대로
         files.push((await post({action: "upload", id: PEND.id, name: f.name, mime: png ? "image/png" : "image/jpeg", data: await shrink(f, png)})).file);
       }
     }catch(e){ okBtn.disabled = false; okBtn.textContent = "확인"; return toast("사진을 올리지 못했습니다: " + (e.message || "연결 오류")) }
@@ -1281,18 +1281,20 @@ function showReg(){
     r.querySelector(".rthumb").innerHTML = f ? `<img src="${URL.createObjectURL(f)}" alt=""><button type="button" data-regdel="${k}">✕</button>` : "";
   });
 }
-$("#mRegions").onchange = e => { const k = e.target.dataset.regfile; if (!k) return;
-  const f = e.target.files[0]; e.target.value = ""; if (f && f.type.startsWith("image/")){ REG[k] = f; showReg() } };
+$("#mRegions").onchange = async e => { const k = e.target.dataset.regfile; if (!k) return;
+  const f = e.target.files[0]; e.target.value = "";
+  const [g] = await expandFiles(f ? [f] : [], {transparent: k !== "bg", max: 1});   // PDF는 첫 쪽만, 로고는 투명 배경
+  if (g){ REG[k] = g; showReg() } };
 $("#mRegions").onclick = e => { const b = e.target.closest("[data-regdel]"); if (b){ delete REG[b.dataset.regdel]; showReg() } };
 function showRThumbs(){
   $("#rthumbs").innerHTML = RPHOTOS.map((f, i) => `<div><img src="${URL.createObjectURL(f)}" alt=""><span>첨부 ${i + 1}</span><button type="button" data-rdel="${i}">✕</button></div>`).join("");
 }
-$("#rfiles").onchange = e => { RPHOTOS = [...RPHOTOS, ...[...e.target.files].filter(f => f.type.startsWith("image/"))].slice(0, 10); e.target.value = ""; showRThumbs() };
+$("#rfiles").onchange = async e => { const fs = [...e.target.files]; e.target.value = ""; RPHOTOS = [...RPHOTOS, ...await expandFiles(fs)].slice(0, 10); showRThumbs() };
 $("#rthumbs").onclick = e => { const b = e.target.closest("[data-rdel]"); if (b){ RPHOTOS.splice(+b.dataset.rdel, 1); showRThumbs() } };
 $("#rdrop").ondragover = e => { e.preventDefault(); $("#rdrop").classList.add("over") };
 $("#rdrop").ondragleave = () => $("#rdrop").classList.remove("over");
 $("#rdrop").ondrop = e => { e.preventDefault(); $("#rdrop").classList.remove("over");
-  RPHOTOS = [...RPHOTOS, ...[...e.dataTransfer.files].filter(f => f.type.startsWith("image/"))].slice(0, 10); showRThumbs() };
+  expandFiles([...e.dataTransfer.files]).then(fs => { RPHOTOS = [...RPHOTOS, ...fs].slice(0, 10); showRThumbs() }) };
 
 document.addEventListener("click", e => {
   document.querySelectorAll("details.opt[open]").forEach(d => { if (!d.contains(e.target)) d.removeAttribute("open") });
@@ -1378,6 +1380,38 @@ $("#thumbs").onclick = e => { const b = e.target.closest("[data-rm]"); if (b){ P
 $("#drop").addEventListener("drop", e => addPhotos(e.dataTransfer.files));
 
 /* 사진은 긴 변 1800px JPEG 로 줄여서 올린다 */
+/* PDF 첨부: 브라우저에서 쪽마다 그림으로 바꿔 사진처럼 올린다 (로고 PDF는 투명 배경 PNG로) */
+const isPdf = f => f && (f.type === "application/pdf" || /\.pdf$/i.test(f.name));
+let PDFJS = null;
+async function pdfToImages(file, {transparent = false, max = 10} = {}){
+  if (!PDFJS){
+    PDFJS = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs");
+    PDFJS.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+  }
+  const pdf = await PDFJS.getDocument({data: await file.arrayBuffer()}).promise, out = [];
+  const base = file.name.replace(/\.pdf$/i, "");
+  for (let n = 1; n <= Math.min(pdf.numPages, max); n++){
+    const page = await pdf.getPage(n), v1 = page.getViewport({scale: 1});
+    const vp = page.getViewport({scale: Math.min(4, 2000 / Math.max(v1.width, v1.height))});
+    const cv = document.createElement("canvas"); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+    await page.render({canvasContext: cv.getContext("2d"), viewport: vp, background: transparent ? "rgba(0,0,0,0)" : "#ffffff"}).promise;
+    const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
+    const f = new File([blob], `${base}${pdf.numPages > 1 ? "_" + n : ""}.png`, {type: "image/png"});
+    f.asPhoto = !transparent;                          // 사진으로 쓸 쪽은 JPEG로 줄여 올린다
+    out.push(f);
+  }
+  return out;
+}
+async function expandFiles(files, opts){
+  const out = [];
+  for (const f of files){
+    if (isPdf(f)){
+      toast(`PDF를 그림으로 바꾸는 중: ${f.name}`);
+      try{ out.push(...await pdfToImages(f, opts)) }catch(e){ toast("PDF를 열지 못했습니다: " + (e.message || e)) }
+    } else if (f.type.startsWith("image/")) out.push(f);
+  }
+  return out;
+}
 function shrink(file, png = false){
   return new Promise((ok, bad) => {
     const img = new Image();
