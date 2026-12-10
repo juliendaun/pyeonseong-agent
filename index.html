@@ -201,7 +201,10 @@ details.more[open]>summary::before{content:"▾ ";}
 .pocard .bars{gap:5px}
 .pocard .bars .b{grid-template-columns:54px minmax(0,1fr) 20px;gap:7px;font-size:11.5px}
 .pocard .bars .tr{height:6px}
-.pocard .pside .lnk{align-self:flex-start;margin-left:-6px}
+.pocard .whybtn{margin-top:auto;display:flex;align-items:center;justify-content:space-between;width:100%;border:1px solid var(--line);background:#fafaf8;border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:700;color:var(--ink2);transition:all .15s}
+.pocard .whybtn i{font-style:normal;font-size:16px;line-height:1;color:var(--faint);transition:transform .15s}
+.pocard .whybtn:hover{background:#fff;border-color:#cfccc6;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.pocard .whybtn:hover i{transform:translateX(2px);color:var(--ink)}
 @media(max-width:760px){.pocard{grid-template-columns:minmax(0,1fr)}.pocard .pside{border-left:0;padding-left:0;border-top:1px solid var(--line2);padding-top:10px}}
 .slcard .pthumb{width:72px;height:90px;border-radius:8px;flex:none;overflow:hidden;background:#f1efeb}
 .slcard .pthumb:empty{display:none}
@@ -214,7 +217,7 @@ details.more[open]>summary::before{content:"▾ ";}
 .slmain .lnk:hover{color:var(--ink);background:#f4f2ee}
 .srcmeta{font-size:13px;color:var(--sub);line-height:1.55}
 .srcmeta a{color:var(--faint)}
-.srcnav{display:grid;gap:6px}
+.srcnav{display:grid;gap:6px;margin-top:6px;padding-top:18px;border-top:1px dashed #d9ccae}
 .srcnav .lbl{margin-bottom:2px}
 .srcnav button{background:rgba(255,255,255,.7)!important;display:flex;gap:10px;align-items:baseline;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .srcnav button span{min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -749,10 +752,10 @@ function readable(raw){
 function srcView(id, m, g, inline){
   const all = g ? [g.rep, ...g.sibs].sort((a, b) => a.received_at < b.received_at ? 1 : -1) : [];
   const attr = inline ? "data-srcin" : "data-srcview";
-  return `${all.length > 1 ? `<div class="srcnav"><div class="lbl">이 작품으로 온 메일 ${all.length}통</div>${all.map(o => `<button class="${o.id === id ? "on" : ""}" ${attr}="${esc(o.id)}"><b>${fmt(o.received_at)}</b><span>${esc(o.subject)}</span></button>`).join("")}</div>` : ""}
-    <div class="srcmeta"><b>${esc(m.subject)}</b>${esc((m.sender || "").replace(/<[^>]*>|"/g, "").trim())} · ${fmt(m.received_at)}${SHARE ? "" : ` · <a href="#" data-mail="${esc(id)}">받은 메일함에서 열기</a>`}</div>
+  return `<div class="srcmeta"><b>${esc(m.subject)}</b>${esc((m.sender || "").replace(/<[^>]*>|"/g, "").trim())} · ${fmt(m.received_at)}${SHARE ? "" : ` · <a href="#" data-mail="${esc(id)}">받은 메일함에서 열기</a>`}</div>
     <div class="srcimgs">${srcImgs(m).map(u => `<img loading="lazy" src="${esc(u)}" data-pimg alt="" ${okImg}>`).join("")}</div>
-    <div class="srcdoc">${readable(m.text || "")}</div>`;
+    <div class="srcdoc">${readable(m.text || "")}</div>
+    ${all.length > 1 ? `<div class="srcnav"><div class="lbl">이 작품으로 온 메일 ${all.length}통</div>${all.map(o => `<button class="${o.id === id ? "on" : ""}" ${attr}="${esc(o.id)}"><b>${fmt(o.received_at)}</b><span>${esc(o.subject)}</span></button>`).join("")}</div>` : ""}`;
 }
 const groupOf = id => groups().find(g => g.rep.id === id || g.sibs.some(s => s.id === id));
 function openSource(id){
@@ -873,7 +876,7 @@ function slCard(g, step){
       <div class="pimgs" data-pstrip="${esc(it.id)}"></div>
       <div class="row"><a href="#" class="lnk" data-srcview="${esc(it.id)}">📄 보도자료 원문 보기</a><span class="sp"></span>${status}${acts}</div>
     </div>
-    <div class="pside">${scoreBox(it)}${bars(it)}<a href="#" class="lnk" data-detail="${esc(it.id)}">점수 이유 보기 →</a></div>
+    <div class="pside">${scoreBox(it)}${bars(it)}<button class="whybtn" data-detail="${esc(it.id)}"><span>점수 이유 보기</span><i>›</i></button></div>
   </div>`;
   return `<div class="slcard ${step}" id="sl-${esc(it.id)}">
     ${check}${thumb}
@@ -1264,7 +1267,7 @@ document.addEventListener("click", e => {
   if (t.dataset.src){ setSrc(t.dataset.src); LAST_HTML = ""; render(); return }
   if (t.dataset.srcview){ e.preventDefault(); openSource(t.dataset.srcview); return }
   if (t.dataset.srcfold){ e.preventDefault(); foldSource(t.dataset.srcfold, t); return }
-  if (t.dataset.srcin){ e.preventDefault(); loadInline(t.dataset.srcin, t.closest(".srcbody"), false); return }
+  if (t.dataset.srcin){ e.preventDefault(); loadInline(t.dataset.srcin, t.closest(".srcbody"), true); return }
   if (t.matches("img[data-pimg]")){ const all = [...t.parentElement.querySelectorAll("img[data-pimg]")]; openLight(all.map(x => x.src), all.indexOf(t)); return }
   if (t.dataset.detail){ e.preventDefault(); openDetail(t.dataset.detail) }
   if (t.dataset.goto){ const it = DB.items.find(x => x.id === t.dataset.goto); setSrc(srcOf(it)); delete FOLD[it.id]; showTab(tabOf(eff(it))); document.getElementById(it.id)?.scrollIntoView({block:"center"}) }
