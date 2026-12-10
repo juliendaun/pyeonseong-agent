@@ -69,6 +69,10 @@ nav.tabs .sep{flex:1}
 .filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600;color:var(--sub);transition:all .15s}
 .filters button:hover{border-color:#cfccc6;color:var(--ink)}
 .filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.filters .sorts{flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.filters .sorts .lb{font-size:12px;color:var(--sub);font-weight:600;margin-right:2px}
+.filters .sorts button{padding:4px 12px;font-size:12.5px}
+.filters .sorts button.on{background:#fff;border-color:var(--ink);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .filters button .c{font-size:12px;opacity:.65;margin-left:2px;font-variant-numeric:tabular-nums}
 
 /* 소재 카드 */
@@ -812,7 +816,7 @@ function rulesHTML(){
 
 /* ── 그리기 ── */
 const HELP = {
-  pick: "메일함에 받은 뉴스레터입니다. 가장 최근에 받은 순이에요. <b>⭐ AI 추천</b>을 누르면 AI가 추천한 것만 보여요. 만들고 싶은 것은 <b>☐ 선별 담기</b>로 담아 <b>📋 선별 / 컨펌</b> 탭에서 PO 컨펌을 받으세요.",
+  pick: "메일함에 받은 뉴스레터입니다. 아래 <b>정렬</b>에서 최근 받은 순, 개봉·오픈 임박 순, AI 점수 순으로 바꿔 볼 수 있어요. <b>⭐ AI 추천</b>을 누르면 AI가 추천한 것만 보여요. 만들고 싶은 것은 <b>☐ 선별 담기</b>로 담아 <b>📋 선별 / 컨펌</b> 탭에서 PO 컨펌을 받으세요.",
   select: "뉴스레터에서 담은 소재를 PO님께 컨펌받고, OK 난 것만 시안으로 만듭니다. <b>컨펌 페이지 링크</b>를 보내면 PO님은 선별한 소재 전체를 이 화면으로 보고 OK 또는 반려를 누를 수 있어요.",
   manual: "뉴스레터가 아닌 자료(트라이브 콘텐츠 등)로 시안을 만듭니다. 링크, 글, 사진을 넣고 <b>시안 만들기</b>를 누르면 같은 형식(커버 1장 + 내지 4~6장, 본문, 댓글)으로 만들어집니다.",
   draft: "위에서 <b>뉴스레터 시안</b> / <b>직접 만든 시안</b>을 골라 보세요. 시안을 확인하고 <b>수정 요청</b> 또는 <b>발행하기</b>를 누르세요. 카드 오른쪽 위 <b>접기</b>로 접어 둘 수 있어요.",
@@ -820,6 +824,9 @@ const HELP = {
   rules: "AI가 소재 점수를 매기는 기준입니다.",
 };
 let LAST_HTML = "", VIEW = "all";
+const SORTS = [["new", "🕒 최근 받은 메일부터"], ["soon", "🎬 개봉·오픈 임박한 것부터"], ["hi", "⬆ AI 점수 높은 것부터"], ["lo", "⬇ AI 점수 낮은 것부터"]];
+let SORT = localStorage.getItem("pyeonseong_sort") || "new";
+if (!SORTS.some(([v]) => v === SORT)) SORT = "new";
 const VIEWS = [["all", "전체 받은 메일"], ["rec", "⭐ AI 추천"], ["hold", "보류"], ["made", "시안 / 발행"], ["out", "제외 (보도자료 아님)"]];
 function viewOf(g){
   if (g.rep.not_news) return "out";
@@ -860,9 +867,22 @@ function render(){
   const srcCnt = {mail: srcList.filter(g => srcOf(g.rep) === "mail").length, manual: srcList.filter(g => srcOf(g.rep) === "manual").length + nWait};
   $("#filters").innerHTML = TAB === "pick" ? VIEWS.map(([v, name]) =>
     `<button data-view="${v}" class="${VIEW === v ? "on" : ""}">${name} <span class="c">${cnt[v] || 0}</span></button>`).join("")
+      + `<div class="sorts"><span class="lb">정렬</span>${SORTS.map(([v, name]) => `<button data-sort="${v}" class="${SORT === v ? "on" : ""}">${name}</button>`).join("")}</div>`
     : TAB === "draft" || TAB === "done" ? [["mail", "📬 뉴스레터 시안"], ["manual", "✍️ 직접 만든 시안"]].map(([v, name]) =>
     `<button data-src="${v}" class="${SRC === v ? "on" : ""}">${name} <span class="c">${srcCnt[v]}</span></button>`).join("") : "";
   const shown = mail.filter(g => VIEW === "all" ? true : viewOf(g) === VIEW);
+  // 정렬: 최근 받은 순 / 개봉·오픈 임박 순 / AI 점수 순 (같으면 최근 받은 순)
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const soon = g => { const d = g.rep.key_date || "", e = g.rep.end_date || d;
+    if (!d) return [2, ""]; if (d >= today) return [0, d]; if (e >= today) return [1, e]; return [3, ""] };
+  const score = g => typeof g.rep.total === "number" ? g.rep.total : -1;
+  const byNew = (a, b) => latest(a) < latest(b) ? 1 : latest(a) > latest(b) ? -1 : 0;
+  shown.sort((a, b) => {
+    if (SORT === "soon"){ const x = soon(a), y = soon(b); if (x[0] !== y[0]) return x[0] - y[0]; if (x[1] !== y[1]) return x[1] < y[1] ? -1 : 1 }
+    if (SORT === "hi" && score(a) !== score(b)) return score(b) - score(a);
+    if (SORT === "lo" && score(a) !== score(b)) return (score(a) < 0 ? 1e9 : score(a)) - (score(b) < 0 ? 1e9 : score(b));
+    return byNew(a, b);
+  });
   const pub = by.done, warn = publisherWarnings(by.draft, pub);
   const html = {
     pick: shown.map(itemHTML).join("") || `<div class="empty">${VIEW === "rec" ? "AI 추천 소재가 없습니다." : "해당하는 메일이 없습니다."}</div>`,
@@ -1001,7 +1021,7 @@ document.addEventListener("click", e => {
   if (e.target.id === "dmodal") $("#dmodal").classList.remove("on");
   const ml = e.target.closest("[data-mail]");
   if (ml){ e.preventDefault(); openMail(ml.dataset.mail); return }
-  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-share],[data-del],[data-fold],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],img[data-id]");
+  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-share],[data-del],[data-fold],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],img[data-id]");
   if (!t) return;
   if (t.dataset.sl){
     const st = t.dataset.sl, id = t.dataset.id;
@@ -1036,6 +1056,7 @@ document.addEventListener("click", e => {
   if (t.dataset.dclose !== undefined) $("#dmodal").classList.remove("on");
   if (t.dataset.tab) showTab(t.dataset.tab);
   if (t.dataset.cat !== undefined){ CAT = t.dataset.cat; LAST_HTML = ""; render() }
+  if (t.dataset.sort){ SORT = t.dataset.sort; localStorage.setItem("pyeonseong_sort", SORT); LAST_HTML = ""; render(); scrollTo(0, 0); return }
   if (t.dataset.view){ VIEW = t.dataset.view; LAST_HTML = ""; render(); scrollTo(0, 0) }
   if (t.dataset.hot !== undefined){ HOT = !HOT; LAST_HTML = ""; render() }
   if (t.dataset.sedit){ ask("redo", t.dataset.sedit, +t.dataset.i); return }
