@@ -679,7 +679,7 @@ function eff(it){
 const tabOf = st => ({"직접":"manual","제작":"draft","검수":"draft","수정 중":"draft","발행":"done"})[st] || "pick";
 const ACT = {make:"시안 만들기", hold:"보류", redo:"수정 요청", published:"발행 완료", undo:"되돌리기"};
 
-/* 같은 작품 메일은 하나로 묶는다 (대표: 버튼을 누른 것 → 점수 높은 것) */
+/* 동일한 메일은 하나로 묶는다 (대표: 버튼을 누른 것 → 점수 높은 것) */
 function groups(){
   const norm = s => String(s || "").replace(/[\s<>《》「」『』\[\]()·:,.!?'"‘’“”-]/g, "").toLowerCase();
   const map = new Map();
@@ -698,7 +698,7 @@ function groups(){
 function scoreBox(it){
   if (it.not_news) return `<div class="score"><b>–</b><span>보도자료 아님</span></div>`;
   const t = it.total >= 85 ? "t1" : it.total >= 70 ? "t2" : "";
-  return `<div class="score ${t}"><b>${it.total}</b><span>/ 100점</span>${it.ai_status === "후보" ? `<span class="tag hot lv">AI 추천</span>` : ""}</div>`;
+  return `<div class="score ${t}"><b>${it.total}</b><span>/ 100점</span></div>`;
 }
 // 날짜는 모든 카드에서 같은 말로: "개봉 12/16(화) · 6일 남음" (D-6 같은 표기와 '오늘' 같은 상대 표현은 쓰지 않는다)
 const WD = "일월화수목금토";
@@ -757,7 +757,7 @@ function pubTag(it){
 const slideName = (c, i) => i === 0 ? "커버" : ["new", "expert"].includes(c.template) && i === c.slides.length - 1 ? "마지막 장" : `${i + 1}장`;
 const btn = (act, id, label, cls="") => `<button class="btn ${cls}" data-act="${act}" data-id="${id}" ${decOn() ? "" : "disabled"}>${label}</button>`;
 
-/* 점수 이유 보기: 우리 선별 기준, 왜 지금인지, 같은 작품 메일이 또 오면 어떻게 하는지 (데이터로 계산) */
+/* 점수 이유 보기: 우리 선별 기준, 왜 지금인지, 동일한 메일이 또 오면 어떻게 하는지 (데이터로 계산) */
 function whyNow(it, sibs){
   if (it.not_news) return "";
   const pass = DB.candidate_total || 70, sc = it.scores || {}, t = sc.timeliness?.score ?? 0;
@@ -785,16 +785,16 @@ function whyNow(it, sibs){
     const inWin = kd ? all.filter(x => gap(kd, x.received_at.slice(0, 10)) <= 21).length : 0;
     mails = `<b>${md(first)}부터 ${md(last)}까지 ${all.length}통</b> 받았어요.`
       + (kd && fn0 != null && fn0 > 21 ? ` 처음 메일은 ${ty} ${fn0}일 전이라 이르다고 봤고, 적기(D-21)에 들어온 건 그중 ${inWin}통이에요.` : "")
-      + `<small>메일 하나하나가 아니라 <b>작품 하나</b>를 소재로 봐요. 같은 작품 메일은 이 카드 하나로 묶고, 그중 점수가 가장 높은 메일로 판단해요.</small>`;
+      + `<small>메일 하나하나가 아니라 <b>소재 하나</b>로 봐요. 동일한 메일은 이 카드 하나로 묶고, 그중 점수가 가장 높은 메일로 판단해요.</small>`;
   }
   const g = [it, ...sibs], made = g.some(x => ["제작","수정 중","검수","발행"].includes(eff(x))), pub = g.some(x => eff(x) === "발행");
-  const next = pub ? `이미 발행했어요. 앞으로 오는 같은 작품 메일은 이 카드에 쌓이기만 하고 <b>다시 추천하지 않아요</b>.`
-    : made ? `시안을 이미 만들었어요. 앞으로 오는 같은 작품 메일은 이 카드에 쌓이기만 하고 <b>새 소재로 다시 올라오지 않아요</b>.`
-    : `같은 작품 메일은 이 카드에 쌓여요. <b>한 작품은 한 번만 올리고</b>, 올린 뒤에는 다시 추천하지 않아요.`;
+  const next = pub ? `이미 발행했어요. 앞으로 오는 동일한 메일은 이 카드에 쌓이기만 하고 <b>다시 추천하지 않아요</b>.`
+    : made ? `시안을 이미 만들었어요. 앞으로 오는 동일한 메일은 이 카드에 쌓이기만 하고 <b>새 소재로 다시 올라오지 않아요</b>.`
+    : `동일한 메일은 이 카드에 쌓여요. <b>한 소재는 한 번만 올리고</b>, 올린 뒤에는 다시 추천하지 않아요.`;
   return `<div><div class="lbl">왜 이 소재를, 왜 지금?</div><div class="why">
     <div><span class="q">우리 선별 기준</span><span class="a">${crit}</span></div>
     <div><span class="q">왜 지금</span><span class="a">${now}</span></div>
-    ${mails ? `<div><span class="q">같은 작품 메일</span><span class="a">${mails}</span></div>` : ""}
+    ${mails ? `<div><span class="q">동일한 메일</span><span class="a">${mails}</span></div>` : ""}
     <div><span class="q">또 메일이 오면</span><span class="a">${next}<small>새 스틸·예매 기록 같은 후속 메일은 같은 소식으로 봐요. 시사회·GV 초대처럼 직접 갈 수 있는 행사 소식이 오면 사람이 따로 판단해 주세요.</small></span></div>
   </div></div>`;
 }
@@ -844,13 +844,13 @@ function itemHTML(g){
     {"제작":`<span class="tag blue">시안 만드는 중</span>`, "수정 중":`<span class="tag blue">수정 중</span>`, "검수":`<span class="tag green">시안 완성</span>`, "발행":`<span class="tag dday">발행 완료</span>`}[st] || "",
     st === "후보" ? "" : it.miss ? `<span class="tag amber">${esc(it.miss)}</span>` : "",
     it.deadline ? `<span class="tag red">마감 ${md(it.deadline)}</span>` : "",
-    g.sibs.length ? `<span class="tag">같은 작품 메일 ${g.sibs.length + 1}통</span>` : "",
+    g.sibs.length ? `<span class="tag">동일한 메일 ${g.sibs.length + 1}통</span>` : "",
   ].join("");
   const made = ["제작","수정 중","검수","발행"].includes(st);
   const acts = it.not_news ? "" : made ? `<button class="btn" data-goto="${it.id}">시안 보기 →</button>`
     : `<button class="btn ok" data-slmake="${it.id}" ${decOn() ? "" : "disabled"}>🎨 시안 만들기</button>`
       + (st === "보류" ? `<button class="btn bad" disabled title="이미 보류된 소재예요">보류</button>` : btn("hold", it.id, "보류", "bad"));
-  // 바닥 줄: 왼쪽 태그(같은 작품 메일 N통 등), 오른쪽 버튼. 오른쪽 '자세히 보기'와 같은 바닥선
+  // 바닥 줄: 왼쪽 태그(동일한 메일 N통 등), 오른쪽 버튼. 오른쪽 '자세히 보기'와 같은 바닥선
   return infoCard(g, {cls: "", id: it.id,
     row: `<div class="foot"><div class="ftags">${tags}${decidedLine(it)}</div><div class="facts">${acts}</div></div>`});
 }
@@ -923,7 +923,7 @@ function srcView(id, m, g, inline){
   return `<div class="srcmeta"><b>${esc(m.subject)}</b>${esc((m.sender || "").replace(/<[^>]*>|"/g, "").trim())} · ${fmt(m.received_at)}${SHARE ? "" : ` · <a href="#" data-mail="${esc(id)}">받은 메일함에서 열기</a>`}</div>
     <div class="srcimgs">${srcImgs(m).map(u => `<img loading="lazy" src="${esc(u)}" data-pimg alt="" ${okImg}>`).join("")}</div>
     <div class="srcdoc">${readable(m.text || "")}</div>
-    ${all.length > 1 ? `<div class="srcnav"><div class="lbl">이 작품으로 온 메일 ${all.length}통</div>${all.map(o => `<button class="${o.id === id ? "on" : ""}" ${attr}="${esc(o.id)}"><b>${fmt(o.received_at)}</b><span>${esc(o.subject)}</span></button>`).join("")}</div>` : ""}`;
+    ${all.length > 1 ? `<div class="srcnav"><div class="lbl">동일한 메일 ${all.length}통</div>${all.map(o => `<button class="${o.id === id ? "on" : ""}" ${attr}="${esc(o.id)}"><b>${fmt(o.received_at)}</b><span>${esc(o.subject)}</span></button>`).join("")}</div>` : ""}`;
 }
 const groupOf = id => groups().find(g => g.rep.id === id || g.sibs.some(s => s.id === id));
 function openSource(id){
