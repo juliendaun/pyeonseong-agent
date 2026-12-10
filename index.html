@@ -523,12 +523,17 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .xmas .snowman{display:block}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 .xmas header{position:relative}
-.lights{display:none;position:absolute;left:0;right:0;bottom:-9px;height:14px;pointer-events:none;z-index:5;overflow:hidden}
+/* 헤더 아래 솔잎 가랜드 + 금빛 전구, 헤더 가운데 리스 */
+.xmas header .wrap{padding-bottom:30px}
+.lights{display:none;position:absolute;left:0;right:0;bottom:2px;height:34px;pointer-events:none;z-index:5}
 .xmas .lights{display:block}
-.lights::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;border-bottom:1px solid rgba(214,190,140,.35);border-radius:0 0 50% 50%/0 0 100% 100%}
-.lights i{position:absolute;top:5px;width:5px;height:7px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#ffe3a3;box-shadow:0 0 4px 1px rgba(255,214,140,.85),0 0 12px 3px rgba(255,196,110,.35);animation:twinkle 3.2s ease-in-out infinite}
-.lights i::before{content:"";position:absolute;left:1px;top:-2px;width:3px;height:3px;border-radius:1px;background:#b8a27a}
-@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
+.lights svg.gar{position:absolute;inset:0 0 auto 0;width:100%;height:30px}
+.lights i{position:absolute;width:7px;height:10px;margin-left:-3.5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 40% 35%,#fffbe8,#ffd98a 55%,#f0b44c);box-shadow:0 0 6px 2px rgba(255,214,140,.95),0 0 18px 6px rgba(255,190,100,.45);animation:twinkle 2.8s ease-in-out infinite}
+.lights i::before{content:"";position:absolute;left:1.5px;top:-3px;width:4px;height:4px;border-radius:1px;background:#3d4a3a}
+@keyframes twinkle{0%,100%{opacity:1;filter:brightness(1.1)}50%{opacity:.6;filter:brightness(.85)}}
+.wreath{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%);pointer-events:none}
+.xmas .wreath{display:block}
+@media (max-width:900px){.wreath{display:none!important}}
 .seasonbtn{margin-left:auto;display:flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 6px;border:1px solid #2c2c2c;background:#1b1b1b;color:#d6d6d6;border-radius:999px;font-size:12.5px;font-weight:600}
 .seasonbtn:hover{border-color:#444;color:#fff}
 .seasonbtn .sw{position:relative;width:34px;height:20px;border-radius:999px;background:#3a3a3a;transition:background .25s}
@@ -537,8 +542,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .xmas .seasonbtn .sw{background:#c9a96a}
 .xmas .seasonbtn .sw i{transform:translateX(14px)}
 .xmas .seasonbtn .sw i::before{color:#b08a3e}
-.live{margin-left:10px}
-@media (max-width:760px){.snowman{width:88px;right:6px;opacity:.85}}
+.live{margin-left:-8px}
 @media (prefers-reduced-motion:reduce){.snowman,.lights i{animation:none}}
 /* 눈사람 이스터에그: 눈이 마우스를 따라보고, 누르면 통통, 빨리 다섯 번 누르면 '눈송이 잡기' 15초 게임 */
 .snowman{pointer-events:auto;cursor:pointer;z-index:20}
@@ -582,6 +586,13 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
   <h1>인스타그램 콘텐츠 에이전트<small id="gen">불러오는 중</small></h1></div>
   <button class="seasonbtn" id="seasonBtn" hidden><span class="sw"><i></i></span><span class="lb">눈 내리기</span></button>
   <span class="live" id="live"><i></i><span id="liveTxt">연결 확인 중</span></span>
+<svg class="wreath" viewBox="0 0 100 100" aria-hidden="true">
+  <g id="wrLeaf"><ellipse cx="0" cy="-34" rx="7" ry="12" fill="#3d7550"/><ellipse cx="5" cy="-30" rx="5" ry="10" fill="#5a9468" transform="rotate(25 5 -30)"/><ellipse cx="-5" cy="-31" rx="5" ry="9" fill="#2f5e3e" transform="rotate(-25 -5 -31)"/></g>
+  <g transform="translate(50 52)" id="wrRing"></g>
+  <g transform="translate(50 52)"><circle cx="-22" cy="20" r="3.6" fill="#b3263a"/><circle cx="-17" cy="23" r="3.2" fill="#c9364a"/><circle cx="25" cy="-16" r="3.4" fill="#b3263a"/><circle cx="29" cy="-11" r="3" fill="#c9364a"/><circle cx="-26" cy="-14" r="2.8" fill="#d9b46a"/><circle cx="24" cy="22" r="2.8" fill="#d9b46a"/></g>
+  <g transform="translate(50 84)"><path d="M0 0 C-14 -12 -22 -4 -16 4 C-12 9 -4 4 0 0Z" fill="#9e2534"/><path d="M0 0 C14 -12 22 -4 16 4 C12 9 4 4 0 0Z" fill="#9e2534"/>
+    <path d="M-2 2 L-9 16 L-4 14 L-2 18Z M2 2 L9 16 L4 14 L2 18Z" fill="#86202d"/><circle r="4" fill="#b8323f"/></g>
+</svg>
 </div><div class="lights" id="lights"></div></header>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="snbubble" id="snBubble" hidden></div>
@@ -1720,8 +1731,21 @@ addEventListener("hashchange", () => { if (location.hash === "#select") location
   if (!(m === 12 || (m === 1 && d <= 15))) return;
   const btn = $("#seasonBtn"); btn.hidden = false;
   let on = true; try{ on = localStorage.getItem("pyeonseong_snow") !== "off" }catch{}
-  const L = $("#lights"), gap = 38, n = Math.ceil(innerWidth / gap);   // 따뜻한 금빛 전구 한 가지 색, 천천히 엇갈려 깜빡임
-  L.innerHTML = Array.from({length: n}, (_, i) => `<i style="left:${i * gap + 14}px;animation-delay:${((i * 7) % 11) * .29}s"></i>`).join("");
+  // 리스: 잎 묶음을 둥글게 돌려 붙인다
+  const ring = $("#wrRing"); if (ring && !ring.childNodes.length) ring.innerHTML = Array.from({length: 14}, (_, k) => `<use href="#wrLeaf" transform="rotate(${k * 360 / 14})"/>`).join("");
+  // 솔잎 가랜드: 120px 마다 늘어진 줄, 줄마다 금빛 전구 4개 (천천히 엇갈려 깜빡임)
+  const L = $("#lights"), SW = 120;
+  const drawGarland = () => {
+    const W = innerWidth, n = Math.ceil(W / SW) + 1, y = t => 3 + 15 * Math.sin(Math.PI * t);
+    let d = "", bulbs = "";
+    for (let k = 0; k < n; k++){ const x0 = k * SW;
+      d += `M${x0} 3 Q${x0 + SW / 2} 33 ${x0 + SW} 3 `;
+      [.2, .4, .6, .8].forEach((t, j) => bulbs += `<i style="left:${x0 + SW * t}px;top:${y(t) + 3}px;animation-delay:${((k * 4 + j) * 7 % 13) * .23}s"></i>`);
+    }
+    L.innerHTML = `<svg class="gar" viewBox="0 0 ${W} 30" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#24442e" stroke-width="7" stroke-linecap="round"/>
+      <path d="${d}" fill="none" stroke="#3d7550" stroke-width="4.5" stroke-dasharray="2 3" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#6aa77a" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/></svg>` + bulbs;
+  };
+  drawGarland(); addEventListener("resize", drawGarland);
   const cv = $("#snow"), ctx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let W, H, flakes = [], raf = 0;
   const size = () => { const r = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0) };
