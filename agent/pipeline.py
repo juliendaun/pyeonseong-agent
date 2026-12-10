@@ -261,7 +261,7 @@ def refresh_caption(llm, item):
     content = load(DATA / "drafts" / item["id"] / "content.json", {})
     set_caption(item["card"], llm.caption_only(SETTINGS["model"], mail, item, slides_text(content),
                                                content.get("template", "person")), llm, (mail or {}).get("selected_by", ""),
-                item.get("source") == "manual")
+                wants_curator(item))
 
 
 def save_attachments(item, files):
@@ -377,7 +377,7 @@ def make_card(llm, item, feedback=None, siblings=(), files=()):
         d["brand_logo"] = prev["brand_logo"]
     for old in out.glob("slide_*.jpg"):
         old.unlink()
-    save(out / "content.json", to_render_content(d, images, template, item.get("source") == "manual"))
+    save(out / "content.json", to_render_content(d, images, template, wants_curator(item)))
     save(out / "draft.json", d)
     slides = render_cards.render(out / "content.json", out)
     item["card"] = {
@@ -393,7 +393,7 @@ def make_card(llm, item, feedback=None, siblings=(), files=()):
         "created_at": datetime.now(TZ).isoformat(timespec="seconds"),
     }
     selected = mail.get("selected_by") or ", ".join(e["name"] for e in d.get("experts", []) if e.get("name"))
-    set_caption(item["card"], d, llm, selected, item.get("source") == "manual")
+    set_caption(item["card"], d, llm, selected, wants_curator(item))
     if item.get("source") == "manual":   # 직접 만들기는 제목 칸이 없다: AI가 지은 이름으로 목록 제목을 바꾼다
         item["title"] = d.get("work_title") or d["cover_title"].replace(",", "").strip()
     item.pop("card_error", None)
@@ -416,6 +416,11 @@ def rerender(item):
         print("새 그림 틀로 다시 그림:", item["title"])
     except Exception:
         traceback.print_exc()
+
+
+def wants_curator(item):
+    """기자(Curated by) 장은 트라이브 시안에만. 뉴스레터, 행사 시안에는 넣지 않는다 (12/11)."""
+    return item.get("source") == "manual" and item.get("kind") != "행사"
 
 
 def strip_curator(item):

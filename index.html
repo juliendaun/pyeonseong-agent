@@ -561,6 +561,9 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 @media (max-width:760px){.snowman{width:64px;right:4px}.snbubble{right:66px;bottom:80px}.snscore{bottom:94px}}
 /* 행사: 편성 에이전트 롱리스트 불러오기 */
 .evpick{margin:0 0 22px;padding:0 0 20px;border-bottom:1px solid var(--line2)}
+.mform.ev .tplpick{display:none}
+.evhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.evhead .step{margin:0}.evhead .step span{font-weight:500;color:var(--faint);margin-left:6px;letter-spacing:0}
 .evbar{display:flex;gap:10px;align-items:center}
 .evbar input[type=search]{flex:1;height:42px;border:1px solid var(--line);border-radius:999px;padding:0 18px;font:inherit;font-size:14.5px;background:#fafaf8}
 .evbar input[type=search]:focus{outline:0;border-color:#111;background:#fff}
@@ -655,18 +658,19 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
   <section id="manual" hidden>
     <form class="mform" id="mform">
       <div class="evpick" id="evPick" hidden>
-        <p class="step">🎪 편성 에이전트에서 불러오기</p>
+        <div class="evhead"><p class="step">📋 편성 에이전트 롱리스트 미리보기 <span>눌러서 고르면 아래 글 칸이 채워져요</span></p>
+          <a class="btn sm" href="https://parkmuseong.github.io/pyeonseong_eval/longlist_new.html" target="_blank" rel="noopener">편성 에이전트 열기 ↗</a></div>
         <div class="evbar"><input id="evQ" type="search" placeholder="행사명, 장소, 분류로 찾기 (예: 오페라, 국립극장, 축제)" autocomplete="off"><label class="evpast"><input type="checkbox" id="evPast"> 지난 일정도</label></div>
         <div class="evlist" id="evList"><div class="evmsg">불러오는 중…</div></div>
         <div class="evsel" id="evSel" hidden></div>
       </div>
-      <p class="step">어떤 콘텐츠를 만들까요?</p>
-      <div class="seg" role="radiogroup">
+      <p class="step tplpick">어떤 콘텐츠를 만들까요?</p>
+      <div class="seg tplpick" role="radiogroup">
         <label><input type="radio" name="template" value="person" checked><span>🔎 화제작 / 화제인물 (월)</span></label>
         <label><input type="radio" name="template" value="expert"><span>🎓 전문가 픽 (수)</span></label>
         <label><input type="radio" name="template" value="new"><span>🎬 신작 소개 (금)</span></label>
       </div>
-      <p class="seg-desc" id="tplDesc"></p>
+      <p class="seg-desc tplpick" id="tplDesc"></p>
       <div class="mgrid">
         <label class="p-only">종류<select name="kind"><option>영화</option><option>시리즈</option><option>전시</option><option>공연</option><option>서적</option><option>애니</option><option>행사</option><option>기타</option></select></label>
         <label class="p-only">날짜 (선택)<span class="pair"><select name="date_type"><option>개봉</option><option>공개</option><option>오픈</option><option>행사</option><option>출간</option></select><input type="date" name="date"></span></label>
@@ -1589,6 +1593,12 @@ let EV = null, EV_PICK = null, EV_MODE = false;
 function setEventMode(on){
   EV_MODE = on;
   $("#evPick").hidden = !on;
+  const fm = $("#mform"); fm.classList.toggle("ev", on);
+  if (on){ fm.elements.template.value = "person";
+    $("#hText").textContent = "행사 소개, 일정, 장소, 티켓, 참여 아티스트를 적어 주세요. 롱리스트에서 고르면 저절로 채워져요";
+    $("#hPhoto").textContent = "주관사에서 받은 사진 (포스터, 현장, 행사 이미지). 5장 이상이면 좋아요";
+    fm.elements.credit.placeholder = "예: 국립극장, 주최사 이름";
+  } else { fm.elements.credit.placeholder = "예: ㈜마노엔터테인먼트"; tplChanged() }
   if (on && !EV){
     EV = [];
     fetch(EV_SRC + "?v=" + new Date().toISOString().slice(0, 10)).then(r => r.text()).then(t => {
