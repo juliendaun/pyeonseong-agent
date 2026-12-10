@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T14:52+09:00",
+ "generated_at": "2026-12-10T14:54+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -27690,6 +27690,58 @@
    "miss": null,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a25e7e21f6eab20",
+   "source": "gmail",
+   "subject": "[보도자료 / 배포 즉시 보도] 경기문화재단, 인권‧윤리경영 실천 성과 빛났다",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-10T14:47:21+09:00",
+   "n_images": 1,
+   "n_web": 1,
+   "scored_at": "2026-12-10T14:54+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "경기문화재단 인권경영·청렴대상 수상",
+   "publisher": "경기문화재단",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "경기문화재단 인권감사실 직원 2명이 인권경영 유공 도지사 표창과 제15회 경기도 청렴대상 최우수상을 각각 받았다는 기관 성과 보도",
+   "reason": "기관 내부 수상 성과 보도라 문화 소재로 쓸 수 없음",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "행사 날짜 없는 지난 수상 결과 보도"
+    },
+    "buzz": {
+     "score": 0,
+     "reason": "대중이 관심 가질 화제 요소 없음"
+    },
+    "experience": {
+     "score": 0,
+     "reason": "독자가 직접 경험할 방법 없음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "첨부·본문 이미지는 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 0,
+     "reason": "저장하거나 공유할 이유 없음"
+    }
+   },
+   "bonus": [],
+   "total": 12,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": null
   },
   {
    "id": "1a21a35cedb5ea48",
