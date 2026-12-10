@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T10:25+09:00",
+ "generated_at": "2026-12-10T10:44+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -14816,6 +14816,63 @@
    "miss": null,
    "d_day": -1,
    "decision": null
+  },
+  {
+   "id": "1a25d96f99b652ec",
+   "source": "gmail",
+   "subject": "<유 캔 씨 에브리씽> 개봉 첫날 동시기 개봉작 박스오피스 1위! CGV 골든에그지수 97% 역대급 호평으로 입소문 흥행 스타트!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-10T10:15:02+09:00",
+   "n_images": 0,
+   "n_web": 63,
+   "scored_at": "2026-12-10T10:44+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "유 캔 씨 에브리씽",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2026-12-09",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "A24 다큐 '유 캔 씨 에브리씽' 12/9 개봉, 첫날 동시기 개봉작 1위·골든에그 97%",
+   "reason": "개봉 D+1 흥행 1위, 이동진 BEST10 선정작",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "12/9 개봉, 오늘 D+1로 공개 직후"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "동시기 개봉작 1위, A24·네이선 필더, 해외 시상 다수"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 상영 중"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "본문 이미지·포스터 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "입소문 화제작, 볼 영화 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 10,
+     "rule": "3MC·코치가 참여하거나 언급 가능 (예: 이동진이 평한 감독의 신작)"
+    }
+   ],
+   "total": 98,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -1
   },
   {
    "id": "1a257ea5686828e4",
