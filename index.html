@@ -131,16 +131,47 @@ details.more>summary{cursor:pointer;color:var(--sub);font-size:13.5px;font-weigh
 details.more>summary::before{content:"▸ ";}
 details.more[open]>summary::before{content:"▾ ";}
 .detail{display:grid;gap:16px;font-size:14.5px}
+.dv{display:grid;gap:22px;font-size:14.5px;line-height:1.65;color:var(--ink2);letter-spacing:-.01em;word-break:keep-all}
+.dv .lbl{font-size:12px;font-weight:700;color:var(--faint);letter-spacing:.02em;margin:0 0 8px}
+.dv .hero{display:flex;align-items:center;gap:14px;padding:16px 18px;background:#f7f6f3;border-radius:14px}
+.dv .hero .tot{font-size:40px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.dv .hero .tot small{font-size:14px;font-weight:600;color:var(--sub);letter-spacing:0;margin-left:3px}
+.dv .hero .tot.t1{color:var(--green)}.dv .hero .tot.t2{color:var(--blue)}
+.dv .hero .hs{flex:1;min-width:0;font-size:14px;color:var(--ink2)}
+.dv .hero .hs .tag{margin-bottom:4px}
+.dv .sum{font-size:15.5px;line-height:1.7;color:var(--ink);margin:0}
+.dv .why{margin:0;padding:12px 14px;border-left:3px solid var(--line);background:#fbfaf8;border-radius:0 10px 10px 0;font-size:14px;color:var(--ink2)}
+.dv .axes{display:grid;gap:0;border-top:1px solid var(--line2)}
+.dv .ax{display:grid;grid-template-columns:84px 110px minmax(0,1fr);gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line2)}
+.dv .ax .nm{font-weight:700;color:var(--ink);font-size:14px}
+.dv .ax .sv{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-weight:800;font-size:14px;color:var(--ink)}
+.dv .ax .sv small{color:var(--faint);font-weight:600;font-size:12px}
+.dv .ax .tr{flex:1;height:5px;background:#efede9;border-radius:5px;overflow:hidden}
+.dv .ax .tr i{display:block;height:100%;background:var(--blue);border-radius:5px}
+.dv .ax.low .tr i{background:#cdc9c3}.dv .ax.low .sv{color:var(--sub)}
+.dv .ax .rs{font-size:13.5px;color:var(--ink2)}
+.dv .bonus{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dv .bonus span{font-size:12.5px;padding:4px 10px;border-radius:999px;background:#eef4ff;color:#2f5bc4;font-weight:600}
+.dv .bonus span.minus{background:#fdeeee;color:#c0281f}
+.dv .formula{font-size:12px;color:var(--faint);margin-top:8px}
+.dv .mail{font-size:13.5px;color:var(--sub);line-height:1.6}
+.dv .mail b{display:block;color:var(--ink);font-size:14px;font-weight:700}
+.dv .mail a, .dv .sibs a{color:var(--ink);font-weight:600}
+.dv .sibs{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:13.5px}
+.dv .sibs span{color:var(--faint);margin-left:4px}
+@media(max-width:600px){.dv .ax{grid-template-columns:72px minmax(0,1fr)}.dv .ax .rs{grid-column:1/-1}}
 .detail .lbl{font-size:12.5px;color:var(--sub);font-weight:700;margin-bottom:4px}
 .detail table{border-collapse:collapse;width:100%}
 .detail td{padding:8px 10px 8px 0;vertical-align:top;border-bottom:1px solid var(--line2)}
 .detail td:first-child{white-space:nowrap;font-weight:700;width:1%}
 .detail td.n{text-align:right;width:1%;font-variant-numeric:tabular-nums;font-weight:800}
-.pocard{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:11px;box-shadow:var(--shadow);transition:box-shadow .22s,border-color .22s}
+.pocard{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px;box-shadow:var(--shadow);transition:box-shadow .22s,border-color .22s}
 .pocard.picked{border-color:#e5483a;box-shadow:0 0 0 1px #e5483a,0 2px 4px rgba(0,0,0,.05),0 8px 22px rgba(0,0,0,.1)}
 .pocard.ok{border-color:#cde9d6}.pocard.reject{opacity:.75}
 .pocard .ttl .slchk{width:18px;height:18px;accent-color:#111;flex:none;margin:0 2px 0 0}
-.pocard .slmain .sum{margin:6px 0 6px}
+.pocard .slmain h3{font-size:16.5px;letter-spacing:-.03em}
+.pocard .slmain .sum{margin:8px 0 10px;font-size:14px;line-height:1.6}
+.pocard .slmain>.row{margin-top:12px;padding-top:10px;border-top:1px solid var(--line2)}
 .pocard .pimgs{display:flex;gap:6px;margin:8px 0 10px;overflow-x:auto;max-width:100%}
 .pocard .pimgs:empty{display:none}
 .pocard .pimgs img{height:78px;border-radius:7px;cursor:zoom-in;flex:none;background:#eee}
@@ -155,9 +186,10 @@ details.more[open]>summary::before{content:"▾ ";}
 .slcard .pthumb{width:72px;height:90px;border-radius:8px;flex:none;overflow:hidden;background:#f1efeb}
 .slcard .pthumb:empty{display:none}
 .slcard .pthumb img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
-.slmain .pts{margin:0 0 8px;display:grid;gap:2px;font-size:13px;color:var(--ink2)}
+.slmain .pts{margin:0 0 8px;display:grid;gap:3px;font-size:13px;color:var(--ink2)}
 .slmain .pts div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.slmain .pts .k{color:var(--sub);font-weight:700;margin-right:6px}
+.slmain .pts .k{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:5px;margin-right:7px;background:#eaf6ee;color:#1f7a3f;vertical-align:1px}
+.slmain .pts .k.bad{background:#fdf1e4;color:#b05a00}
 .slmain .lnk{font-size:12.5px;font-weight:600;color:var(--sub);text-decoration:none;padding:4px 6px;border-radius:6px}
 .slmain .lnk:hover{color:var(--ink);background:#f4f2ee}
 .srcmeta{font-size:13px;color:var(--sub);line-height:1.5}
@@ -567,19 +599,21 @@ const slideName = (c, i) => i === 0 ? "커버" : ["new", "expert"].includes(c.te
 const btn = (act, id, label, cls="") => `<button class="btn ${cls}" data-act="${act}" data-id="${id}" ${decOn() ? "" : "disabled"}>${label}</button>`;
 
 function detailHTML(it, sibs){
-  const rows = it.not_news || !it.scores ? "" : `<div><div class="lbl">점수 이유</div><table>${AX.map(([k, name]) => {
-    const s = it.scores[k] || {score:0, reason:""};
-    return `<tr><td>${name}</td><td class="n">${s.score}</td><td>${esc(s.reason)}</td></tr>`}).join("")}
-    ${(it.bonus || []).map(b => `<tr><td>${b.points > 0 ? "가점" : "감점"}</td><td class="n">${b.points > 0 ? "+" : ""}${b.points}</td><td>${esc(b.rule)}</td></tr>`).join("")}
-    <tr><td>총점</td><td class="n">${it.total}</td><td style="color:var(--sub)">다섯 항목 합 × 0.8 + 가점/감점</td></tr></table></div>`;
-  return `<div class="detail">
-    ${it.summary ? `<div><div class="lbl">내용 요약</div>${esc(it.summary)}</div>` : ""}
-    <div><div class="lbl">AI 판단</div>${esc(it.reason)}</div>
-    ${rows}
-    ${it.deadline ? `<div><div class="lbl">마감 (RSVP, 엠바고)</div>${esc(it.deadline)}</div>` : ""}
-    <div><div class="lbl">받은 메일</div>${esc(it.subject)}<br><span style="color:var(--sub)">${esc(it.sender)} / ${fmt(it.received_at)} / 첨부 사진 ${it.n_images}장${it.n_web ? ` / 본문 이미지, 링크 ${it.n_web}개` : ""}</span><br>
-      <a href="#" data-srcview="${esc(it.id)}">📄 보도자료 원문 보기</a></div>
-    ${sibs.length ? `<div><div class="lbl">같은 작품으로 온 다른 메일 ${sibs.length}통</div><ul class="sibs">${sibs.map(s => `<li><a href="#" data-srcview="${esc(s.id)}">${esc(s.subject)}</a> (${fmt(s.received_at)})</li>`).join("")}</ul></div>` : ""}
+  const t = it.total >= 85 ? "t1" : it.total >= 70 ? "t2" : "";
+  const hero = it.not_news ? "" : `<div class="hero"><div class="tot ${t}">${it.total ?? "–"}<small>/ 100</small></div>
+    <div class="hs">${it.ai_status === "후보" ? `<span class="tag hot">⭐ AI 추천</span><br>` : ""}${[esc(it.kind), esc(it.publisher)].filter(Boolean).join(" · ")}${it.key_date ? `<br>${esc(it.key_date_type)} ${md(it.key_date)}${it.end_date ? "~" + md(it.end_date) : ""} · ${dday(ddayOf(it.key_date))}` : ""}${it.deadline ? `<br>마감 ${esc(it.deadline)}` : ""}</div></div>`;
+  const axes = it.not_news || !it.scores ? "" : `<div><div class="lbl">항목별 점수</div><div class="axes">${AX.map(([k, name]) => {
+      const s = it.scores[k] || {score:0, reason:""};
+      return `<div class="ax ${s.score <= 10 ? "low" : ""}"><span class="nm">${name}</span><span class="sv">${s.score}<small>/25</small><span class="tr"><i style="width:${s.score / 25 * 100}%"></i></span></span><span class="rs">${esc(s.reason)}</span></div>`}).join("")}</div>
+    ${(it.bonus || []).length ? `<div class="bonus">${it.bonus.map(b => `<span class="${b.points < 0 ? "minus" : ""}">${b.points > 0 ? "+" : ""}${b.points} ${esc(b.rule)}</span>`).join("")}</div>` : ""}
+    <div class="formula">총점 = 다섯 항목 합 × 0.8 + 가점/감점</div></div>`;
+  return `<div class="dv">
+    ${hero}
+    ${it.summary ? `<p class="sum">${esc(it.summary)}</p>` : ""}
+    <div><div class="lbl">AI 판단</div><p class="why">${esc(it.reason)}</p></div>
+    ${axes}
+    <div><div class="lbl">받은 메일</div><div class="mail"><b>${esc(it.subject)}</b>${esc((it.sender || "").replace(/<[^>]*>|"/g, "").trim())} · ${fmt(it.received_at)}<br><a href="#" data-srcview="${esc(it.id)}">📄 보도자료 원문 보기 →</a></div></div>
+    ${sibs.length ? `<div><div class="lbl">같은 작품으로 온 다른 메일 ${sibs.length}통</div><ul class="sibs">${sibs.map(s => `<li><a href="#" data-srcview="${esc(s.id)}">${esc(s.subject)}</a><span>${fmt(s.received_at)}</span></li>`).join("")}</ul></div>` : ""}
   </div>`;
 }
 /* 메일함 원문 열기: 브라우저에 Gmail 계정이 여러 개면 u/0 이 다른 계정이라 엉뚱한 곳으로 간다.
@@ -629,8 +663,8 @@ function points(it){
   const sc = it.scores || {}, ax = AX.filter(([k]) => sc[k]);
   if (!ax.length) return "";
   const top = ax.reduce((a, b) => sc[b[0]].score > sc[a[0]].score ? b : a), low = ax.reduce((a, b) => sc[b[0]].score < sc[a[0]].score ? b : a);
-  const row = (k, [key, name]) => `<div title="${esc(name + ": " + sc[key].reason)}"><span class="k">${k}</span>${esc(sc[key].reason)}</div>`;
-  return `<div class="pts">${row("👍", top)}${sc[low[0]].score <= 15 ? row("⚠️", low) : ""}</div>`;
+  const row = (k, cls, [key, name]) => `<div title="${esc(name + ": " + sc[key].reason)}"><span class="k ${cls}">${k}</span>${esc(sc[key].reason)}</div>`;
+  return `<div class="pts">${row("좋은 점", "", top)}${sc[low[0]].score <= 15 ? row("걸리는 점", "bad", low) : ""}</div>`;
 }
 const okImg = `onload="if(this.naturalWidth<300||this.naturalHeight<200)this.remove()" onerror="this.remove()"`;
 function hydrateSrc(){
