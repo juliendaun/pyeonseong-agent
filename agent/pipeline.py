@@ -89,6 +89,18 @@ def check_lengths(d, template="person"):
             if rc.text_width(w["title"], rc.font("Bold", rc.S["new_title"]["min_size"]), -0.035) > 1000:
                 problems.append(f"works[{i}].title 이 너무 깁니다.")
         used = [w["image"] for w in works]
+    elif template == "expert":
+        pages = d["pages"]
+        if not 3 <= len(pages) <= 7:
+            problems.append(f"pages 는 3~7개여야 합니다 (현재 {len(pages)}개).")
+        for i, p in enumerate(pages):
+            n, k = len(rc.rich_lines(p["body"], rc.S["ex_body"])), len(p["images"])
+            limit = 8 if k >= 2 else 10
+            if n > limit:
+                problems.append(f"pages[{i}].body 가 {limit}줄을 넘습니다({n}줄). {'230' if k >= 2 else '260'}자 이내로 줄이세요.")
+            if not 1 <= k <= 2:
+                problems.append(f"pages[{i}].images 는 1~2장이어야 합니다.")
+        used = [im["image"] for p in pages for im in p["images"]]
     else:
         pages = d["pages"]
         for i, p in enumerate(pages):
@@ -110,7 +122,7 @@ def check_lengths(d, template="person"):
 
 def sub_line(d, template):
     """커버 제목 아래 한 줄: 화제작은 '소개말 《작품명》', 신작 소개는 소개말만."""
-    if template == "new":
+    if template in ("new", "expert"):
         return d["cover_sub"]
     return f"{d['cover_sub']} 《{d['work_title']}》" if d["cover_sub"] else f"《{d['work_title']}》"
 
@@ -141,6 +153,13 @@ def to_render_content(d, images, template="person"):
                 "zoom": min(max(float(zoom or 1.0), 1.0), 2.0)}
     c = {"template": template, "credit": d["credit"], "cover_sub_line": sub_line(d, template),
          "cover_title": d["cover_title"], "cover_image": img(d["cover_image"], d["cover_focus"], d.get("cover_zoom"))}
+    if template == "expert":
+        c["work_title"] = d["work_title"]
+        c["end_image"] = img(d["end_image"], d["end_focus"])
+        c["pages"] = [{"body": p["body"], "images": [dict(img(im["image"], [0.5, 0.5]), caption_title=im["caption_title"],
+                                                           caption_sub=im["caption_sub"]) for im in p["images"][:2]]}
+                      for p in d["pages"]]
+        return c
     if template == "new":
         works = []
         for w in d["works"]:
@@ -168,7 +187,7 @@ def to_render_content(d, images, template="person"):
 def slides_text(content):
     """본문 다시 쓰기용: 시안에 들어간 글."""
     rows = [content.get("cover_title", ""), content.get("cover_sub_line", "")]
-    rows += [f"{p['heading']}: {p['body']}" for p in content.get("pages", [])]
+    rows += [f"{p['heading']}: {p['body']}" if p.get("heading") else p["body"] for p in content.get("pages", [])]
     rows += [f"{w['title']} ({w['kind']} | {w['date_text']}): {w['synopsis']}" for w in content.get("works", [])]
     return "\n".join(r for r in rows if r)
 
@@ -210,18 +229,27 @@ def gather(item, siblings):
 FIXED_TAGS = ["라이프플러스TV", "plus"]
 
 
-def post_text(caption, hashtags):
-    """인스타 본문 완성본: 본문 + Curated by + 해시태그 (샘플 형식)."""
+EXPERT_TAGS = ["플러스", "PLUS", "라이프플러스티비", "lifeplustv", "콘텐츠큐레이션"]
+
+
+def post_text(caption, hashtags, template="person", selected=""):
+    """인스타 본문 완성본: 본문 + Curated by + 해시태그 (샘플 형식).
+    전문가 픽: 문단 사이 빈 줄 그대로 + Selected by 전문가들 + 고정 태그 5개 뒤에 주제 태그 (12/10 발행본 형식)."""
     tags = [t.lstrip("#").replace(" ", "") for t in hashtags if t.strip()]
+    if template == "expert":
+        body = re.sub(r"\n{3,}", "\n\n", caption.strip())
+        tags = EXPERT_TAGS + [t for t in tags if t not in EXPERT_TAGS][:16]
+        return body + (f"\n\nSelected by {selected}" if selected else "") + "\n\n" + " ".join("#" + t for t in tags)
     tags = [t for t in tags if t not in FIXED_TAGS][:5] + FIXED_TAGS
     cur = SETTINGS.get("curator", {}).get("name", "")
     body = re.sub(r"\n\s*\n+", "\n", caption.strip())     # 문단 사이 빈 줄 없이 줄바꿈 한 번만
     return body + (f"\n🖋️ Curated by {cur}" if cur else "") + "\n" + " ".join("#" + t for t in tags)
 
 
-def set_caption(card, d, llm):
+def set_caption(card, d, llm, selected=""):
     card.update({"caption": d["caption"], "hashtags": d["hashtags"], "comment": d["comment"],
-                 "post_text": post_text(d["caption"], d["hashtags"]), "caption_v": llm.CAPTION_VERSION})
+                 "post_text": post_text(d["caption"], d["hashtags"], card.get("template", "person"), selected),
+                 "caption_v": llm.CAPTION_VERSION})
 
 
 def refresh_caption(llm, item):
@@ -229,7 +257,7 @@ def refresh_caption(llm, item):
     mail = load(DATA / "sources" / item["id"] / "mail.json", None)
     content = load(DATA / "drafts" / item["id"] / "content.json", {})
     set_caption(item["card"], llm.caption_only(SETTINGS["model"], mail, item, slides_text(content),
-                                               content.get("template", "person")), llm)
+                                               content.get("template", "person")), llm, (mail or {}).get("selected_by", ""))
 
 
 def save_attachments(item, files):
@@ -259,7 +287,7 @@ def save_attachments(item, files):
     return got
 
 
-COVER_KEYS = ("cover_title", "cover_sub", "cover_image", "cover_focus", "cover_zoom", "credit")
+COVER_KEYS = ("cover_title", "cover_sub", "cover_image", "cover_focus", "cover_zoom", "credit", "end_image", "end_focus")
 
 
 def keep_other_slides(d, prev, template, feedback):
@@ -270,7 +298,7 @@ def keep_other_slides(d, prev, template, feedback):
     key = "works" if template == "new" else "pages"
     old, new = prev.get(key) or [], d.get(key) or []
     last = len(old) + 2                                   # 신작 마지막 팔로우 장 (커버 사진을 같이 씀)
-    cover_hit = 1 in want or (template == "new" and last in want)
+    cover_hit = 1 in want or (template in ("new", "expert") and last in want)
     if not cover_hit:
         for k in COVER_KEYS:
             if k in prev:
@@ -347,7 +375,7 @@ def make_card(llm, item, feedback=None, siblings=(), files=()):
         "n_photos": len(images),
         "created_at": datetime.now(TZ).isoformat(timespec="seconds"),
     }
-    set_caption(item["card"], d, llm)
+    set_caption(item["card"], d, llm, mail.get("selected_by", ""))
     if item.get("source") == "manual":   # 직접 만들기는 제목 칸이 없다: AI가 지은 이름으로 목록 제목을 바꾼다
         item["title"] = d.get("work_title") or d["cover_title"].replace(",", "").strip()
     item.pop("card_error", None)
@@ -419,6 +447,16 @@ def ingest_manual(decisions, meta, now):
     mid = meta["id"]
     src = DATA / "sources" / mid
     text = decisions.file(meta["text_file"]).decode("utf-8", "ignore") if meta.get("text_file") else ""
+    # 전문가 픽: 앱스 스크립트가 아는 템플릿이 아니라서 글 끝 표시로 받는다 (<<TEMPLATE>>expert, <<SELECTED>>이름들)
+    selected, tpl = "", meta.get("template")
+    for tag in ("<<TEMPLATE>>", "<<SELECTED>>"):          # 페이지가 글 맨 끝에 '…<<SELECTED>>이름<<TEMPLATE>>expert' 순서로 붙인다
+        if tag in text:
+            text, val = text.rsplit(tag, 1)
+            val = val.strip()
+            if tag == "<<SELECTED>>":
+                selected = val
+            elif val == "expert":
+                tpl = "expert"
     # 신작 '작품별로 나눠 넣기': 글 끝 <<CARDS>> 에 작품마다 몇 번째 파일이 사진, 로고인지 적혀 온다
     cards = []
     if "<<CARDS>>" in text:
@@ -468,7 +506,7 @@ def ingest_manual(decisions, meta, now):
     save(src / "mail.json", {
         "id": mid, "subject": meta["title"], "sender": "직접 만들기" + (f" ({meta['who']})" if meta.get("who") else ""),
         "received_at": meta["at"], "text": text[:30000], "images": images, "image_urls": [],
-        "logos": logos, "cards": cards,
+        "logos": logos, "cards": cards, "selected_by": selected,
         "links": [{"url": u, "text": "직접 넣은 자료 링크"} for u in meta.get("links", []) if u.startswith("http")],
     })
     return {
@@ -481,7 +519,7 @@ def ingest_manual(decisions, meta, now):
         "end_date": "", "deadline": "", "venue": "", "summary": meta.get("note") or "",
         "reason": "직접 넣은 자료", "scores": {}, "bonus": [], "total": 0,
         "ai_status": "직접", "status": "제작", "format": "", "hot_new": False, "miss": None,
-        "template": meta.get("template") if meta.get("template") in ("new", "person") else "person",
+        "template": tpl if tpl in ("new", "person", "expert") else "person",
     }
 
 

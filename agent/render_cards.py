@@ -49,6 +49,10 @@ S = {
     "credit": dict(font="Regular", size=20, right=1028, top=1297),
     "info_box": dict(x=776, y=44, w=228, pad_x=21, first=23, size=25, label_value=36, value_pitch=35,
                      group=59, bottom=56),
+    # 전문가 픽 내지 (12/10, 박진영 필모그래피 발행본 기준. 글씨는 화제작 본문과 같은 39px, 줄마다 점선)
+    "ex_body": dict(font="Regular", size=39, track=-0.012, x=46, top=52, leading=72, width=988, max_lines=11),
+    "ex_rule": dict(x0=30, x1=1050, dy=52, color=(176, 176, 176)),
+    "ex_img": dict(x0=46, x1=1034, gap=26, below_text=40, bottom=1262, cap_size=26, cap_pitch=36, cap_gap=14),
     "curator": dict(photo=(62, 316, 330, 584), label_box=(378, 262, 578, 325), label_size=30,
                     x=385, name_top=345, name_size=56, tag_top=439, tag_size=29, tag_pitch=45,
                     bullet_top=581, bullet_size=25, bullet_pitch=44,
@@ -491,6 +495,93 @@ def render_page(c, page):
     return cv
 
 
+# ── 전문가 픽 내지 ───────────────────────────────────────────
+def rich_lines(text, spec):
+    """'**굵게**' 표시가 섞인 글을 줄로 나눈다. 줄 = [(조각, 굵게?)]."""
+    fr, fb = spec_font(spec), font("Bold", spec["size"])
+    tr, width = spec["track"], spec["width"]
+    lines = []
+    for para in text.split("\n"):
+        words, bold = [[]], False
+        for k, run in enumerate(para.split("**")):
+            bold = k % 2 == 1
+            for j, piece in enumerate(run.split(" ")):
+                if j:
+                    words.append([])
+                if piece:
+                    words[-1].append((piece, bold))
+        words = [w for w in words if w]
+        cur, cur_w = [], 0
+        sp = text_width(" ", fr, tr)
+        for w in words:
+            ww = sum(text_width(t, fb if b else fr, tr) for t, b in w)
+            if cur and cur_w + sp + ww > width:
+                lines.append(cur)
+                cur, cur_w = [], 0
+            if cur:
+                cur.append((" ", False))
+                cur_w += sp
+            cur += w
+            cur_w += ww
+        lines.append(cur)
+    return lines
+
+
+def dotted(d, y, x0, x1, color):
+    for x in range(x0, x1, 7):
+        d.line([(x, y), (min(x + 3, x1), y)], fill=color, width=1)
+
+
+def render_expert_page(c, page):
+    cv = paper()
+    d = ImageDraw.Draw(cv)
+    b, r = S["ex_body"], S["ex_rule"]
+    fr, fb = spec_font(b), font("Bold", b["size"])
+    top = b["top"]
+    for ln in rich_lines(page["body"], b)[:b["max_lines"]]:
+        x = b["x"]
+        for t, bold in ln:
+            f = fb if bold else fr
+            put(d, x, round(top), t, f, b["track"], INK)
+            x += text_width(t, f, b["track"])
+        dotted(d, round(top + r["dy"]), r["x0"], r["x1"], r["color"])
+        top += b["leading"]
+    # 사진 1~2장 + 아래 캡션 (사진 비율 그대로, 가는 테두리)
+    g = S["ex_img"]
+    imgs = page.get("images", [])[:2]
+    if imgs:
+        fc = font("Regular", g["cap_size"])
+        cap_h = g["cap_gap"] + 2 * g["cap_pitch"]
+        y0 = round(top - b["leading"] + r["dy"] + g["below_text"])
+        max_h = g["bottom"] - cap_h - y0
+        ims = [Image.open(ROOT / im["file"]).convert("RGB") for im in imgs]
+        ars = [im.width / im.height for im in ims]
+        avail = g["x1"] - g["x0"] - g["gap"] * (len(ims) - 1)
+        h = max(120, min(max_h, avail / sum(ars)))
+        ws = [round(h * a) for a in ars]
+        if len(ims) == 1:
+            xs = [(W - ws[0]) // 2]
+        else:
+            xs = [g["x0"], g["x1"] - ws[1]]
+        d = ImageDraw.Draw(cv)
+        for k, (im, spec, x, w) in enumerate(zip(ims, imgs, xs, ws)):
+            hh = round(h)
+            cv.paste(im.resize((w, hh), Image.LANCZOS), (x, y0))
+            d.rectangle((x, y0, x + w - 1, y0 + hh - 1), outline=(70, 70, 70), width=1)
+            caps = [t for t in (spec.get("caption_title", ""), spec.get("caption_sub", "")) if t]
+            for j, t in enumerate(caps):
+                ty = y0 + hh + g["cap_gap"] + j * g["cap_pitch"]
+                tx = x if (len(ims) == 1 or k == 0) else x + w - text_width(t, fc)
+                put(d, tx, ty, t, fc, 0, (88, 88, 88))
+    who = credit_label(c)
+    if who:
+        cs = S["credit"]
+        fc = spec_font(cs)
+        s_ = f"©{who}"
+        put(d, cs["right"] - text_width(s_, fc), cs["top"], s_, fc, 0, (140, 140, 140))
+    return cv
+
+
 def render_curator(cur):
     k = S["curator"]
     cv = paper()
@@ -531,6 +622,9 @@ def render(content_path, out_dir):
     out.mkdir(parents=True, exist_ok=True)
     if c.get("template") == "new":
         slides = [render_cover(c)] + [render_work(c, w) for w in c["works"]] + [render_follow(c)]
+    elif c.get("template") == "expert":                # 전문가 픽: 커버 + 해설 장 + 마지막 고정 장(배경 사진만 바뀜)
+        slides = [render_cover(c)] + [render_expert_page(c, p) for p in c["pages"]]
+        slides.append(render_follow(dict(c, cover_image=c.get("end_image") or c["cover_image"], credit="")))
     else:
         slides = [render_cover(c)] + [render_page(c, p) for p in c["pages"]]
         if c.get("curator"):
