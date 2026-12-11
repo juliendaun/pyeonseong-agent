@@ -1,0 +1,17 @@
+{
+ "id": "1a264303545794a1",
+ "subject": "[서울시 문화본부] 2026 서울윈터페스티벌 관련 자료 송부",
+ "sender": "\"장윤미\" <jang46@seoul.go.kr>",
+ "received_at": "2026-12-11T17:19:37+09:00",
+ "text": "\\n\r\n- ${ message.title }\\n\r\n${ bigfile.fileName }(66.1 MB) - https://mail.seoul.go.kr/mail/bigfile/download.do?ukey=6b1bb2dc3fec116beb1d47ce\\n (Expire : ${ bigfile.downTerm } )\\n\r\n\n안녕하세요, 서울시 문화정책과 장윤미 주무관입니다.\r\n\n요청주신 2026 서울윈터페스티벌 관련 자료 송부드립니다.\r\n우선은 관련 보도자료 및 보도 사진자료 위주로 보내드립니다.\r\n\n*자료에 '서울시 제공' 등 출처 표기해주시면 감사하겠습니다.\r\n\n추가로 필요하신 사항 있으시면 말씀주세요.\r\n감사합니다. \r\n\n&nbsp;\r\n\n&nbsp;\r\n\n&nbsp;\r\n\n&nbsp;\r\n\n장윤미ㅣ주무관\r\n\n문화본부&nbsp;문화정책과\r\n\n(04520) 서울특별시 중구&nbsp;세종대로&nbsp;124 한국프레스센터, 4층\r\n\nT 02-2133-2521\r\n\n&nbsp;\r\n\n&nbsp;\r\n\n&nbsp;",
+ "images": [],
+ "image_urls": [
+  "https://mail.seoul.go.kr/receipt/enc_notification.do?p=3b7800f9118909c84c85ac73c426bb00b06c06a2632a3b275690be78a0dc5097393a63c848c6d1ef4453330d3e3d4ecc612a817830ad508c0e04b18f1cd3529d91991cee7d6229ec08b230a7f03af351073f1a6199e05ae08061ff797de0c17d"
+ ],
+ "links": [
+  {
+   "url": "https://mail.seoul.go.kr/mail/bigfile/download.do?ukey=6b1bb2dc3fec116beb1d47ce",
+   "text": "(11.25.수석간)(기자설명회) 보도자료 사진자료.zip"
+  }
+ ]
+}
