@@ -547,7 +547,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 }
 /* ── 시즌 장식: 겨울/크리스마스 (12/1 ~ 1/15). 눈은 카드 뒤에서만 내리고, 헤더 아래 전구, 오른쪽 아래 눈사람 ── */
 #snow{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.xmas #snow{display:block}#snow{display:none}
+.seasonon #snow{display:block}#snow{display:none}
 .snowman{position:fixed;right:22px;bottom:6px;width:120px;filter:drop-shadow(0 6px 14px rgba(40,60,90,.12));z-index:-1;pointer-events:none;display:none;animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
 .xmas .snowman{display:block}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
@@ -562,10 +562,10 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .seasonbtn:hover{border-color:#444;color:#fff}
 .seasonbtn .sw{position:relative;width:34px;height:20px;border-radius:999px;background:#3a3a3a;transition:background .25s}
 .seasonbtn .sw i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:10px;font-style:normal;transition:transform .3s cubic-bezier(.4,1.4,.6,1)}
-.seasonbtn .sw i::before{content:"❄";color:#9aa7b4;font-size:10px;line-height:1}
-.xmas .seasonbtn .sw{background:#c9a96a}
-.xmas .seasonbtn .sw i{transform:translateX(14px)}
-.xmas .seasonbtn .sw i::before{color:#b08a3e}
+.seasonbtn .sw i::before{content:attr(data-e);font-size:10px;line-height:1;filter:grayscale(1);opacity:.6}
+.seasonon .seasonbtn .sw{background:var(--sc,#c9a96a)}
+.seasonon .seasonbtn .sw i{transform:translateX(14px)}
+.seasonon .seasonbtn .sw i::before{filter:none;opacity:1}
 .live{margin-left:-8px}
 @media (prefers-reduced-motion:reduce){.snowman,.lights i{animation:none}}
 /* 눈사람 이스터에그: 눈이 마우스를 따라보고, 누르면 통통, 빨리 다섯 번 누르면 '눈송이 잡기' 15초 게임 */
@@ -637,7 +637,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .ghud{font-size:12.5px;color:#7b7f87;font-variant-numeric:tabular-nums;font-weight:600}
 /* 배경 강아지: 가끔 화면 아래를 달려와 눈사람한테 인사하고 간다. 누르면 멍! */
 .dogwrap{position:fixed;left:0;bottom:2px;width:80px;height:56px;z-index:19;display:none;cursor:pointer;will-change:transform}
-.xmas .dogwrap.go{display:block}
+.seasonon .dogwrap.go{display:block}
 .dogwrap svg{width:100%;height:100%;overflow:visible;display:block}
 .dogwrap.left svg{transform:scaleX(-1)}
 .dog .leg{transform-box:fill-box;transform-origin:50% 8%}
@@ -700,7 +700,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 <header><div class="wrap">
   <div class="brand" id="home" title="처음 화면으로"><a class="home" href="./"><img src="template/assets/lifeplus_tv_logo.png" alt="LIFEPLUS TV"></a><span class="bar"></span>
   <h1>인스타그램 콘텐츠 에이전트<small id="gen">불러오는 중</small></h1></div>
-  <button class="seasonbtn" id="seasonBtn" hidden><span class="sw"><i></i></span><span class="lb">눈 내리기</span></button>
+  <button class="seasonbtn" id="seasonBtn" hidden><span class="sw"><i data-e="❄"></i></span><span class="lb">시즌 테마</span></button>
   <span class="live" id="live"><i></i><span id="liveTxt">연결 확인 중</span></span>
 </div><div class="lights" id="lights"></div></header>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -1973,9 +1973,14 @@ $("#home").addEventListener("click", e => { e.preventDefault(); window.scrollTo(
 addEventListener("hashchange", () => { if (location.hash === "#select") location.reload() });
 /* ── 시즌 장식: 12/1 ~ 1/15 겨울(눈, 눈사람, 전구). 헤더의 ❄️ 버튼으로 끄고 켤 수 있다 ── */
 (function season(){
-  const now = new Date(Date.now() + 9 * 3600e3), m = now.getUTCMonth() + 1, d = now.getUTCDate();
-  if (!(m === 12 || (m === 1 && d <= 15))) return;
+  // 계절마다 배경이 바뀐다: 봄(3~5월) 벚꽃잎, 여름(6~8월) 비눗방울, 가을(9~11월) 낙엽, 겨울(12~2월) 눈 + 눈사람 + 전구
+  const m = new Date(Date.now() + 9 * 3600e3).getUTCMonth() + 1;
+  const SEA = ["spring", "summer", "autumn", "winter"].includes(QS.get("season")) ? QS.get("season")
+    : m >= 3 && m <= 5 ? "spring" : m >= 6 && m <= 8 ? "summer" : m >= 9 && m <= 11 ? "autumn" : "winter";
+  const SI = {spring: ["봄", "🌸", "벚꽃잎", "#e9a3b5"], summer: ["여름", "🫧", "비눗방울", "#6fb6d9"], autumn: ["가을", "🍁", "낙엽", "#d08a3c"], winter: ["겨울", "❄", "눈", "#c9a96a"]}[SEA];
   const btn = $("#seasonBtn"); btn.hidden = false;
+  btn.querySelector(".lb").textContent = `시즌 테마 · ${SI[0]}`; btn.querySelector(".sw i").dataset.e = SI[1];
+  document.body.style.setProperty("--sc", SI[3]);
   let on = true; try{ on = localStorage.getItem("pyeonseong_snow2") !== "off" }catch{}
   // 전구: 34px 간격, 전선 곡선을 따라 살짝 내려앉게, 천천히 엇갈려 깜빡임
   const L = $("#lights");
@@ -1995,28 +2000,58 @@ addEventListener("hashchange", () => { if (location.hash === "#select") location
     if (v){ g.beginPath(); for (let i = 0; i < 6; i++){ const a = i * Math.PI / 3; g.lineTo(Math.sin(a) * 6, -Math.cos(a) * 6) } g.closePath(); g.fill() }
     else { g.beginPath(); g.arc(0, 0, 3.2, 0, 6.283); g.fill() }
     return c });
-  const make = y => ({x: Math.random() * W, y: y ?? Math.random() * H, r: 1 + Math.random() * 2.8, v: .35 + Math.random() * .9, w: Math.random() * 6.28, o: .45 + Math.random() * .5,
-    a: Math.random() * 6.28, s: (Math.random() - .5) * .02, k: Math.random() < .5 ? 0 : 1});
+  const LEAF = ["#d9822b", "#c4562b", "#e0a33a", "#b5652e", "#cf7a3a"];
+  const make = y => SEA === "winter"
+    ? {x: Math.random() * W, y: y ?? Math.random() * H, r: 1 + Math.random() * 2.8, v: .35 + Math.random() * .9, w: Math.random() * 6.28, o: .45 + Math.random() * .5,
+       a: Math.random() * 6.28, s: (Math.random() - .5) * .02, k: Math.random() < .5 ? 0 : 1}
+    : SEA === "summer"
+    ? {x: Math.random() * W, y: y ?? Math.random() * H, r: 4 + Math.random() * 9, v: .25 + Math.random() * .55, w: Math.random() * 6.28, o: .35 + Math.random() * .4}
+    : {x: Math.random() * W, y: y ?? Math.random() * H, r: SEA === "spring" ? 5 + Math.random() * 4 : 7 + Math.random() * 6, v: .45 + Math.random() * .8, w: Math.random() * 6.28,
+       o: .5 + Math.random() * .4, a: Math.random() * 6.28, s: (Math.random() - .5) * .04, c: LEAF[Math.floor(Math.random() * LEAF.length)]};
+  const COUNT = {winter: [140, 11000], spring: [55, 26000], summer: [30, 40000], autumn: [32, 38000]}[SEA];
+  const drawOne = f => {
+    if (SEA === "winter"){
+      if (f.r > 2.4){ const z = f.r * 5.4; ctx.save(); ctx.globalAlpha = f.o * .85; ctx.translate(f.x, f.y); ctx.rotate(f.a); ctx.drawImage(SPR[f.k], -z / 2, -z / 2, z, z); ctx.restore() }
+      else { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = `rgba(150,182,220,${f.o})`; ctx.fill() }
+      return }
+    if (SEA === "summer"){                                     // 비눗방울: 얇은 테두리 + 하이라이트
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = `rgba(190,225,245,${f.o * .25})`; ctx.fill();
+      ctx.lineWidth = 1.2; ctx.strokeStyle = `rgba(110,170,215,${f.o})`; ctx.stroke();
+      ctx.beginPath(); ctx.arc(f.x - f.r * .35, f.y - f.r * .35, f.r * .22, 0, 6.283); ctx.fillStyle = `rgba(255,255,255,${f.o + .3})`; ctx.fill(); return }
+    const r = f.r; ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.a); ctx.scale(1, .55 + .45 * Math.abs(Math.sin(f.w * 2))); ctx.globalAlpha = f.o;
+    ctx.beginPath();
+    if (SEA === "spring"){                                     // 벚꽃잎: 끝이 살짝 파인 꽃잎
+      ctx.moveTo(0, r); ctx.bezierCurveTo(r * .95, r * .4, r * .7, -r * .9, r * .18, -r); ctx.lineTo(0, -r * .72); ctx.lineTo(-r * .18, -r);
+      ctx.bezierCurveTo(-r * .7, -r * .9, -r * .95, r * .4, 0, r); ctx.fillStyle = "#f4b4c6"; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0, r * .35, r * .25, r * .45, 0, 0, 6.283); ctx.fillStyle = "rgba(255,235,240,.7)"; ctx.fill() }
+    else {                                                     // 낙엽: 잎 모양 + 잎맥
+      ctx.moveTo(0, -r); ctx.quadraticCurveTo(r * .85, -r * .1, 0, r); ctx.quadraticCurveTo(-r * .85, -r * .1, 0, -r); ctx.fillStyle = f.c; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(0, -r * .8); ctx.lineTo(0, r * 1.25); ctx.lineWidth = 1; ctx.strokeStyle = "rgba(110,60,20,.45)"; ctx.stroke() }
+    ctx.restore();
+  };
   const draw = () => {
     ctx.clearRect(0, 0, W, H);
     for (const f of flakes){
-      if (!still){ f.y += f.v; f.w += .012; f.x += Math.sin(f.w) * .45; f.a += f.s; if (f.y > H + 12){ Object.assign(f, make(-12)) } }
-      if (f.r > 2.4){ const z = f.r * 5.4; ctx.save(); ctx.globalAlpha = f.o * .85; ctx.translate(f.x, f.y); ctx.rotate(f.a); ctx.drawImage(SPR[f.k], -z / 2, -z / 2, z, z); ctx.restore() }
-      else { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = `rgba(150,182,220,${f.o})`; ctx.fill() }
+      if (!still){
+        if (SEA === "summer"){ f.y -= f.v; f.w += .01; f.x += Math.sin(f.w) * .35; if (f.y < -20) Object.assign(f, make(H + 20)) }
+        else { f.y += f.v; f.w += SEA === "winter" ? .012 : .02; f.x += Math.sin(f.w) * (SEA === "winter" ? .45 : .9); f.a += f.s; if (f.y > H + 20) Object.assign(f, make(-20)) }
+      }
+      drawOne(f);
     }
     if (!still && on) raf = requestAnimationFrame(draw);
   };
   const apply = () => {
-    document.body.classList.toggle("xmas", on);
-    if (!on){ $("#snBubble").hidden = true }
-    btn.title = on ? "눈 끄기" : "눈 켜기"; btn.setAttribute("aria-pressed", on);
+    document.body.classList.toggle("seasonon", on);
+    document.body.classList.toggle("xmas", on && SEA === "winter");          // 눈사람·전구는 겨울에만
+    if (!on || SEA !== "winter"){ $("#snBubble").hidden = true }
+    btn.title = `계절마다 바뀌는 배경이에요 (지금은 ${SI[0]}: ${SI[2]}). 누르면 ${on ? "끄기" : "켜기"}`; btn.setAttribute("aria-pressed", on);
     cancelAnimationFrame(raf);
-    if (on){ size(); flakes = Array.from({length: Math.min(140, Math.round(W * H / 11000))}, () => make()); draw() }
+    if (on){ size(); flakes = Array.from({length: Math.min(COUNT[0], Math.round(W * H / COUNT[1]))}, () => make()); draw() }
   };
   // ── 눈사람 이스터에그 ──
   const sm = $("#snowman"), eyes = $("#snEyes"), bub = $("#snBubble"), sc = $("#snScore");
   const LINES = ["안녕! ☃️", "오늘도 시안 화이팅!", "PO님 컨펌 한 방에 나면… 나 녹아도 여한 없어 ☃️", "컨펌 OK 뜨면 내 당근 코도 신나서 빨개져 🥕", "반려? 괜찮아. 눈사람도 세 번은 굴려야 완성이야", "추워… 따뜻한 코코아 한 잔?", "이번 주 개봉작은 뭐야?", "메리 크리스마스 🎄",
-    "나를 빨리 다섯 번 눌러 볼래? 오락실 열어 줄게 🎮", "간지러워! ㅎㅎ", "눈 끄면 나 사라지는 거 알지…?"];
+    "나를 빨리 다섯 번 눌러 볼래? 오락실 열어 줄게 🎮", "간지러워! ㅎㅎ", "시즌 테마 끄면 나 사라지는 거 알지…?"];
   let bubT = 0, clicks = [], game = false;
   const say = (t, ms = 2600) => { bub.textContent = t; bub.hidden = false; bub.style.animation = "none"; bub.offsetWidth; bub.style.animation = ""; clearTimeout(bubT); bubT = setTimeout(() => bub.hidden = true, ms) };
   const puff = (x, y, n = 10) => { for (let k = 0; k < n; k++){ const d = document.createElement("i"); d.className = "snpuff"; const a = Math.random() * 6.28, r = 30 + Math.random() * 40;
