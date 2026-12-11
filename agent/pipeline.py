@@ -883,21 +883,23 @@ def main():
            and (re.search(r"D[-+]\d|D-?DAY|오늘|내일|\d{1,2}/\d{1,2}|[,·]", it["reason"], re.I) or len(it["reason"]) > 40)]
     old.sort(key=lambda it: it.get("received_at", ""), reverse=True)   # 최근 받은 것부터
     old.sort(key=lambda it: it.get("ai_status") != "후보")                 # AI 추천 먼저 (정렬 순서 유지)
-    old = old[:40]
-    if old:
+    old = old[:320]                                                       # 40건씩 나눠 한 번에 최대 320건
+    for k in range(0, len(old), 40):
+        part = old[k:k + 40]
         try:
-            new = llm.rewrite_reasons(SETTINGS["model"], [{k: it.get(k, "") for k in
-                    ("id", "title", "kind", "key_date_type", "key_date", "end_date", "reason", "summary")} for it in old],
+            new = llm.rewrite_reasons(SETTINGS["model"], [{kk: it.get(kk, "") for kk in
+                    ("id", "title", "kind", "key_date_type", "key_date", "end_date", "reason", "summary")} for it in part],
                 today.isoformat())
-            for it in old:
+            for it in part:
                 if new.get(it["id"]):
                     it["reason"] = new[it["id"]]
                 it["reason_v"] = llm.REASON_VERSION
             print(f"이유 다시 쓰기 {len(new)}건")
         except llm.UsageLimit:
-            pass
+            break
         except Exception:
             traceback.print_exc()
+            break
 
     # 본문 가이드가 바뀐 시안은 본문·댓글만 다시 쓴다
     for it in items.values():
