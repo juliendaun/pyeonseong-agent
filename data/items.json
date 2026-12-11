@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T10:45+09:00",
+ "generated_at": "2026-12-11T11:18+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -14966,7 +14966,7 @@
     "follow_end": true,
     "app_end": 5
    },
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a2591a8ae7d8302",
@@ -14988,7 +14988,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "엘리자베스 홈즈를 다룬 A24·네이선 필더 다큐가 오늘 개봉했습니다. 이동진 2026 외화 BEST 10에서 5위에 올랐고 외신 연말 결산 상위권에도 들었습니다.",
-   "reason": "막 개봉해 상영 중, 이동진 BEST 10 5위에 오른 다큐",
+   "reason": "이동진 BEST 10 5위에 오른 다큐라 막 개봉한 지금 다루기 좋아요",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -15025,7 +15025,7 @@
    "miss": null,
    "d_day": -2,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a25d96f99b652ec",
@@ -15047,7 +15047,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "A24 다큐 '유 캔 씨 에브리씽' 12/9 개봉, 첫날 동시기 개봉작 1위·골든에그 97%",
-   "reason": "상영 중, 개봉 첫날 흥행 1위에 이동진 BEST10 선정작",
+   "reason": "개봉 첫날 흥행 1위에 이동진 BEST10 선정작이라 상영 중 추천작",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -15084,7 +15084,7 @@
    "miss": null,
    "d_day": -2,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a2623182739dea3",
@@ -15106,7 +15106,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "네이선 필더 감독이 엘리자베스 홈즈를 3년간 기록한 A24 다큐멘터리의 화제 장면 BEST 3 공개. 전국 극장 상영 중이며 티저 포스터도 공개.",
-   "reason": "이동진 올해의 외국영화 5위, 상영 중인 화제의 A24 다큐",
+   "reason": "이동진 올해의 외화 5위에 오른 A24 다큐라 상영 중 소개하기 좋아요",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -15142,7 +15142,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": -2,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a257ea5686828e4",
@@ -15164,7 +15165,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "A24 다큐 '유 캔 씨 에브리씽' 오늘 개봉, 이동진 외화 BEST 5위·외신 올해의 영화 다수",
-   "reason": "막 개봉해 상영 중, 이동진 BEST 10 5위라 언급하기 좋음",
+   "reason": "이동진 BEST 10 5위라 막 개봉한 지금 언급하기 좋은 다큐",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -15201,7 +15202,7 @@
    "miss": null,
    "d_day": -2,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a20695405b1722c",
@@ -16700,7 +16701,7 @@
    "deadline": "",
    "venue": "서울시립 북서울미술관 전시실 1, 2, 3, 4",
    "summary": "한국·폴란드·독일 작가 19팀이 110여 점을 선보이는 국제 사운드 전시. 폴란드 라디오 실험 스튜디오의 유산, 군사 노래방·청력 측정 같은 참여형 작품이 나온다.",
-   "reason": "막 개막한 장기 전시, 참여형 작품이 있고 사진 자료도 확보됨",
+   "reason": "막 개막한 참여형 장기 전시라 사진 자료까지 갖춰져 있어요",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -16732,7 +16733,7 @@
    "miss": null,
    "d_day": -1,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a239185e62ed341",
@@ -16861,7 +16862,7 @@
    "deadline": "",
    "venue": "Apple TV",
    "summary": "피셔 스티븐스 감독의 Apple TV 4부작 다큐로, 12/11 1·2화를 공개하고 12/18 3화, 12/23 마지막 화를 공개. 티저 예고편도 함께 공개",
-   "reason": "브리트니 고백 담긴 팝스타 다큐, OTT로 바로 시청",
+   "reason": "브리트니 고백이 담긴 팝스타 다큐라 공개되자마자 OTT로 볼 만해요",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -16892,7 +16893,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 0,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a24eb27db288a59",
@@ -17291,7 +17293,7 @@
    "deadline": "",
    "venue": "씨네큐브(씨네토크), CGV·에무시네마·아트나인 등",
    "summary": "코엔 형제 '인사이드 르윈' 4K 재개봉 2주차 CGV TTT 굿즈·포스터 증정, 12/13 정성일 씨네토크",
-   "reason": "재개봉 2주차 굿즈·GV, 이번 주말 현장 행사",
+   "reason": "재개봉작 굿즈와 GV가 곧 열리는 현장 행사라 알리기 좋아요",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -17322,7 +17324,8 @@
    "hot_new": false,
    "miss": null,
    "d_day": 2,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a25900fb552b15d",
@@ -17344,7 +17347,7 @@
    "deadline": "",
    "venue": "CGV 일부 극장, 에무시네마, 아트나인, 씨네큐브 등",
    "summary": "4K 리마스터 재개봉작 <인사이드 르윈> 개봉 2주차 CGV TTT·포스터 증정, 굿즈패키지(12/12·13), 12/13 정성일 평론가 씨네토크",
-   "reason": "상영 중 리마스터 재개봉, 기한 있는 굿즈·GV 이벤트",
+   "reason": "상영 중인 리마스터 재개봉작이라 기한 있는 굿즈와 GV를 알리기 좋아요",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -17375,7 +17378,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 2,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a23e3ed4bcce8bf",
@@ -17456,7 +17460,7 @@
    "deadline": "2026-12-14",
    "venue": "CGV 용산아이파크몰 13관",
    "summary": "어벤져스: 둠스데이 언론배급 시사회 12/15 15시 CGV용산, 12/16 전세계 최초 개봉, 신청 12/14 14시 마감",
-   "reason": "초대형 IP 언론 시사회가 임박, KFMA 등록 여부는 확인 필요",
+   "reason": "초대형 IP 언론 시사회지만 KFMA 등록 여부부터 확인이 필요해요",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -17493,7 +17497,7 @@
    "miss": null,
    "d_day": 4,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a257fea2d4e40c2",
@@ -17515,7 +17519,7 @@
    "deadline": "2026-12-14",
    "venue": "CGV 용산아이파크몰 13관",
    "summary": "12/16 개봉 '어벤져스: 둠스데이' 12/15 오후 3시 언론배급 시사회, 12/14 14시 신청 마감·리뷰 엠바고 12/16 8시",
-   "reason": "초대형 IP 시사회, KFMA 등록 매체만 입장 확인 필요",
+   "reason": "초대형 IP 시사회지만 KFMA 등록 매체만 입장이라 확인이 필요해요",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -17551,7 +17555,8 @@
    "hot_new": false,
    "miss": null,
    "d_day": 4,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a252d82b75c00c7",
@@ -17999,7 +18004,7 @@
    "deadline": "",
    "venue": "극장",
    "summary": "크리스 에반스·헴스워스·케빈 파이기 내한 간담회 성료, 12/16 전 세계 최초 개봉",
-   "reason": "개봉 임박 초대형 IP, 내한 화제에 스틸도 내려받을 수 있음",
+   "reason": "내한 화제에 스틸까지 받을 수 있는 개봉 임박 초대형 IP",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -18036,7 +18041,7 @@
    "miss": null,
    "d_day": 5,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a21a177b5a62b46",
@@ -18471,7 +18476,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "한국 팬만을 위한 코리아 스페셜 예고편 공개. 스티브 로저스·토르·엑스맨이 닥터 둠과 맞서는 장면 담겨. 전 세계 최초 개봉, 149분.",
-   "reason": "예매 열풍 속 마블 최대 이벤트, 연말 극장가 필수 관람작",
+   "reason": "예매 열풍 속 마블 최대 이벤트라 연말 필수 관람작",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -18507,7 +18512,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a262356d2424689",
@@ -18529,7 +18535,7 @@
    "deadline": "",
    "venue": "전국 극장 (IMAX·돌비 시네마·4DX·MX4D 특별관)",
    "summary": "드니 빌뇌브 감독의 <듄> 3부작 완결편이 국내에서 전 세계 최초로 개봉한다. 배급사는 압도적 피날레, 티모시 샬라메·젠데이아·로버트 패틴슨 등 배우들의 앙상블, IMAX 필름 촬영과 한스 짐머 음악을 관람 포인트 3가지로 공개했다.",
-   "reason": "아카데미 8관왕 시리즈 완결편, 연말 극장가 최고 기대작",
+   "reason": "아카데미 8관왕 시리즈의 완결편이라 연말 극장가 최고 기대작",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -18565,7 +18571,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a262a47c196ef7f",
@@ -18587,7 +18594,7 @@
    "deadline": "",
    "venue": "극장",
    "summary": "12/16 전 세계 최초 개봉. 사전 예매 94만 장 돌파로 올해 개봉 전 최다 기록이며 에이지 오브 울트론 기록도 넘어섬. 루소 형제의 스포일러 방지 편지가 화제",
-   "reason": "개봉 임박, 올해 최다 사전 예매 기록을 세운 연말 최대 기대작",
+   "reason": "올해 최다 사전 예매 기록을 세운 연말 최대 기대작",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -18623,7 +18630,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a22fc3b4e6178e9",
@@ -19235,7 +19243,7 @@
    "deadline": "",
    "venue": "극장 개봉",
    "summary": "12/8 장충체육관 내한 그린카펫(크리스 에반스·헴스워스·케빈 파이기) 현장 보도. 사전예매 70만 장 돌파, 12/16 전 세계 최초 개봉.",
-   "reason": "개봉 임박 초대형 IP, 예매 열기에 스타 내한까지 화제",
+   "reason": "예매 열기에 스타 내한까지 화제라 개봉 임박 초대형 IP",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -19272,7 +19280,7 @@
    "miss": null,
    "d_day": 5,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a20aa4c7c6b0426",
@@ -20415,7 +20423,7 @@
    "deadline": "",
    "venue": "",
    "summary": "<어벤져스: 둠스데이> 사전 예매 80만 장 돌파, 12/16 전 세계 최초 개봉",
-   "reason": "개봉 임박, 예매 열기가 뜨거운 연말 최대 화제작",
+   "reason": "예매 열기가 뜨거운 연말 최대 화제작이라 개봉 임박 소개감",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -20452,7 +20460,7 @@
    "miss": null,
    "d_day": 5,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a25d0b2e7aa92bb",
@@ -20474,7 +20482,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "12/16 전 세계 최초 개봉, 국내 사전예매 80만장 돌파·북미 오프닝 4억 달러 전망",
-   "reason": "개봉 임박, 디즈니가 내놓는 후속작이자 연말 최대 화제작",
+   "reason": "디즈니의 연말 최대 화제작이라 개봉 임박 시점에 다루기 좋아요",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -20511,7 +20519,7 @@
    "miss": null,
    "d_day": 5,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a1d311d8f805942",
@@ -20592,7 +20600,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "12월 16일 세계 최초 개봉. 국내 사전 예매량 80만 장을 넘겼고 북미 오프닝 최대 4억 달러가 전망된다.",
-   "reason": "개봉 임박, 예매 80만 장을 넘긴 연말 최대 화제작",
+   "reason": "사전 예매 열기가 뜨거운 연말 최대 화제작이라 개봉 임박 소개감",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -20629,7 +20637,7 @@
    "miss": null,
    "d_day": 5,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a234f825462c806",
@@ -20886,7 +20894,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "12/16 전 세계 최초 국내 개봉 '듄: 파트 3' 새로운 국면 스틸 8종 공개, 사전 예매 26만 장",
-   "reason": "개봉 임박 대형 IP, 공개된 스틸을 내려받아 바로 활용 가능",
+   "reason": "개봉 임박 대형 IP라 공개 스틸을 내려받아 바로 활용 가능",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -20918,7 +20926,7 @@
    "miss": null,
    "d_day": 5,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a25900b775fbd4a",
@@ -20940,7 +20948,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "12/16 국내 세계 최초 개봉 <듄: 파트 3>, 사전 예매 26만 장 돌파 속 '새로운 국면' 스틸 8종 공개",
-   "reason": "개봉 임박 대형 IP, 예매 열기에 스틸도 바로 쓸 수 있음",
+   "reason": "예매 열기가 뜨거운 대형 IP라 공개 스틸을 바로 쓸 수 있어요",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -20972,7 +20980,7 @@
    "miss": null,
    "d_day": 5,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a21a1b7a5b3e62f",
@@ -22623,7 +22631,7 @@
    "deadline": "",
    "venue": "전국 극장(IMAX·돌비 등 특별관 포함)",
    "summary": "드니 빌뇌브 3부작 피날레, 12/16 전 세계 최초 국내 개봉. 시리즈 최고 사전 예매량 경신.",
-   "reason": "개봉 임박, 예매율 1위 대형 IP라 지금이 소개하기 좋은 때",
+   "reason": "예매율 1위 대형 IP라 개봉 임박한 지금 소개하기 좋은 때",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -22655,7 +22663,7 @@
    "miss": null,
    "d_day": 5,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a1c3ad8dd3ef292",
@@ -22731,7 +22739,7 @@
    "deadline": "",
    "venue": "전국 극장(IMAX·돌비·4DX 등 특별관 포함)",
    "summary": "12/16 전 세계 최초 개봉 듄: 파트 3, 사전 예매량 28만 장으로 시리즈 역대 최고 기록",
-   "reason": "개봉 임박, 예매율 1위를 달리는 연말 필람 대작",
+   "reason": "예매율 1위를 달리는 연말 필람 대작이라 개봉 임박 소개감",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -22763,7 +22771,7 @@
    "miss": null,
    "d_day": 5,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a25e510b43897df",
@@ -22785,7 +22793,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "드니 빌뇌브 SF 3부작 완결편, 12/16 국내 개봉 앞두고 해외 매체 극찬 리뷰 공개. 사전 예매량 28만 장으로 시리즈 최고 기록",
-   "reason": "개봉 임박, 대형 IP 완결편으로 예매 기록 경신까지 화제",
+   "reason": "예매 기록을 경신한 대형 IP 완결편이라 개봉 임박 화제작",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -22817,7 +22825,7 @@
    "miss": null,
    "d_day": 5,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a2623567b23183f",
@@ -22839,7 +22847,7 @@
    "deadline": "",
    "venue": "전국 극장(IMAX·돌비 시네마·4DX 등)",
    "summary": "드니 빌뇌브 3부작 완결편 관람 포인트 3가지(피날레, 배우 앙상블, IMAX 필름·한스 짐머 음악) 공개. 전 세계 최초 국내 개봉, 150분.",
-   "reason": "시리즈 최고 사전 예매 기록 완결편, 특별관 관람 추천작",
+   "reason": "시리즈 최고 예매 기록 완결편이라 특별관 관람을 권하기 좋아요",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -22870,7 +22878,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a254df1d82455da",
@@ -22892,7 +22901,7 @@
    "deadline": "",
    "venue": "극장",
    "summary": "개봉 D-8 사전 예매량 70만 장 돌파, 인피니티 워보다 약 2배 빠른 속도",
-   "reason": "같은 영화 두 번째 자료, 1a25422426ef88ba와 중복",
+   "reason": "같은 영화의 두 번째 자료라 1a25422426ef88ba와 중복돼 보류",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -22932,7 +22941,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a233d9b90d48647",
@@ -23250,7 +23260,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "'오.세.이.사' 미키 타카히로 감독의 감성 판타지 드라마(12/2 개봉). 3주 차인 12/16부터 관람객에게 2027 스페셜 연달력을 선착순 증정.",
-   "reason": "상영 중인 화제작의 특전이 곧 시작, 연달력이 저장할 만한 소재",
+   "reason": "상영 중인 화제작의 연달력 특전이 곧 시작돼 저장할 만한 소재",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -23282,7 +23292,7 @@
    "miss": null,
    "d_day": 5,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a25cef2e1cc1210",
@@ -23304,7 +23314,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "12/2 개봉 일본 영화, 12/16부터 3주 차 관람객 선착순 2027 연달력 증정",
-   "reason": "상영 중 작품의 선착순 굿즈 이벤트, 기한성 알림",
+   "reason": "상영 중 작품의 선착순 굿즈 이벤트라 기한 알림용으로 좋아요",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -23335,7 +23345,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 5,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a2624dc9f0a81b6",
@@ -23705,7 +23716,7 @@
    "deadline": "",
    "venue": "쿠팡플레이",
    "summary": "쿠팡플레이 시리즈 <가족계획> 시즌2(배두나·백윤식·박병은·로몬·이수현)가 12/18(금) 저녁 8시 공개를 앞두고 영수네 가족 스틸 2탄을 공개. 사진·포스터·예고편 다운로드 링크 제공.",
-   "reason": "곧 공개, 배두나 주연 화제작 후속에 OTT로 바로 시청",
+   "reason": "배두나 주연 화제작의 후속이라 곧 공개될 OTT 기대작",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -23736,7 +23747,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 7,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a23e2d7d3a18fa3",
@@ -23866,7 +23878,7 @@
    "deadline": "",
    "venue": "쿠팡플레이",
    "summary": "배두나 주연 쿠팡플레이 <가족계획> 시즌2 제작발표회 마치고 12/18 저녁 8시 공개",
-   "reason": "곧 공개, 배두나 주연 히트작의 시즌2로 OTT 화제작",
+   "reason": "배두나 주연 히트작의 시즌2라 곧 공개될 OTT 화제작",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -23898,7 +23910,7 @@
    "miss": null,
    "d_day": 7,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a20ab020e7d4047",
@@ -24473,7 +24485,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "올라프 배우 조시 게드·웬즈데이 에마 마이어스 등 보이스 캐스트가 캐릭터와 녹음 현장을 소개하는 '마이크 짹! 군단' 영상 공개. 지수 참여 OST, 전체관람가 98분.",
-   "reason": "지수 OST 화제의 인기 시리즈, 크리스마스 가족 관람작",
+   "reason": "지수 OST로 화제인 인기 시리즈라 크리스마스 가족 관람작",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -24504,7 +24516,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 13,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a25d0f38e00998c",
@@ -24526,7 +24539,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "12/24 개봉하는 크리스마스 패밀리 애니 앵그리버드 3, '새'네마 천국 포스터 공개",
-   "reason": "곧 개봉하는 크리스마스 가족 영화, 누구나 아는 친숙한 IP",
+   "reason": "누구나 아는 친숙한 IP라 곧 개봉할 크리스마스 가족 영화로 제격",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -24558,7 +24571,7 @@
    "miss": null,
    "d_day": 13,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a252c0a4f9ea23a",
@@ -25011,7 +25024,7 @@
    "deadline": "",
    "venue": "극장",
    "summary": "<앵그리버드 3> 12월 24일 개봉. 레드 가족이 함께 섬을 지키는 패밀리 모험이며, 캐릭터 포스터 10종을 공개함",
-   "reason": "크리스마스이브 개봉을 앞둔 가족 애니, 미리 소개하기 좋은 때",
+   "reason": "크리스마스이브 개봉 가족 애니라 미리 소개하기 좋은 때",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -25043,7 +25056,7 @@
    "miss": null,
    "d_day": 13,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a25e1eefeff6bf9",
@@ -25065,7 +25078,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "12월 24일 개봉하는 크리스마스 가족 애니메이션으로, 이번에 '새'네마 천국 포스터를 공개했다. 전체관람가, 러닝타임 98분.",
-   "reason": "곧 개봉하는 크리스마스 가족 애니, 새 포스터까지 공개됨",
+   "reason": "새 포스터가 공개된 크리스마스 가족 애니라 곧 개봉 소개에 딱",
    "scores": {
     "timeliness": {
      "score": 25,
@@ -25097,7 +25110,7 @@
    "miss": null,
    "d_day": 13,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a2298d41e83cf15",
@@ -25393,7 +25406,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "라이카 스톱모션 판타지 '와일드우드'가 모션·스페셜 포스터 10종을 공개했습니다. 골든글로브 2개 부문 후보이며 1월 6일 개봉합니다.",
-   "reason": "골든글로브 후보에 오른 라이카 신작, 개봉까지는 여유 있음",
+   "reason": "골든글로브 후보 라이카 신작이지만 개봉은 아직 이른 편",
    "scores": {
     "timeliness": {
      "score": 15,
@@ -25425,7 +25438,7 @@
    "miss": null,
    "d_day": 26,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a262317821da3df",
@@ -25447,7 +25460,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "'코렐라인' 라이카 스튜디오 신작 스톱모션 판타지. 12/15 국내 첫 시사회를 시작으로 개봉일까지 3,000여 석 규모 시사회 진행. 골든글로브 후보, 로튼토마토 97%.",
-   "reason": "골든글로브 후보 라이카 신작, 연말 감성 애니 팬 취향",
+   "reason": "골든글로브 후보 라이카 신작이라 연말 감성 애니 팬 취향저격",
    "scores": {
     "timeliness": {
      "score": 15,
@@ -25478,7 +25491,8 @@
    "hot_new": true,
    "miss": null,
    "d_day": 26,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a20fcc7182dada2",
@@ -25554,7 +25568,7 @@
    "deadline": "",
    "venue": "극장",
    "summary": "라이카 스톱모션 판타지 <와일드우드>, 골든글로브 2개 부문 후보에 올랐고 포스터 10종을 공개함. 1월 6일 개봉",
-   "reason": "골든글로브 후보 라이카 신작, 개봉 전 프리뷰로 다루기 좋음",
+   "reason": "골든글로브 후보 라이카 신작이라 개봉 전 프리뷰로 다루기 좋아요",
    "scores": {
     "timeliness": {
      "score": 15,
@@ -25586,7 +25600,7 @@
    "miss": null,
    "d_day": 26,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a25d0f1352ae941",
@@ -25608,7 +25622,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "라이카 스톱모션 판타지 와일드우드 1/6 개봉, 골든글로브 후보·아카데미 숏리스트 등 수상 이력",
-   "reason": "수상 이력이 탄탄한 라이카 신작, 개봉까지는 아직 여유 있음",
+   "reason": "수상 이력이 탄탄한 라이카 신작이지만 개봉은 아직 이른 편",
    "scores": {
     "timeliness": {
      "score": 15,
@@ -25640,7 +25654,7 @@
    "miss": null,
    "d_day": 26,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a24d99cdb34bbf3",
@@ -25828,7 +25842,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "라이카 스튜디오의 스톱모션 판타지로 1월 6일 개봉한다. 시체스 관객상을 받았고 골든글로브 후보, 아카데미 숏리스트에 올랐다. 배급은 롯데엔터테인먼트와 로커스.",
-   "reason": "개봉까지 아직 여유 있는 라이카 신작, 시상식 레이스 화제작",
+   "reason": "시상식 레이스 화제의 라이카 신작이지만 개봉은 아직 이른 편",
    "scores": {
     "timeliness": {
      "score": 15,
@@ -25860,7 +25874,7 @@
    "miss": null,
    "d_day": 26,
    "decision": null,
-   "reason_v": "2026-12-11"
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a24eab184f8b93f",
@@ -27307,7 +27321,7 @@
    "deadline": "",
    "venue": "전국 극장",
    "summary": "2027년 1월 개봉 <쥬만지: 오픈 월드>, 드웨인 존슨·잭 블랙·케빈 하트·카렌 길런 재회, 게임이 현실로 나오는 설정",
-   "reason": "대형 IP지만 1월 개봉 일자 미정, 자료 일부 오기",
+   "reason": "대형 IP지만 개봉일이 미정이고 자료 일부에 오기가 있어 보류",
    "scores": {
     "timeliness": {
      "score": 10,
@@ -27338,7 +27352,8 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": null,
-   "decision": null
+   "decision": null,
+   "reason_v": "2026-12-11b"
   },
   {
    "id": "1a1c7b43ffbbeee4",
