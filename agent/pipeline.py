@@ -553,6 +553,14 @@ def ingest_manual(decisions, meta, now):
     text = decisions.file(meta["text_file"]).decode("utf-8", "ignore") if meta.get("text_file") else ""
     # 전문가 픽: 앱스 스크립트가 아는 템플릿이 아니라서 글 끝 표시로 받는다 (<<TEMPLATE>>expert, <<SELECTED>>이름들)
     selected, tpl = "", meta.get("template")
+    # 자료 파일(PDF, 한글, 워드): 페이지가 글 맨 끝에 <<DOCS>>{"파일 번호": "파일 이름"} 으로 적어 보낸다
+    docs = {}
+    if "<<DOCS>>" in text:
+        text, raw = text.rsplit("<<DOCS>>", 1)
+        try:
+            docs = {int(k): v for k, v in json.loads(raw).items()}
+        except ValueError:
+            docs = {}
     for tag in ("<<TEMPLATE>>", "<<SELECTED>>"):          # 페이지가 글 맨 끝에 '…<<SELECTED>>이름<<TEMPLATE>>expert' 순서로 붙인다
         if tag in text:
             text, val = text.rsplit(tag, 1)
@@ -573,8 +581,17 @@ def ingest_manual(decisions, meta, now):
     images, logos, seen, by_idx = [], [], set(), {}
     from io import BytesIO
     from PIL import Image
+    doc_texts, doc_imgs = [], []
     for k, fid in enumerate(meta.get("files", [])):
         data = decisions.file(fid)
+        if k in docs:                           # 문서: 글은 본문에 붙이고, 안에 든 사진은 올린 사진 뒤에 쓴다
+            import docs_extract
+            t, ims = docs_extract.extract(data, docs[k])
+            print(f"자료 파일 {docs[k]}: 글 {len(t)}자, 사진 {len(ims)}장")
+            if t.strip():
+                doc_texts.append(f"[첨부 자료: {docs[k]}]\n{t.strip()}")
+            doc_imgs += ims
+            continue
         if k in logo_idx:                       # 로고·앱 아이콘: 작아도, 투명 배경이어도 그대로
             try:
                 im = Image.open(BytesIO(data))
@@ -592,6 +609,13 @@ def ingest_manual(decisions, meta, now):
             p = p.rename(src / f"img_{len(images) + 1:02d}.jpg")
             images.append(str(p.relative_to(ROOT)))
             by_idx[k] = images[-1]
+    for data in doc_imgs:
+        p = web_assets._save(data, src, len(images) + 1, seen)
+        if p:
+            p = p.rename(src / f"img_{len(images) + 1:02d}.jpg")
+            images.append(str(p.relative_to(ROOT)))
+    if doc_texts:
+        text = (text.strip() + "\n\n" + "\n\n".join(doc_texts)).strip()
     cards = [{"title": c.get("title", ""), "text": c.get("text", ""), "credit": c.get("credit", ""),
               "logo_label": c.get("logo_label", ""), "photos": [by_idx[i] for i in c.get("photos", []) if i in by_idx],
               "logo": by_idx.get(c.get("logo"))} for c in cards]
