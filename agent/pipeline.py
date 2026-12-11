@@ -492,7 +492,7 @@ def strip_curator(item):
             card["slides"] = [str(Path("data") / p.relative_to(DATA)) for p in slides]
         if card.get("caption"):
             card["post_text"] = post_text(card["caption"], card.get("hashtags", []), card.get("template", "person"), "", False)
-        card.update({"no_curator": True, "follow_end": True, "app_end": 2, "v": datetime.now(TZ).isoformat(timespec="seconds")})
+        card.update({"no_curator": True, "follow_end": True, "app_end": 3, "v": datetime.now(TZ).isoformat(timespec="seconds")})
         print("기자 장 대신 팔로우 장으로 다시 그림:", item["title"])
     except Exception:
         traceback.print_exc()
@@ -767,7 +767,7 @@ def main():
                 rerender(it)                 # 그림 틀만 바뀌었으면 글과 사진 선택은 그대로 두고 다시 그리기만 한다
             elif (it.get("card") and it["status"] == "검수" and not it.get("card_error")
                   and (it.get("source") != "manual" or it.get("kind") == "행사")
-                  and it["card"].get("app_end") != 2):
+                  and it["card"].get("app_end") != 3):
                 strip_curator(it)
         todo.sort(key=lambda x: x[0].get("card") is not None and x[1] is None and
                   x[0]["status"] == "검수")      # 사람이 누른 요청(시안 만들기·수정 요청)을 먼저

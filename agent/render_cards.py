@@ -466,41 +466,38 @@ def render_app_end(c):
     gradient(cv, 700, 1260, 1.0)
     fl = S["follow_lines"]
     f = spec_font(fl)
-    lines = ["더 다양한 문화 콘텐츠가 궁금하다면?", "PLUS 트라이브 앱에서 만나 보세요"]
+    lines = ["더 다양한 문화 콘텐츠가 궁금하다면?", "앱에서 더 많은 이야기를 만나 보세요"]
 
     def draw(d, fill):
         for i, ln in enumerate(lines):
             put(d, (W - text_width(ln, f, fl["track"])) / 2, fl["top"] + i * fl["leading"], ln, f, fl["track"], fill)
     with_shadow(cv, draw, radius=8, alpha=80)
-    # 앱 카드 (12/11 개선): 사진을 흐리게 비친 유리 카드 + 아이콘 모서리와 맞춘 둥근 사각형 + 오른쪽 화살표 버튼
-    cw, ch, r, pad = 720, 176, 48, 26
+    # 앱 카드: 사진을 흐리게 비친 유리 카드 + 아이콘 모서리와 맞춘 둥근 사각형. 인스타 이미지라 누르는 버튼 없이 정보만
+    ft, fs = font("Bold", 40), font("Medium", 25)
+    name, sub = "PLUS 트라이브", "앱스토어 · 플레이스토어에서 검색해 보세요"
+    ch, r, pad, pl, gap = 176, 48, 26, 44, 32
+    ic = ch - pad * 2                                                     # 124
+    cw = pl + ic + gap + max(text_width(name, ft, 0.01), text_width(sub, fs, -0.01)) + 52
+    cw = int(max(cw, 640))
     x0, top = (W - cw) // 2, S["follow_pill"][1] - 10
     box = (x0, top, x0 + cw, top + ch)
     m = Image.new("L", (W, H), 0)
     ImageDraw.Draw(m).rounded_rectangle(box, radius=r, fill=255)
     glass = cv.filter(ImageFilter.GaussianBlur(26))
-    tint = Image.new("RGBA", (W, H), (255, 255, 255, 46))
-    glass.alpha_composite(tint)
+    glass.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, 46)))
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))                       # 카드 아래 은은한 그림자
     ImageDraw.Draw(sh).rounded_rectangle((box[0], box[1] + 14, box[2], box[3] + 14), radius=r, fill=(0, 0, 0, 90))
     cv.alpha_composite(sh.filter(ImageFilter.GaussianBlur(22)))
     cv.paste(glass, (0, 0), m)
     ImageDraw.Draw(cv).rounded_rectangle(box, radius=r, outline=(255, 255, 255, 60), width=2)
-    ic = ch - pad * 2                                                     # 124
     icon = Image.open(ASSETS / "plus_tribes_app.png").convert("RGBA").resize((ic, ic), Image.LANCZOS)
     im = Image.new("L", (ic, ic), 0)
     ImageDraw.Draw(im).rounded_rectangle((0, 0, ic - 1, ic - 1), radius=r - pad + 6, fill=255)
-    cv.paste(icon, (x0 + pad, top + pad), im)
+    cv.paste(icon, (x0 + pl, top + pad), im)
     d = ImageDraw.Draw(cv)
-    ft, fs = font("Bold", 40), font("Medium", 24)
-    tx = x0 + pad + ic + 34
-    put(d, tx, top + 46, "PLUS TRIBES", ft, 0.03, (255, 255, 255))
-    put(d, tx, top + 104, "앱스토어 · 플레이스토어에서 검색", fs, -0.01, (255, 255, 255, 190))
-    bd = 64                                                               # 오른쪽 둥근 화살표 버튼
-    bx, by = x0 + cw - pad - bd - 4, top + (ch - bd) // 2
-    d.ellipse((bx, by, bx + bd, by + bd), fill=(255, 255, 255, 255))
-    cx, cy = bx + bd // 2 + 2, by + bd // 2
-    d.line([(cx - 7, cy - 12), (cx + 5, cy), (cx - 7, cy + 12)], fill=(17, 17, 17, 255), width=5, joint="curve")
+    tx = x0 + pl + ic + gap
+    put(d, tx, top + 46, name, ft, 0.01, (255, 255, 255))
+    put(d, tx, top + 104, sub, fs, -0.01, (255, 255, 255, 200))
     logo(cv, 0, S["cover_logo_y"], center=True)
     draw_credit(cv, c.get("cover_credit") or credit_label(c))
     return cv
