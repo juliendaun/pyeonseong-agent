@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T15:40+09:00",
+ "generated_at": "2026-12-11T17:34+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -28209,6 +28209,58 @@
    "miss": null,
    "d_day": null,
    "reason_v": "2026-12-11b"
+  },
+  {
+   "id": "1a264303545794a1",
+   "source": "gmail",
+   "subject": "[서울시 문화본부] 2026 서울윈터페스티벌 관련 자료 송부",
+   "sender": "\"장윤미\" <jang46@seoul.go.kr>",
+   "received_at": "2026-12-11T17:19:37+09:00",
+   "n_images": 0,
+   "n_web": 2,
+   "scored_at": "2026-12-11T17:34+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "행사",
+   "title": "2026 서울윈터페스티벌",
+   "publisher": "서울특별시 문화본부 문화정책과",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "서울시 문화정책과가 2026 서울윈터페스티벌 보도자료와 보도 사진자료를 대용량 다운로드 링크(66.1MB)로 보냄. '서울시 제공' 출처 표기 요청. 본문에 축제 일정·장소는 없음.",
+   "reason": "서울 대표 겨울 축제라 좋지만 일정 확인이 먼저예요",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "겨울 시즌 축제지만 메일에 일정이 없어 확인 필요"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "매년 열리는 서울시 대표 겨울 축제로 인지도 있음"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "서울 도심 공공 축제라 누구나 방문 가능하나 서울 지역 한정"
+    },
+    "assets": {
+     "score": 25,
+     "reason": "보도 사진자료 다운로드 링크와 출처 표기 조건이 명시됨(링크 만료 기한은 확인 필요)"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "연말 데이트·나들이 장소로 저장하고 같이 가자고 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 68,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
   },
   {
    "id": "1a214f22c7f33ef2",
