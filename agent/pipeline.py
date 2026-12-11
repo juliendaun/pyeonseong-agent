@@ -879,8 +879,10 @@ def main():
 
     # 날짜·D-day·쉼표가 들어가거나 긴 옛 '이유' 는 핵심만 짚은 한 문장으로 다시 쓴다 (한 번에 40건씩)
     old = [it for it in items.values() if not stop and not it.get("not_news") and it.get("reason")
-           and it.get("reason_v") != llm.REASON_VERSION
-           and (re.search(r"D[-+]\d|D-?DAY|오늘|내일|\d{1,2}/\d{1,2}|[,·]", it["reason"], re.I) or len(it["reason"]) > 40)]
+           and ((it.get("reason_v") != llm.REASON_VERSION
+                 and (re.search(r"D[-+]\d|D-?DAY|오늘|내일|\d{1,2}/\d{1,2}|[,·]", it["reason"], re.I) or len(it["reason"]) > 40))
+                or (it.get("reason_v") == llm.REASON_VERSION and not it.get("reason_fix")      # 다시 써도 쉼표가 남았으면 한 번 더
+                    and re.search(r"[,·]", re.sub(r"《[^》]*》|〈[^〉]*〉", "", it["reason"]))))]
     old.sort(key=lambda it: it.get("received_at", ""), reverse=True)   # 최근 받은 것부터
     old.sort(key=lambda it: it.get("ai_status") != "후보")                 # AI 추천 먼저 (정렬 순서 유지)
     old = old[:320]                                                       # 40건씩 나눠 한 번에 최대 320건
@@ -891,6 +893,8 @@ def main():
                     ("id", "title", "kind", "key_date_type", "key_date", "end_date", "reason", "summary")} for it in part],
                 today.isoformat())
             for it in part:
+                if it.get("reason_v") == llm.REASON_VERSION:
+                    it["reason_fix"] = 1
                 if new.get(it["id"]):
                     it["reason"] = new[it["id"]]
                 it["reason_v"] = llm.REASON_VERSION
