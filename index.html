@@ -1979,7 +1979,7 @@ addEventListener("hashchange", () => { if (location.hash === "#select") location
     : m >= 3 && m <= 5 ? "spring" : m >= 6 && m <= 8 ? "summer" : m >= 9 && m <= 11 ? "autumn" : "winter";
   const SI = {spring: ["봄", "🌸", "벚꽃잎", "#e9a3b5"], summer: ["여름", "🫧", "비눗방울", "#6fb6d9"], autumn: ["가을", "🍁", "낙엽", "#d08a3c"], winter: ["겨울", "❄", "눈", "#c9a96a"]}[SEA];
   const btn = $("#seasonBtn"); btn.hidden = false;
-  btn.querySelector(".lb").textContent = `${SI[0]} 테마`; btn.querySelector(".sw i").dataset.e = SI[1];
+  btn.querySelector(".sw i").dataset.e = SI[1];
   document.body.style.setProperty("--sc", SI[3]);
   let on = true; try{ on = localStorage.getItem("pyeonseong_snow2") !== "off" }catch{}
   // 전구: 34px 간격, 전선 곡선을 따라 살짝 내려앉게, 천천히 엇갈려 깜빡임
