@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T13:12+09:00",
+ "generated_at": "2026-12-11T13:40+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -24004,6 +24004,63 @@
    "d_day": 7,
    "decision": null,
    "reason_v": "2026-12-11b"
+  },
+  {
+   "id": "1a2635db2d3e44df",
+   "source": "gmail",
+   "subject": "[국립현대미술관] «읽기의 기술» 인플루언서 전시 투어 참석 안내",
+   "sender": "\"\\\"김홍조\\\"\" <kimhongjo@korea.kr>",
+   "received_at": "2026-12-11T13:30:12+09:00",
+   "n_images": 0,
+   "n_web": 2,
+   "scored_at": "2026-12-11T13:40+09:00",
+   "rules_version": "0.3",
+   "category": "현장",
+   "kind": "전시",
+   "title": "읽기의 기술",
+   "publisher": "국립현대미술관",
+   "key_date": "2026-12-18",
+   "key_date_type": "행사",
+   "end_date": "",
+   "deadline": "2026-12-14",
+   "venue": "국립현대미술관 서울",
+   "summary": "종이에서 픽셀로 넘어온 '읽기'의 정의를 넓혀 보는 «읽기의 기술» 전시의 인플루언서 투어로 큐레이터 투어 30분 뒤 자유 관람이 이어지며 12/14까지 신청하면 동반 3인까지 참석할 수 있음",
+   "reason": "MMCA 큐레이터 투어 초대라 현장 촬영으로 카드 만들기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "투어가 일주일 남아 시기가 딱 맞음"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "국립현대미술관 기획전이지만 대형 화제작은 아님"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "큐레이터 투어에 초대돼 우리가 현장에 갈 수 있음"
+    },
+    "assets": {
+     "score": 25,
+     "reason": "초대 행사라 현장에서 직접 촬영할 수 있음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "전시에 관심 있는 사람에게 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 89,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": false,
+   "miss": null,
+   "d_day": 7
   },
   {
    "id": "1a23e2d7d3a18fa3",
