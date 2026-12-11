@@ -1301,7 +1301,7 @@ function viewOf(g){
 // 시안, 발행 탭: 위쪽 칩으로 뉴스레터 시안 / 직접 만든 시안을 골라 본다
 let SRC = "mail";
 try{ SRC = localStorage.getItem("pyeonseong_src") || "mail" }catch{}
-const srcOf = it => it.source === "manual" ? "manual" : "mail";
+const srcOf = it => it.source === "manual" ? (it.kind === "행사" || /^행사 \//.test(it.title || "") ? "event" : "manual") : "mail";
 function setSrc(v){ SRC = v; try{ localStorage.setItem("pyeonseong_src", v) }catch{} }
 // 시안 탭 목록 단계: 컨펌 대기 → 만드는 중 → 반려 → 발행 대기
 const PHASES = [["busy", "만드는 중", "다 되면 아래 PO 컨펌 대기로 내려가요"], ["confirm", "PO 컨펌 대기", "시안을 보고 OK 또는 반려"],
@@ -1314,7 +1314,7 @@ function phased(gs, fn){
 }
 function split(list, fn, waiting, empty){
   const gs = list.filter(g => srcOf(g.rep) === SRC);
-  return ((SRC === "manual" ? waiting : "") + phased(gs, fn)) || `<div class="empty">${empty[SRC === "manual" ? 1 : 0]}</div>`;
+  return (((waiting || {})[SRC] || "") + phased(gs, fn)) || `<div class="empty">${empty[SRC] || empty.mail}</div>`;
 }
 // 접어 두기: 카드마다 접고 펼칠 수 있다. 시안 완성, 발행 완료한 것은 처음에 접혀 있다.
 // 시안 탭은 목록으로 접혀 있고, 누른 것 하나만 펼친다
@@ -1330,8 +1330,9 @@ function render(){
   const mail = G.filter(g => g.rep.source !== "manual").sort((a,b) => latest(a) < latest(b) ? 1 : -1);
   const cnt = {all: mail.length}; mail.forEach(g => { const v = viewOf(g); cnt[v] = (cnt[v] || 0) + 1 });
   // 직접 만들기: 맥이 아직 받지 않은 자료는 '시안' 탭의 직접 만든 시안 칸에 '자료 받는 중'으로 보여 준다
-  const waiting = Object.values(MANUAL).filter(m => !DB.items.some(it => it.id === m.id))
-    .map(m => `<div class="item" style="display:flex;align-items:center;gap:10px;padding:14px 18px"><h2 style="font-size:16px;margin:0">${esc(m.title)}</h2><span class="tag blue">자료 받는 중</span><span class="meta" style="margin:0">${fmt(m.at)} 요청, 3~5분 뒤 시안이 저절로 올라옵니다</span></div>`).join("");
+  const waitList = Object.values(MANUAL).filter(m => !DB.items.some(it => it.id === m.id));
+  const waitHTML = m => `<div class="item" style="display:flex;align-items:center;gap:10px;padding:14px 18px"><h2 style="font-size:16px;margin:0">${esc(m.title)}</h2><span class="tag blue">자료 받는 중</span><span class="meta" style="margin:0">${fmt(m.at)} 요청, 3~5분 뒤 시안이 저절로 올라옵니다</span></div>`;
+  const waiting = {manual: waitList.filter(m => !/^행사 \//.test(m.title)).map(waitHTML).join(""), event: waitList.filter(m => /^행사 \//.test(m.title)).map(waitHTML).join("")};
   const poRank = g => g.st === "검수" ? {confirm: 1, reject: 2, ok: 3}[poOf(g.rep)] : 0;
   by.draft.sort((a,b) => poRank(a) - poRank(b) || ((a.rep.key_date || "9999") < (b.rep.key_date || "9999") ? -1 : 1));
   const nConf = by.draft.filter(g => g.st === "검수" && poOf(g.rep) === "confirm").length;
@@ -1341,12 +1342,12 @@ function render(){
   $("#tabhelp").innerHTML = HELP[TAB]; $("#tabhelp").hidden = !HELP[TAB];
   $("#filters").hidden = !["pick", "draft", "done"].includes(TAB);
   const srcList = TAB === "done" ? by.done : by.draft;
-  const nWait = TAB === "draft" ? Object.values(MANUAL).filter(m => !DB.items.some(it => it.id === m.id)).length : 0;
-  const srcCnt = {mail: srcList.filter(g => srcOf(g.rep) === "mail").length, manual: srcList.filter(g => srcOf(g.rep) === "manual").length + nWait};
+  const nW = k => TAB === "draft" ? waitList.filter(m => /^행사 \//.test(m.title) === (k === "event")).length : 0;
+  const srcCnt = Object.fromEntries(["mail", "manual", "event"].map(k => [k, srcList.filter(g => srcOf(g.rep) === k).length + (k === "mail" ? 0 : nW(k))]));
   $("#filters").innerHTML = TAB === "pick" ? VIEWS.map(([v, name]) =>
     `<button data-view="${v}" class="${VIEW === v ? "on" : ""}">${name} <span class="c">${cnt[v] || 0}</span></button>`).join("")
       + `<div class="sortdd"><button data-sortdd="1">${SORTS.find(([v]) => v === SORT)[1]} ▾</button>${SORT_OPEN ? `<div class="menu">${SORTS.map(([v, name]) => `<button data-sort="${v}" class="${SORT === v ? "on" : ""}">${name}</button>`).join("")}</div>` : ""}</div>`
-    : TAB === "draft" || TAB === "done" ? [["mail", "📬 뉴스레터 시안"], ["manual", "🧩 트라이브 · 🎪 행사 시안"]].map(([v, name]) =>
+    : TAB === "draft" || TAB === "done" ? [["mail", "📬 뉴스레터 시안"], ["manual", "🧩 트라이브 시안"], ["event", "🎪 행사 시안"]].map(([v, name]) =>
     `<button data-src="${v}" class="${SRC === v ? "on" : ""}">${name} <span class="c">${srcCnt[v]}</span></button>`).join("") : "";
   const shown = mail.filter(g => VIEW === "all" ? true : viewOf(g) === VIEW);
   // 정렬: 최근 받은 순 / 개봉·오픈 임박 순 / AI 점수 순 (같으면 최근 받은 순)
@@ -1367,8 +1368,8 @@ function render(){
     draft: SHARE ? `<div class="sharebanner"><b>📋 PO 컨펌 요청 (${nConf}건)</b><span>시안을 눌러 크게 보고 <b>✅ 컨펌 OK</b> 또는 <b>↩ 반려</b>를 눌러 주세요.</span><a href="${location.pathname}">전체 페이지 열기</a></div>`
         + (phased(by.draft, g => draftHTML(g)) || `<div class="empty">컨펌할 시안이 없습니다.</div>`)
       : split(by.draft, g => draftHTML(g, warn[g.rep.id]), waiting,
-      ["아직 뉴스레터 시안이 없습니다. 뉴스레터에서 <b>시안 만들기</b>를 누르면 여기로 옵니다.", "아직 트라이브 시안이 없습니다. <b>트라이브</b> 탭에서 자료를 올리면 여기로 옵니다."]),
-    done: split(pub, g => draftHTML(g), "", ["아직 발행한 뉴스레터 콘텐츠가 없습니다.", "아직 발행한 트라이브 콘텐츠가 없습니다."]),
+      {mail: "아직 뉴스레터 시안이 없습니다. 뉴스레터에서 <b>시안 만들기</b>를 누르면 여기로 옵니다.", manual: "아직 트라이브 시안이 없습니다. <b>트라이브</b> 탭에서 자료를 올리면 여기로 옵니다.", event: "아직 행사 시안이 없습니다. <b>행사</b> 탭에서 롱리스트를 불러오고 사진을 넣으면 여기로 옵니다."}),
+    done: split(pub, g => draftHTML(g), "", {mail: "아직 발행한 뉴스레터 콘텐츠가 없습니다.", manual: "아직 발행한 트라이브 콘텐츠가 없습니다.", event: "아직 발행한 행사 콘텐츠가 없습니다."}),
     rules: rulesHTML(),
   };
   if (TAB === "manual" || TAB === "event") return;                       // 직접 만들기 탭은 입력 양식만 있다
@@ -1794,7 +1795,7 @@ $("#mform").onsubmit = async e => {
     st.textContent = "자료 저장 중…";
     const r = await post({action: "manual", id, template: tplSend, title: f.title.trim(), kind: EV_MODE ? "행사" : {new: "신작", expert: "전문가 픽"}[f.template] || "화제작", date: evd, date_type: evd ? (EV_PICK["카테고리"] === "전시" ? "오픈" : "행사") : "",
       links, text: f.text, credit: f.credit.trim(), note: f.note.trim(), files});
-    MANUAL[id] = {id, title: f.title.trim(), at: r.at}; setSrc("manual");
+    MANUAL[id] = {id, title: f.title.trim(), at: r.at}; setSrc(EV_MODE ? "event" : "manual");
     (DEC[id] = DEC[id] || []).push({at: r.at, action: "make", note: "", link: "", who: ""});
     e.target.reset(); PHOTOS = []; showThumbs(); tplChanged(); EV_PICK = null; $("#evSel").hidden = true;
     st.textContent = "링크, 글, 사진 중 하나 이상 넣어 주세요.";
