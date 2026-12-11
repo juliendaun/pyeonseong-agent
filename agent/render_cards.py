@@ -458,6 +458,44 @@ def render_follow(c):
     return cv
 
 
+def render_app_end(c):
+    """뉴스레터·행사 시안 마지막 장 (12/11): 커버 사진 위 'PLUS 트라이브 앱에서 더 다양한 콘텐츠' 안내 + 앱 카드."""
+    cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    place(cv, c["cover_image"], (0, 0, W, H))
+    shade(cv, 0.62)
+    gradient(cv, 700, 1260, 1.0)
+    fl = S["follow_lines"]
+    f = spec_font(fl)
+    lines = ["더 다양한 문화 콘텐츠가 궁금하다면?", "PLUS 트라이브 앱에서 만나 보세요"]
+
+    def draw(d, fill):
+        for i, ln in enumerate(lines):
+            put(d, (W - text_width(ln, f, fl["track"])) / 2, fl["top"] + i * fl["leading"], ln, f, fl["track"], fill)
+    with_shadow(cv, draw, radius=8, alpha=80)
+    # 앱 카드: 흰 알약 안에 앱 아이콘 + PLUS TRIBES + 한 줄 설명 (팔로우 장의 알약과 같은 자리, 같은 크기감)
+    cw, ch, top = 560, 156, S["follow_pill"][1]
+    x0 = (W - cw) // 2
+    card = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    ImageDraw.Draw(card).rounded_rectangle((0, 0, cw - 1, ch - 1), radius=ch // 2, fill=(255, 255, 255, 255))
+    ic = 112
+    icon = Image.open(ASSETS / "plus_tribes_app.png").convert("RGBA").resize((ic, ic), Image.LANCZOS)
+    m = Image.new("L", (ic, ic), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, ic - 1, ic - 1), radius=26, fill=255)
+    ring = Image.new("RGBA", (ic + 4, ic + 4), (0, 0, 0, 0))
+    ImageDraw.Draw(ring).rounded_rectangle((0, 0, ic + 3, ic + 3), radius=28, fill=(225, 225, 225, 255))
+    card.alpha_composite(ring, (20, (ch - ic - 4) // 2))
+    card.paste(icon, (22, (ch - ic) // 2), m)
+    d = ImageDraw.Draw(card)
+    ft, fs = font("Bold", 38), font("Medium", 25)
+    tx = 22 + ic + 26
+    put(d, tx, 38, "PLUS TRIBES", ft, 0.04, (17, 17, 17))
+    put(d, tx, 90, "앱에서 더 많은 콘텐츠 보기", fs, -0.01, (110, 110, 110))
+    cv.alpha_composite(card, (x0, top))
+    logo(cv, 0, S["cover_logo_y"], center=True)
+    draw_credit(cv, c.get("cover_credit") or credit_label(c))
+    return cv
+
+
 # ── 화제작·화제인물 내지 ─────────────────────────────────────────
 def info_box(cv, info):
     """사진 오른쪽 위 정보 박스 (공개일·작가·출판사 등)."""
@@ -693,8 +731,8 @@ def render(content_path, out_dir):
         slides = [render_cover(c)] + [render_page(c, p) for p in c["pages"]]
         if c.get("curator"):
             slides.append(render_curator(c["curator"]))
-        elif c.get("follow"):                          # 12/11: 뉴스레터·행사 시안은 팔로우 장으로 마무리
-            slides.append(render_follow(c))
+        elif c.get("follow"):                          # 12/11: 뉴스레터·행사 시안은 PLUS 트라이브 앱 안내 장으로 마무리
+            slides.append(render_app_end(c))
     paths = []
     for i, s in enumerate(slides, 1):
         p = out / f"slide_{i:02d}.jpg"

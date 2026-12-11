@@ -298,6 +298,29 @@ COVER_KEYS = ("cover_title", "cover_sub", "cover_image", "cover_focus", "cover_z
 CAPTION_KEYS = ("caption", "hashtags", "comment")
 
 
+def content_to_draft(c, images, card=None):
+    """draft.json 이 없는 옛 시안: 그림용 content.json 을 AI 초안 형식으로 되돌린다 (수정 요청 때 이전 시안으로 쓰려고).
+    없으면 '[N장 수정]' 이 그림용 장을 그대로 섞어 'focus' 오류가 났다 (12/11 듄: 파트 3)."""
+    idx = {str(p): i for i, p in enumerate(images)}
+    def back(im):
+        im = im or {}
+        return idx.get(im.get("file"), 0), (im.get("focus") or [0.5, 0.4])[:2], im.get("zoom", 1.0)
+    d = {"credit": c.get("credit", ""), "cover_title": c.get("cover_title", ""), "work_title": c.get("work_title", "")}
+    sub = c.get("cover_sub_line", "")
+    d["cover_sub"] = sub.split(" 《")[0] if " 《" in sub else ("" if sub.startswith("《") else sub)
+    d["cover_image"], d["cover_focus"], d["cover_zoom"] = back(c.get("cover_image"))
+    if c.get("template", "person") == "person":
+        d["pages"] = []
+        for p in c.get("pages", []):
+            i, f, z = back(p.get("image"))
+            d["pages"].append({"heading": p.get("heading", ""), "body": p.get("body", ""), "style": p.get("style", "light"),
+                               "image": i, "focus": f, "zoom": z, "info": p.get("info", [])})
+    for k in CAPTION_KEYS:
+        if card and card.get(k) is not None:
+            d[k] = card[k]
+    return d
+
+
 def keep_other_slides(d, prev, template, feedback):
     """'[N장 수정]' 요청이면 요청한 장 말고는 이전 시안 그대로 되돌린다 (AI가 다른 장을 건드려도)."""
     want = {int(n) for n in re.findall(r"\[(\d+)장 수정\]", feedback or "")}
@@ -358,7 +381,8 @@ def make_card(llm, item, feedback=None, siblings=(), files=()):
     # 수정 요청이면 이전 시안을 같이 주어, 요청한 부분만 고치고 나머지는 그대로 두게 한다
     prev = load(out / "draft.json", None) if feedback else None
     if feedback and prev is None and (out / "content.json").exists():
-        prev = load(out / "content.json", None)
+        old = load(out / "content.json", None)
+        prev = content_to_draft(old, images, item.get("card")) if old and old.get("template", "person") == "person" else old
     d = llm.draft(SETTINGS["model"], mail, item, paths, feedback, link_text, template, prev)
     problems = check_lengths(d, template)
     if problems:   # 넘치는 글은 한 번 고쳐 쓰게 한다
@@ -458,7 +482,8 @@ def strip_curator(item):
     content = load(out / "content.json", None)
     card = item["card"]
     try:
-        if content and content.get("template", "person") == "person" and (content.pop("curator", None) is not None or not content.get("follow")):
+        if content and content.get("template", "person") == "person":
+            content.pop("curator", None)
             content["follow"] = True
             save(out / "content.json", content)
             for old in out.glob("slide_*.jpg"):
@@ -467,7 +492,7 @@ def strip_curator(item):
             card["slides"] = [str(Path("data") / p.relative_to(DATA)) for p in slides]
         if card.get("caption"):
             card["post_text"] = post_text(card["caption"], card.get("hashtags", []), card.get("template", "person"), "", False)
-        card.update({"no_curator": True, "follow_end": True, "v": datetime.now(TZ).isoformat(timespec="seconds")})
+        card.update({"no_curator": True, "follow_end": True, "app_end": True, "v": datetime.now(TZ).isoformat(timespec="seconds")})
         print("기자 장 대신 팔로우 장으로 다시 그림:", item["title"])
     except Exception:
         traceback.print_exc()
@@ -732,14 +757,17 @@ def main():
     if dec is not None:
         todo = []
         for it in items.values():
+            if "'focus'" in (it.get("card_error") or ""):    # 12/11: draft.json 없던 옛 시안 수정 실패 → 고쳤으니 한 번 다시
+                it.pop("card_error", None); it.pop("card_error_at", None)
             need, fb = apply_decision(it, dec.get(it["id"], []))
             if need:
                 todo.append((it, fb))
             elif (it.get("card") and it["status"] == "검수" and not it.get("card_error")
                   and it["card"].get("template_v") != llm.TEMPLATE_VERSION):
                 rerender(it)                 # 그림 틀만 바뀌었으면 글과 사진 선택은 그대로 두고 다시 그리기만 한다
-            elif (it.get("card") and it["status"] == "검수" and it.get("source") != "manual"
-                  and not it["card"].get("follow_end")):
+            elif (it.get("card") and it["status"] == "검수" and not it.get("card_error")
+                  and (it.get("source") != "manual" or it.get("kind") == "행사")
+                  and not it["card"].get("app_end")):
                 strip_curator(it)
         todo.sort(key=lambda x: x[0].get("card") is not None and x[1] is None and
                   x[0]["status"] == "검수")      # 사람이 누른 요청(시안 만들기·수정 요청)을 먼저

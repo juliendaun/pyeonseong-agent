@@ -28,7 +28,7 @@ a{color:var(--blue)}
 
 /* 머리 */
 header{background:#0c0c0c;color:#fff}
-header .wrap{display:flex;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:72px;flex-wrap:wrap;padding-top:10px;padding-bottom:14px}
 .brand{display:flex;align-items:center;gap:14px}
 .brand img{height:17px;display:block;filter:brightness(0) invert(1)}
 .brand{cursor:pointer}.brand a.home{display:block}.brand:hover{opacity:.8}
@@ -57,7 +57,7 @@ nav.tabs{display:flex;gap:6px;overflow-x:auto;background:#e9e8e4;border-radius:1
 nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs button{flex:none;display:flex;align-items:center;gap:7px;background:transparent;border:0;border-radius:10px;padding:10px 18px;font-weight:700;font-size:14px;color:#5b5b5b;transition:background .15s,color .15s}
 nav.tabs button:hover{color:var(--ink);background:rgba(255,255,255,.55)}
-nav.tabs button .n{background:rgba(0,0,0,.07);color:inherit;border-radius:999px;padding:0 7px;font-size:12px;min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+nav.tabs button .n{background:rgba(0,0,0,.07);color:inherit;border-radius:999px;padding:0 8px;font-size:12px;font-weight:600;min-width:22px;height:21px;line-height:21px;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 nav.tabs button .n:empty{display:none}
 nav.tabs button.on{background:#fff;color:var(--ink);box-shadow:none}
 nav.tabs button.on .n{background:var(--ink);color:#fff}
@@ -567,10 +567,82 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .snscore{position:fixed;right:24px;bottom:206px;z-index:21;background:#1b1b1b;color:#f4e3b8;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
 .snpuff{position:fixed;z-index:21;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #dfe6ee;pointer-events:none;animation:puff .7s ease-out forwards}
 @keyframes puff{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
-.gflake{position:fixed;top:-60px;z-index:60;width:56px;height:56px;border:0;padding:0;background:none;cursor:pointer;font-size:30px;line-height:56px;text-align:center;touch-action:none;color:#c9a96a;text-shadow:0 0 10px rgba(255,214,140,.9);animation:gfall linear forwards}
-.gflake.got{animation:gpop .35s ease-out forwards!important;pointer-events:none}
-@keyframes gfall{to{transform:translate(var(--sway),calc(100vh + 80px)) rotate(var(--rot))}}
-@keyframes gpop{to{transform:scale(2.2);opacity:0}}
+/* 미니 게임 (눈사람 오락실) */
+.gitem{position:fixed;top:-80px;z-index:60;border:0;padding:0;background:none!important;box-shadow:none!important;border-radius:0!important;cursor:pointer;touch-action:none;animation:gfall linear forwards}
+.gitem svg{width:100%;height:100%;display:block;pointer-events:none;filter:drop-shadow(0 0 5px rgba(255,255,255,.95)) drop-shadow(0 3px 8px rgba(70,110,160,.22))}
+.gitem.got{animation:gpop .35s ease-out forwards!important;pointer-events:none}
+@keyframes gfall{to{transform:translate(var(--sway),calc(100vh + 100px)) rotate(var(--rot))}}
+@keyframes gpop{to{transform:scale(2);opacity:0}}
+.gpts{position:fixed;z-index:61;font-weight:900;font-size:19px;color:#3d74b8;pointer-events:none;animation:gup .8s ease-out forwards;text-shadow:0 1px 0 #fff,0 0 8px #fff;transform:translate(-50%,-50%)}
+.gpts.neg{color:#c0392b}
+@keyframes gup{to{transform:translate(-50%,-90px);opacity:0}}
+.gpop{position:fixed;z-index:60;width:78px;height:88px;border:0;padding:0;background:none!important;box-shadow:none!important;border-radius:0!important;cursor:pointer;touch-action:none;transform-origin:50% 100%;animation:popin .22s cubic-bezier(.3,1.6,.5,1)}
+.gpop svg{width:100%;height:100%;display:block;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(40,60,90,.18))}
+.gpop.out{animation:popout .18s ease-in forwards;pointer-events:none}
+.gpop.hit{animation:squish .32s ease-out forwards;pointer-events:none}
+@keyframes popin{from{transform:scale(0)}}
+@keyframes popout{to{transform:scale(0)}}
+@keyframes squish{35%{transform:scale(1.25,.7)}100%{transform:scale(.2);opacity:0}}
+.gwrap{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(24,32,44,.3);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:gfade .2s}
+@keyframes gfade{from{opacity:0}}
+.gcard{position:relative;width:min(420px,calc(100vw - 32px));background:#fff;border-radius:26px;padding:26px 22px 20px;text-align:center;overflow:hidden;box-shadow:0 24px 60px rgba(20,30,50,.25);animation:pop .3s cubic-bezier(.3,1.5,.5,1)}
+.gcard::before{content:"";position:absolute;left:0;right:0;top:0;height:110px;background:linear-gradient(#e7f0fa,#fff)}
+.gcard>*{position:relative}
+.gcard h3{margin:0 0 4px;font-size:20px;letter-spacing:-.02em}
+.gsub{margin:0 0 16px;color:#7b7f87;font-size:13px}
+.glist{display:grid;gap:8px;text-align:left}
+.glist button{text-align:left;display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:12px;padding:12px 14px;border:1px solid #e6ebf1;background:#fff;border-radius:18px!important;transition:border-color .15s,transform .15s}
+.glist button:hover{border-color:#9dbbe0;transform:translateY(-1px)}
+.glist b{width:46px;height:46px;border-radius:50%;background:#eef4fb;display:grid;place-items:center}
+.glist b svg{width:30px;height:30px}
+.glist strong{display:block;font-size:14.5px;color:#1b1b1b}
+.glist em{font-style:normal;color:#7b7f87;font-size:12px;line-height:1.4;display:block}
+.glist i{font-style:normal;font-size:11.5px;color:#4f7fb8;font-weight:800;white-space:nowrap}
+.gact{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.gbtn{height:38px;padding:0 18px;border-radius:999px;border:1px solid #1b1b1b;background:#1b1b1b;color:#fff;font-weight:700;font-size:13.5px}
+.gbtn.ghost{background:#fff;color:#1b1b1b;border-color:#d8dbe0}
+.gico{width:64px;height:64px;margin:0 auto 6px}
+.gico svg{width:100%;height:100%}
+.gtier{font-size:15px;font-weight:800;color:#4f7fb8}
+.gbig{font-size:64px;font-weight:900;line-height:1.05;letter-spacing:-2px;margin:4px 0 6px;font-variant-numeric:tabular-nums;color:#1b1b1b}
+.gbig small{font-size:20px;margin-left:3px;letter-spacing:0;font-weight:800}
+.grec{display:inline-block;background:#fff4d6;color:#9a6b00;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:800}
+.gbest{color:#7b7f87;font-size:12.5px;font-weight:600}
+.gstat{display:flex;justify-content:center;gap:6px;margin-top:14px;font-size:12.5px;color:#4a4f57;flex-wrap:wrap}
+.gstat span{background:#f3f6fa;border-radius:999px;padding:5px 11px}
+.gmemo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 4px;perspective:600px}
+.gmemo button{aspect-ratio:3/4;border:0;padding:0;border-radius:14px!important;background:linear-gradient(150deg,#d7e6f6,#a9c4e5);font-size:32px;line-height:1;position:relative;display:grid;place-items:center}
+.gmemo button::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-30 -30 60 60'%3E%3Cg stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.85'%3E%3Cpath d='M0-18V18M-15.6-9L15.6 9M-15.6 9L15.6-9'/%3E%3C/g%3E%3C/svg%3E") center/42% no-repeat}
+.gmemo button>span{display:none}
+.gmemo button.open,.gmemo button.done{background:#fff;box-shadow:inset 0 0 0 1.5px #d6e2ef;animation:flip .22s ease-out}
+.gmemo button.open>span,.gmemo button.done>span{display:block}
+.gmemo button.open::after,.gmemo button.done::after{content:none}
+.gmemo button.done{background:#f3f8fd;box-shadow:inset 0 0 0 1.5px #b9d2ee;animation:none}
+@keyframes flip{from{transform:scaleX(.1)}}
+.ghud{font-size:12.5px;color:#7b7f87;font-variant-numeric:tabular-nums;font-weight:600}
+/* 배경 강아지: 가끔 화면 아래를 달려와 눈사람한테 인사하고 간다. 누르면 멍! */
+.dogwrap{position:fixed;left:0;bottom:2px;width:80px;height:56px;z-index:19;display:none;cursor:pointer;will-change:transform}
+.xmas .dogwrap.go{display:block}
+.dogwrap svg{width:100%;height:100%;overflow:visible;display:block}
+.dogwrap.left svg{transform:scaleX(-1)}
+.dog .leg{transform-box:fill-box;transform-origin:50% 8%}
+.dogwrap.run .dog .la{animation:legA .3s ease-in-out infinite}
+.dogwrap.run .dog .lb{animation:legB .3s ease-in-out infinite}
+@keyframes legA{0%,100%{transform:rotate(30deg)}50%{transform:rotate(-30deg)}}
+@keyframes legB{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(30deg)}}
+.dogwrap.run .dog .bod{animation:bob .3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2.5px)}}
+.dog .tail{transform-box:fill-box;transform-origin:100% 100%;animation:wag .5s ease-in-out infinite}
+.dogwrap.sit .dog .tail{animation-duration:.2s}
+@keyframes wag{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(18deg)}}
+.dogwrap.hop .dog{animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{40%{transform:translateY(-14px)}}
+.dog .head{transform-box:fill-box;transform-origin:30% 80%;transition:transform .3s}
+.dogwrap.sit .dog .head{transform:rotate(-8deg)}
+.paw{position:fixed;bottom:3px;width:6px;height:5px;border-radius:50%;background:rgba(140,165,195,.4);z-index:-1;pointer-events:none;animation:pawfade 3.5s ease-out forwards}
+@keyframes pawfade{to{opacity:0}}
+.dogbub{position:fixed;bottom:64px;z-index:21;transform:translateX(-50%);background:#fff;color:#2b2f36;border:1px solid #e6e1d6;border-radius:14px;padding:5px 10px;font-size:12.5px;font-weight:700;white-space:nowrap;box-shadow:0 6px 18px rgba(30,40,60,.12);pointer-events:none;animation:pop .25s cubic-bezier(.3,1.5,.5,1)}
+@media (prefers-reduced-motion:reduce){.dogwrap{display:none!important}}
 @media (max-width:1380px){.snowman{width:84px;right:8px}.snbubble{right:88px;bottom:104px}.snscore{right:10px;bottom:118px}}
 @media (max-width:760px){.snowman{width:64px;right:4px}.snbubble{right:66px;bottom:80px}.snscore{bottom:94px}}
 /* 행사: 편성 에이전트 롱리스트 불러오기 */
@@ -650,6 +722,32 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
   <circle cx="80" cy="28" r="9" fill="#f4ede0"/><circle cx="77" cy="25" r="3" fill="#fff" opacity=".8"/>
   <path d="M124 70 l2.2 4.6 5 .7 -3.6 3.5 .9 5 -4.5 -2.4 -4.5 2.4 .9 -5 -3.6 -3.5 5 -.7Z" fill="#d9b46a" opacity=".9"/>
 </svg>
+<div class="dogwrap" id="dog" aria-hidden="true"><svg viewBox="0 0 120 84"><g class="dog">
+  <ellipse cx="62" cy="81" rx="40" ry="3.2" fill="#1b2a3a" opacity=".08"/>
+  <g class="leg lb"><rect x="35" y="48" width="8" height="30" rx="4" fill="#d39256"/><ellipse cx="39" cy="78" rx="5.6" ry="3" fill="#f7ecdc"/></g>
+  <g class="leg la"><rect x="74" y="48" width="8" height="30" rx="4" fill="#d39256"/><ellipse cx="78" cy="78" rx="5.6" ry="3" fill="#f7ecdc"/></g>
+  <g class="bod">
+    <path class="tail" d="M30 44 Q15 42 15 27 Q17 22 22 25 Q22 35 33 39Z" fill="#e8a868"/>
+    <path d="M17 27 Q17 22 22 25 Q20 27 19 30Z" fill="#fff5e8"/>
+    <ellipse cx="57" cy="47" rx="31" ry="15.5" fill="#e8a868"/>
+    <path d="M36 54 Q57 67 82 53 Q76 62 57 62 Q42 62 36 54Z" fill="#fff5e8"/>
+    <g class="head">
+      <path d="M78 22 L80 6 Q82 4 84 6 L92 18Z" fill="#df9c5c"/><path d="M80.5 19 L82 10 L88 18Z" fill="#f6c3a4"/>
+      <path d="M93 17 L101 4 Q104 3 104 6 L103 21Z" fill="#df9c5c"/>
+      <circle cx="89" cy="31" r="16" fill="#e8a868"/>
+      <path d="M84 34 Q88 48 104 44 Q113 40 110 32 Q104 28 94 30Z" fill="#fff5e8"/>
+      <ellipse cx="110" cy="33" rx="3.2" ry="2.5" fill="#2b2f36"/>
+      <ellipse cx="95" cy="26.5" rx="2.4" ry="2.8" fill="#2b2f36"/><circle cx="95.8" cy="25.6" r=".9" fill="#fff"/>
+      <ellipse cx="92" cy="35" rx="3.6" ry="2.2" fill="#f4a3a8" opacity=".55"/>
+      <path d="M102 39 q2.5 2.6 5.5 .4" stroke="#2b2f36" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M104 40.5 q1.2 4.5 3.4 .2Z" fill="#ef7f8a"/>
+    </g>
+    <path d="M73 36 Q80 47 93 46 L93 52 Q79 53 71 42Z" fill="#8e2a35"/>
+    <path d="M76 43 L65 47 L67 53 L78 48Z" fill="#7a2330"/>
+  </g>
+  <g class="leg la"><rect x="41" y="49" width="8.5" height="30" rx="4.2" fill="#e8a868"/><ellipse cx="45" cy="79" rx="5.8" ry="3" fill="#fff5e8"/></g>
+  <g class="leg lb"><rect x="80" y="49" width="8.5" height="30" rx="4.2" fill="#e8a868"/><ellipse cx="84" cy="79" rx="5.8" ry="3" fill="#fff5e8"/></g>
+</g></svg></div>
 
 <main class="wrap">
   <div class="banner" id="noDecisions" hidden>버튼 기록 장치가 연결되지 않아 지금은 보기만 할 수 있습니다.</div>
@@ -1655,7 +1753,7 @@ $("#evPast").addEventListener("change", evList);
 $("#evList").addEventListener("click", e => {
   const b = e.target.closest("[data-ev]"); if (!b) return;
   const w = EV.find(x => x.id === b.dataset.ev); if (!w) return;
-  EV_PICK = w;
+  EV_PICK = w; const y0 = scrollY;
   const el = $("#mform").elements, line = (k, v) => v ? `${k}: ${v}` : "";
   el.text.value = [w["제목"], line("일정", w["공개일"]), line("장소", w["국가"]), line("분류", [w["카테고리"], w["장르"]].filter(Boolean).join(" / ")),
     line("티켓", w["편성"]), line("출연·참여", w["출연"]), line("주최·제작", w["감독"]), "", w["줄거리"] || ""].filter((x, i) => x || i === 7).join("\n").trim();
@@ -1663,8 +1761,8 @@ $("#evList").addEventListener("click", e => {
   if (!el.credit.value && w["감독"]) el.credit.value = String(w["감독"]).split(/[(,/]/)[0].trim();
   $("#evSel").hidden = false;
   $("#evSel").innerHTML = `<span>✓</span><b>${esc(w["제목"])}</b><span class="tag">${esc(evDate(w) ? mdw(evDate(w)) : "날짜 미정")}</span><button type="button" class="btn ghost sm" id="evClear">지우기</button>`;
-  toast("글 칸을 채웠어요. 주관사에서 받은 사진을 넣고 시안 만들기를 누르세요.");
-  el.text.scrollIntoView({block: "center", behavior: "smooth"});
+  toast("아래 글 칸을 채웠어요. 주관사 사진을 넣고 시안 만들기를 누르세요.");
+  b.blur(); requestAnimationFrame(() => scrollTo(0, y0));            // 화면은 그 자리에 (아래로 떨어지지 않게)
 });
 $("#evSel").addEventListener("click", e => { if (e.target.id === "evClear"){ EV_PICK = null; $("#evSel").hidden = true; const el = $("#mform").elements; el.text.value = ""; el.links.value = ""; el.credit.value = "" } });
 /* ── 직접 만들기 ── */
@@ -1840,12 +1938,23 @@ addEventListener("hashchange", () => { if (location.hash === "#select") location
   const cv = $("#snow"), ctx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let W, H, flakes = [], raf = 0;
   const size = () => { const r = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0) };
-  const make = y => ({x: Math.random() * W, y: y ?? Math.random() * H, r: 1 + Math.random() * 2.6, v: .35 + Math.random() * .9, w: Math.random() * 6.28, o: .45 + Math.random() * .5});
+  // 눈 결정 스프라이트 (육각 가지 모양 2종) — 큰 눈은 결정으로, 작은 눈은 동그란 가루로
+  const SPR = [0, 1].map(v => { const c = document.createElement("canvas"), z = 64; c.width = c.height = z; const g = c.getContext("2d");
+    g.translate(z / 2, z / 2); g.strokeStyle = g.fillStyle = "rgb(128,166,212)"; g.lineCap = "round"; g.lineWidth = 2.6;
+    for (let i = 0; i < 6; i++){ g.save(); g.rotate(i * Math.PI / 3); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -28);
+      (v ? [[-9, 7], [-17, 6], [-23, 3.5]] : [[-13, 9], [-22, 5]]).forEach(([y, l]) => { g.moveTo(0, y); g.lineTo(-l, y - l); g.moveTo(0, y); g.lineTo(l, y - l) });
+      g.stroke(); g.restore() }
+    if (v){ g.beginPath(); for (let i = 0; i < 6; i++){ const a = i * Math.PI / 3; g.lineTo(Math.sin(a) * 6, -Math.cos(a) * 6) } g.closePath(); g.fill() }
+    else { g.beginPath(); g.arc(0, 0, 3.2, 0, 6.283); g.fill() }
+    return c });
+  const make = y => ({x: Math.random() * W, y: y ?? Math.random() * H, r: 1 + Math.random() * 2.8, v: .35 + Math.random() * .9, w: Math.random() * 6.28, o: .45 + Math.random() * .5,
+    a: Math.random() * 6.28, s: (Math.random() - .5) * .02, k: Math.random() < .5 ? 0 : 1});
   const draw = () => {
     ctx.clearRect(0, 0, W, H);
     for (const f of flakes){
-      if (!still){ f.y += f.v; f.w += .012; f.x += Math.sin(f.w) * .45; if (f.y > H + 4){ Object.assign(f, make(-4)) } }
-      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = `rgba(160,190,220,${f.o})`; ctx.fill();
+      if (!still){ f.y += f.v; f.w += .012; f.x += Math.sin(f.w) * .45; f.a += f.s; if (f.y > H + 12){ Object.assign(f, make(-12)) } }
+      if (f.r > 2.4){ const z = f.r * 5.4; ctx.save(); ctx.globalAlpha = f.o * .85; ctx.translate(f.x, f.y); ctx.rotate(f.a); ctx.drawImage(SPR[f.k], -z / 2, -z / 2, z, z); ctx.restore() }
+      else { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = `rgba(150,182,220,${f.o})`; ctx.fill() }
     }
     if (!still && on) raf = requestAnimationFrame(draw);
   };
@@ -1858,10 +1967,9 @@ addEventListener("hashchange", () => { if (location.hash === "#select") location
   };
   // ── 눈사람 이스터에그 ──
   const sm = $("#snowman"), eyes = $("#snEyes"), bub = $("#snBubble"), sc = $("#snScore");
-  const LINES = ["안녕! ☃️", "오늘도 시안 화이팅!", "PO님 컨펌 받으면 나도 기뻐", "추워… 따뜻한 코코아 한 잔?", "이번 주 개봉작은 뭐야?", "메리 크리스마스 🎄",
-    "나를 빨리 다섯 번 눌러 볼래? 👀", "간지러워! ㅎㅎ", "눈 끄면 나 사라지는 거 알지…?"];
-  let bubT = 0, clicks = [], game = false, best = 0;
-  try{ best = +localStorage.getItem("pyeonseong_snowbest") || 0 }catch{}
+  const LINES = ["안녕! ☃️", "오늘도 시안 화이팅!", "PO님 컨펌 한 방에 나면… 나 녹아도 여한 없어 ☃️", "컨펌 OK 뜨면 내 당근 코도 신나서 빨개져 🥕", "반려? 괜찮아. 눈사람도 세 번은 굴려야 완성이야", "추워… 따뜻한 코코아 한 잔?", "이번 주 개봉작은 뭐야?", "메리 크리스마스 🎄",
+    "나를 빨리 다섯 번 눌러 볼래? 오락실 열어 줄게 🎮", "간지러워! ㅎㅎ", "눈 끄면 나 사라지는 거 알지…?"];
+  let bubT = 0, clicks = [], game = false;
   const say = (t, ms = 2600) => { bub.textContent = t; bub.hidden = false; bub.style.animation = "none"; bub.offsetWidth; bub.style.animation = ""; clearTimeout(bubT); bubT = setTimeout(() => bub.hidden = true, ms) };
   const puff = (x, y, n = 10) => { for (let k = 0; k < n; k++){ const d = document.createElement("i"); d.className = "snpuff"; const a = Math.random() * 6.28, r = 30 + Math.random() * 40;
     d.style.cssText = `left:${x}px;top:${y}px;--dx:${Math.cos(a) * r}px;--dy:${Math.sin(a) * r - 20}px`; document.body.appendChild(d); setTimeout(() => d.remove(), 750) } };
@@ -1875,31 +1983,155 @@ addEventListener("hashchange", () => { if (location.hash === "#select") location
     anim("boing"); puff(e.clientX, e.clientY, 8);
     if (game) return;
     const t = Date.now(); clicks = clicks.filter(x => t - x < 1600); clicks.push(t);
-    if (clicks.length >= 5){ clicks = []; startGame(); return }
+    if (clicks.length >= 5){ clicks = []; openMenu(); return }
     say(LINES[Math.floor(Math.random() * LINES.length)]);
   });
-  function startGame(){
-    game = true; let score = 0, left = 15;
-    anim("spin"); say("눈송이 잡기! 15초 동안 금빛 눈송이를 눌러 줘 ✨", 3000);
-    sc.hidden = false; sc.textContent = `✨ 0  ·  ${left}초`;
-    const tick = setInterval(() => { left--; sc.textContent = `✨ ${score}  ·  ${left}초`; if (left <= 0) end() }, 1000);
-    const spawn = setInterval(() => {
-      const f = document.createElement("button"); f.className = "gflake"; f.textContent = "❄"; f.setAttribute("aria-label", "눈송이");
-      const dur = 5 + Math.random() * 3;               // 천천히 (움직이는 걸 클릭하기 쉽게)
-      f.style.cssText = `left:${20 + Math.random() * (innerWidth - 80)}px;animation-duration:${dur}s;--sway:${(Math.random() - .5) * 160}px;--rot:${(Math.random() - .5) * 540}deg;font-size:${22 + Math.random() * 14}px`;
-      f.onpointerdown = ev => { ev.preventDefault(); ev.stopPropagation(); if (f.classList.contains("got")) return; score++; sc.textContent = `✨ ${score}  ·  ${left}초`; f.classList.add("got"); puff(ev.clientX, ev.clientY, 6); setTimeout(() => f.remove(), 350) };
-      f.addEventListener("animationend", () => { if (!f.classList.contains("got")) f.remove() });
-      document.body.appendChild(f);
-    }, 420);
+  // ── 눈사람 오락실: 빨리 다섯 번 누르면 게임 3종 메뉴 → 결과 카드 ──
+  const ARM = '<path d="M0 0V-38M0-12l-9-9M0-12l9-9M0-24l-7-7M0-24l7-7M0-34l-4-4M0-34l4-4"/>';
+  const crystal = (c = "#7fa9da", w = 4.5) => `<svg viewBox="-48 -48 96 96"><g stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none">${[0, 60, 120, 180, 240, 300].map(a => `<g transform="rotate(${a})">${ARM}</g>`).join("")}</g><circle r="7" fill="${c}"/><circle r="3" fill="#fff" opacity=".8"/></svg>`;
+  const GIFT = '<svg viewBox="0 0 60 60"><rect x="8" y="24" width="44" height="30" rx="5" fill="#8e2a35"/><rect x="5" y="16" width="50" height="11" rx="4" fill="#a63a46"/><rect x="26" y="16" width="8" height="38" fill="#e8c77d"/><path d="M30 16 C20 2 8 10 18 16Z M30 16 C40 2 52 10 42 16Z" fill="#e8c77d"/></svg>';
+  const COAL = '<svg viewBox="0 0 60 60"><path d="M14 22 L30 10 L48 18 L52 38 L38 52 L18 48 L8 34Z" fill="#3a3f47"/><path d="M20 22 L30 15 L38 19" stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="34" r="2.6" fill="#fff"/><circle cx="36" cy="34" r="2.6" fill="#fff"/><path d="M24 43 q6 -5 12 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
+  const MINI = '<svg viewBox="0 0 70 80"><ellipse cx="35" cy="77" rx="20" ry="3" fill="#1b2a3a" opacity=".1"/><circle cx="35" cy="56" r="20" fill="#fff" stroke="#d5e0ec" stroke-width="1.5"/><circle cx="35" cy="28" r="15" fill="#fff" stroke="#d5e0ec" stroke-width="1.5"/><path d="M21 16 Q35 0 49 16Z" fill="#8e2a35"/><rect x="19" y="14" width="32" height="6" rx="3" fill="#efe6d2"/><circle cx="35" cy="5" r="4" fill="#f4ede0"/><circle cx="30" cy="27" r="2.2" fill="#2b2f36"/><circle cx="40" cy="27" r="2.2" fill="#2b2f36"/><path d="M35 31 l9 2 l-9 2Z" fill="#ef8a3a"/><path d="M22 41 Q35 47 48 41 L48 46 Q35 52 22 46Z" fill="#8e2a35"/><circle cx="35" cy="56" r="2" fill="#3a3f47"/><circle cx="35" cy="64" r="2" fill="#3a3f47"/></svg>';
+  const PUP = '<svg viewBox="0 0 70 80"><ellipse cx="35" cy="77" rx="20" ry="3" fill="#1b2a3a" opacity=".1"/><path d="M12 30 L14 8 L30 22Z M58 30 L56 8 L40 22Z" fill="#df9c5c"/><path d="M16 26 L17 14 L26 22Z M54 26 L53 14 L44 22Z" fill="#f6c3a4"/><ellipse cx="35" cy="44" rx="25" ry="26" fill="#e8a868"/><path d="M14 52 Q35 76 56 52 Q50 42 35 44 Q20 42 14 52Z" fill="#fff5e8"/><circle cx="26" cy="40" r="3" fill="#2b2f36"/><circle cx="44" cy="40" r="3" fill="#2b2f36"/><circle cx="27" cy="39" r="1" fill="#fff"/><circle cx="45" cy="39" r="1" fill="#fff"/><ellipse cx="35" cy="50" rx="4.5" ry="3.2" fill="#2b2f36"/><path d="M30 56 q5 4 10 0" stroke="#2b2f36" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M33 57 q2 7 4 0Z" fill="#ef7f8a"/><path d="M18 66 Q35 72 52 66 L52 71 Q35 77 18 71Z" fill="#8e2a35"/></svg>';
+  const GAMES = {
+    catch: {name: "눈 결정 잡기", ico: crystal(), sec: 20, desc: "떨어지는 눈 결정을 콕! 큰 결정 +3, 선물 +5, 숯덩이는 −3",
+      tiers: [[45, "눈의 여왕 👑", "이 정도면 겨울 왕국 섭외 각이야"], [28, "눈 결정 수집가 💎", "손이 눈보다 빨라!"], [14, "꼬마 눈사람 ⛄", "몸 풀렸지? 한 판 더!"], [-99, "손이 너무 따뜻한 사람 ☕", "눈이 다 녹아 버렸어 ㅎㅎ"]]},
+    whack: {name: "꼬마 눈사람 콕", ico: MINI, sec: 20, desc: "쏙 나왔다 숨는 꼬마 눈사람을 콕! 강아지는 누르면 −3",
+      tiers: [[32, "눈뭉치 명사수 🎯", "반사신경 무슨 일이야"], [20, "금손 반사신경 ✋", "강아지도 감탄했어 멍!"], [10, "콕콕 인턴", "조금만 더 빨리!"], [-99, "느긋한 눈사람 친구", "천천히 가도 괜찮아 ☃️"]]},
+    memo: {name: "겨울 카드 짝 맞추기", ico: PUP, desc: "같은 그림 두 장을 찾아! 빨리, 적게 뒤집을수록 고득점",
+      tiers: [[85, "기억력 천재 🧠", "PO님 피드백도 한 번에 외우겠다"], [65, "눈썰미 장인 👀", "카드가 다 보이는 거 아니지?"], [45, "꽤 하는데? ✨", "한 번 더 하면 천재 등극"], [-99, "한 판 더? 🃏", "두 번째가 진짜 실력이야"]]}
+  };
+  const bestOf = k => { try{ return +localStorage.getItem("pyeonseong_snowbest_" + k) || 0 }catch{ return 0 } };
+  let wrap = null, cur = null;
+  const closePanel = () => { if (wrap){ wrap.remove(); wrap = null } };
+  const panel = html => { closePanel(); wrap = document.createElement("div"); wrap.className = "gwrap"; wrap.innerHTML = `<div class="gcard">${html}</div>`;
+    wrap.addEventListener("click", e => { const t = e.target;
+      if (t === wrap || t.closest("[data-x]")){ closePanel(); return }
+      const g = t.closest("[data-g]"); if (g){ startGame(g.dataset.g); return }
+      if (t.closest("[data-again]")){ startGame(cur); return }
+      if (t.closest("[data-menu]")) openMenu() });
+    document.body.appendChild(wrap); return wrap };
+  addEventListener("keydown", e => { if (e.key === "Escape" && wrap && !game) closePanel() });
+  function openMenu(){
+    panel(`<h3>⛄ 눈사람 오락실</h3><p class="gsub">뭐 하고 놀래? 한 판에 20초면 끝나</p><div class="glist">${Object.entries(GAMES).map(([k, g]) =>
+      `<button type="button" data-g="${k}"><b>${g.ico}</b><span><strong>${g.name}</strong><em>${g.desc}</em></span><i>${bestOf(k) ? "최고 " + bestOf(k) + "점" : "첫 도전"}</i></button>`).join("")}</div>
+      <div class="gact"><button type="button" class="gbtn ghost" data-x>다음에 할래</button></div>`);
+    say("놀아 줄 거야? 골라 봐! 🎮", 2400);
+  }
+  const pts = (x, y, v) => { const d = document.createElement("i"); d.className = "gpts" + (v < 0 ? " neg" : ""); d.textContent = (v > 0 ? "+" : "") + v;
+    d.style.left = x + "px"; d.style.top = y + "px"; document.body.appendChild(d); setTimeout(() => d.remove(), 820) };
+  const hud = (score, left) => { sc.hidden = false; sc.textContent = left == null ? `✨ ${score}점` : `✨ ${score}점  ·  ${left}초` };
+  function result(k, score, stats){
+    const g = GAMES[k], best = bestOf(k), rec = score > best;
+    if (rec) try{ localStorage.setItem("pyeonseong_snowbest_" + k, score) }catch{}
+    const [, tier, line] = g.tiers.find(([m]) => score >= m);
+    sc.hidden = true; anim("spin"); say(rec && best ? `신기록! ${line}` : line, 4000);
+    const b = sm.getBoundingClientRect(); puff(b.left + b.width / 2, b.top + 20, 16);
+    panel(`<div class="gico">${g.ico}</div><div class="gtier">${tier}</div><div class="gbig">${score}<small>점</small></div>
+      ${rec ? `<span class="grec">🏆 ${best ? "신기록! 이전 최고 " + best + "점" : "첫 기록 등록!"}</span>` : `<span class="gbest">내 최고 ${best}점</span>`}
+      <div class="gstat">${stats.map(s => `<span>${s}</span>`).join("")}</div>
+      <div class="gact"><button type="button" class="gbtn" data-again>다시 하기</button><button type="button" class="gbtn ghost" data-menu>다른 게임</button><button type="button" class="gbtn ghost" data-x>닫기</button></div>`);
+  }
+  function startGame(k){
+    closePanel(); cur = k; game = true; anim("spin");
+    if (k === "memo") return memoGame();
+    let score = 0, left = GAMES[k].sec; const st = {};
+    say(k === "catch" ? "눈 결정을 잡아 줘! 숯덩이는 내 눈알이니까 피하고 ❄️" : "꼬마 눈사람을 콕! 강아지는 쓰다듬기만 🐶", 2600);
+    hud(score, left);
+    const addPts = (v, ev, key) => { score = Math.max(0, score + v); st[key] = (st[key] || 0) + 1; pts(ev.clientX, ev.clientY, v); hud(score, left) };
+    const tick = setInterval(() => { left--; hud(score, left); if (left === 5) say("막판 스퍼트! 🔥", 1500); if (left <= 0) end() }, 1000);
+    let spawnT;
+    const spawn = () => {
+      const late = left <= 5;
+      if (k === "catch"){
+        const r = Math.random(), t = r < .07 ? "gift" : r < .2 ? "big" : r < .32 ? "coal" : "small";
+        const z = {gift: 52, big: 66, coal: 46, small: 46}[t], f = document.createElement("button"); f.type = "button"; f.className = "gitem";
+        f.innerHTML = t === "gift" ? GIFT : t === "coal" ? COAL : t === "big" ? crystal("#5b8fd0", 4) : crystal("#8fb6e2", 5);
+        f.style.cssText = `left:${20 + Math.random() * (innerWidth - z - 40)}px;width:${z}px;height:${z}px;animation-duration:${(late ? 3.6 : 4.6) + Math.random() * 2.4}s;--sway:${(Math.random() - .5) * 160}px;--rot:${(Math.random() - .5) * (t === "gift" || t === "coal" ? 90 : 540)}deg`;
+        f.onpointerdown = ev => { ev.preventDefault(); ev.stopPropagation(); if (f.classList.contains("got")) return; f.classList.add("got");
+          addPts({gift: 5, big: 3, coal: -3, small: 1}[t], ev, t); if (t === "coal"){ anim("boing"); say("앗, 내 눈알…! 👀", 1200) } else puff(ev.clientX, ev.clientY, 5); setTimeout(() => f.remove(), 350) };
+        f.addEventListener("animationend", () => { if (!f.classList.contains("got")) f.remove() });
+        document.body.appendChild(f);
+        spawnT = setTimeout(spawn, late ? 230 : 380);
+      } else {
+        const dog = Math.random() < .2, p = document.createElement("button"); p.type = "button"; p.className = "gpop"; p.innerHTML = dog ? PUP : MINI;
+        p.style.left = 30 + Math.random() * (innerWidth - 140) + "px"; p.style.top = 110 + Math.random() * (innerHeight - 240) + "px";
+        const life = Math.max(620, 1150 - (GAMES[k].sec - left) * 28);
+        const gone = setTimeout(() => { if (!dog && !p.classList.contains("hit")) st.miss = (st.miss || 0) + 1; p.classList.add("out"); setTimeout(() => p.remove(), 200) }, life);
+        p.onpointerdown = ev => { ev.preventDefault(); ev.stopPropagation(); if (p.classList.contains("hit")) return; clearTimeout(gone); p.classList.add("hit");
+          if (dog){ addPts(-3, ev, "dog"); say("강아지는 쓰다듬어 줘야지! 멍 🐶", 1300) } else { addPts(1, ev, "hit"); puff(ev.clientX, ev.clientY, 4) }
+          setTimeout(() => p.remove(), 330) };
+        document.body.appendChild(p);
+        spawnT = setTimeout(spawn, late ? 420 : 640);
+      }
+    };
+    spawn();
     function end(){
-      clearInterval(tick); clearInterval(spawn); game = false;
-      setTimeout(() => document.querySelectorAll(".gflake").forEach(x => x.remove()), 600);
-      const rec = score > best; if (rec){ best = score; try{ localStorage.setItem("pyeonseong_snowbest", best) }catch{} }
-      anim("spin"); sc.textContent = `✨ ${score}개`;
-      say(rec ? `${score}개! 신기록이야 🏆 (최고 ${best}개)` : score >= 10 ? `${score}개! 대단해 ⛄ (최고 ${best}개)` : `${score}개 잡았어! (최고 ${best}개) 다시 해 볼래?`, 4500);
-      setTimeout(() => sc.hidden = true, 4500);
+      clearInterval(tick); clearTimeout(spawnT); game = false;
+      document.querySelectorAll(".gitem,.gpop").forEach(x => x.remove());
+      result(k, score, k === "catch"
+        ? [`❄ 작은 결정 ${st.small || 0}`, `💎 큰 결정 ${st.big || 0}`, `🎁 선물 ${st.gift || 0}`, `⚫ 숯덩이 ${st.coal || 0}`]
+        : [`⛄ 콕 ${st.hit || 0}`, `💨 놓침 ${st.miss || 0}`, `🐶 강아지 ${st.dog || 0}`]);
     }
   }
+  function memoGame(){
+    const F = ["❄️", "⛄", "🐶", "🎄", "🎁", "☕"], deck = [...F, ...F].sort(() => Math.random() - .5);
+    let open = [], moves = 0, done = 0, t0 = Date.now(), lock = false;
+    say("같은 그림 두 장을 찾아 줘! 🃏", 2200);
+    const w = panel(`<h3>겨울 카드 짝 맞추기</h3><div class="ghud" id="gmHud">시도 0번 · 0초</div><div class="gmemo">${deck.map((f, i) => `<button type="button" data-i="${i}"><span>${f}</span></button>`).join("")}</div>
+      <div class="gact"><button type="button" class="gbtn ghost" data-x>그만하기</button></div>`);
+    const hudEl = w.querySelector("#gmHud"), sec = () => Math.floor((Date.now() - t0) / 1000);
+    const tk = setInterval(() => { if (!wrap || wrap !== w){ clearInterval(tk); game = false; return } hudEl.textContent = `시도 ${moves}번 · ${sec()}초` }, 500);
+    w.querySelector(".gmemo").addEventListener("click", e => {
+      const b = e.target.closest("[data-i]"); if (!b || lock || b.classList.contains("open") || b.classList.contains("done")) return;
+      b.classList.add("open"); open.push(b);
+      if (open.length < 2) return;
+      moves++; hudEl.textContent = `시도 ${moves}번 · ${sec()}초`;
+      const [x, y] = open; open = [];
+      if (deck[x.dataset.i] === deck[y.dataset.i]){ x.classList.replace("open", "done"); y.classList.replace("open", "done"); done++;
+        const r = y.getBoundingClientRect(); puff(r.left + r.width / 2, r.top + r.height / 2, 6);
+        if (done === F.length){ clearInterval(tk); game = false; const s = sec(), score = Math.max(5, Math.min(100, 100 - (moves - F.length) * 4 - Math.max(0, s - 12)));
+          setTimeout(() => result("memo", score, [`🃏 시도 ${moves}번`, `⏱ ${s}초`]), 600) }
+      } else { lock = true; setTimeout(() => { x.classList.remove("open"); y.classList.remove("open"); lock = false }, 750) }
+    });
+  }
+  // ── 배경 강아지 ──
+  const dogEl = $("#dog"), DW = 80, DOGL = ["멍!", "킁킁…", "🐾", "왈!", "눈이다 눈!"],
+    MEET = ["어, 멍뭉이 왔다! 🐶", "간지러워! 냄새 맡지 마 ㅋㅋ", "내 당근 코는 간식 아니야…!", "같이 눈 구경할래?"];
+  let dogX = -120, boostUntil = 0;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const dogPos = () => dogEl.style.transform = `translateX(${dogX}px)`;
+  const dogSay = t => { const d = document.createElement("div"); d.className = "dogbub"; d.textContent = t; d.style.left = dogX + DW / 2 + "px"; document.body.appendChild(d); setTimeout(() => d.remove(), 1500) };
+  const paw = x => { if (document.querySelectorAll(".paw").length > 40) return; const p = document.createElement("i"); p.className = "paw"; p.style.left = x + "px"; p.style.bottom = (Math.random() < .5 ? 2 : 7) + "px"; document.body.appendChild(p); setTimeout(() => p.remove(), 3600) };
+  const dogRun = (to, speed = 220) => new Promise(res => {
+    const dir = Math.sign(to - dogX); if (!dir) return res();
+    dogEl.classList.toggle("left", dir < 0); dogEl.classList.add("run"); dogEl.classList.remove("sit");
+    let last = performance.now(), lastPaw = dogX;
+    const step = t => { const dt = Math.min(.05, (t - last) / 1000); last = t;
+      dogX += dir * speed * (boostUntil > t ? 2.6 : 1) * dt; const done = dir > 0 ? dogX >= to : dogX <= to; if (done) dogX = to; dogPos();
+      if (Math.abs(dogX - lastPaw) > 34){ lastPaw = dogX; paw(dogX + DW / 2) }
+      if (!done && on && !document.hidden) requestAnimationFrame(step); else { dogEl.classList.remove("run"); res() } };
+    requestAnimationFrame(step) });
+  dogEl.addEventListener("click", () => { dogEl.classList.remove("hop"); dogEl.offsetWidth; dogEl.classList.add("hop"); dogSay(["멍멍! 🐾", "왈! 간식 있어?", "낑~ 쓰다듬어 줘"][Math.floor(Math.random() * 3)]); boostUntil = performance.now() + 1500 });
+  dogEl.addEventListener("animationend", e => { if (e.animationName === "hop") dogEl.classList.remove("hop") });
+  (async function dogLoop(){
+    if (still) return;
+    await wait(4000);
+    for (;;){
+      if (!on || document.hidden || game || wrap){ await wait(3000); continue }
+      const fromLeft = Math.random() < .6; dogX = fromLeft ? -DW - 10 : innerWidth + 10; dogPos(); dogEl.classList.add("go");
+      const snowX = sm.getBoundingClientRect().left, meet = Math.random() < .5;
+      await dogRun(meet ? snowX - DW - 4 : 60 + Math.random() * innerWidth * .6, 190 + Math.random() * 90);
+      dogEl.classList.add("sit"); dogEl.classList.remove("left");
+      if (meet && on){ dogSay("멍!"); setTimeout(() => { anim("boing"); say(MEET[Math.floor(Math.random() * MEET.length)], 2200) }, 500) }
+      else if (Math.random() < .6) dogSay(DOGL[Math.floor(Math.random() * DOGL.length)]);
+      await wait(2200 + Math.random() * 1800);
+      if (Math.random() < .35){ const x0 = dogX; await dogRun(Math.max(20, dogX - 160), 330); await dogRun(Math.min(innerWidth - DW, x0 + 40), 330) }   // 신나서 한 바퀴
+      await dogRun(Math.random() < .5 ? -DW - 20 : innerWidth + 20, 230);
+      dogEl.classList.remove("go", "sit");
+      await wait(9000 + Math.random() * 14000);
+    }
+  })();
   btn.onclick = () => { on = !on; try{ localStorage.setItem("pyeonseong_snow2", on ? "on" : "off") }catch{} apply() };
   addEventListener("resize", () => { if (on){ size() } });
   document.addEventListener("visibilitychange", () => { if (on && !document.hidden && !still){ cancelAnimationFrame(raf); draw() } else cancelAnimationFrame(raf) });
