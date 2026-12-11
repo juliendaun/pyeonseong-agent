@@ -700,7 +700,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 <header><div class="wrap">
   <div class="brand" id="home" title="처음 화면으로"><a class="home" href="./"><img src="template/assets/lifeplus_tv_logo.png" alt="LIFEPLUS TV"></a><span class="bar"></span>
   <h1>인스타그램 콘텐츠 에이전트<small id="gen">불러오는 중</small></h1></div>
-  <button class="seasonbtn" id="seasonBtn" hidden><span class="sw"><i data-e="❄"></i></span><span class="lb">시즌 테마</span></button>
+  <button class="seasonbtn" id="seasonBtn" hidden><span class="sw"><i data-e="❄"></i></span><span class="lb">테마</span></button>
   <span class="live" id="live"><i></i><span id="liveTxt">연결 확인 중</span></span>
 </div><div class="lights" id="lights"></div></header>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -1979,7 +1979,7 @@ addEventListener("hashchange", () => { if (location.hash === "#select") location
     : m >= 3 && m <= 5 ? "spring" : m >= 6 && m <= 8 ? "summer" : m >= 9 && m <= 11 ? "autumn" : "winter";
   const SI = {spring: ["봄", "🌸", "벚꽃잎", "#e9a3b5"], summer: ["여름", "🫧", "비눗방울", "#6fb6d9"], autumn: ["가을", "🍁", "낙엽", "#d08a3c"], winter: ["겨울", "❄", "눈", "#c9a96a"]}[SEA];
   const btn = $("#seasonBtn"); btn.hidden = false;
-  btn.querySelector(".lb").textContent = `시즌 테마 · ${SI[0]}`; btn.querySelector(".sw i").dataset.e = SI[1];
+  btn.querySelector(".lb").textContent = `${SI[0]} 테마`; btn.querySelector(".sw i").dataset.e = SI[1];
   document.body.style.setProperty("--sc", SI[3]);
   let on = true; try{ on = localStorage.getItem("pyeonseong_snow2") !== "off" }catch{}
   // 전구: 34px 간격, 전선 곡선을 따라 살짝 내려앉게, 천천히 엇갈려 깜빡임
@@ -2051,7 +2051,7 @@ addEventListener("hashchange", () => { if (location.hash === "#select") location
   // ── 눈사람 이스터에그 ──
   const sm = $("#snowman"), eyes = $("#snEyes"), bub = $("#snBubble"), sc = $("#snScore");
   const LINES = ["안녕! ☃️", "오늘도 시안 화이팅!", "PO님 컨펌 한 방에 나면… 나 녹아도 여한 없어 ☃️", "컨펌 OK 뜨면 내 당근 코도 신나서 빨개져 🥕", "반려? 괜찮아. 눈사람도 세 번은 굴려야 완성이야", "추워… 따뜻한 코코아 한 잔?", "이번 주 개봉작은 뭐야?", "메리 크리스마스 🎄",
-    "나를 빨리 다섯 번 눌러 볼래? 오락실 열어 줄게 🎮", "간지러워! ㅎㅎ", "시즌 테마 끄면 나 사라지는 거 알지…?"];
+    "나를 빨리 다섯 번 눌러 볼래? 오락실 열어 줄게 🎮", "간지러워! ㅎㅎ", "테마 끄면 나 사라지는 거 알지…?"];
   let bubT = 0, clicks = [], game = false;
   const say = (t, ms = 2600) => { bub.textContent = t; bub.hidden = false; bub.style.animation = "none"; bub.offsetWidth; bub.style.animation = ""; clearTimeout(bubT); bubT = setTimeout(() => bub.hidden = true, ms) };
   const puff = (x, y, n = 10) => { for (let k = 0; k < n; k++){ const d = document.createElement("i"); d.className = "snpuff"; const a = Math.random() * 6.28, r = 30 + Math.random() * 40;
