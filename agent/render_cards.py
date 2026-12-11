@@ -465,12 +465,13 @@ def render_app_end(c):
     shade(cv, 0.62)
     gradient(cv, 700, 1260, 1.0)
     fl = S["follow_lines"]
+    UP = 90                         # 아래 로고와 떨어지게 글과 카드를 통째로 위로
     f = spec_font(fl)
     lines = ["더 다양한 문화 콘텐츠가 궁금하다면?", "앱에서 더 많은 이야기를 만나 보세요"]
 
     def draw(d, fill):
         for i, ln in enumerate(lines):
-            put(d, (W - text_width(ln, f, fl["track"])) / 2, fl["top"] + i * fl["leading"], ln, f, fl["track"], fill)
+            put(d, (W - text_width(ln, f, fl["track"])) / 2, fl["top"] - UP + i * fl["leading"], ln, f, fl["track"], fill)
     with_shadow(cv, draw, radius=8, alpha=80)
     # 앱 카드: 사진을 흐리게 비친 유리 카드 + 아이콘 모서리와 맞춘 둥근 사각형. 인스타 이미지라 누르는 버튼 없이 정보만
     ft, fs = font("Bold", 40), font("Medium", 25)
@@ -479,7 +480,7 @@ def render_app_end(c):
     ic = ch - pad * 2                                                     # 124
     cw = pl + ic + gap + max(text_width(name, ft, 0.01), text_width(sub, fs, -0.01)) + 52
     cw = int(max(cw, 640))
-    x0, top = (W - cw) // 2, S["follow_pill"][1] - 10
+    x0, top = (W - cw) // 2, S["follow_pill"][1] - 10 - UP
     box = (x0, top, x0 + cw, top + ch)
     m = Image.new("L", (W, H), 0)
     ImageDraw.Draw(m).rounded_rectangle(box, radius=r, fill=255)
