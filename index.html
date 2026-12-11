@@ -952,10 +952,10 @@ function bars(it){
     return `<div class="b ${low ? "low" : ""}" title="${esc(s.reason)}"><span class="nm">${name}</span><span class="tr"><i style="width:${s.score / 25 * 100}%"></i></span><span class="sc">${s.score}</span></div>`;
   }).join("")}</div>`;
 }
-function decidedLine(it){
+function decidedLine(it, brief = false){       // brief: 홈 카드에서는 수정 요청 내용은 감춘다
   const d = lastDec(it);
   if (!d || d.action === "undo" || d.note === DEL) return "";
-  return `<span class="decided">${fmt(d.at)} ${d.note === DEL ? "'시안 삭제'" : d.note === IGN ? "'인스타 발행'" : `'${ACT[d.action]}'${d.note ? ` — ${esc(d.note)}` : ""}`}</span>
+  return `<span class="decided">${fmt(d.at)} ${d.note === DEL ? "'시안 삭제'" : d.note === IGN ? "'인스타 발행'" : `'${ACT[d.action]}'${d.note && !brief ? ` — ${esc(d.note)}` : ""}`}</span>
     ${decOn() ? `<button class="btn ghost sm" data-act="undo" data-id="${it.id}">되돌리기</button>` : ""}`;
 }
 /* 발행하기 → 맥 에이전트가 인스타그램에 바로 올린다. 진행 상황 태그 */
@@ -1068,7 +1068,7 @@ function itemHTML(g){
       + (st === "보류" ? `<button class="btn bad" disabled title="이미 보류된 소재예요">보류</button>` : btn("hold", it.id, "보류", "bad"));
   // 바닥 줄: 왼쪽 태그(동일한 메일 N통 등), 오른쪽 버튼. 오른쪽 '자세히 보기'와 같은 바닥선
   return infoCard(g, {cls: "", id: it.id,
-    row: `<div class="foot"><div class="ftags">${tags}${decidedLine(it)}</div><div class="facts">${acts}</div></div>`});
+    row: `<div class="foot"><div class="ftags">${tags}${decidedLine(it, true)}</div><div class="facts">${acts}</div></div>`});
 }
 /* 뉴스레터 탭과 선별 / 컨펌 탭이 같이 쓰는 소재 카드 (제목, 분류, 날짜, 요약, AI 판단, 점수, 자세히 보기) */
 /* PO 컨펌 판단용: 보도자료 원문(data/sources/<id>/mail.json)과 사진을 메일함 없이 바로 본다 */
