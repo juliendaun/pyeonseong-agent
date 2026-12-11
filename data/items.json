@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T10:17+09:00",
+ "generated_at": "2026-12-11T10:44+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -23684,6 +23684,58 @@
    "d_day": 7,
    "decision": null,
    "reason_v": "2026-12-11"
+  },
+  {
+   "id": "1a262ba4fbc0e949",
+   "source": "gmail",
+   "subject": "<가족계획> 시즌2 영수네 가족 스틸 2탄 공개! 본색을 드러낸 진짜 영수네 가족의 귀환!",
+   "sender": "\"쿠팡플레이\" <press@ziness.com>",
+   "received_at": "2026-12-11T10:31:45+09:00",
+   "n_images": 0,
+   "n_web": 67,
+   "scored_at": "2026-12-11T10:44+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "가족계획 시즌2",
+   "publisher": "쿠팡플레이",
+   "key_date": "2026-12-18",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "쿠팡플레이",
+   "summary": "쿠팡플레이 시리즈 <가족계획> 시즌2(배두나·백윤식·박병은·로몬·이수현)가 12/18(금) 저녁 8시 공개를 앞두고 영수네 가족 스틸 2탄을 공개. 사진·포스터·예고편 다운로드 링크 제공.",
+   "reason": "곧 공개, 배두나 주연 화제작 후속에 OTT로 바로 시청",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "공개까지 일주일, 카운트다운 단계"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "배두나 주연 시즌1 화제작의 후속, 제작발표회 마침"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "쿠팡플레이 OTT로 일반회원도 시청 가능"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "스틸·포스터 다운로드 링크와 출처 표기 있으나 사용 조건 상세 불명"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "연말 정주행 리스트로 저장·공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 92,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 7
   },
   {
    "id": "1a23e2d7d3a18fa3",
