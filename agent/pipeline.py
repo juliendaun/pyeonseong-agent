@@ -401,11 +401,17 @@ def make_card(llm, item, feedback=None, siblings=(), files=()):
         d["brand_logo"] = f"data/sources/{item['id']}/{got[int(m.group(1)) - 1]}"
     elif prev and prev.get("brand_logo"):
         d["brand_logo"] = prev["brand_logo"]
+    # 장 통째로 바꾸기: 담당자가 완성본 이미지를 주면 그 장은 그리지 않고 그 이미지를 그대로 쓴다. 다음 수정에도 유지
+    d["slide_images"] = dict((prev or {}).get("slide_images") or {})
+    m = re.search(r"\[(\d+)장 수정\][\s\S]*?\[장 통째로\] 첨부 (\d+)번", feedback or "")
+    if m and 0 < int(m.group(2)) <= len(got):
+        d["slide_images"][m.group(1)] = f"data/sources/{item['id']}/{got[int(m.group(2)) - 1]}"
     for old in out.glob("slide_*.jpg"):
         old.unlink()
     save(out / "content.json", to_render_content(d, images, template, wants_curator(item)))
     save(out / "draft.json", d)
     slides = render_cards.render(out / "content.json", out)
+    apply_slide_images(out, slides)
     item["card"] = {
         "template": template,
         "template_v": llm.TEMPLATE_VERSION,
@@ -426,6 +432,20 @@ def make_card(llm, item, feedback=None, siblings=(), files=()):
     item.pop("card_error_at", None)
 
 
+def apply_slide_images(out, slides):
+    """draft.json 의 slide_images {장 번호: 이미지}: 그 장을 완성본 이미지로 바꿔 끼운다 (1080×1350 에 꽉 차게)."""
+    from PIL import Image, ImageOps
+    over = (load(out / "draft.json", None) or {}).get("slide_images") or {}
+    for n, src in over.items():
+        i = int(n) - 1
+        if not (0 <= i < len(slides)) or not (ROOT / src).exists():
+            continue
+        im = Image.open(ROOT / src).convert("RGBA")
+        bg = Image.new("RGBA", im.size, (255, 255, 255, 255)); bg.alpha_composite(im)
+        ImageOps.fit(bg.convert("RGB"), (1080, 1350), Image.LANCZOS).save(slides[i], quality=95)
+        print(f"{n}장은 담당자가 준 완성본 이미지로 바꿔 끼움")
+
+
 def rerender(item):
     """템플릿(그림 틀)이 바뀌었을 때: AI를 다시 부르지 않고 저장된 content.json 으로 장만 다시 그린다."""
     import llm
@@ -436,6 +456,7 @@ def rerender(item):
         for old in out.glob("slide_*.jpg"):
             old.unlink()
         slides = render_cards.render(out / "content.json", out)
+        apply_slide_images(out, slides)
         item["card"].update({"template_v": llm.TEMPLATE_VERSION,
                              "slides": [str(Path("data") / p.relative_to(DATA)) for p in slides],
                              "created_at": datetime.now(TZ).isoformat(timespec="seconds")})
@@ -463,6 +484,7 @@ def drop_slide(item, n):
     for old in out.glob("slide_*.jpg"):
         old.unlink()
     slides = render_cards.render(out / "content.json", out)
+    apply_slide_images(out, slides)
     item["card"].update({"slides": [str(Path("data") / p.relative_to(DATA)) for p in slides],
                          "created_at": datetime.now(TZ).isoformat(timespec="seconds"), "card_error": ""})
     item.pop("card_error", None)
@@ -489,6 +511,7 @@ def strip_curator(item):
             for old in out.glob("slide_*.jpg"):
                 old.unlink()
             slides = render_cards.render(out / "content.json", out)
+            apply_slide_images(out, slides)
             card["slides"] = [str(Path("data") / p.relative_to(DATA)) for p in slides]
         if card.get("caption"):
             card["post_text"] = post_text(card["caption"], card.get("hashtags", []), card.get("template", "person"), "", False)

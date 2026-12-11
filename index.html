@@ -834,6 +834,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
   <div class="note" id="mHelp"></div>
   <div class="reasons" id="mReasons"></div>
   <div class="regs" id="mRegions" hidden>
+    <div class="reg" data-reg="whole"><div class="rl"><b>📄 장 통째로 바꾸기</b><small>완성된 이미지를 이 장에 그대로 써요</small></div><div class="rc"><label class="rpick"><input type="file" accept="image/*,application/pdf,.pdf" data-regfile="whole">📎 완성본 고르기 (1080×1350)</label><span class="rthumb"></span></div></div>
     <div class="reg" data-reg="bg"><div class="rl"><b>🖼 배경 이미지</b><small>이 장의 사진을 바꿔요</small></div><div class="rc"><label class="rpick"><input type="file" accept="image/*,application/pdf,.pdf" data-regfile="bg">📎 사진·PDF 고르기</label><span class="rthumb"></span></div></div>
     <div class="reg" data-reg="icon"><div class="rl"><b>🔷 앱 아이콘 · 로고</b><small>제목 위에 작게 들어가요</small></div><div class="rc"><label class="rpick"><input type="file" accept="image/*,application/pdf,.pdf" data-regfile="icon">📎 이미지·PDF 고르기</label><span class="rthumb"></span><input type="text" id="rIconName" placeholder="이름 (예: 넷플릭스)"></div></div>
     <div class="reg"><div class="rl"><b>✍️ 텍스트</b><small>제목, 본문 문구</small></div><div class="rc"><textarea id="rText" placeholder="바꿀 문구를 그대로 적거나, 고칠 점을 적어 주세요"></textarea></div></div>
@@ -1643,10 +1644,12 @@ function ask(act, id, slide = null){
 $("#mOk").onclick = async () => {
   let note = $("#mNote").value.trim();
   if (PEND.action === "redo" && PEND.slide != null){       // 영역별 수정: 첨부 순서 = 배경, 아이콘, 하단 로고
-    RPHOTOS = ["bg", "icon", "brand"].filter(k => REG[k]).map(k => REG[k]);
-    const no = k => ["bg", "icon", "brand"].filter(x => REG[x]).indexOf(k) + 1;
+    const ORD = ["whole", "bg", "icon", "brand"];
+    RPHOTOS = ORD.filter(k => REG[k]).map(k => REG[k]);
+    const no = k => ORD.filter(x => REG[x]).indexOf(k) + 1;
     const icon = $("#rIconName").value.trim(), text = $("#rText").value.trim(), credit = $("#rCredit").value.trim().replace(/^©\s*/, "");
     const lines = [
+      REG.whole ? `- [장 통째로] 첨부 ${no("whole")}번 이미지를 이 장으로 그대로 씁니다 (다시 그리지 않음)` : "",
       REG.bg ? `- 배경 이미지: 첨부 ${no("bg")}번 사진으로 바꿔 주세요` : "",
       REG.icon ? `- 제목 위 앱 아이콘·로고: 첨부 ${no("icon")}번 이미지를 넣어 주세요${icon ? ` (로고 이름: ${icon})` : ""}` : icon ? `- 제목 위 앱 아이콘·로고: 저장된 '${icon}' 로고를 넣어 주세요` : "",
       text ? `- 텍스트: ${text}` : "",
@@ -1691,7 +1694,7 @@ function showReg(){
 }
 $("#mRegions").onchange = async e => { const k = e.target.dataset.regfile; if (!k) return;
   const f = e.target.files[0]; e.target.value = "";
-  const [g] = await expandFiles(f ? [f] : [], {transparent: k !== "bg", max: 1});   // PDF는 첫 쪽만, 로고는 투명 배경
+  const [g] = await expandFiles(f ? [f] : [], {transparent: !["bg", "whole"].includes(k), max: 1});   // PDF는 첫 쪽만, 로고는 투명 배경
   if (g){ REG[k] = g; showReg() } };
 $("#mRegions").onclick = e => { const b = e.target.closest("[data-regdel]"); if (b){ delete REG[b.dataset.regdel]; showReg() } };
 function showRThumbs(){
