@@ -498,7 +498,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .banner{background:var(--amber-bg);color:var(--amber);padding:11px 15px;border-radius:12px;margin-top:18px;font-size:14px}
 
 /* 창 */
-.modal{position:fixed;inset:0;background:rgba(10,10,10,.45);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal{position:fixed;inset:0;background:rgba(10,10,10,.45);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px;z-index:80}
 .modal.on{display:flex;animation:fade .15s ease-out}
 @keyframes fade{from{opacity:0}}
 .box{background:#fff;border-radius:20px;padding:24px;width:min(460px,100%);box-shadow:0 20px 60px rgba(0,0,0,.25)}
@@ -510,16 +510,16 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .reasons button{border:1px solid var(--line);background:#fafaf8;border-radius:999px;padding:4px 12px;font-size:13px}
 .reasons button:hover{border-color:#cfccc6}
 .box .row{justify-content:flex-end}
-.light{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:20}
+.light{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:80}
 .light.on{display:flex}
 .light img{max-height:92vh;max-width:92vw;border-radius:8px}
 .light button{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);color:#fff;border:0;font-size:28px;width:48px;height:64px;border-radius:10px}
 .light button:hover{background:rgba(255,255,255,.22)}
 .light .prev{left:16px}.light .next{right:16px}
 .light .cnt{position:absolute;bottom:18px;color:#ddd;font-size:14px}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 20px;border-radius:14px;font-size:14px;z-index:40;display:none;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 20px;border-radius:14px;font-size:14px;z-index:90;display:none;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast.on{display:block;animation:fade .2s ease-out}
-#gate{position:fixed;inset:0;background:#0c0c0c;display:flex;align-items:center;justify-content:center;z-index:30;padding:16px}
+#gate{position:fixed;inset:0;background:#0c0c0c;display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
 #gate form{background:#fff;border-radius:22px;padding:32px;width:min(390px,100%);box-shadow:0 30px 80px rgba(0,0,0,.4)}
 #gate .glogo{background:#0c0c0c;border-radius:12px;padding:12px 14px;display:inline-block;margin-bottom:18px}
 #gate .glogo img{height:15px;display:block}
