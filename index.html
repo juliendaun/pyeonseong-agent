@@ -1108,6 +1108,32 @@ function points(it){
   return `<div class="pts">${row("좋은 점", "", top)}${sc[low[0]].score <= 15 ? row("걸리는 점", "bad", low) : ""}</div>`;
 }
 const okImg = `onload="if(this.naturalWidth<300||this.naturalHeight<200)this.remove()" onerror="this.remove()"`;
+/* 화면 갱신: 통째로 갈아 끼우면 사진이 다시 그려지며 반짝인다. 새 HTML과 비교해 바뀐 곳만 고친다 (id 로 카드 짝 맞춤) */
+function morph(from, to, root = false){
+  if (!root){
+    const fd = from.dataset, td = to.dataset;                       // 사진을 불러와 채운 칸(hydrateSrc)은 그대로 둔다
+    if (fd?.done && !td?.done && (fd.pstrip || fd.psrc) && (fd.pstrip || fd.psrc) === (td.pstrip || td.psrc)) return;
+    for (const a of [...from.attributes]) if (!to.hasAttribute(a.name) && !(a.name === "open" && from.tagName === "DETAILS")) from.removeAttribute(a.name);
+    for (const a of [...to.attributes]) if (from.getAttribute(a.name) !== a.value) from.setAttribute(a.name, a.value);
+  }
+  const keyed = new Map();
+  for (const n of from.childNodes) if (n.nodeType === 1 && n.id) keyed.set(n.id, n);
+  const isKeyed = n => n && n.nodeType === 1 && n.id && keyed.has(n.id);
+  let cur = from.firstChild;
+  for (const b of [...to.childNodes]){
+    if (b.nodeType === 1 && b.id && keyed.has(b.id)){
+      const m = keyed.get(b.id); keyed.delete(b.id);
+      if (m === cur) cur = cur.nextSibling; else from.insertBefore(m, cur);
+      morph(m, b); continue;
+    }
+    if (cur && !isKeyed(cur) && cur.nodeType === b.nodeType && cur.nodeName === b.nodeName && !(b.nodeType === 1 && b.id)){
+      if (cur.nodeType === 1) morph(cur, b); else if (cur.nodeValue !== b.nodeValue) cur.nodeValue = b.nodeValue;
+      cur = cur.nextSibling;
+    } else from.insertBefore(b, cur);
+  }
+  while (cur){ const n = cur.nextSibling; cur.remove(); cur = n }
+  keyed.forEach(n => n.remove());
+}
 function hydrateSrc(){
   document.querySelectorAll(".pimgs[data-pstrip]:not([data-done])").forEach(el => {
     el.dataset.done = 1;
@@ -1501,7 +1527,7 @@ function render(){
   LAST_HTML = key;
   const open = [...document.querySelectorAll("details[open]")].map(d => [d.closest("article")?.id, [...d.classList].map(c => "." + c).join("")]);
   const y = scrollY;
-  $("#" + TAB).innerHTML = html[TAB];
+  const tpl = document.createElement("div"); tpl.innerHTML = html[TAB]; morph($("#" + TAB), tpl, true);   // 바뀐 곳만 고쳐 반짝임 없이
   hydrateSrc();
   open.forEach(([id, cls]) => id && document.querySelector(`[id="${id}"] details${cls}`)?.setAttribute("open", ""));
   scrollTo(0, y);
