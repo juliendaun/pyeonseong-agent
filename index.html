@@ -414,8 +414,10 @@ body.share .tabsbar, body.share #tabhelp, body.share #filters{display:none}
 #modal.regmode .box{width:min(640px,100%);max-height:90vh;overflow:auto;overscroll-behavior:contain}
 #modal.regmode #mHelp{display:flex;gap:14px;align-items:center}
 #modal.regmode #mHelp .mslide{width:84px;margin:6px 0;flex:none}
-.regs{display:grid;gap:0;margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:4px 14px 12px}
+.rnote{margin:16px 2px 6px}
+.regs{display:grid;gap:0;margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:4px 14px 4px}
 .reg{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line2)}
+.regs .reg:last-child{border-bottom:0}
 .rl b{display:block;font-size:13.5px;color:var(--ink)}
 .rl small{display:block;font-size:12px;color:var(--faint);margin-top:1px}
 .rc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
@@ -826,8 +828,8 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
     <div class="reg"><div class="rl"><b>✍️ 텍스트</b><small>제목, 본문 문구</small></div><div class="rc"><textarea id="rText" placeholder="바꿀 문구를 그대로 적거나, 고칠 점을 적어 주세요"></textarea></div></div>
     <div class="reg"><div class="rl"><b>© 출처 표기</b><small>오른쪽 위 출처</small></div><div class="rc"><input type="text" id="rCredit" placeholder="예: 넷플릭스, TMDB (© 없이)"></div></div>
     <div class="reg" data-reg="brand"><div class="rl"><b>▁ 하단 로고</b><small>LIFEPLUS TV 로고 자리</small></div><div class="rc"><label class="rpick"><input type="file" accept="image/*,application/pdf,.pdf" data-regfile="brand">📎 로고·PDF 고르기</label><span class="rthumb"></span></div></div>
-    <div class="rl" style="margin-top:4px"><b>💬 그 밖에 고칠 점</b></div>
   </div>
+  <div class="rl rnote" id="mNoteLabel" hidden><b>💬 그 밖에 고칠 점</b></div>
   <textarea id="mNote" hidden></textarea>
   <input type="text" id="mLink" hidden placeholder="직접 올렸을 때만: https://www.instagram.com/p/...">
   <div class="rimg" id="mImgs" hidden>
@@ -1602,11 +1604,11 @@ let PEND = null;
 function ask(act, id, slide = null){
   const it = DB.items.find(x => x.id === id);
   PEND = {action: act, id, slide};
-  $("#mTitle").textContent = `${act === "published" ? "발행하기" : ACT[act]} (${undot(it.title)}${slide != null ? `, ${slideName(it.card, slide)}` : ""})`;
+  $("#mTitle").textContent = `${act === "published" ? "발행하기" : ACT[act]} (${undot(it.title)})`;
   $("#mNote").hidden = act === "published"; $("#mLink").hidden = act !== "published";
   const regMode = act === "redo" && slide != null;
   $("#modal").classList.toggle("regmode", regMode);
-  $("#mRegions").hidden = !regMode;
+  $("#mRegions").hidden = !regMode; $("#mNoteLabel").hidden = !regMode;
   REG = {}; $("#rText").value = ""; $("#rCredit").value = ""; $("#rIconName").value = ""; showReg();
   $("#mRegions [data-reg=icon]").hidden = it.card?.template !== "new";
   $("#mNote").placeholder = regMode ? "예: 사진을 조금 더 아래로, 제목 줄바꿈 바꿔 주세요 (선택)" : "";
