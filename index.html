@@ -325,23 +325,19 @@ body:has(.modal.on), body:has(.light.on){overflow:hidden}
 .drow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
 .drow .dtools,.drow .dacts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .drow .dacts{margin-left:auto;gap:10px}
-.rgrp{display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:#f3f2ef}
-.rgrp .rl{font-size:11px;font-weight:800;color:#8a867f;padding:0 6px 0 10px;letter-spacing:.02em}
-.rgrp.po{background:#e9f5ee}
-.rgrp.po .rl{color:#1f7a45}
-.rgrp .btn{height:34px;padding:0 15px!important;font-size:13px;display:inline-flex;align-items:center;gap:5px;border-radius:999px;white-space:nowrap}
-.rgrp .btn.line{background:#fff;border:1px solid var(--line);color:var(--ink)}
-.rgrp .btn.line:hover{border-color:#bdb9b2}
-.rgrp .btn.ok{background:var(--ink);border-color:var(--ink);color:#fff}
-.rgrp .btn.del2{background:transparent;border-color:transparent;color:#b42318;font-weight:600}
-.rgrp .btn.del2:hover{background:#fbe9e7}
-.rgrp .btn.po-ok{background:#1f9d55;border-color:#1f9d55;color:#fff}
-.rgrp .btn.po-ok:hover{background:#188a4a;box-shadow:0 4px 12px rgba(31,157,85,.25)}
-.rgrp .btn.po-no{background:#fff;border:1px solid #cfe3d6;color:var(--ink2)}
-.rgrp .btn.po-no:hover{border-color:#e8b4ae;color:#b42318}
-.rgrp .btn.po-undo{background:transparent;border-color:transparent;color:#3f6b52;font-weight:600}
-.rgrp .btn.po-undo:hover{background:#d9eee1}
-.postat{font-size:12.5px;font-weight:800;color:#1f7a45;padding:0 4px}
+.drow .dacts .btn{height:36px;padding:0 15px!important;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:999px;white-space:nowrap}
+.drow .dacts .btn.line{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.drow .dacts .btn.line:hover{border-color:#bdb9b2}
+.drow .dacts .btn.del2{background:transparent;border-color:transparent;color:#b42318;font-weight:600}
+.drow .dacts .btn.del2:hover{background:#fbe9e7}
+.dnext{width:228px;display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.dnext .btn{flex:1}
+.dnext .btn.po-ok{background:#1f9d55;border:1px solid #1f9d55;color:#fff}
+.dnext .btn.po-ok:hover{background:#188a4a;box-shadow:0 4px 12px rgba(31,157,85,.25)}
+.dnext .btn.po-no{background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.dnext .btn.po-no:hover{border-color:#e8b4ae;color:#b42318}
+.dnext .btn.ok{background:var(--ink);border-color:var(--ink);color:#fff}
+.postat{font-size:12.5px;font-weight:700;color:#1f7a45;text-align:right;line-height:1.35}
 .postat.no{color:#b42318}
 .dlog{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line2);font-size:12.5px;color:var(--faint)}
 .dlog .decided{font-size:12.5px;color:var(--faint);margin:0}
@@ -1270,16 +1266,17 @@ function draftHTML(g, warn){
   ];
   const link = d?.action === "published" && d.link ? `<a href="${esc(d.link)}" target="_blank" rel="noopener">게시물 보기</a>` : "";
   const po = st === "검수" ? poOf(it) : "", on = decOn() ? "" : "disabled", s = SL[it.id] || {};
-  // 버튼 역할 나누기: 왼쪽은 보기·내려받기 도구, 오른쪽은 결정. 결정은 담당자(수정 요청·삭제·발행) | PO(반려·컨펌 OK) 두 묶음
+  // 버튼: 왼쪽은 보기 도구, 오른쪽은 [삭제][수정 요청] + 고정 폭 '다음 단계' 칸 (컨펌 대기: 반려·컨펌 OK → OK 뒤: 발행하기)
+  // 다음 단계 칸 폭이 늘 같아서 상태가 바뀌어도 다른 버튼이 움직이지 않는다. 컨펌 취소·반려 취소는 아래 기록 줄로
   const mine = SHARE || !["검수", "발행"].includes(st) ? "" : [
     decOn() ? `<button class="btn del2" data-del="${esc(it.id)}" title="이 시안을 목록에서 삭제">🗑 삭제</button>` : "",
-    st === "검수" ? btn("redo", it.id, "✏️ 수정 요청", "line") : "",
-    st === "검수" && po === "ok" ? btn("published", it.id, "🚀 발행하기", "ok") : ""].join("");
-  const poG = st !== "검수" ? ""
-    : po === "ok" ? `<span class="postat">✓ 컨펌 완료</span><button class="btn po-undo" data-sl="picked" data-id="${it.id}" ${on}>취소</button>`
-    : po === "reject" ? `<span class="postat no">반려됨</span><button class="btn po-undo" data-sl="picked" data-id="${it.id}" ${on}>다시 컨펌 대기로</button>`
+    st === "검수" ? btn("redo", it.id, "✏️ 수정 요청", "line") : ""].join("");
+  const next = st !== "검수" ? ""
+    : po === "ok" ? (SHARE ? `<span class="postat">✓ 컨펌 완료</span>` : btn("published", it.id, "🚀 발행하기", "ok wide"))
+    : po === "reject" ? `<span class="postat no">반려됨 · 수정 요청 후 다시 컨펌</span>`
     : `<button class="btn po-no" data-sl="reject" data-id="${it.id}" ${on}>↩ 반려</button><button class="btn po-ok" data-sl="ok" data-id="${it.id}" ${on}>✓ 컨펌 OK</button>`;
-  const acts = (mine ? `<div class="rgrp me"><span class="rl">담당자</span>${mine}</div>` : "") + (poG ? `<div class="rgrp po"><span class="rl">PO</span>${poG}</div>` : "");
+  const acts = mine + (st === "검수" ? `<div class="dnext">${next}</div>` : "");
+  const undo = (po === "ok" || po === "reject") ? `<button class="btn" data-sl="picked" data-id="${it.id}" ${on}>${po === "ok" ? "컨펌 취소" : "반려 취소"}</button>` : "";
   const poBy = s.at ? `<span class="decided">${s.who ? esc(s.who) + ", " : ""}${fmt(s.at)}</span>` : "";
   const stTag = st === "검수" ? (po === "ok" ? `<span class="tag green">✅ PO 컨펌 OK · 발행 대기</span>` : po === "reject" ? `<span class="tag red">PO 반려</span>` : `<span class="tag amber">PO 컨펌 대기</span>`) : st === "발행" ? pubTag(it) : "";
   const busy = ["제작","수정 중"].includes(st);
@@ -1301,7 +1298,7 @@ function draftHTML(g, warn){
       <div class="dtools">${c && !busy ? `<button class="btn sm line" data-zip="${it.id}">⬇ 전체 내려받기</button><button class="btn sm line" data-more="${esc(it.id)}">본문 · 댓글 ${more ? "▴" : "▾"}</button>` : ""}${link}</div>
       <div class="dacts">${acts}</div>
     </div>
-    ${(po === "ok" || po === "reject") || (!SHARE && decidedLine(it)) ? `<div class="dlog">${po === "ok" || po === "reject" ? `PO ${po === "ok" ? "컨펌 OK" : "반려"} · ${poBy}` : ""}${SHARE ? "" : decidedLine(it)}</div>` : ""}
+    ${(po === "ok" || po === "reject") || (!SHARE && decidedLine(it)) ? `<div class="dlog">${po === "ok" || po === "reject" ? `PO ${po === "ok" ? "컨펌 OK" : "반려"} · ${poBy}${undo}` : ""}${SHARE ? "" : decidedLine(it)}</div>` : ""}
     ${c && more ? `
       <div class="texttabs" data-tt="${it.id}">
         <div class="tt"><button class="on" data-tt-show="post">인스타 본문</button><button data-tt-show="comment">댓글</button></div>
