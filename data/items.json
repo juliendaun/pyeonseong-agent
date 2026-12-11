@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T11:25+09:00",
+ "generated_at": "2026-12-11T12:56+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -28928,6 +28928,67 @@
    "d_day": null,
    "decision": null,
    "reason_v": "2026-12-11"
+  },
+  {
+   "id": "1a263398e0c2be24",
+   "source": "gmail",
+   "subject": "[협업 제안] 영화로 먼저 만나는 알츠하이머 ? 《더 파더》 외 (내 머릿속의 지우개, 로망)",
+   "sender": "<mjkim@iflabcompany.com>",
+   "received_at": "2026-12-11T12:50:35+09:00",
+   "n_images": 1,
+   "n_web": 0,
+   "scored_at": "2026-12-11T12:56+09:00",
+   "rules_version": "0.3",
+   "category": "회신",
+   "kind": "영화",
+   "title": "알츠하이머 조기진단 인식개선 캠페인 영화 큐레이션 토크 (더 파더 외)",
+   "publisher": "㈜이프랩",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "헬스케어 마케팅 에이전시 이프랩이 알츠하이머 조기진단 인식개선 캠페인으로 《더 파더》《내 머리 속의 지우개》《로망》을 다루는 영화 큐레이션 토크 협업(궤도·안현모·이동진 패널)을 제안하고 일정과 광고 제작 견적을 문의함.",
+   "reason": "이동진 패널 토크지만 유료 캠페인 광고 제안이라 회신 검토 대상",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "개봉이나 행사 날짜가 없는 협업 제안"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "《더 파더》 등 알려진 작품이지만 지금 화제는 아님"
+    },
+    "experience": {
+     "score": 5,
+     "reason": "지난 영화들이라 독자가 지금 경험할 행사가 없음"
+    },
+    "assets": {
+     "score": 5,
+     "reason": "첨부 이미지 1장뿐이고 스틸이나 사용 조건 안내가 없음"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "광고성 캠페인 콘텐츠라 저장·공유할 동기가 약함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 10,
+     "rule": "3MC·코치가 참여하거나 언급 가능 (예: 이동진이 평한 감독의 신작)"
+    },
+    {
+     "points": -15,
+     "rule": "PPL·바이럴·광고 제안"
+    }
+   ],
+   "total": 19,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": null
   },
   {
    "id": "1a23a2c6928e20bd",
