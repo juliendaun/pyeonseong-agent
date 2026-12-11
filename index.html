@@ -316,6 +316,9 @@ body:has(.modal.on), body:has(.light.on){overflow:hidden}
 .draft .head .ttl{flex:1}
 .fbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600;color:var(--sub);cursor:pointer;white-space:nowrap}
 .btn.del{color:#b42318}
+.infolink{border:0;background:none;padding:4px 2px;font-size:12.5px;font-weight:600;color:var(--sub);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.infolink i{font-style:normal;font-size:15px;line-height:1;transition:transform .15s}
+.infolink:hover{color:var(--ink)}.infolink:hover i{transform:translateX(2px)}
 .btn.line{background:#fff;border:1px solid var(--line);color:var(--ink2);font-weight:600}
 .btn.line:hover{border-color:#bdb9b2;color:var(--ink);background:#fff}
 .btn.line.del{color:#b42318}.btn.line.del:hover{border-color:#f0b8b0;background:#fff7f6}
@@ -1139,12 +1142,12 @@ function draftHTML(g, warn){
   return `<article class="draft" id="${esc(it.id)}">
     <div class="head">
       <div class="ttl"><h2>${esc(it.title)}</h2>${rowTag}${dateTag(it)}${warn ? `<span class="tag amber">⚠ ${esc(warn)}</span>` : ""}</div>
-      <div class="opts">${optsHTML(c, facts)}${st === "발행" ? `<button class="fbtn" data-fold="${esc(it.id)}">접기 ▴</button>` : ""}</div>
+      <div class="opts">${optsHTML(c, facts)}${it.source !== "manual" && it.scores ? `<button class="infolink" data-detail="${it.id}">소재 정보 · 점수 보기 <i>›</i></button>` : ""}${st === "발행" ? `<button class="fbtn" data-fold="${esc(it.id)}">접기 ▴</button>` : ""}</div>
     </div>
     <div class="meta">${esc(it.category)}<span class="dot">/</span>발행처 ${esc(it.publisher)}${c ? `<span class="dot">/</span>만든 시각 ${fmt(c.created_at)}` : ""}</div>
     ${body}
     <div class="drow">
-      <div class="dmain">${acts}${it.source !== "manual" && it.scores ? `<button class="btn sm line" data-detail="${it.id}">자세히 보기</button>` : ""}${link}</div>
+      <div class="dmain">${acts}${link}</div>
       <div class="dside">${c && !busy ? `<button class="btn sm line" data-zip="${it.id}">⬇ 전체 내려받기</button><button class="btn sm line" data-more="${esc(it.id)}">본문 · 댓글 ${more ? "▴" : "▾"}</button>` : ""}${SHARE ? "" : delBtn(it, st)}</div>
     </div>
     ${(po === "ok" || po === "reject") || (!SHARE && decidedLine(it)) ? `<div class="dlog">${po === "ok" || po === "reject" ? `PO ${po === "ok" ? "컨펌 OK" : "반려"} · ${poBy}` : ""}${SHARE ? "" : decidedLine(it)}</div>` : ""}
