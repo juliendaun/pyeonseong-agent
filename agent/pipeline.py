@@ -184,6 +184,8 @@ def to_render_content(d, images, template="person", curator=True):
         cur = SETTINGS.get("curator")
         if curator and cur and cur.get("name"):            # 12/11: 뉴스레터 시안에는 Curated by(기자) 장을 넣지 않는다
             c["curator"] = dict(cur, photo={"file": cur["photo"], "focus": [0.5, 0.4]})
+        else:
+            c["follow"] = True                             # 대신 커버 사진 위 '팔로우' 장으로 마무리
     return c
 
 
@@ -456,7 +458,8 @@ def strip_curator(item):
     content = load(out / "content.json", None)
     card = item["card"]
     try:
-        if content and content.pop("curator", None) is not None:
+        if content and content.get("template", "person") == "person" and (content.pop("curator", None) is not None or not content.get("follow")):
+            content["follow"] = True
             save(out / "content.json", content)
             for old in out.glob("slide_*.jpg"):
                 old.unlink()
@@ -464,8 +467,8 @@ def strip_curator(item):
             card["slides"] = [str(Path("data") / p.relative_to(DATA)) for p in slides]
         if card.get("caption"):
             card["post_text"] = post_text(card["caption"], card.get("hashtags", []), card.get("template", "person"), "", False)
-        card.update({"no_curator": True, "v": datetime.now(TZ).isoformat(timespec="seconds")})
-        print("기자 장 빼고 다시 그림:", item["title"])
+        card.update({"no_curator": True, "follow_end": True, "v": datetime.now(TZ).isoformat(timespec="seconds")})
+        print("기자 장 대신 팔로우 장으로 다시 그림:", item["title"])
     except Exception:
         traceback.print_exc()
 
@@ -736,7 +739,7 @@ def main():
                   and it["card"].get("template_v") != llm.TEMPLATE_VERSION):
                 rerender(it)                 # 그림 틀만 바뀌었으면 글과 사진 선택은 그대로 두고 다시 그리기만 한다
             elif (it.get("card") and it["status"] == "검수" and it.get("source") != "manual"
-                  and not it["card"].get("no_curator")):
+                  and not it["card"].get("follow_end")):
                 strip_curator(it)
         todo.sort(key=lambda x: x[0].get("card") is not None and x[1] is None and
                   x[0]["status"] == "검수")      # 사람이 누른 요청(시안 만들기·수정 요청)을 먼저

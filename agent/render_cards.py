@@ -693,6 +693,8 @@ def render(content_path, out_dir):
         slides = [render_cover(c)] + [render_page(c, p) for p in c["pages"]]
         if c.get("curator"):
             slides.append(render_curator(c["curator"]))
+        elif c.get("follow"):                          # 12/11: 뉴스레터·행사 시안은 팔로우 장으로 마무리
+            slides.append(render_follow(c))
     paths = []
     for i, s in enumerate(slides, 1):
         p = out / f"slide_{i:02d}.jpg"

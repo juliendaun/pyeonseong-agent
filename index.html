@@ -1103,7 +1103,7 @@ function infoCard(g, {cls = "", id, tags = "", lead = "", row = ""}){
 /* ── 시안 카드 ── */
 // 장 하나 빼기: 커버, 마지막 고정 장(팔로우, 필진, Curated by)은 못 뺀다. 내지는 한 장은 남긴다
 function canDrop(it, c, i){
-  const n = c.slides.length, fixedLast = ["new", "expert"].includes(c.template) || (it.source === "manual" && it.kind !== "행사" && c.template !== "new");
+  const n = c.slides.length, fixedLast = true;        // 마지막 장은 늘 고정 (팔로우, 필진, Curated by)
   const inner = n - 1 - (fixedLast ? 1 : 0);
   return i >= 1 && i <= inner && inner > 1;
 }
