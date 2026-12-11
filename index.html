@@ -407,8 +407,9 @@ body.share .tabsbar, body.share #tabhelp, body.share #filters{display:none}
 .slides{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 2px 8px;margin:0 -2px}
 .slides img{width:184px;aspect-ratio:4/5;object-fit:cover;border-radius:10px;scroll-snap-align:start;cursor:zoom-in;flex:none;background:#e5e3df;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:transform .15s,box-shadow .15s}
 .shint{margin:14px 0 -8px;font-size:12.5px;color:var(--sub)}
-.slides .sw{position:relative;flex:none;scroll-snap-align:start}
-.slides .sedit{position:absolute;left:8px;bottom:8px;border:0;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font:inherit;font-size:12px;font-weight:700;padding:5px 10px;cursor:pointer;opacity:.9}
+.slides .sw{position:relative;flex:none;scroll-snap-align:start;line-height:0}
+.slides .sw img{display:block}
+.slides .sedit{position:absolute;left:10px;bottom:14px;line-height:1.3;border:0;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font:inherit;font-size:12px;font-weight:700;padding:5px 10px;cursor:pointer;opacity:.9}
 .slides .sedit:hover{opacity:1;background:#111}
 #mHelp .mslide{display:block;width:120px;aspect-ratio:4/5;object-fit:cover;border-radius:8px;margin:8px 0 4px}
 #modal.regmode .box{width:min(640px,100%);max-height:90vh;overflow:auto;overscroll-behavior:contain}
