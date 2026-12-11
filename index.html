@@ -553,17 +553,15 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 /* ── 시즌 장식: 겨울/크리스마스 (12/1 ~ 1/15). 눈은 카드 뒤에서만 내리고, 헤더 아래 전구, 오른쪽 아래 눈사람 ── */
 #snow{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .seasonon #snow{display:block}#snow{display:none}
-.snowman{position:fixed;right:22px;bottom:6px;width:120px;z-index:-1;pointer-events:none;display:none;animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
+.snowman{position:fixed;right:22px;bottom:6px;width:120px;filter:drop-shadow(0 6px 14px rgba(40,60,90,.12));z-index:-1;pointer-events:none;display:none;animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
 .xmas .snowman{display:block}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 .xmas header{position:relative}
 /* 헤더 맨 아래 가는 금빛 전선 + 작은 전구 (헤더 높이는 그대로) */
 .lights{display:none;position:absolute;left:0;right:0;bottom:0;height:12px;pointer-events:none;z-index:5;overflow:hidden}
 .xmas .lights{display:block}
-.lights::before{content:"";position:absolute;left:0;right:0;top:-4px;height:8px;border-bottom:1px solid rgba(255,255,255,.22);border-radius:0 0 50% 50%/0 0 100% 100%}
+.lights::before{content:"";position:absolute;left:0;right:0;top:-4px;height:8px;border-bottom:1px solid rgba(214,190,140,.28);border-radius:0 0 50% 50%/0 0 100% 100%}
 .lights i{position:absolute;width:4px;height:5px;margin-left:-2px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#ffe2a6;box-shadow:0 0 3px 1px rgba(255,214,150,.75),0 0 8px 2px rgba(255,196,120,.25);animation:twinkle 4s ease-in-out infinite}
-.lights i{width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#e8e2d4;box-shadow:none;animation:none}
-.lights i:nth-child(3n+1){background:#d9574a}.lights i:nth-child(3n+2){background:#3f6fb5}
 @keyframes twinkle{0%,100%{opacity:.95}50%{opacity:.4}}
 .seasonbtn{margin-left:auto;display:flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 6px;border:1px solid #2c2c2c;background:#1b1b1b;color:#d6d6d6;border-radius:999px;font-size:12.5px;font-weight:600}
 .seasonbtn:hover{border-color:#444;color:#fff}
@@ -721,46 +719,61 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 <div class="snbubble" id="snBubble" hidden></div>
 <div class="snscore" id="snScore" hidden></div>
 <svg class="snowman" id="snowman" viewBox="0 0 160 200" aria-hidden="true">
-  <g fill="none" stroke="#2b2f36" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M22 191 Q80 186 140 191" stroke-width="2"/>
-    <path d="M36 134 Q22 124 12 108 M18 116 l-9 -3 M15 112 l-2 -8"/>
-    <path d="M124 134 Q138 124 148 108 M142 116 l9 -3 M145 112 l2 -8"/>
-    <path d="M80 104 C120 104 132 132 129 152 C126 178 106 190 80 190 C54 190 33 178 31 152 C29 130 42 104 80 104Z" fill="#fffdf8"/>
-    <circle cx="80" cy="82" r="32" fill="#fffdf8"/>
-    <circle cx="80" cy="138" r="2.6" fill="#2b2f36" stroke="none"/><circle cx="80" cy="156" r="2.6" fill="#2b2f36" stroke="none"/>
-    <path d="M52 104 Q80 116 108 104 L109 114 Q80 126 51 114Z" fill="#d9574a"/>
-    <path d="M94 116 L99 142 L87 141 L86 118Z" fill="#d9574a"/>
-    <path d="M90 142 v-5 M95 142 v-5" stroke-width="1.8"/>
-    <g id="snEyes"><circle class="eye" cx="69" cy="79" r="2.8" fill="#2b2f36" stroke="none"/><circle class="eye" cx="91" cy="79" r="2.8" fill="#2b2f36" stroke="none"/></g>
-    <circle cx="62" cy="90" r="4" fill="#f2b8b0" stroke="none" opacity=".8"/><circle cx="98" cy="90" r="4" fill="#f2b8b0" stroke="none" opacity=".8"/>
-    <path d="M80 86 L97 90 L80 93Z" fill="#f08c3c"/>
-    <path d="M73 97 Q80 101 87 97" stroke-width="2"/>
-    <path d="M49 63 Q52 36 80 35 Q108 36 111 63Z" fill="#3f6fb5"/>
-    <path d="M45 63 H115 V71 Q80 75 45 71Z" fill="#fffdf8"/>
-    <circle cx="80" cy="30" r="6.5" fill="#fffdf8"/>
-  </g>
+  <defs>
+    <radialGradient id="snB" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#f3f6fa"/><stop offset="1" stop-color="#d9e2ec"/></radialGradient>
+    <radialGradient id="snC" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f4a3a8" stop-opacity=".75"/><stop offset="1" stop-color="#f4a3a8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="snH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e2a35"/><stop offset="1" stop-color="#6f1f29"/></linearGradient>
+  </defs>
+  <ellipse cx="80" cy="192" rx="54" ry="6" fill="#1b2a3a" opacity=".08"/>
+  <path d="M33 132 Q14 120 8 104" stroke="#7a5a43" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M14 112 l-9 -4 M12 108 l-1 -9" stroke="#7a5a43" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M127 132 Q146 120 152 104" stroke="#7a5a43" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M146 112 l9 -4 M148 108 l1 -9" stroke="#7a5a43" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="80" cy="150" rx="50" ry="44" fill="url(#snB)"/>
+  <circle cx="80" cy="84" r="34" fill="url(#snB)"/>
+  <circle cx="80" cy="140" r="3.4" fill="#3a3f47"/><circle cx="80" cy="158" r="3.4" fill="#3a3f47"/>
+  <path d="M50 104 Q80 120 110 104 Q112 112 108 116 Q80 130 52 116 Q48 112 50 104Z" fill="url(#snH)"/>
+  <path d="M60 110 Q80 118 100 110" stroke="#e9d8b4" stroke-width="2" fill="none" stroke-dasharray="4 4" opacity=".9"/>
+  <path d="M96 114 l6 30 l-14 -2 l-2 -26Z" fill="url(#snH)"/>
+  <path d="M90 140 l1 6 M95 141 l1 5 M100 141 l0 5" stroke="#e9d8b4" stroke-width="1.6" stroke-linecap="round"/>
+  <ellipse cx="62" cy="92" rx="7" ry="4.5" fill="url(#snC)"/><ellipse cx="98" cy="92" rx="7" ry="4.5" fill="url(#snC)"/>
+  <g id="snEyes"><ellipse class="eye" cx="68" cy="80" rx="3.6" ry="4.4" fill="#2b2f36"/><ellipse class="eye" cx="92" cy="80" rx="3.6" ry="4.4" fill="#2b2f36"/>
+  <circle cx="69.3" cy="78.4" r="1.3" fill="#fff"/><circle cx="93.3" cy="78.4" r="1.3" fill="#fff"/></g>
+  <path d="M79 87 Q90 88 97 91 Q89 93 79 92Z" fill="#ef8a3a"/>
+  <path d="M72 97 Q80 102 88 97" stroke="#2b2f36" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M46 66 Q50 34 80 32 Q110 34 114 66Z" fill="url(#snH)"/>
+  <path d="M60 46 Q80 40 100 46" stroke="#a63a46" stroke-width="2" fill="none" opacity=".7"/>
+  <path d="M55 56 Q80 50 105 56" stroke="#a63a46" stroke-width="2" fill="none" opacity=".7"/>
+  <rect x="42" y="60" width="76" height="13" rx="6.5" fill="#efe6d2"/>
+  <path d="M48 66 h64" stroke="#e0d3b6" stroke-width="2" stroke-dasharray="3 3"/>
+  <circle cx="80" cy="28" r="9" fill="#f4ede0"/><circle cx="77" cy="25" r="3" fill="#fff" opacity=".8"/>
+  <path d="M124 70 l2.2 4.6 5 .7 -3.6 3.5 .9 5 -4.5 -2.4 -4.5 2.4 .9 -5 -3.6 -3.5 5 -.7Z" fill="#d9b46a" opacity=".9"/>
 </svg>
-<div class="dogwrap" id="dog" aria-hidden="true"><svg viewBox="0 0 120 84"><g class="dog" stroke="#2b2f36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M24 81 H100" stroke-width="1.6" opacity=".35"/>
-  <g class="leg lb"><rect x="35" y="48" width="8" height="30" rx="4" fill="#d9a46c"/></g>
-  <g class="leg la"><rect x="74" y="48" width="8" height="30" rx="4" fill="#d9a46c"/></g>
+<div class="dogwrap" id="dog" aria-hidden="true"><svg viewBox="0 0 120 84"><g class="dog">
+  <ellipse cx="62" cy="81" rx="40" ry="3.2" fill="#1b2a3a" opacity=".08"/>
+  <g class="leg lb"><rect x="35" y="48" width="8" height="30" rx="4" fill="#d39256"/><ellipse cx="39" cy="78" rx="5.6" ry="3" fill="#f7ecdc"/></g>
+  <g class="leg la"><rect x="74" y="48" width="8" height="30" rx="4" fill="#d39256"/><ellipse cx="78" cy="78" rx="5.6" ry="3" fill="#f7ecdc"/></g>
   <g class="bod">
-    <path class="tail" d="M30 44 Q15 42 15 27 Q17 22 22 25 Q22 35 33 39" fill="#f0bd84"/>
-    <ellipse cx="57" cy="47" rx="31" ry="15.5" fill="#f0bd84"/>
-    <path d="M44 57 Q57 62 72 57" fill="none" stroke-width="1.6"/>
+    <path class="tail" d="M30 44 Q15 42 15 27 Q17 22 22 25 Q22 35 33 39Z" fill="#e8a868"/>
+    <path d="M17 27 Q17 22 22 25 Q20 27 19 30Z" fill="#fff5e8"/>
+    <ellipse cx="57" cy="47" rx="31" ry="15.5" fill="#e8a868"/>
+    <path d="M36 54 Q57 67 82 53 Q76 62 57 62 Q42 62 36 54Z" fill="#fff5e8"/>
     <g class="head">
-      <path d="M79 21 L81 6 L92 17Z" fill="#f0bd84"/>
-      <path d="M93 17 L103 4 L104 21Z" fill="#f0bd84"/>
-      <circle cx="89" cy="31" r="16" fill="#f0bd84"/>
-      <circle cx="110" cy="33" r="2.4" fill="#2b2f36" stroke="none"/>
-      <circle cx="95" cy="26.5" r="2.2" fill="#2b2f36" stroke="none"/>
-      <circle cx="91" cy="36" r="2.8" fill="#f2b8b0" stroke="none"/>
-      <path d="M102 39 q2.5 2.6 5.5 .4" fill="none" stroke-width="1.6"/>
+      <path d="M78 22 L80 6 Q82 4 84 6 L92 18Z" fill="#df9c5c"/><path d="M80.5 19 L82 10 L88 18Z" fill="#f6c3a4"/>
+      <path d="M93 17 L101 4 Q104 3 104 6 L103 21Z" fill="#df9c5c"/>
+      <circle cx="89" cy="31" r="16" fill="#e8a868"/>
+      <path d="M84 34 Q88 48 104 44 Q113 40 110 32 Q104 28 94 30Z" fill="#fff5e8"/>
+      <ellipse cx="110" cy="33" rx="3.2" ry="2.5" fill="#2b2f36"/>
+      <ellipse cx="95" cy="26.5" rx="2.4" ry="2.8" fill="#2b2f36"/><circle cx="95.8" cy="25.6" r=".9" fill="#fff"/>
+      <ellipse cx="92" cy="35" rx="3.6" ry="2.2" fill="#f4a3a8" opacity=".55"/>
+      <path d="M102 39 q2.5 2.6 5.5 .4" stroke="#2b2f36" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M104 40.5 q1.2 4.5 3.4 .2Z" fill="#ef7f8a"/>
     </g>
-    <path d="M73 37 Q80 47 93 46 L93 52 Q79 53 71 43Z" fill="#3f6fb5"/>
+    <path d="M73 36 Q80 47 93 46 L93 52 Q79 53 71 42Z" fill="#8e2a35"/>
+    <path d="M76 43 L65 47 L67 53 L78 48Z" fill="#7a2330"/>
   </g>
-  <g class="leg la"><rect x="41" y="49" width="8.5" height="30" rx="4.2" fill="#f0bd84"/></g>
-  <g class="leg lb"><rect x="80" y="49" width="8.5" height="30" rx="4.2" fill="#f0bd84"/></g>
+  <g class="leg la"><rect x="41" y="49" width="8.5" height="30" rx="4.2" fill="#e8a868"/><ellipse cx="45" cy="79" rx="5.8" ry="3" fill="#fff5e8"/></g>
+  <g class="leg lb"><rect x="80" y="49" width="8.5" height="30" rx="4.2" fill="#e8a868"/><ellipse cx="84" cy="79" rx="5.8" ry="3" fill="#fff5e8"/></g>
 </g></svg></div>
 
 <main class="wrap">
@@ -2023,10 +2036,12 @@ addEventListener("hashchange", () => { if (location.hash === "#select") location
   const size = () => { const r = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0) };
   // 눈 결정 스프라이트 (육각 가지 모양 2종) — 큰 눈은 결정으로, 작은 눈은 동그란 가루로
   const SPR = [0, 1].map(v => { const c = document.createElement("canvas"), z = 64; c.width = c.height = z; const g = c.getContext("2d");
-    g.translate(z / 2, z / 2); g.strokeStyle = g.fillStyle = "rgb(140,170,206)"; g.lineCap = "round"; g.lineWidth = 3.4;
+    g.translate(z / 2, z / 2); g.strokeStyle = g.fillStyle = "rgb(128,166,212)"; g.lineCap = "round"; g.lineWidth = 2.6;
     for (let i = 0; i < 6; i++){ g.save(); g.rotate(i * Math.PI / 3); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -28);
-      (v ? [[-17, 6]] : []).forEach(([y, l]) => { g.moveTo(0, y); g.lineTo(-l, y - l); g.moveTo(0, y); g.lineTo(l, y - l) });
+      (v ? [[-9, 7], [-17, 6], [-23, 3.5]] : [[-13, 9], [-22, 5]]).forEach(([y, l]) => { g.moveTo(0, y); g.lineTo(-l, y - l); g.moveTo(0, y); g.lineTo(l, y - l) });
       g.stroke(); g.restore() }
+    if (v){ g.beginPath(); for (let i = 0; i < 6; i++){ const a = i * Math.PI / 3; g.lineTo(Math.sin(a) * 6, -Math.cos(a) * 6) } g.closePath(); g.fill() }
+    else { g.beginPath(); g.arc(0, 0, 3.2, 0, 6.283); g.fill() }
     return c });
   const LEAF = ["#d9822b", "#c4562b", "#e0a33a", "#b5652e", "#cf7a3a"];
   const make = y => SEA === "winter"
