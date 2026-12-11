@@ -480,7 +480,7 @@ def render_app_end(c):
     ic = ch - pad * 2                                                     # 124
     cw = pl + ic + gap + max(text_width(name, ft, 0.01), text_width(sub, fs, -0.01)) + 52
     cw = int(max(cw, 640))
-    x0, top = (W - cw) // 2, S["follow_pill"][1] - 10 - UP
+    x0, top = (W - cw) // 2, S["follow_pill"][1] - 40 - UP
     box = (x0, top, x0 + cw, top + ch)
     m = Image.new("L", (W, H), 0)
     ImageDraw.Draw(m).rounded_rectangle(box, radius=r, fill=255)
