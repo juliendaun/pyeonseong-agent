@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T13:41+09:00",
+ "generated_at": "2026-12-11T14:09+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -27372,6 +27372,58 @@
    "miss": "시의성 부족",
    "d_day": 145,
    "decision": null
+  },
+  {
+   "id": "1a263766218f1f3d",
+   "source": "gmail",
+   "subject": "[서울디자인재단] 서울라이트 ddp 홍보자료 전달",
+   "sender": "\"이현지\" <hyunjilee@seouldesign.or.kr>",
+   "received_at": "2026-12-11T13:56:38+09:00",
+   "n_images": 2,
+   "n_web": 9,
+   "scored_at": "2026-12-11T14:09+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "행사",
+   "title": "서울라이트 DDP 2026 겨울",
+   "publisher": "서울디자인재단",
+   "key_date": "",
+   "key_date_type": "오픈",
+   "end_date": "",
+   "deadline": "",
+   "venue": "DDP(동대문디자인플라자)",
+   "summary": "서울디자인재단이 우리 문의에 답해 서울라이트 DDP 2026 겨울 미디어아트 축제 자료를 보냈음. 키비주얼과 카운트다운 이미지는 첨부로 오고 미디어 파사드 영상은 드라이브 링크로 받을 수 있으며 보도자료와 행사 계획안도 함께 왔음. 공식 계정 @seoullight_ddp 태그를 요청함. 대용량 첨부는 12/18까지만 받을 수 있음.",
+   "reason": "겨울밤 DDP 미디어아트 축제라 같이 가자고 보내기 좋은 소재",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "메일에 날짜는 없으나 카운트다운 이미지와 '겨울 시작' 보도자료로 보아 개막이 가까운 것으로 보임"
+    },
+    "buzz": {
+     "score": 18,
+     "reason": "매 시즌 열리는 서울 대표 미디어아트 축제라 인지도가 높음"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "DDP 야외에서 누구나 볼 수 있는 행사지만 서울에서만 열림"
+    },
+    "assets": {
+     "score": 23,
+     "reason": "키비주얼 첨부와 파사드 영상 드라이브를 받을 수 있고 계정 태그 외에 별도 사용 조건은 없음"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말 야경 데이트 코스로 저장하고 공유하기 좋음"
+    }
+   },
+   "bonus": [],
+   "total": 85,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": null
   },
   {
    "id": "1a23a92c7d8497f3",
