@@ -4,6 +4,7 @@
  * - 버튼 기록(시안 만들기·보류·수정 요청·발행 완료·되돌리기): 스크립트 속성에 저장
  * - 직접 만들기 자료(글·사진): 스크립트 임시 보관함에 6시간 (맥 에이전트가 5분마다 가져가 저장)
  * - 선별 / PO 컨펌(담기, OK, 반려): 스크립트 속성 '_s_<id>' 에 저장 (12/3 추가)
+ * - 코치 평가(12/14): 코치 한 명의 점수 하나를 '_v_<시안 id>_<코치 열쇠>' 에 저장. 같은 이름으로 다시 내면 덮어쓴다
  * 맥의 에이전트가 5분마다 읽어 카드를 만든다.
  *
  * 설치·교체 (마스터 계정으로)
@@ -12,10 +13,14 @@
  *    교체: 배포 → 배포 관리 → 연필(수정) → 버전: 새 버전 → 배포   (주소가 그대로 유지된다)
  *
  * PAGE_HASH  : 페이지 비밀번호의 SHA-256 (site-config.js 와 같은 값)
+ * COACH_HASH : 코치 전용 비밀번호의 SHA-256. 이 비밀번호로는 시안 평가만 할 수 있다 (삭제, 수정, 발행 불가)
+ *              agent/setup_coach.py 가 세 값을 채운 완성본을 클립보드에 넣어 준다
  * AGENT_TOKEN: 맥 에이전트 전용 열쇠 (저장소에 올리지 않는다)
  */
 const PAGE_HASH = '__PAGE_HASH__';
 const AGENT_TOKEN = '__AGENT_TOKEN__';
+const COACH_HASH = '__COACH_HASH__';
+const VOTE_AXES = 4;      // 시의성, 화제성, 경험 가능, 저장/공유 (각 1~5점)
 const ACTIONS = ['make', 'hold', 'redo', 'published', 'undo'];
 const KEEP_PER_ITEM = 10;
 const KEEP_DAYS = 180;
@@ -32,6 +37,7 @@ function sha256_(s) {
 function who_(key) {
   if (key && key === AGENT_TOKEN) return 'agent';
   if (key && sha256_(key) === PAGE_HASH) return 'page';
+  if (key && sha256_(key) === COACH_HASH) return 'coach';
   return null;
 }
 
@@ -59,6 +65,26 @@ function getData_(key) {
   return keys.map(k => got[k]).join('');
 }
 
+// 코치 열쇠: 이름으로 만든다 (다른 기기에서 다시 내도 한 사람 한 표)
+function coachKey_(who) { return sha256_(String(who || '').replace(/\s+/g, '')).slice(0, 12); }
+function mean_(a) { return a.reduce((x, y) => x + y, 0) / a.length; }
+
+// 시안별 평가 모음. 코치에게는 자기가 평가한 시안의 평균만, 다른 코치의 이름과 점수는 주지 않는다
+function votes_(props, role, who) {
+  const out = {}, me = coachKey_(who);
+  Object.keys(props).filter(k => k.startsWith('_v_')).forEach(k => {
+    const m = /^_v_([0-9a-f]+)_([0-9a-f]+)$/.exec(k);
+    if (m) (out[m[1]] = out[m[1]] || []).push(Object.assign({ k: m[2] }, JSON.parse(props[k])));
+  });
+  if (role !== 'coach') return out;
+  Object.keys(out).forEach(id => {
+    const l = out[id], mine = l.find(v => v.k === me);
+    out[id] = { n: l.length };
+    if (mine && who) { out[id].mine = { s: mine.s, c: mine.c }; out[id].avg = mean_(l.map(v => mean_(v.s))); }
+  });
+  return out;
+}
+
 function doGet(e) {
   const role = who_(e.parameter.key);
   if (!role) return json_({ ok: false, error: 'key' });
@@ -76,13 +102,19 @@ function doGet(e) {
     return json_({ ok: true, data: data });
   }
 
+  if (role === 'coach') {
+    const sl = {};
+    Object.keys(props).filter(k => k.startsWith('_s_')).forEach(k => { sl[k.slice(3)] = { state: JSON.parse(props[k]).state }; });
+    return json_({ ok: true, role, shortlist: sl, votes: votes_(props, role, e.parameter.who) });
+  }
+
   const decisions = {}, manual = {}, shortlist = {};
   Object.keys(props).forEach(k => {
     if (k.startsWith('_m_')) manual[k.slice(3)] = JSON.parse(props[k]);
     else if (k.startsWith('_s_')) shortlist[k.slice(3)] = JSON.parse(props[k]);
     else if (!k.startsWith('_')) decisions[k] = JSON.parse(props[k]);
   });
-  return json_({ ok: true, decisions, manual, shortlist, heartbeat: props._heartbeat ? JSON.parse(props._heartbeat) : null });
+  return json_({ ok: true, decisions, manual, shortlist, votes: votes_(props, role), heartbeat: props._heartbeat ? JSON.parse(props._heartbeat) : null });
 }
 
 function addDecision_(store, id, entry) {
@@ -98,6 +130,16 @@ function doPost(e) {
   const store = PropertiesService.getScriptProperties();
   const now = new Date().toISOString();
   const validId = /^[0-9a-f]{6,32}$/.test(String(d.id || ''));
+
+  // 코치 평가
+  if (d.action === 'vote') {
+    const who = String(d.who || '').trim().slice(0, 30), sc = (d.s || []).map(Number);
+    if (!validId || !who || sc.length !== VOTE_AXES || sc.some(x => !(Number.isInteger(x) && x >= 1 && x <= 5)))
+      return json_({ ok: false, error: '이름과 점수를 모두 채워 주세요' });
+    store.setProperty('_v_' + d.id + '_' + coachKey_(who), JSON.stringify({ who, s: sc, c: String(d.note || '').slice(0, 200), at: now }));
+    return json_({ ok: true, at: now, votes: votes_(store.getProperties(), role, who) });
+  }
+  if (role === 'coach') return json_({ ok: false, error: '코치 비밀번호로는 평가만 할 수 있어요' });
 
   // 맥 에이전트: 살아 있다는 신호와 지금 하는 일
   if (d.action === 'heartbeat') {
@@ -179,6 +221,7 @@ function prune_(store) {
   const cutoff = new Date(Date.now() - KEEP_DAYS * 864e5).toISOString();
   const props = store.getProperties();
   Object.keys(props).forEach(k => {
+    if (k.startsWith('_v_') && JSON.parse(props[k]).at < cutoff) { store.deleteProperty(k); return; }
     if (k.startsWith('_')) return;
     const hist = JSON.parse(props[k]);
     if (!hist.length || hist[hist.length - 1].at < cutoff) store.deleteProperty(k);
