@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T08:43+09:00",
+ "generated_at": "2026-12-14T08:45+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -17842,6 +17842,58 @@
    "reason_v": "2026-12-11b"
   },
   {
+   "id": "1a271bfe13529c11",
+   "source": "gmail",
+   "subject": "[보도자료 / 12월 14일(월) 보도] 경기문화재단, 구매계약 전 과정 전산화… “방문 없이 전자서명으로 계약”",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-14T08:30:25+09:00",
+   "n_images": 1,
+   "n_web": 1,
+   "scored_at": "2026-12-14T08:45+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "경기문화재단 구매계약 전자관리시스템 도입",
+   "publisher": "경기문화재단",
+   "key_date": "2026-12-14",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "경기문화재단이 12/14부터 구매계약 전자관리시스템을 정식 도입해 전자서명으로 방문 없이 계약을 맺을 수 있게 함",
+   "reason": "재단 내부 계약 행정 소식이라 독자가 경험할 게 없음",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "문화 행사가 아니라 시의성을 따질 일정이 없음"
+    },
+    "buzz": {
+     "score": 0,
+     "reason": "화제 요소가 없는 행정 소식"
+    },
+    "experience": {
+     "score": 0,
+     "reason": "독자가 경험할 방법이 없음"
+    },
+    "assets": {
+     "score": 5,
+     "reason": "첨부 사진 1장뿐이고 카드로 쓸 만한 자료가 아님"
+    },
+    "save_share": {
+     "score": 0,
+     "reason": "저장하거나 공유할 이유가 없음"
+    }
+   },
+   "bonus": [],
+   "total": 4,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": 0
+  },
+  {
    "id": "1a23e3ed4bcce8bf",
    "source": "gmail",
    "subject": "[신청필수] <어벤져스: 둠스데이> 12/15(화) 오후 3시 CGV용산아이파크몰 13관 언론배급 시사회에 초대합니다!",
@@ -17958,6 +18010,63 @@
    "d_day": 1,
    "decision": null,
    "reason_v": "2026-12-11b"
+  },
+  {
+   "id": "1a271be7499924ef",
+   "source": "gmail",
+   "subject": "[오늘신청마감] <어벤져스: 둠스데이> 12/15(화) 오후 3시 CGV용산아이파크몰 13관 언론배급 시사회에 초대합니다!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-14T08:30:36+09:00",
+   "n_images": 0,
+   "n_web": 10,
+   "scored_at": "2026-12-14T08:45+09:00",
+   "rules_version": "0.3",
+   "category": "현장",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-15",
+   "key_date_type": "행사",
+   "end_date": "",
+   "deadline": "2026-12-14",
+   "venue": "CGV 용산아이파크몰 13관",
+   "summary": "루소 형제 연출 <어벤져스: 둠스데이> 언론배급 시사회 12/15(화) 오후 3시 CGV용산 개최 초대. 12/16 전 세계 최초 개봉이며 리뷰 엠바고는 12/16 오전 8시. 신청은 12/14 오후 2시 마감이고 KFMA 미등록 매체는 입장 불가",
+   "reason": "연말 최대 블록버스터가 곧 개봉이라 지금 꼭 다뤄야 할 소재",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "시사회 바로 다음 날 전국 개봉이라 시점이 딱 맞음"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "어벤져스 대형 IP에 원년 멤버 총출동과 예고편 신기록까지"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉이라 누구나 볼 수 있음(시사회는 KFMA 등록 매체만 입장 가능)"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "본문 이미지는 있으나 스틸 다운로드 링크와 사용 조건이 명시되지 않음"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "친구에게 같이 보러 가자고 보낼 만한 연말 대작"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 97,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": false,
+   "miss": null,
+   "d_day": 1
   },
   {
    "id": "1a257fea2d4e40c2",
