@@ -363,6 +363,30 @@ def apply_cards(d, cards, images):
             w["title"] = c["title"]
 
 
+KEEP_NOTE = "[보관]"      # 페이지의 '보관' 버튼: 보류 + 이 표시 (보류 사유가 아니라 보관함으로 옮긴 것)
+
+
+def keep_version(item, why=""):
+    """수정으로 다시 그리기 직전에 지금 시안을 data/drafts/<id>/versions/<n>/ 에 남긴다 (페이지 '이전 버전')."""
+    import shutil
+    card, out = item.get("card"), DATA / "drafts" / item["id"]
+    slides = sorted(out.glob("slide_*.jpg"))
+    olds = item.setdefault("card_versions", [])
+    if not card or not slides or any(v["created_at"] == card.get("created_at") for v in olds):
+        return                                   # 다시 시도할 때 같은 버전을 두 번 남기지 않는다
+    n = max([v["n"] for v in olds], default=0) + 1
+    dst = out / "versions" / str(n)
+    dst.mkdir(parents=True, exist_ok=True)
+    for f in slides + [out / "content.json", out / "draft.json"]:
+        if f.exists():
+            shutil.copy2(f, dst / f.name)
+    olds.append({"n": n, "created_at": card.get("created_at"),
+                 "slides": [str(Path("data") / (dst / f.name).relative_to(DATA)) for f in slides],
+                 "post_text": card.get("post_text", ""), "comment": card.get("comment", ""),
+                 "why": why.split("\n[이번 요청에 첨부한 사진 파일]")[0][:300]})
+    print(f"이전 버전 {n} 보관:", item["title"])
+
+
 def make_card(llm, item, feedback=None, siblings=(), files=()):
     got = []
     if feedback and files:
@@ -406,6 +430,7 @@ def make_card(llm, item, feedback=None, siblings=(), files=()):
     m = re.search(r"\[(\d+)장 수정\][\s\S]*?\[장 통째로\] 첨부 (\d+)번", feedback or "")
     if m and 0 < int(m.group(2)) <= len(got):
         d["slide_images"][m.group(1)] = f"data/sources/{item['id']}/{got[int(m.group(2)) - 1]}"
+    keep_version(item, feedback or "")
     for old in out.glob("slide_*.jpg"):
         old.unlink()
     save(out / "content.json", to_render_content(d, images, template, wants_curator(item)))
@@ -476,6 +501,7 @@ def drop_slide(item, n):
     lst = content.get(key) or []
     if not (0 <= j < len(lst)) or len(lst) <= 1:
         return False
+    keep_version(item, f"{n}장 빼기")
     lst.pop(j)
     save(out / "content.json", content)
     if draft and len(draft.get(key) or []) == len(lst) + 1:
@@ -533,8 +559,15 @@ def ts(s):
         return datetime.min.replace(tzinfo=TZ)
 
 
+def is_kept(it):
+    d = it.get("decision") or {}
+    return d.get("action") == "hold" and d.get("note") == KEEP_NOTE
+
+
 def apply_decision(it, hist):
     """페이지 버튼 기록 → 상태. 카드를 (다시) 만들어야 하면 (True, 피드백) 을 돌려준다."""
+    if not hist and is_kept(it):                 # 버튼 기록은 180일 뒤 정리되지만 보관함은 그대로 둔다
+        hist = [it["decision"]]
     it["decision"] = hist[-1] if hist else None
     # 되돌리기: 되돌린 기록과 짝을 지워, 그 앞의 상태로 돌아간다 (되돌리기를 연달아 눌러도 한 단계씩)
     i = len(hist) - 1
@@ -737,7 +770,7 @@ def post_instagram(it, now):
 def build_out(items, now, today):
     """페이지가 읽는 items.json 내용 (오래된 항목 정리, 날짜 빠른 순)."""
     cutoff = (now - timedelta(days=SETTINGS["keep_days"])).isoformat()
-    keep = [it for it in items.values() if it["received_at"] >= cutoff]
+    keep = [it for it in items.values() if it["received_at"] >= cutoff or is_kept(it)]   # 보관함은 기간이 지나도 남긴다
     for it in keep:
         it["d_day"] = d_day(it["key_date"], today)
     keep.sort(key=lambda x: (x["key_date"] or "9999", -x["total"]))
@@ -797,7 +830,7 @@ def main():
             it["ai_status"] = "후보" if it["total"] >= SCORING["selection"]["candidate_total"] else "보류"
     holds = [{"title": items[i]["title"], "reason": h[-1]["note"]}
              for i, h in (dec or {}).items() if i in items and h and h[-1]["action"] == "hold" and h[-1]["note"]
-             and h[-1]["note"] != "[삭제]"]       # 페이지의 '시안 삭제'는 보류 사유가 아니다
+             and h[-1]["note"] not in ("[삭제]", KEEP_NOTE)]       # 페이지의 '시안 삭제', '보관'은 보류 사유가 아니다
 
     # 03~05) 페이지 버튼 → 상태, '시안 만들기'·'수정 요청'이면 카드 제작 (사람이 기다리므로 채점보다 먼저)
     failed, stop, made = 0, False, 0
@@ -901,7 +934,7 @@ def main():
                     "received_at": m["received_at"] or now.isoformat(), "n_images": len(m["images"]),
                     "n_web": len(m.get("image_urls", [])) + len(m.get("links", [])),
                     "scored_at": now.isoformat(timespec="minutes"), "rules_version": SCORING["version"],
-                    **{k: prev[k] for k in ("card", "card_error", "card_error_at", "decision") if k in prev}}
+                    **{k: prev[k] for k in ("card", "card_versions", "card_error", "card_error_at", "decision") if k in prev}}
             if not s["is_culture_news"]:      # 보도자료가 아닌 메일도 '제외'로 남겨 메일함과 맞춰 본다
                 items[m["id"]] = dict(base, category="제외", kind="기타", title=m["subject"][:60],
                                       publisher=s["publisher"], key_date="", key_date_type="없음", end_date="",

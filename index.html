@@ -339,6 +339,17 @@ body:has(.modal.on), body:has(.light.on){overflow:hidden}
 .dnext .btn.ok{background:var(--ink);border-color:var(--ink);color:#fff}
 .postat{font-size:12.5px;font-weight:700;color:#1f7a45;text-align:right;line-height:1.35}
 .postat.no{color:#b42318}
+.filters .keepchip{margin-left:auto}
+.vers{margin-top:14px;border-top:1px dashed var(--line2);padding-top:4px}
+.ver{padding:10px 0}
+.ver+.ver{border-top:1px solid var(--line2)}
+.ver .vh{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--sub);margin-bottom:8px}
+.ver .vh b{font-size:13.5px;color:var(--ink);white-space:nowrap}
+.ver .vh span{white-space:nowrap}
+.ver .vh .vw{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ver .vh .btn{margin-left:auto;flex:none}
+.ver .vimgs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.ver .vimgs img{width:104px;aspect-ratio:4/5;object-fit:cover;border-radius:8px;flex:none;cursor:zoom-in;background:#e5e3df}
 .dlog{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line2);font-size:12.5px;color:var(--faint)}
 .dlog .decided{font-size:12.5px;color:var(--faint);margin:0}
 .dlog .btn{height:26px;padding:0 10px!important;font-size:12px;border:1px solid var(--line);background:#fff;color:var(--sub)}
@@ -906,6 +917,8 @@ const passLine = () => DB.axis_pass || 15;
 /* ── 상태: 에이전트 결과 + 방금 누른 버튼 ── */
 // 시안 삭제: 따로 버튼 기록을 만들지 않고 '보류 + [삭제]' 로 남긴다 (앱스 스크립트 다시 배포할 필요 없음)
 const DEL = "[삭제]";
+// 보관함: 같은 방식으로 '보류 + [보관]'. 꺼낼 때는 '만들기 + [꺼냄]' (시안이 이미 있으니 다시 만들지 않고 컨펌 단계로 돌아온다)
+const KEPT = "[보관]", UNKEPT = "[꺼냄]";
 function lastDec(it){ const h = DEC[it.id]; return h && h.length ? h[h.length - 1] : (it.decision || null) }
 // 되돌리기는 바로 앞 기록 하나를 지운 것처럼 본다 (연달아 누르면 한 단계씩 더)
 function effDec(it){
@@ -920,11 +933,12 @@ function eff(it){
   if (d.action === "make") return card ? "검수" : "제작";
   if (d.action === "redo") return card && new Date(card.created_at) >= new Date(d.at) ? "검수" : "수정 중";
   // 시안을 지운 뉴스레터는 흔적 없이 처음 받은 상태로 보인다 (직접 만든 시안은 목록에서 사라진다)
+  if (d.action === "hold" && d.note === KEPT && card) return "보관";
   if (d.action === "hold") return d.note === DEL ? (it.source === "manual" ? "삭제" : it.ai_status || it.status) : "보류";
   if (d.action === "published") return "발행";
   return it.status;
 }
-const tabOf = st => ({"직접":"manual","제작":"draft","검수":"draft","수정 중":"draft","발행":"done"})[st] || "pick";
+const tabOf = st => ({"직접":"manual","제작":"draft","검수":"draft","수정 중":"draft","발행":"done","보관":"keep"})[st] || "pick";
 const ACT = {make:"시안 만들기", hold:"보류", redo:"수정 요청", published:"발행 완료", undo:"되돌리기"};
 
 /* 동일한 메일은 하나로 묶는다 (대표: 버튼을 누른 것 → 점수 높은 것) */
@@ -987,7 +1001,7 @@ function bars(it){
 function decidedLine(it, brief = false){       // brief: 홈 카드에서는 수정 요청 내용은 감춘다
   const d = lastDec(it);
   if (!d || d.action === "undo" || d.note === DEL) return "";
-  return `<span class="decided">${fmt(d.at)} ${d.note === DEL ? "'시안 삭제'" : d.note === IGN ? "'인스타 발행'" : `'${ACT[d.action]}'${d.note && !brief ? ` — ${esc(d.note)}` : ""}`}</span>
+  return `<span class="decided">${fmt(d.at)} ${d.note === DEL ? "'시안 삭제'" : d.note === KEPT ? "보관함으로 옮김" : d.note === UNKEPT ? "보관함에서 꺼냄" : d.note === IGN ? "'인스타 발행'" : `'${ACT[d.action]}'${d.note && !brief ? ` — ${esc(d.note)}` : ""}`}</span>
     ${decOn() ? `<button class="btn ghost sm" data-act="undo" data-id="${it.id}">되돌리기</button>` : ""}`;
 }
 /* 발행하기 → 맥 에이전트가 인스타그램에 바로 올린다. 진행 상황 태그 */
@@ -1035,7 +1049,7 @@ function whyNow(it, sibs){
       + (kd && fn0 != null && fn0 > 21 ? ` 처음 메일은 ${ty} ${fn0}일 전이라 이르다고 봤고, 적기(D-21)에 들어온 건 그중 ${inWin}통이에요.` : "")
       + `<small>메일 하나하나가 아니라 <b>소재 하나</b>로 봐요. 동일한 메일은 이 카드 하나로 묶고, 그중 점수가 가장 높은 메일로 판단해요.</small>`;
   }
-  const g = [it, ...sibs], made = g.some(x => ["제작","수정 중","검수","발행"].includes(eff(x))), pub = g.some(x => eff(x) === "발행");
+  const g = [it, ...sibs], made = g.some(x => ["제작","수정 중","검수","발행","보관"].includes(eff(x))), pub = g.some(x => eff(x) === "발행");
   const next = pub ? `이미 발행했어요. 앞으로 오는 동일한 메일은 이 카드에 쌓이기만 하고 <b>다시 추천하지 않아요</b>.`
     : made ? `시안을 이미 만들었어요. 앞으로 오는 동일한 메일은 이 카드에 쌓이기만 하고 <b>새 소재로 다시 올라오지 않아요</b>.`
     : `동일한 메일은 이 카드에 쌓여요. <b>한 소재는 한 번만 올리고</b>, 올린 뒤에는 다시 추천하지 않아요.`;
@@ -1089,12 +1103,12 @@ function itemHTML(g){
   const it = g.rep, st = g.st;
   const tags = [
     st === "보류" && lastDec(it)?.action === "hold" ? `<span class="tag red">보류함</span>` : "",
-    {"제작":`<span class="tag blue">시안 만드는 중</span>`, "수정 중":`<span class="tag blue">수정 중</span>`, "검수":`<span class="tag green">시안 완성</span>`, "발행":`<span class="tag dday">발행 완료</span>`}[st] || "",
+    {"제작":`<span class="tag blue">시안 만드는 중</span>`, "수정 중":`<span class="tag blue">수정 중</span>`, "검수":`<span class="tag green">시안 완성</span>`, "발행":`<span class="tag dday">발행 완료</span>`, "보관":`<span class="tag">📦 보관한 시안</span>`}[st] || "",
     st === "후보" ? "" : it.miss ? `<span class="tag amber">${esc(it.miss)}</span>` : "",
     it.deadline ? `<span class="tag red">마감 ${md(it.deadline)}</span>` : "",
     g.sibs.length ? `<span class="tag">동일한 메일 ${g.sibs.length + 1}통</span>` : "",
   ].join("");
-  const made = ["제작","수정 중","검수","발행"].includes(st);
+  const made = ["제작","수정 중","검수","발행","보관"].includes(st);
   const acts = it.not_news ? "" : made ? `<button class="btn" data-goto="${it.id}">시안 보기 →</button>`
     : `<button class="btn ok" data-slmake="${it.id}" ${decOn() ? "" : "disabled"}>🎨 시안 만들기</button>`
       + (st === "보류" ? `<button class="btn bad" disabled title="이미 보류된 소재예요">보류</button>` : btn("hold", it.id, "보류", "bad"));
@@ -1282,8 +1296,10 @@ function draftHTML(g, warn){
   const po = st === "검수" ? poOf(it) : "", on = decOn() ? "" : "disabled", s = SL[it.id] || {};
   // 버튼: 왼쪽은 보기 도구, 오른쪽은 [삭제][수정 요청] + 고정 폭 '다음 단계' 칸 (컨펌 대기: 반려·컨펌 OK → OK 뒤: 발행하기)
   // 다음 단계 칸 폭이 늘 같아서 상태가 바뀌어도 다른 버튼이 움직이지 않는다. 컨펌 취소·반려 취소는 아래 기록 줄로
-  const mine = SHARE || !["검수", "발행"].includes(st) ? "" : [
+  const mine = SHARE || !["검수", "발행", "보관"].includes(st) ? "" : [
     decOn() ? `<button class="btn del2" data-del="${esc(it.id)}" title="이 시안을 목록에서 삭제">🗑 삭제</button>` : "",
+    st === "검수" && decOn() ? `<button class="btn line" data-keep="${esc(it.id)}" title="지우지 않고 보관함으로 옮기기">📦 보관</button>` : "",
+    st === "보관" && decOn() ? `<button class="btn line" data-unkeep="${esc(it.id)}" title="시안 목록으로 되돌리기">📤 꺼내기</button>` : "",
     st === "검수" ? btn("redo", it.id, "✏️ 수정 요청", "line") : ""].join("");
   const next = st !== "검수" ? ""
     : po === "ok" ? (SHARE ? `<span class="postat">✓ 컨펌 완료</span>` : btn("published", it.id, "🚀 발행하기", "ok wide"))
@@ -1292,7 +1308,8 @@ function draftHTML(g, warn){
   const acts = mine + (st === "검수" ? `<div class="dnext">${next}</div>` : "");
   const undo = (po === "ok" || po === "reject") ? `<button class="btn" data-sl="picked" data-id="${it.id}" ${on}>${po === "ok" ? "컨펌 취소" : "반려 취소"}</button>` : "";
   const poBy = s.at ? `<span class="decided">${s.who ? esc(s.who) + ", " : ""}${fmt(s.at)}</span>` : "";
-  const stTag = st === "검수" ? (po === "ok" ? `<span class="tag green">✅ PO 컨펌 OK · 발행 대기</span>` : po === "reject" ? `<span class="tag red">PO 반려</span>` : `<span class="tag amber">PO 컨펌 대기</span>`) : st === "발행" ? pubTag(it) : "";
+  const stTag = st === "검수" ? (po === "ok" ? `<span class="tag green">✅ PO 컨펌 OK · 발행 대기</span>` : po === "reject" ? `<span class="tag red">PO 반려</span>` : `<span class="tag amber">PO 컨펌 대기</span>`) : st === "발행" ? pubTag(it) : st === "보관" ? `<span class="tag">${SRC_NAME[srcOf(it)]}</span>` : "";
+  const olds = SHARE || busyOf(st) ? [] : (it.card_versions || []).slice().reverse();      // 이전 버전: 최근 것부터
   const busy = ["제작","수정 중"].includes(st);
   const rowTag = busy ? (failed ? `<span class="tag red">⚠️ 만들지 못함</span>` : `<span class="tag blue"><span class="spin sm"></span> ${st === "수정 중" ? "고치는 중" : "만드는 중"} (2~4분)</span>`) : stTag;
   if (isFolded(it, st)) return `<article class="draft folded" id="${esc(it.id)}" data-fold="${esc(it.id)}">
@@ -1304,15 +1321,16 @@ function draftHTML(g, warn){
   return `<article class="draft" id="${esc(it.id)}">
     <div class="head">
       <div class="ttl"><h2>${esc(it.title)}</h2>${rowTag}${dateTag(it)}${warn ? `<span class="tag amber">⚠ ${esc(warn)}</span>` : ""}</div>
-      <div class="opts">${optsHTML(c, facts)}${it.source !== "manual" && it.scores ? `<button class="infolink" data-detail="${it.id}">소재 정보 · 점수 보기 <i>›</i></button>` : ""}${st === "발행" ? `<button class="fbtn" data-fold="${esc(it.id)}">접기 ▴</button>` : ""}</div>
+      <div class="opts">${optsHTML(c, facts)}${it.source !== "manual" && it.scores ? `<button class="infolink" data-detail="${it.id}">소재 정보 · 점수 보기 <i>›</i></button>` : ""}${["발행", "보관"].includes(st) ? `<button class="fbtn" data-fold="${esc(it.id)}">접기 ▴</button>` : ""}</div>
     </div>
     <div class="meta">${esc(it.category)}<span class="dot">/</span>발행처 ${esc(it.publisher)}${c ? `<span class="dot">/</span>만든 시각 ${fmt(c.created_at)}` : ""}</div>
     ${body}
     <div class="drow">
-      <div class="dtools">${c && !busy ? `<button class="btn sm line" data-zip="${it.id}">⬇ 전체 내려받기</button><button class="btn sm line" data-more="${esc(it.id)}">본문 · 댓글 ${more ? "▴" : "▾"}</button>` : ""}${link}</div>
+      <div class="dtools">${c && !busy ? `<button class="btn sm line" data-zip="${it.id}">⬇ 전체 내려받기</button><button class="btn sm line" data-more="${esc(it.id)}">본문 · 댓글 ${more ? "▴" : "▾"}</button>${olds.length ? `<button class="btn sm line" data-ver="${esc(it.id)}">🕘 이전 버전 ${olds.length} ${VER.has(it.id) ? "▴" : "▾"}</button>` : ""}` : ""}${link}</div>
       <div class="dacts">${acts}</div>
     </div>
     ${(po === "ok" || po === "reject") || (!SHARE && decidedLine(it)) ? `<div class="dlog">${po === "ok" || po === "reject" ? `PO ${po === "ok" ? "컨펌 OK" : "반려"} · ${poBy}${undo}` : ""}${SHARE ? "" : decidedLine(it)}</div>` : ""}
+    ${olds.length && VER.has(it.id) ? versHTML(it, olds) : ""}
     ${c && more ? `
       <div class="texttabs" data-tt="${it.id}">
         <div class="tt"><button class="on" data-tt-show="post">인스타 본문</button><button data-tt-show="comment">댓글</button></div>
@@ -1323,6 +1341,13 @@ function draftHTML(g, warn){
       </div>` : ""}
   </article>`;
 }
+
+/* 이전 버전: 수정하기 직전의 시안 (맥 에이전트가 data/drafts/<id>/versions/ 에 남긴다) */
+const VER = new Set();                                 // 이전 버전을 펼친 시안
+const busyOf = st => ["제작", "수정 중"].includes(st);
+const versHTML = (it, olds) => `<div class="vers">${olds.map(v => `<div class="ver">
+    <div class="vh"><b>버전 ${v.n}</b><span>${fmt(v.created_at)}</span>${v.why ? `<span class="vw" title="${esc(v.why)}">이후 수정: ${esc(v.why.replace(/\s*\n\s*/g, " "))}</span>` : ""}<button class="btn sm line" data-verzip="${esc(it.id)}" data-n="${v.n}">⬇ 내려받기</button></div>
+    <div class="vimgs">${v.slides.map((s, i) => `<img loading="lazy" data-pimg src="${esc(s)}?v=${encodeURIComponent(v.created_at)}" alt="버전 ${v.n}, ${i + 1}번째 장">`).join("")}</div></div>`).join("")}</div>`;
 
 /* ── PO 컨펌 기록 (OK / 반려). 예전 선별 기록(shortlist)과 같은 저장소를 쓴다 ── */
 let SL_CHECK = {};
@@ -1375,8 +1400,8 @@ function postText(c){ const t = (c.post_text || `${c.caption}\n${(c.hashtags || 
   return (c.template === "expert" ? t.replace(/\n{3,}/g, "\n\n") : t.replace(/\n\s*\n+/g, "\n")).replace(/\s+\u00b7\s+/g, " / ").replace(/\u00b7/g, ", ") }
 
 /* 전체 내려받기: 시안 장들을 zip 하나로 */
-async function downloadZip(it, btnEl){
-  const c = it.card, old = btnEl.textContent;
+async function downloadZip(it, btnEl, ver = null){
+  const c = ver || it.card, old = btnEl.textContent;
   btnEl.disabled = true; btnEl.textContent = "묶는 중…";
   try{
     if (!window.JSZip) throw new Error("zip");
@@ -1389,7 +1414,7 @@ async function downloadZip(it, btnEl){
     if (c.comment) zip.file("댓글.txt", c.comment);
     const a = document.createElement("a");
     a.href = URL.createObjectURL(await zip.generateAsync({type: "blob"}));
-    a.download = `${it.title.replace(/[\\/:*?"<>|]/g, "")}_시안.zip`;
+    a.download = `${it.title.replace(/[\\/:*?"<>|]/g, "")}_시안${ver ? `_버전${ver.n}` : ""}.zip`;
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }catch{ toast("한 번에 내려받지 못했습니다. 장별 버튼으로 받아 주세요.") }
   btnEl.disabled = false; btnEl.textContent = old;
@@ -1454,10 +1479,10 @@ const VIEWS = [["all", "전체 받은 메일"], ["rec", "⭐ AI 추천"], ["hold
 function viewOf(g){
   if (g.rep.not_news) return "out";
   const t = tabOf(g.st);
-  return t === "draft" || t === "done" ? "made" : g.st === "후보" ? "rec" : "hold";
+  return t === "draft" || t === "done" || t === "keep" ? "made" : g.st === "후보" ? "rec" : "hold";
 }
 // 시안, 발행 탭: 위쪽 칩으로 뉴스레터 시안 / 직접 만든 시안을 골라 본다
-let SRC = "mail";
+let SRC = "mail", KEEP = false;                        // KEEP: 시안 탭에서 보관함을 보는 중
 try{ SRC = localStorage.getItem("pyeonseong_src") || "mail" }catch{}
 const srcOf = it => it.source === "manual" ? (it.kind === "행사" || /^행사 \//.test(it.title || "") ? "event" : "manual") : "mail";
 function setSrc(v){ SRC = v; try{ localStorage.setItem("pyeonseong_src", v) }catch{} }
@@ -1478,10 +1503,10 @@ function split(list, fn, waiting, empty){
 // 시안 탭은 목록으로 접혀 있고, 누른 것 하나만 펼친다
 let OPEN = "";
 const MORE = new Set();                                // 본문, 댓글, 내려받기를 펼친 시안
-const isFolded = (it, st) => st === "발행" && OPEN !== it.id;   // 발행 완료만 목록으로 접어 둔다
+const isFolded = (it, st) => ["발행", "보관"].includes(st) && OPEN !== it.id;   // 발행 완료, 보관함만 목록으로 접어 둔다
 function render(){
   const G = groups();
-  const by = {pick:[], manual:[], draft:[], done:[]};
+  const by = {pick:[], manual:[], draft:[], done:[], keep:[]};
   G.forEach(g => by[tabOf(g.st)].push(g));
   // 뉴스레터 탭: 받은 메일 전부 (직접 만들기 제외), 가장 최근에 받은 순
   const latest = g => [g.rep, ...g.sibs].reduce((m, x) => x.received_at > m ? x.received_at : m, "");
@@ -1492,12 +1517,13 @@ function render(){
   const waitHTML = m => `<div class="item" style="display:flex;align-items:center;gap:10px;padding:14px 18px"><h2 style="font-size:16px;margin:0">${esc(m.title)}</h2><span class="tag blue">자료 받는 중</span><span class="meta" style="margin:0">${fmt(m.at)} 요청, 3~5분 뒤 시안이 저절로 올라옵니다</span></div>`;
   const waiting = {manual: waitList.filter(m => !/^행사 \//.test(m.title)).map(waitHTML).join(""), event: waitList.filter(m => /^행사 \//.test(m.title)).map(waitHTML).join("")};
   const poRank = g => g.st === "검수" ? {confirm: 1, reject: 2, ok: 3}[poOf(g.rep)] : 0;
+  by.keep.sort((a, b) => (effDec(a.rep)?.at || "") < (effDec(b.rep)?.at || "") ? 1 : -1);      // 최근에 보관한 것부터
   by.draft.sort((a,b) => poRank(a) - poRank(b) || ((a.rep.key_date || "9999") < (b.rep.key_date || "9999") ? -1 : 1));
   const nConf = by.draft.filter(g => g.st === "검수" && poOf(g.rep) === "confirm").length;
   $("#n-draft").textContent = nConf ? `컨펌 ${nConf}` : by.draft.length || "";
   $("#n-done").textContent = by.done.length;
 
-  $("#tabhelp").innerHTML = HELP[TAB]; $("#tabhelp").hidden = !HELP[TAB];
+  $("#tabhelp").innerHTML = KEEP ? "지우기 아까운 시안을 모아 두는 곳이에요. <b>📤 꺼내기</b>를 누르면 시안 목록으로 돌아가요." : HELP[TAB]; $("#tabhelp").hidden = !HELP[TAB];
   const shb = $("#tabhelp [data-share]"); if (shb) shb.textContent = `🔗 ${SRC_NAME[SRC]} 시안 PO 링크 복사`;
   $("#filters").hidden = !["pick", "draft", "done"].includes(TAB);
   const srcList = TAB === "done" ? by.done : by.draft;
@@ -1507,7 +1533,8 @@ function render(){
     `<button data-view="${v}" class="${VIEW === v ? "on" : ""}">${name} <span class="c">${cnt[v] || 0}</span></button>`).join("")
       + `<div class="sortdd"><button data-sortdd="1">${SORTS.find(([v]) => v === SORT)[1]} ▾</button>${SORT_OPEN ? `<div class="menu">${SORTS.map(([v, name]) => `<button data-sort="${v}" class="${SORT === v ? "on" : ""}">${name}</button>`).join("")}</div>` : ""}</div>`
     : TAB === "draft" || TAB === "done" ? [["mail", "📬 뉴스레터 시안"], ["manual", "🧩 트라이브 시안"], ["event", "🎪 행사 시안"]].map(([v, name]) =>
-    `<button data-src="${v}" class="${SRC === v ? "on" : ""}">${name} <span class="c">${srcCnt[v]}</span></button>`).join("") : "";
+    `<button data-src="${v}" class="${SRC === v && !KEEP ? "on" : ""}">${name} <span class="c">${srcCnt[v]}</span></button>`).join("")
+      + (TAB === "draft" ? `<button data-keepbox="1" class="keepchip ${KEEP ? "on" : ""}">📦 보관함 <span class="c">${by.keep.length}</span></button>` : "") : "";
   const shown = mail.filter(g => VIEW === "all" ? true : viewOf(g) === VIEW);
   // 정렬: 최근 받은 순 / 개봉·오픈 임박 순 / AI 점수 순 (같으면 최근 받은 순)
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
@@ -1527,6 +1554,7 @@ function render(){
     pick: shown.map(itemHTML).join("") || `<div class="empty">${VIEW === "rec" ? "AI 추천 소재가 없습니다." : "해당하는 메일이 없습니다."}</div>`,
     draft: SHARE ? `<div class="sharebanner"><b>📋 ${PO_SRC ? SRC_NAME[PO_SRC] + " 시안 " : ""}PO 컨펌 요청 (${poList.filter(g => g.st === "검수" && poOf(g.rep) === "confirm").length}건)</b><span>시안을 눌러 크게 보고 <b>✅ 컨펌 OK</b> 또는 <b>↩ 반려</b>를 눌러 주세요.</span><a href="${location.pathname}">전체 페이지 열기</a></div>`
         + (phased(poList, g => draftHTML(g)) || `<div class="empty">컨펌할 시안이 없습니다.</div>`)
+      : KEEP ? by.keep.map(g => draftHTML(g)).join("") || `<div class="empty">보관한 시안이 없습니다. 시안의 <b>📦 보관</b>을 누르면 여기에 모여요.</div>`
       : split(by.draft, g => draftHTML(g, warn[g.rep.id]), waiting,
       {mail: "아직 뉴스레터 시안이 없습니다. 뉴스레터에서 <b>시안 만들기</b>를 누르면 여기로 옵니다.", manual: "아직 트라이브 시안이 없습니다. <b>트라이브</b> 탭에서 자료를 올리면 여기로 옵니다.", event: "아직 행사 시안이 없습니다. <b>행사</b> 탭에서 롱리스트를 불러오고 사진을 넣으면 여기로 옵니다."}),
     done: split(pub, g => draftHTML(g), "", {mail: "아직 발행한 뉴스레터 콘텐츠가 없습니다.", manual: "아직 발행한 트라이브 콘텐츠가 없습니다.", event: "아직 발행한 행사 콘텐츠가 없습니다."}),
@@ -1560,7 +1588,7 @@ function keepPlace(id){
 }
 function showTab(t){
   if (t !== TAB) VIEW = "all";
-  TAB = t; CAT = ""; HOT = false; LAST_HTML = "";
+  TAB = t; CAT = ""; HOT = false; KEEP = false; LAST_HTML = "";
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
   const sub = ["pick", "manual", "event"];
   $("#tabs .grp").classList.toggle("on", sub.includes(t));
@@ -1614,7 +1642,8 @@ async function record(d){
     LAST_HTML = "";
     if (d.action === "make" || d.action === "redo"){ const it = DB.items.find(x => x.id === d.id); if (it) setSrc(srcOf(it)); showTab("draft"); document.getElementById(d.id)?.scrollIntoView({block:"center"}) }
     else render();
-    toast(d.action === "make" ? "시안 만들기 요청됨. 보통 2~4분 뒤 시안이 저절로 올라옵니다."
+    toast(d.note === KEPT ? "보관함으로 옮겼습니다. 위쪽 📦 보관함에서 볼 수 있어요." : d.note === UNKEPT ? "시안 목록으로 꺼냈습니다."
+        : d.action === "make" ? "시안 만들기 요청됨. 보통 2~4분 뒤 시안이 저절로 올라옵니다."
         : d.action === "redo" ? "수정 요청됨. 2~4분 뒤 미리보기와 내려받기 파일이 저절로 바뀝니다."
         : d.note === DEL ? "목록에서 삭제했습니다." : `'${ACT[d.action]}' 기록됨`);
   }catch(e){ toast("기록하지 못했습니다: " + (e.message || "연결 오류")) }
@@ -1713,7 +1742,7 @@ document.addEventListener("click", e => {
   if (SORT_OPEN && !e.target.closest(".sortdd")){ SORT_OPEN = false; LAST_HTML = ""; render() }
   const ml = e.target.closest("[data-mail]");
   if (ml){ e.preventDefault(); openMail(ml.dataset.mail); return }
-  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-share],[data-del],[data-fold],[data-more],[data-sdel],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
+  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-share],[data-del],[data-keep],[data-unkeep],[data-keepbox],[data-ver],[data-verzip],[data-fold],[data-more],[data-sdel],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
   if (!t) return;
   if (t.dataset.sl){
     const st = t.dataset.sl, id = t.dataset.id;
@@ -1736,6 +1765,11 @@ document.addEventListener("click", e => {
       record({action: "hold", id: it.id, note: DEL});
     return;
   }
+  if (t.dataset.keep){ record({action: "hold", id: t.dataset.keep, note: KEPT}); return }
+  if (t.dataset.unkeep){ record({action: "make", id: t.dataset.unkeep, note: UNKEPT}); return }
+  if (t.dataset.keepbox){ KEEP = true; LAST_HTML = ""; render(); return }
+  if (t.dataset.ver){ const id = t.dataset.ver; VER.has(id) ? VER.delete(id) : VER.add(id); keepPlace(id); return }
+  if (t.dataset.verzip){ const it = DB.items.find(x => x.id === t.dataset.verzip); downloadZip(it, t, it.card_versions.find(v => v.n === +t.dataset.n)); return }
   if (t.dataset.fold){
     if (e.target.closest("a")) return;                 // 접힌 카드 안 '게시물 보기' 링크는 그대로 연다
     const it = DB.items.find(x => x.id === t.dataset.fold);
@@ -1749,13 +1783,13 @@ document.addEventListener("click", e => {
     return;
   }
   if (t.dataset.more){ const id = t.dataset.more; MORE.has(id) ? MORE.delete(id) : MORE.add(id); keepPlace(id); return }
-  if (t.dataset.src){ setSrc(t.dataset.src); LAST_HTML = ""; render(); return }
+  if (t.dataset.src){ KEEP = false; setSrc(t.dataset.src); LAST_HTML = ""; render(); return }
   if (t.dataset.srcview){ e.preventDefault(); openSource(t.dataset.srcview); return }
   if (t.dataset.srcfold){ e.preventDefault(); foldSource(t.dataset.srcfold, t); return }
   if (t.dataset.srcin){ e.preventDefault(); loadInline(t.dataset.srcin, t.closest(".srcbody"), true); return }
   if (t.matches("img[data-pimg]")){ const all = [...t.parentElement.querySelectorAll("img[data-pimg]")]; openLight(all.map(x => x.src), all.indexOf(t)); return }
   if (t.dataset.detail){ e.preventDefault(); openDetail(t.dataset.detail) }
-  if (t.dataset.goto){ const it = DB.items.find(x => x.id === t.dataset.goto); setSrc(srcOf(it)); OPEN = it.id; showTab(tabOf(eff(it))); document.getElementById(it.id)?.scrollIntoView({block:"center"}) }
+  if (t.dataset.goto){ const it = DB.items.find(x => x.id === t.dataset.goto); setSrc(srcOf(it)); OPEN = it.id; const tb = tabOf(eff(it)); showTab(tb === "keep" ? "draft" : tb); if (tb === "keep"){ KEEP = true; LAST_HTML = ""; render() } document.getElementById(it.id)?.scrollIntoView({block:"center"}) }
   if (t.dataset.dclose !== undefined) $("#dmodal").classList.remove("on");
   if (t.dataset.tab) showTab(t.dataset.tab);
   if (t.dataset.cat !== undefined){ CAT = t.dataset.cat; LAST_HTML = ""; render() }
