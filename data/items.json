@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T08:26+09:00",
+ "generated_at": "2026-12-14T08:31+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -15608,6 +15608,63 @@
    "reason_v": "2026-12-11b"
   },
   {
+   "id": "1a271874d8e42aa0",
+   "source": "gmail",
+   "subject": "<유 캔 씨 에브리씽> 개봉 첫 주말 동시기 개봉작 박스오피스 1위! 해외 수상&2026년 올해의 영화 선정 ing! 화제성&입소문과 함께 본격 흥행 질주 시작!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-14T07:25:08+09:00",
+   "n_images": 0,
+   "n_web": 67,
+   "scored_at": "2026-12-14T08:31+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "유 캔 씨 에브리씽",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2026-12-09",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "A24 다큐 '유 캔 씨 에브리씽'이 개봉 첫 주말 동시기 개봉작 박스오피스 1위(누적 49,205명)에 올랐고 시카고영화비평가협회상 작품상 등 해외 수상이 이어지고 있으며 이동진 평론가의 2026 외국 영화 BEST 10에서 5위에 선정됐다는 소식.",
+   "reason": "이동진 올해의 영화로 꼽혀 상영 중에 소개하기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개봉 5일째로 지금 전국에서 상영 중"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "동시기 개봉작 1위에 해외 비평가상까지 휩쓸었지만 다큐라 대중성은 덜함"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장에서 상영 중"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "본문 이미지와 포스터는 있지만 사용 조건이 불명"
+    },
+    "save_share": {
+     "score": 18,
+     "reason": "연말에 볼 화제작으로 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 10,
+     "rule": "3MC·코치가 참여하거나 언급 가능 (예: 이동진이 평한 감독의 신작)"
+    }
+   ],
+   "total": 88,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -5
+  },
+  {
    "id": "1a23eb520ff33f19",
    "source": "gmail",
    "subject": "<유 캔 씨 에브리씽> 프리미어 상영회 예매 오픈 후 매진 행렬! 북미 입소문 역주행 흥행 열기 국내에서 이어간다!",
@@ -17406,7 +17463,8 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -3
+   "d_day": -3,
+   "decision": null
   },
   {
    "id": "1a267ef463629fed",
@@ -17463,7 +17521,8 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -3
+   "d_day": -3,
+   "decision": null
   },
   {
    "id": "863c9dadb1bc621d",
@@ -19147,7 +19206,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 2
+   "d_day": 2,
+   "decision": null
   },
   {
    "id": "1a26cb5bddc2f423",
@@ -19190,6 +19250,64 @@
     "save_share": {
      "score": 25,
      "reason": "연말에 같이 보러 가자고 보낼 만한 영화"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 100,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 2,
+   "decision": null
+  },
+  {
+   "id": "1a271a4e93ba3cfa",
+   "source": "gmail",
+   "subject": "<어벤져스: 둠스데이> 사전 예매량 126만 장 돌파! <어벤져스: 엔드게임> 이후 최고 예매량 달성! <어벤져스: 인피니티 워> 넘어 역대 사전 예매량 TOP2 등극까지!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-14T08:02:42+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-14T08:31+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "'어벤져스: 둠스데이'가 개봉 이틀 전 사전 예매량 126만 장을 돌파해 '인피니티 워'를 넘어 역대 사전 예매량 2위에 올랐다는 소식. 12월 16일 전 세계 최초 개봉.",
+   "reason": "개봉 임박에 예매 신기록까지 겹쳐 지금 가장 뜨거운 영화예요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 이틀 전"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "엔드게임 이후 최고 예매량의 초대형 IP"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉작"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터와 보도스틸 등 다운로드 자료는 풍부하나 사용 조건 명시는 없음"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "친구에게 같이 보자고 보낼 만한 연말 대작"
     }
    },
    "bonus": [
@@ -23456,6 +23574,58 @@
    "reason_v": "2026-12-11b"
   },
   {
+   "id": "1a271a92387e7397",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 주역들 X 캣츠아이 윤채, 대세 글로벌 아이콘들의 만남! GQ 코리아 인터뷰 화제!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-14T08:07:22+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-14T08:31+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "12월 16일 국내에서 전 세계 최초로 개봉하는 <듄: 파트 3>의 주역 티모시 샬라메와 젠데이아 등을 캣츠아이 윤채가 인터뷰한 GQ 코리아 영상이 화제라는 30차 보도자료. 보도스틸과 포스터 다운로드 링크, MEDIA PASS 안내가 있다.",
+   "reason": "전 세계 최초 개봉하는 연말 최대 기대작이라 지금 꼭 다뤄야 해요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉을 이틀 앞둔 D-2"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "대형 IP에 톱 배우가 나오고 사전 예매 기록도 세움"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장에서 개봉해 누구나 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "보도스틸과 포스터 링크가 많지만 사용 조건이 없음"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "'같이 보러 가자'고 보낼 만한 연말 필람작"
+    }
+   },
+   "bonus": [],
+   "total": 92,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 2
+  },
+  {
    "id": "1a254df1d82455da",
    "source": "gmail",
    "subject": "<어벤져스: 둠스데이> 개봉 D-8 사전 예매량 70만 장 돌파! <어벤져스: 인피니티 워>보다 2배 가까이 빠르다! 내한 열기에 예매 질주 가속화!",
@@ -24038,7 +24208,8 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": 2
+   "d_day": 2,
+   "decision": null
   },
   {
    "id": "2c1ea565f2c21b7d",
@@ -26559,6 +26730,58 @@
    "reason_v": "2026-12-11b"
   },
   {
+   "id": "1a271a4b78d8c783",
+   "source": "gmail",
+   "subject": "<와일드우드> 233개의 실물 퍼펫, 14만 개의 표정, 132개의 세트 등 역대 최대 규모! 경이로운 제작 비하인드 스토리와 제작기1탄 영상 공개! ",
+   "sender": "\"롯데엔터테인먼트/로커스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-14T07:57:16+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-14T08:31+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "와일드우드",
+   "publisher": "롯데엔터테인먼트/로커스",
+   "key_date": "2027-01-06",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "극장",
+   "summary": "라이카 스튜디오의 스톱모션 판타지 '와일드우드'가 실물 퍼펫 233개와 세트 132개 등 역대 최대 규모 제작 비하인드와 제작기 영상 1탄을 공개. 골든글로브 후보와 아카데미 쇼트리스트에 올랐으며 2027년 1월 6일 개봉.",
+   "reason": "퍼펫과 세트 숫자가 눈길을 끄는 제작기라 카드로 만들기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "개봉까지 3주 남짓 남음"
+    },
+    "buzz": {
+     "score": 18,
+     "reason": "코렐라인을 만든 라이카의 신작에 골든글로브 후보작"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "극장 개봉작"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터와 스틸 다운로드가 있고 사진 출처도 표기됨"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "애니메이션 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 74,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 23
+  },
+  {
    "id": "1a24d99cdb34bbf3",
    "source": "gmail",
    "subject": "<와일드우드> 국내 최정상 성우진 총출동! 더빙 & 자막 동시 개봉 확정! 더빙판 메인 예고편 공개!",
@@ -27109,6 +27332,58 @@
    "reason_v": "2026-12-11b"
   },
   {
+   "id": "1a271a4a97907ecb",
+   "source": "gmail",
+   "subject": "<쥬만지: 오픈 월드> 드웨인 존슨, 초대형 파충류와 대결하다? 도심 한복판에서 펼쳐지는 '쥬만지' 게임! 초대형 블록버스터 예고하는 보도스틸 8종 공개!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-14T07:57:12+09:00",
+   "n_images": 0,
+   "n_web": 41,
+   "scored_at": "2026-12-14T08:31+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "쥬만지: 오픈 월드",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2027-01-13",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "극장",
+   "summary": "드웨인 존슨·잭 블랙·케빈 하트·카렌 길런이 다시 뭉친 '쥬만지: 오픈 월드'가 현실 도심으로 무대를 옮긴 모험을 담은 보도스틸 8종과 메인 예고편을 공개. 2027년 1월 13일 개봉.",
+   "reason": "누구나 아는 대형 IP의 새해 첫 블록버스터라 반응이 확실해요",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "개봉까지 한 달쯤 남음"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "드웨인 존슨 주연의 글로벌 흥행 시리즈"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉작"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸과 포스터 다운로드는 있으나 사용 조건이 불명이고 본문에 다른 영화 문구가 섞여 있음"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "새해에 같이 볼 영화로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 80,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 30
+  },
+  {
    "id": "1a25d0ef65d023db",
    "source": "gmail",
    "subject": "<쥬만지: 오픈 월드> 1월 13일 개봉 확정! <킬러들의 쇼핑몰> 김민 X <SNL 코리아> 정상훈, 'K-쥬만지' 선보인다! 시리즈 최초 한국어 더빙 캐스트 전격 공개!",
@@ -27161,6 +27436,58 @@
    "d_day": 30,
    "decision": null,
    "reason_v": "2026-12-11"
+  },
+  {
+   "id": "1a271a522b8615f5",
+   "source": "gmail",
+   "subject": "<웨어울프> 1월 13일 개봉 확정! \"아카데미가 주목해야 할 올해 최고의 공포 영화\" 해외에서 먼저 터진 고딕 호러! 메인 포스터 & 메인 예고편 공개!",
+   "sender": "\"유니버설 픽쳐스\" <press@two-rabbit.co.kr>",
+   "received_at": "2026-12-14T08:02:57+09:00",
+   "n_images": 0,
+   "n_web": 28,
+   "scored_at": "2026-12-14T08:31+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "웨어울프",
+   "publisher": "유니버설 픽쳐스",
+   "key_date": "2027-01-13",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "<노스페라투>를 만든 로버트 에거스 감독의 고딕 호러 <웨어울프>가 2027년 1월 13일 개봉을 확정하고 메인 포스터와 예고편을 공개했다. 애런 존슨, 윌렘 대포, 릴리 로즈 뎁이 출연하며 북미 첫 반응이 호평 일색이다.",
+   "reason": "에거스 신작에 북미 호평까지 붙어 팬들 기대가 큰 공포 영화",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "개봉까지 한 달쯤 남은 D-30"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "아카데미 후보작을 만든 감독의 신작이고 해외 호평이 있음"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "극장에서 개봉하지만 청불 등급이라 볼 수 있는 관객층이 좁음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진자료와 포스터 다운로드 링크는 있지만 사용 조건이 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "공포 장르 팬이라면 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 68,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 30
   },
   {
    "id": "1a25e1f692192224",
@@ -28754,6 +29081,58 @@
    "d_day": null,
    "decision": null,
    "reason_v": "2026-12-11b"
+  },
+  {
+   "id": "1a271a505babd87a",
+   "source": "gmail",
+   "subject": "<국제시장2> 1,427만 관객 사로잡은 전작의 흥행 저력! 숫자로 돌아보는 ‘국제시장’의 위대한 기록!",
+   "sender": "\"CJ ENM/CJ ENM STUDIOS JK FILM\" <press@two-rabbit.co.kr>",
+   "received_at": "2026-12-14T08:02:49+09:00",
+   "n_images": 0,
+   "n_web": 22,
+   "scored_at": "2026-12-14T08:31+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "국제시장2",
+   "publisher": "CJ ENM",
+   "key_date": "",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "2027년 1월(설 극장가) 개봉 예정인 윤제균 감독 <국제시장2>가 전작의 1,427만 관객과 4주 연속 1위 같은 기록을 정리한 3차 보도자료. 이성민과 강하늘이 출연하고 포스터와 티저 예고편 다운로드 링크가 있다.",
+   "reason": "대형 IP 속편이지만 전작 기록 회고라 새 소식이 약해요",
+   "scores": {
+    "timeliness": {
+     "score": 10,
+     "reason": "개봉일이 2027년 1월로만 나와 있어 아직 멀고 날짜도 정확하지 않음"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "천만 영화의 속편이고 쌍천만 감독과 톱 배우가 나옴"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "개봉하면 전국 극장에서 볼 수 있지만 아직 볼 수 없음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 예고편 다운로드 링크는 있지만 사용 조건이 없음"
+    },
+    "save_share": {
+     "score": 10,
+     "reason": "전작 숫자를 돌아보는 내용이라 저장할 동기가 약함"
+    }
+   },
+   "bonus": [],
+   "total": 64,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
   },
   {
    "id": "1a1c32c7b22fe683",
@@ -35704,7 +36083,8 @@
    "hot_new": false,
    "miss": null,
    "not_news": true,
-   "d_day": null
+   "d_day": null,
+   "decision": null
   },
   {
    "id": "1a26aed482d8c3cf",
@@ -35736,7 +36116,8 @@
    "hot_new": false,
    "miss": null,
    "not_news": true,
-   "d_day": null
+   "d_day": null,
+   "decision": null
   },
   {
    "id": "1a26c7efc32d4f4c",
@@ -35768,7 +36149,8 @@
    "hot_new": false,
    "miss": null,
    "not_news": true,
-   "d_day": null
+   "d_day": null,
+   "decision": null
   },
   {
    "id": "1a26f875d8bcd7b0",
@@ -35791,6 +36173,71 @@
    "venue": "",
    "summary": "뉴요커 데일리 뉴스레터로 엘살바도르 교도소 인권 문제와 미국 대통령 권한을 다룬 시사 기사 모음",
    "reason": "해외 시사 뉴스레터라 문화 보도자료가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null,
+   "decision": null
+  },
+  {
+   "id": "1a271a2f60542406",
+   "source": "gmail",
+   "subject": "12억→290억, 코미디로 사업이 되나요?",
+   "sender": "\"폴인 fol:in\" <folin@folin.co>",
+   "received_at": "2026-12-14T08:00:33+09:00",
+   "n_images": 0,
+   "n_web": 43,
+   "scored_at": "2026-12-14T08:31+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "12억→290억, 코미디로 사업이 되나요?",
+   "publisher": "폴인 fol:in",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "폴인 구독 뉴스레터. 메타코미디 정영준 대표 인터뷰와 CJ온스타일·올리브영 아티클, 구독 이벤트와 소개팅 행사 홍보를 담음.",
+   "reason": "비즈니스 콘텐츠 구독 뉴스레터라 문화 보도자료가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a271bc7c736fd6d",
+   "source": "gmail",
+   "subject": "RE: [한화생명 LIFEPLUS TV] 보도자료 및 뉴스레터 수신 요청드립니다",
+   "sender": "\"조수연\" <suyeon29.cho@samsung.com>",
+   "received_at": "2026-12-14T08:28:24+09:00",
+   "n_images": 0,
+   "n_web": 1,
+   "scored_at": "2026-12-14T08:31+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "RE: [한화생명 LIFEPLUS TV] 보도자료 및 뉴스레터 수신 요청드립니다",
+   "publisher": "리움미술관",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "보도자료를 보내 달라는 우리 요청에 리움미술관 조수연 담당자가 앞으로 주요 전시와 프로그램 소식을 전하겠다고 답한 메일.",
+   "reason": "수신 요청에 답한 업무 메일이라 소개할 소재가 없음",
    "scores": {},
    "bonus": [],
    "total": 0,
