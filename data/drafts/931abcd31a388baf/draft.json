@@ -121,8 +121,10 @@
    "zoom": 1.6
   }
  ],
- "brand_logo": "data/sources/931abcd31a388baf/attach_09.png",
  "slide_images": {
   "6": "data/sources/931abcd31a388baf/curated_이은선.png"
+ },
+ "slide_logo": {
+  "6": "default"
  }
 }

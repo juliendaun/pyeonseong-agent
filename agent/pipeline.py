@@ -257,6 +257,12 @@ def set_caption(card, d, llm, selected="", curator=True):
                  "caption_v": llm.CAPTION_VERSION})
 
 
+def fix_curator(item):
+    """기본 기자가 아닌 사람이 쓴 칼럼(item['curator_name'])이면 본문의 Curated by 이름을 그 사람으로 쓴다."""
+    if item.get("curator_name"):
+        item["card"]["post_text"] = re.sub(r"Curated by [^\n]+", "Curated by " + item["curator_name"], item["card"]["post_text"])
+
+
 def refresh_caption(llm, item):
     """본문 가이드가 바뀌면 시안 사진은 그대로 두고 본문·댓글만 다시 쓴다."""
     mail = load(DATA / "sources" / item["id"] / "mail.json", None)
@@ -264,6 +270,7 @@ def refresh_caption(llm, item):
     set_caption(item["card"], llm.caption_only(SETTINGS["model"], mail, item, slides_text(content),
                                                content.get("template", "person")), llm, (mail or {}).get("selected_by", ""),
                 wants_curator(item))
+    fix_curator(item)
 
 
 def save_attachments(item, files):
@@ -420,7 +427,17 @@ def make_card(llm, item, feedback=None, siblings=(), files=()):
     if template == "new" and not feedback and mail.get("cards"):
         apply_cards(d, mail["cards"], images)
     # 하단 로고(LIFEPLUS TV 자리)를 바꾸는 요청: AI를 거치지 않고 첨부 파일을 그대로 쓴다. 한 번 바꾸면 다음 수정에도 유지
+    # 완성본 이미지로 통째로 바꾼 장의 로고 요청은 그 장에만 (커버 로고는 건드리지 않는다)
+    d["slide_logo"] = dict((prev or {}).get("slide_logo") or {})
     m = re.search(r"\[하단 로고\] 첨부 (\d+)번", feedback or "")
+    sn = re.search(r"\[(\d+)장 수정\]", feedback or "")
+    sn = sn.group(1) if sn else ""
+    if sn in ((prev or {}).get("slide_images") or {}) and "로고" in feedback and "[장 통째로]" not in feedback:
+        ok = m and 0 < int(m.group(1)) <= len(got)
+        d["slide_logo"][sn] = f"data/sources/{item['id']}/{got[int(m.group(1)) - 1]}" if ok else "default"
+        d["feedback_reply"] = [{"request": f"{sn}장 하단 로고 바꾸기", "done": True,
+                                "how": "원래 로고를 지우고 커버와 같은 크기, 같은 자리에 넣었습니다."}]
+        m = None
     if m and 0 < int(m.group(1)) <= len(got):
         d["brand_logo"] = f"data/sources/{item['id']}/{got[int(m.group(1)) - 1]}"
     elif prev and prev.get("brand_logo"):
@@ -430,6 +447,7 @@ def make_card(llm, item, feedback=None, siblings=(), files=()):
     m = re.search(r"\[(\d+)장 수정\][\s\S]*?\[장 통째로\] 첨부 (\d+)번", feedback or "")
     if m and 0 < int(m.group(2)) <= len(got):
         d["slide_images"][m.group(1)] = f"data/sources/{item['id']}/{got[int(m.group(2)) - 1]}"
+        d["slide_logo"].pop(m.group(1), None)
     keep_version(item, feedback or "")
     for old in out.glob("slide_*.jpg"):
         old.unlink()
@@ -451,6 +469,7 @@ def make_card(llm, item, feedback=None, siblings=(), files=()):
     }
     selected = mail.get("selected_by") or ", ".join(e["name"] for e in d.get("experts", []) if e.get("name"))
     set_caption(item["card"], d, llm, selected, wants_curator(item))
+    fix_curator(item)
     if item.get("source") == "manual":   # 직접 만들기는 제목 칸이 없다: AI가 지은 이름으로 목록 제목을 바꾼다
         item["title"] = d.get("work_title") or d["cover_title"].replace(",", "").strip()
     item.pop("card_error", None)
@@ -460,14 +479,18 @@ def make_card(llm, item, feedback=None, siblings=(), files=()):
 def apply_slide_images(out, slides):
     """draft.json 의 slide_images {장 번호: 이미지}: 그 장을 완성본 이미지로 바꿔 끼운다 (1080×1350 에 꽉 차게)."""
     from PIL import Image, ImageOps
-    over = (load(out / "draft.json", None) or {}).get("slide_images") or {}
+    dr = load(out / "draft.json", None) or {}
+    over, logos = dr.get("slide_images") or {}, dr.get("slide_logo") or {}
     for n, src in over.items():
         i = int(n) - 1
         if not (0 <= i < len(slides)) or not (ROOT / src).exists():
             continue
         im = Image.open(ROOT / src).convert("RGBA")
         bg = Image.new("RGBA", im.size, (255, 255, 255, 255)); bg.alpha_composite(im)
-        ImageOps.fit(bg.convert("RGB"), (1080, 1350), Image.LANCZOS).save(slides[i], quality=95)
+        im = ImageOps.fit(bg.convert("RGB"), (1080, 1350), Image.LANCZOS)
+        if n in logos:
+            im = render_cards.swap_bottom_logo(im, None if logos[n] == "default" else ROOT / logos[n])
+        im.save(slides[i], quality=95)
         print(f"{n}장은 담당자가 준 완성본 이미지로 바꿔 끼움")
 
 

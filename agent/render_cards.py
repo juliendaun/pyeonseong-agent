@@ -249,6 +249,39 @@ def logo(cv, x, y, width=None, dark=False, center=False):
     cv.alpha_composite(lg, pos)
 
 
+def swap_bottom_logo(im, path=None):
+    """완성본 이미지로 통째로 바꾼 장: 아래 가운데에 이미 그려진 로고를 지우고, 커버와 같은 자리·같은 크기로 LIFEPLUS TV 로고를 넣는다.
+    path 가 있으면 그 로고 파일을, 없으면 기본 로고를 쓴다."""
+    cv = im.convert("RGBA")
+    x0, y0, x1, y1 = 330, 1195, 750, 1340                    # 로고가 들어가는 구역
+    g = cv.convert("L")
+    zone = g.crop((x0, y0, x1, y1))
+    base = sorted(zone.getdata())[zone.width * zone.height // 2]           # 바탕 밝기 (중앙값)
+    bb = zone.point(lambda v: 255 if abs(v - base) > 60 else 0).filter(ImageFilter.MedianFilter(3)).getbbox()
+    if bb:
+        pad = 22
+        bx = (x0 + bb[0] - pad, y0 + bb[1] - pad, x0 + bb[2] + pad, min(H, y0 + bb[3] + pad))
+        w, h = bx[2] - bx[0], bx[3] - bx[1]
+        src_x = max(0, bx[0] - w - 20)                      # 바로 왼쪽 같은 높이의 빈 바탕을 옮겨 덮는다
+        patch = cv.crop((src_x, bx[1], src_x + w, bx[3]))
+        m = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(m).rectangle((8, 8, w - 9, h - 9), fill=255)
+        cv.paste(patch, bx[:2], m.filter(ImageFilter.GaussianBlur(4)))
+    dark = base > 128
+    if path and Path(path).exists():
+        lg = Image.open(path).convert("RGBA")
+        lg = lg.crop(lg.getchannel("A").getbbox() or (0, 0, *lg.size))
+        sc = min(S["logo_w"] / lg.width, 64 / lg.height)
+        lg = lg.resize((max(1, round(lg.width * sc)), max(1, round(lg.height * sc))), Image.LANCZOS)
+        cv.alpha_composite(lg, (round((W - lg.width) / 2), S["cover_logo_y"] + round((25 - lg.height) / 2)))
+    else:
+        global BRAND
+        keep, BRAND = BRAND, None
+        logo(cv, 0, S["cover_logo_y"], dark=dark, center=True)
+        BRAND = keep
+    return cv.convert("RGB")
+
+
 def credit_label(c):
     return (c.get("credit") or "").replace("©", "").strip()
 
