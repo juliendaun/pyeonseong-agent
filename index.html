@@ -1610,7 +1610,7 @@ function render(){
       + `<div class="sortdd"><button data-sortdd="1">${SORTS.find(([v]) => v === SORT)[1]} ▾</button>${SORT_OPEN ? `<div class="menu">${SORTS.map(([v, name]) => `<button data-sort="${v}" class="${SORT === v ? "on" : ""}">${name}</button>`).join("")}</div>` : ""}</div>`
     : TAB === "draft" || TAB === "done" ? [["all", "전체"], ["mail", "📬 보도자료, 행사"], ["manual", "🧩 트라이브"]].map(([v, name]) =>
     `<button data-src="${v}" class="${SRC === v && !KEEP ? "on" : ""}">${name} <span class="c">${srcCnt(v)}</span></button>`).join("")
-      + (TAB === "draft" ? `<button data-keepbox="1" class="${KEEP ? "on" : ""}">📦 보관함 <span class="c">${by.keep.length}</span></button><button class="sharelink" data-sharelink="1" title="시안만 보이는 팀원용 링크 (수정, 발행 버튼 없음)">🔗 팀원용 링크 복사</button>` : "") : "";
+      + (TAB === "draft" ? `<button data-keepbox="1" class="${KEEP ? "on" : ""}">📦 보관함 <span class="c">${by.keep.length}</span></button><button class="sharelink" data-sharelink="1" title="시안만 보이는 링크 (수정, 발행 버튼 없음)">🔗 링크 복사</button>` : "") : "";
   const shown = mail.filter(g => VIEW === "all" ? true : viewOf(g) === VIEW);
   // 정렬: 최근 받은 순 / 개봉·오픈 임박 순 / AI 점수 순 (같으면 최근 받은 순)
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
@@ -1904,7 +1904,7 @@ document.addEventListener("click", e => {
   if (!t) return;
   if (t.dataset.sharelink){
     const url = location.origin + location.pathname + "?view";
-    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast("팀원용 링크를 복사했어요. 시안만 보이고 수정, 발행 버튼은 없어요. 열 때 팀 비밀번호를 넣어야 해요."))
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast("링크를 복사했어요. 시안만 보이고 수정, 발행 버튼은 없어요. 열 때 팀 비밀번호를 넣어야 해요."))
       .catch(() => prompt("이 링크를 복사해 주세요", url));
     return;
   }
