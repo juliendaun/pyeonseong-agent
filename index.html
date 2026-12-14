@@ -778,7 +778,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .pc.im{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center;padding:4px 8px 4px 4px}.pc.im img{display:block;width:34px;height:42px;object-fit:cover;border-radius:2px;pointer-events:none}.pc.im .st{display:block;margin:2px 0 0;font-weight:600;opacity:.85}
 /* 시안 확인 맨 위의 작은 편성표 */
 .mini{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 20px}.mini[hidden]{display:none}
-.mh{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap}.mh h3{margin:0;font-size:18px;letter-spacing:-.03em;white-space:nowrap}.mh .pnav{width:28px;height:28px;font-size:14px}.mh .pleg{margin:0 0 0 8px;font-size:12.5px;gap:4px 12px}.mh .pleg i{width:9px;height:9px}.mh .r{margin-left:auto;display:flex;gap:6px}
+.mh{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap}.mh h3{margin:0;font-size:18px;letter-spacing:-.03em;white-space:nowrap}.mh .mtabs{gap:11px}.mh .mtabs button{font-size:14px;padding:2px 1px}.mh .pleg{margin:0 0 0 8px;font-size:12.5px;gap:4px 12px}.mh .pleg i{width:9px;height:9px}.mh .r{margin-left:auto;display:flex;gap:6px}
 .mscr{overflow-x:auto;margin-top:12px}.mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-width:820px;border-top:1.5px solid #111}
 .mg .w{font-size:12px;font-weight:700;color:var(--sub);padding:6px 6px 5px;border-bottom:1px solid var(--line)}.lane{font-weight:600;font-size:11.5px;color:var(--pl,var(--sub));margin-left:5px;letter-spacing:-.03em}
 .md{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;box-sizing:border-box;min-width:0;min-height:50px;border:0;border-bottom:1px solid var(--line);border-left:1px solid var(--line2);background:none;padding:4px 4px 5px;text-align:left;font:inherit;cursor:pointer;vertical-align:top}.md:nth-child(7n+1){border-left:0}.md:hover{background:#f4f7ff}
@@ -796,11 +796,11 @@ body.planon main{max-width:1640px}body.planon .snowman,body.planon .cat,body.pla
 .phint{font-size:12.5px;line-height:1.5;color:var(--sub);margin:0 2px 10px}
 .ps{position:relative;display:block;border:1px solid var(--line);border-left:5px solid var(--pc);border-radius:10px;background:#fff;padding:9px 34px 9px 11px;margin-bottom:7px;cursor:grab;user-select:none}
 .ps:hover{border-color:#b9b5ad;border-left-color:var(--pc);box-shadow:0 3px 10px rgba(0,0,0,.07)}.ps b{display:block;font-size:13.5px;line-height:1.35;letter-spacing:-.02em;overflow-wrap:anywhere}.ps small{display:block;font-size:12px;color:var(--sub);margin-top:3px}
-.ps.in{opacity:.5}.ps.sel,.pc.sel{outline:3px solid var(--blue);outline-offset:1px}
+.ps.in{background:#f6f5f2}.ps.in b{color:var(--sub)}.ps.sel,.pc.sel{outline:3px solid var(--blue);outline-offset:1px}
 .ps .add{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:50%;background:#f1efeb;font:inherit;font-size:16px;font-weight:700;line-height:1;color:var(--ink2);cursor:pointer}.ps .add:hover{background:#111;color:#fff}
 .pcal{min-width:0;background:#f7f6f2;border:1px solid var(--line);border-radius:var(--r);padding:24px 26px 26px}
 .phead{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-bottom:18px}.phead h2{margin:0;font-size:30px;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
-.pnav{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#fff;font:inherit;font-size:17px;line-height:1;cursor:pointer}.pnav:hover{border-color:#111}
+.mtabs{display:flex;gap:14px;margin:0 6px}.mtabs button{border:0;border-bottom:2px solid transparent;background:none;padding:4px 1px;font:inherit;font-size:15px;font-weight:700;color:var(--sub);cursor:pointer}.mtabs button:hover{color:var(--ink)}.mtabs button.on{color:var(--ink);border-color:#111}
 .pact{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}.pact .btn{padding:8px 13px;font-size:13px}.pact .btn:disabled{opacity:.4;cursor:default}
 .pleg{display:flex;gap:6px 18px;flex-wrap:wrap;margin:0 0 14px;font-size:13.5px;font-weight:700}.pleg span{display:inline-flex;align-items:center;gap:7px}.pleg i{width:12px;height:12px;background:var(--pc)}.pleg em{font-style:normal;font-weight:500;color:var(--sub)}
 .pwd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;font-size:13.5px;font-weight:700;color:var(--sub)}.pwd>span{white-space:nowrap;overflow:hidden;border-bottom:2px solid #111;padding:0 2px 6px}
@@ -813,7 +813,7 @@ body.planon main{max-width:1640px}body.planon .snowman,body.planon .cat,body.pla
 .pc{position:relative;display:block;box-sizing:border-box;background:var(--pc);color:var(--pt);padding:5px 8px;margin-bottom:4px;border-radius:3px;font-size:13px;font-weight:700;line-height:1.35;letter-spacing:-.03em;cursor:grab;user-select:none;overflow-wrap:anywhere}
 .pc:hover{filter:brightness(1.08)}.pc:focus-visible{outline:3px solid var(--blue);outline-offset:1px}.pc.x{background:#e3e0d9;color:#77736b;box-shadow:inset 4px 0 var(--pc);padding-left:11px}.pc .st{font-size:11px;margin-left:4px}
 .pc .out{position:absolute;right:2px;top:2px;width:20px;height:20px;border:0;border-radius:50%;background:#fff;color:#111;font-size:10px;line-height:1;cursor:pointer;opacity:0;box-shadow:0 1px 4px rgba(0,0,0,.3)}.pc:hover .out,.pc .out:focus-visible{opacity:1}
-.pc.drag,.ps.drag{opacity:.35}.pspan{grid-row:2;margin:4px 0 0}.pspans{grid-column:1/-1;display:grid;grid-template-columns:subgrid;grid-auto-flow:row}.pspans .pc{margin:4px 0 0}
+.pc.drag{opacity:.35}.ps.drag{border-color:var(--blue);border-left-color:var(--pc);background:#f4f7ff}.pspan{grid-row:2;margin:4px 0 0}.pspans{grid-column:1/-1;display:grid;grid-template-columns:subgrid;grid-auto-flow:row}.pspans .pc{margin:4px 0 0}
 .pform{width:min(480px,100%)!important}.pform label,.pfl{display:block;font-size:13.5px;font-weight:700;margin-top:14px}.pform small{font-weight:500;color:var(--sub);font-size:12.5px}
 .pform input:not([type=checkbox]),.pform textarea{box-sizing:border-box;width:100%;margin-top:6px;font:inherit;font-weight:400;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fcfcfb}
 .pf2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.pfc{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.pfc button{border:2px solid transparent;border-radius:8px;background:var(--pc);color:var(--pt);padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;opacity:.45}.pfc button.on{opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 4px #111}
@@ -821,7 +821,7 @@ body.planon main{max-width:1640px}body.planon .snowman,body.planon .cat,body.pla
 body.meet header,body.meet .tabsbar,body.meet .pback,body.meet #tabhelp,body.meet .ptray,body.meet #snow,body.meet .snowman,body.meet .cat,body.meet .dogwrap,body.meet .snbubble,body.meet .dogbub,body.meet .paw{display:none!important}
 body.meet main{max-width:none;padding:18px 24px}body.meet .pl{display:block}body.meet .pday{min-height:118px}body.meet .pc{font-size:14.5px}
 @media(max-width:1000px){.pl{grid-template-columns:1fr}.ptray{position:static;height:380px}.pcal{overflow-x:auto;padding:18px 16px}.pwd,.pwk{min-width:820px}.phead h2{font-size:24px}.pact{margin-left:0}}
-@media print{@page{size:A4 landscape;margin:8mm}body.planon header,body.planon .tabsbar,body.planon .dsw,body.planon .pback,body.planon #tabhelp,body.planon .ptray,body.planon .pact,body.planon .pnav,body.planon #snow,body.planon svg,body.planon .dogwrap,body.planon #toast,body.planon .pday .new{display:none!important}
+@media print{@page{size:A4 landscape;margin:8mm}body.planon header,body.planon .tabsbar,body.planon .dsw,body.planon .pback,body.planon #tabhelp,body.planon .ptray,body.planon .pact,body.planon .mtabs,body.planon #snow,body.planon svg,body.planon .dogwrap,body.planon #toast,body.planon .pday .new{display:none!important}
 body.planon main{max-width:none;padding:0}body.planon .pl{display:block}html,body.planon{background:#fff!important}body.planon .pcal{border:0;padding:0;background:#fff;overflow:visible;zoom:.68}body.planon .pwd,body.planon .pwk{min-width:0}body.planon *{-webkit-print-color-adjust:exact;print-color-adjust:exact}body.planon .pday{min-height:78px;padding-bottom:4px}body.planon .pwk{break-inside:avoid}body.planon .pc{font-size:11px;padding:3px 6px}}
 /* 행사: 편성 에이전트 월간 편성표에서 이번 주 소재 불러오기 */
 .evpick{margin:0 0 22px;padding:0 0 20px;border-bottom:1px solid var(--line2)}
@@ -1653,7 +1653,7 @@ const simGo = d => { const el = $("#igsl"); el?.scrollBy({left: d * el.clientWid
 if (SHARE){
   $("#draft").addEventListener("click", e => {
     const b = e.target.closest("[data-sim],[data-simback],[data-simsrc],[data-simgo],[data-pmon]"); if (!b) return;
-    if (b.dataset.pmon) return planMon(+b.dataset.pmon);
+    if (b.dataset.pmon) return planMon(b.dataset.pmon);
     if (b.dataset.sim){ SIM_CAL = SIM === "plan"; simOpen(b.dataset.sim) }
     else if (b.dataset.simback){ const cal = SIM_CAL && SIM && SIM !== "plan"; SIM_CAL = false; simOpen(cal ? "plan" : "") }      // 편성표에서 연 시안은 편성표로 돌아간다
     else if (b.dataset.simgo) simGo(+b.dataset.simgo);
@@ -2294,8 +2294,8 @@ const LANE = ["tr", "rl", "tr", "rl", "tr", "rl", ""], laneTag = i => LANE[i] ? 
 const volOf = mon => 41 + Math.round((Date.parse(mon) - Date.parse("2027-01-04")) / 6048e5);      // 1/4 주 = Vol.41
 let PL = {}, PBASE = {}, PWAIT = {}, PFLY = {}, PUNDO = [], PDRAG = null, PSEL = null, PTAB = "find", PSRC = "draft", PEDIT = null, PSRCS = new Map(), PREADY = false;
 const addMon = (m, n) => { const d = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1 + n, 1)); return d.toISOString().slice(0, 7) };
-let PMON = ""; try{ PMON = localStorage.getItem("pyeonseong_plan_month") || "" }catch{}
-if (!/^\d{4}-\d\d$/.test(PMON) || PMON < kst(Date.now()).slice(0, 7)) PMON = addMon(kst(Date.now()).slice(0, 7), 1);      // 처음에는 다음 달
+let PMON = ""; try{ PMON = localStorage.getItem("pyeonseong_plan_month2") || "" }catch{}
+if (!/^\d{4}-\d\d$/.test(PMON) || PMON < kst(Date.now()).slice(0, 7)) PMON = kst(Date.now()).slice(0, 7);      // 처음에는 이번 달
 function planLoad(sl){
   PREADY = true; const n = {};
   for (const [id, v] of Object.entries(sl)) if (id.startsWith("ca1e")) try{ n[id] = JSON.parse(v.note) }catch{}
@@ -2369,7 +2369,7 @@ function planHTML(G){
     ? `<p class="phint">회의에서 고른 소재를 모아 두는 곳이에요. 달력에서 뺀 카드도 여기로 와요.</p><div class="plist">${box.map(([id, c]) => `<div class="ps${PSEL?.id === id ? " sel" : ""}" style="${pcss(c.c)}" draggable="true" data-pc="${id}"><b>${esc(c.t)}</b><small>${esc([PCAT[c.c]?.[0], kTxt(c)].filter(Boolean).join(" / "))}</small><button type="button" class="add" data-pdel="${id}" aria-label="소재함에서 지우기" title="지우기">✕</button></div>`).join("") || `<div class="phint">아직 담은 소재가 없어요. '소재 찾기'에서 ＋를 누르면 여기에 담겨요.</div>`}</div>`
     : `<div class="psrc">${[["draft", "만든 시안"], ["mail", "추천 보도자료"], ["ev", "편성 에이전트"]].map(([k, n]) => `<button type="button" data-psrc="${k}" class="${PSRC === k ? "on" : ""}">${n}</button>`).join("")}</div>
       <input id="plQ" type="search" placeholder="제목으로 찾기 (모든 달)" aria-label="소재 찾기" autocomplete="off">
-      <div class="plist">${src.slice(0, 120).map(x => { const has = planHas(x); return `<div class="ps${has ? " in" : ""}${PSEL?.r === x.r ? " sel" : ""}" style="${pcss(x.c)}" draggable="true" data-psr="${esc(x.r)}"><b>${esc(pTitle(x.t))}</b><small>${esc([x.w, kTxt(x), has ? "담음" : x.s ? x.s + "점" : ""].filter(Boolean).join(" / "))}</small>${has ? "" : `<button type="button" class="add" data-padd="${esc(x.r)}" aria-label="소재함에 담기" title="소재함에 담기">＋</button>`}</div>` }).join("")
+      <div class="plist">${src.slice(0, 120).map(x => { const has = planHas(x); return `<div class="ps${has ? " in" : ""}${PSEL?.r === x.r ? " sel" : ""}" style="${pcss(x.c)}" draggable="true" data-psr="${esc(x.r)}"><b>${esc(pTitle(x.t))}</b><small>${esc([x.w, kTxt(x), has ? "✓ 담음" : x.s ? x.s + "점" : ""].filter(Boolean).join(" / "))}</small>${has ? "" : `<button type="button" class="add" data-padd="${esc(x.r)}" aria-label="소재함에 담기" title="소재함에 담기">＋</button>`}</div>` }).join("")
         || `<div class="phint">${PSRC === "ev" && !EV?.length ? "편성 에이전트 자료를 불러오는 중이에요…" : PSRC === "draft" ? "확인할 시안이 없어요." : `${m}월 소재가 아직 없어요.`}</div>`}</div>`;
   const week = mon => {
     const sun = addDay(mon, 6), sp = Object.entries(PL).filter(([, c]) => c.d && c.e > c.d && c.d <= sun && c.e >= mon).sort((a, b) => a[1].d < b[1].d ? -1 : 1);
@@ -2378,9 +2378,9 @@ function planHTML(G){
       ${sp.length ? `<div class="pspans">${sp.map(([id, c]) => { const a = c.d < mon ? 0 : (Date.parse(c.d) - Date.parse(mon)) / 864e5, b = c.e > sun ? 6 : (Date.parse(c.e) - Date.parse(mon)) / 864e5; return planCard(id, c, `;grid-column:${a + 1}/${b + 2}`) }).join("")}</div>` : ""}</div>` };
   const saving = Object.keys(PWAIT).length + Object.keys(PFLY).length;
   return `<div class="pl"${SHARE ? ' style="display:block"' : ""}>${SHARE ? "" : `<aside class="ptray"><div class="ptabs"><button type="button" data-ptab="find" class="${PTAB === "find" ? "on" : ""}">🔍 소재 찾기</button><button type="button" data-ptab="box" class="${PTAB === "box" ? "on" : ""}">📌 소재함 ${box.length}</button></div>${tray}</aside>`}
-    <div class="pcal"><div class="phead"><button type="button" class="pnav" data-pmon="-1" aria-label="이전 달">‹</button><h2>${y}년 ${m}월 편성표</h2><button type="button" class="pnav" data-pmon="1" aria-label="다음 달">›</button>
+    <div class="pcal"><div class="phead"><h2>${y}년 ${m}월 편성표</h2>${monTabs()}
       ${SHARE ? "" : `<div class="pact"><span class="phint" style="margin:0;align-self:center">${saving ? "저장 중…" : PREADY ? "저장됨" : ""}</span><button type="button" class="btn line" data-pundo="1" ${PUNDO.length ? "" : "disabled"}>되돌리기</button><button type="button" class="btn line" data-pfill="1">트라이브, 릴스 채우기</button><button type="button" class="btn line" data-pauto="1">소재함 자동 배치</button><button type="button" class="btn line" data-pprint="1">인쇄, PDF</button><button type="button" class="btn ok" data-pmeet="1">${document.body.classList.contains("meet") ? "회의 화면 닫기" : "회의 화면"}</button></div>`}</div>
-      <div class="pleg">${Object.entries(PCAT).map(([k, [n]]) => `<span style="${pcss(k)}"><i></i>${n}<em>${inMon.filter(c => c.c === k).length}</em></span>`).join("")}${SHARE ? "" : `<em>보도자료, 행사가 비어 있는 날 ${Array.from({length: +last.slice(8)}, (_, i) => addDay(first, i)).filter(d => !inMon.some(c => ["nl", "ev"].includes(c.c) && c.d <= d && (c.e || c.d) >= d)).length}일</em>`}</div>
+      <div class="pleg">${Object.entries(PCAT).map(([k, [n]]) => `<span style="${pcss(k)}"><i></i>${n}<em>${inMon.filter(c => c.c === k).length}</em></span>`).join("")}${SHARE ? "" : `<em>보도자료, 행사가 비어 있는 날 ${Array.from({length: +last.slice(8)}, (_, i) => addDay(first, i)).filter(d => d >= today && !inMon.some(c => ["nl", "ev"].includes(c.c) && c.d <= d && (c.e || c.d) >= d)).length}일</em>`}</div>
       <div class="pwd">${[..."월화수목금토일"].map((x, i) => `<span>${x}${laneTag(i)}</span>`).join("")}</div><div>${wks.map(week).join("")}</div></div></div>`;
 }
 // 끌거나 고른 것(카드 또는 찾은 소재)을 날짜에 놓는다. day 가 "" 이면 소재함으로
@@ -2428,10 +2428,11 @@ $("#pform").onsubmit = e => {
 };
 function planFill(){
   const last = addDay(addMon(PMON, 1) + "-01", -1), ch = {}; let n = 0;
-  for (let d = PMON + "-01"; d <= last; d = addDay(d, 1)) for (const [w, name, c, vol] of SERIES){
+  const today = kst(Date.now());      // 이번 달은 오늘부터 채운다
+  for (let d = PMON + "-01" > today ? PMON + "-01" : today; d <= last; d = addDay(d, 1)) for (const [w, name, c, vol] of SERIES){
     if ((new Date(d).getUTCDay() + 6) % 7 !== w || Object.values(PL).some(x => x.d === d && x.t.includes(name))) continue;
     Object.assign(ch, planNew({t: (vol ? `Vol.${volOf(monOf(d))} ` : "") + name, c, d, x: c === "rl" ? 1 : 0, o: (dayCards(d).at(-1)?.[1].o || 0) + ++n})) }
-  if (!n) return toast("이 달에는 정기 콘텐츠가 이미 다 들어 있어요");
+  if (!n) return toast("이 달에는 트라이브와 릴스가 이미 다 들어 있어요");
   if (confirm(`${+PMON.slice(5)}월에 요일이 정해진 콘텐츠 ${n}개를 넣을까요?\n\n월, 수, 금: 트라이브 (SPOTLIGHT, 전문가 픽, 신작)\n화, 목, 토: 삼프로 릴스 (미정이라 흐리게 표시)\n\n필요 없는 것은 하나씩 빼거나, '되돌리기'로 한 번에 지울 수 있어요.`)) planSave(ch);
 }
 // 소재함에 담은 보도자료와 행사를 개봉일, 시작일에 맞춰 놓는다. 하루에 하나씩, 그날이 찼으면 앞날부터 찾는다
@@ -2454,15 +2455,15 @@ function miniHTML(){
   const first = PMON + "-01", last = addDay(addMon(PMON, 1) + "-01", -1), today = kst(Date.now()), days = [];
   for (let d = monOf(first); d <= last || (Date.parse(d) - Date.parse(monOf(first))) / 864e5 % 7; d = addDay(d, 1)) days.push(d);
   const all = Object.values(PL).filter(c => c.d), on = d => all.filter(c => c.d <= d && (c.e || c.d) >= d).sort((a, b) => (a.o || 0) - (b.o || 0));
-  return `<div class="mh"><button type="button" class="pnav" data-mmon="-1" aria-label="이전 달">‹</button><h3>${+PMON.slice(0, 4)}년 ${+PMON.slice(5)}월 편성표</h3><button type="button" class="pnav" data-mmon="1" aria-label="다음 달">›</button>
+  return `<div class="mh"><h3>${+PMON.slice(0, 4)}년 ${+PMON.slice(5)}월 편성표</h3>${monTabs()}
     ${MINI ? `<div class="pleg">${Object.entries(PCAT).map(([k, [n]]) => [k, n, all.filter(c => c.c === k && c.d <= last && (c.e || c.d) >= first).length]).filter(x => x[2]).map(([k, n, c]) => `<span style="${pcss(k)}"><i></i>${n}<em>${c}</em></span>`).join("")}</div>` : ""}
     <div class="r"><button type="button" class="btn ghost sm" data-mfold="1">${MINI ? "접기" : "펼치기"}</button><button type="button" class="btn sm" data-tab="plan">크게 보고 배치하기 →</button></div></div>
     ${MINI ? `<div class="mscr"><div class="mg">${[..."월화수목금토일"].map((x, i) => `<div class="w">${x}${laneTag(i)}</div>`).join("")}${days.map(d => { const l = on(d);
       return `<button type="button" class="md${d.slice(0, 7) !== PMON ? " off" : ""}${HOLI[d] ? " ho" : ""}${d === today ? " now" : ""}" data-tab="plan" title="${esc([md(d), ...l.map(c => c.t)].join("\n"))}"><span class="n"><b>${+d.slice(8)}</b>${HOLI[d] ? " " + HOLI[d] : ""}</span>${l.slice(0, l.length > 3 ? 2 : 3).map(c => `<span class="mc${c.x ? " x" : ""}" style="${pcss(c.c)}">${esc(c.t)}</span>`).join("")}${l.length > 3 ? `<span class="more">외 ${l.length - 2}개</span>` : ""}</button>` }).join("")}</div></div>` : ""}`;
 }
 $("#mini").addEventListener("click", e => {
-  const b = e.target.closest("[data-mmon],[data-mfold]"); if (!b) return;
-  if (b.dataset.mmon) return planMon(+b.dataset.mmon);
+  const b = e.target.closest("[data-pmon],[data-mfold]"); if (!b) return;
+  if (b.dataset.pmon) return planMon(b.dataset.pmon);
   MINI = !MINI; try{ localStorage.setItem("pyeonseong_mini", MINI ? "on" : "off") }catch{} render();
 });
 function planMeet(on){
@@ -2475,10 +2476,10 @@ document.addEventListener("fullscreenchange", () => { if (!document.fullscreenEl
   const pick = el => el.dataset.pc ? {id: el.dataset.pc} : {r: el.dataset.psr};
   P.addEventListener("dragstart", e => { const el = e.target.closest?.("[data-pc],[data-psr]"); if (!el) return;
     PDRAG = pick(el); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", el.textContent.trim()); setTimeout(() => el.classList.add("drag")); planMark(PDRAG) });
-  P.addEventListener("dragover", e => { if (!PDRAG) return; const z = e.target.closest(".pday,.ptray") || document.elementsFromPoint(e.clientX, e.clientY).find(x => x.matches?.(".pday")); if (!z) return over();
+  P.addEventListener("dragover", e => { if (!PDRAG) return; const z = e.target.closest(".pday,.ptray") || document.elementsFromPoint(e.clientX, e.clientY).find(x => x.matches?.(".pday")); if (!z || (PDRAG.r && z.matches(".ptray"))) return over();      // 찾은 소재는 날짜에 놓을 때만 들어간다 (목록 위에서 놓으면 그대로)
     e.preventDefault(); e.dataTransfer.dropEffect = "move"; over(z); z.classList.add("over") });
   P.addEventListener("drop", e => { if (!PDRAG) return; e.preventDefault(); const z = P.querySelector(".over"), x = PDRAG; PDRAG = null; over(); planMark(); if (!z) return;
-    if (z.matches(".ptray")){ if (x.r) PTAB = "box"; planPut(x, ""); return }
+    if (z.matches(".ptray")) return planPut(x, "");
     const b = [...z.querySelectorAll(".pc")].find(c => c.dataset.pc !== x.id && e.clientY < c.getBoundingClientRect().top + c.offsetHeight / 2);
     planPut(x, z.dataset.day, b?.dataset.pc) });
   P.addEventListener("dragend", () => { PDRAG = null; over(); planMark(); P.querySelectorAll(".drag").forEach(x => x.classList.remove("drag")); LAST_HTML = ""; render() });
@@ -2486,7 +2487,7 @@ document.addEventListener("fullscreenchange", () => { if (!document.fullscreenEl
   P.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches(".pc")) planEdit(e.target.dataset.pc) });
   P.addEventListener("click", e => {
     const b = e.target.closest("button,[data-pc],[data-psr],.pday"); if (!b) return; const d = b.dataset, redraw = () => { LAST_HTML = ""; render(); planMark(PSEL) };
-    if (d.pmon) return planMon(+d.pmon);
+    if (d.pmon) return planMon(d.pmon);
     if (d.ptab){ PTAB = d.ptab; PSEL = null; return redraw() }
     if (d.psrc){ PSRC = d.psrc; PSEL = null; return redraw() }
     if (d.pundo) return planUndo();
@@ -2503,7 +2504,12 @@ document.addEventListener("fullscreenchange", () => { if (!document.fullscreenEl
     if (b.matches(".ps")){ const x = pick(b); PSEL = PSEL && PSEL.id === x.id && PSEL.r === x.r ? null : x; redraw(); if (PSEL) toast("넣을 날짜를 누르세요"); }
   });
 })();
-function planMon(n){ PMON = addMon(PMON, n); try{ localStorage.setItem("pyeonseong_plan_month", PMON) }catch{} LAST_HTML = ""; render(); planMark(PSEL) }
+// 달 고르기: 이번 달부터 석 달, 카드가 있는 다른 달도 함께
+function monTabs(){
+  const now = kst(Date.now()).slice(0, 7), l = [...new Set([now, addMon(now, 1), addMon(now, 2), PMON, ...Object.values(PL).filter(c => c.d).map(c => c.d.slice(0, 7))])].sort();
+  return `<div class="mtabs">${l.map(m => `<button type="button" data-pmon="${m}" class="${m === PMON ? "on" : ""}" aria-pressed="${m === PMON}">${+m.slice(5)}월</button>`).join("")}</div>`;
+}
+function planMon(m){ PMON = m; try{ localStorage.setItem("pyeonseong_plan_month2", PMON) }catch{} LAST_HTML = ""; render(); planMark(PSEL) }
 function planPut2(r){ const s = PSRCS.get(r); if (s && !planHas(s)){ planSave(planNew(srcCard(s))); toast("소재함에 담았어요") } }
 /* ── 직접 만들기 ── */
 let PHOTOS = [], DOCS = [];   // DOCS: PDF, 한글, 워드 — 맥 에이전트가 글과 안에 든 사진을 꺼내 쓴다
