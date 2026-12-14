@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T13:09+09:00",
+ "generated_at": "2026-12-14T13:22+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -11986,6 +11986,58 @@
    "reason_v": "2026-12-11b"
   },
   {
+   "id": "1a272be274b0b3c3",
+   "source": "gmail",
+   "subject": "<인사이드 르윈> 재개봉 1만 관객 돌파! 10여 년이 흘러도 변함없는 명작의 저력! 실관람객 호평 릴레이!",
+   "sender": "\"(주)안다미로/(주)더타이틀\" <press@ziness.com>",
+   "received_at": "2026-12-14T13:09:53+09:00",
+   "n_images": 0,
+   "n_web": 58,
+   "scored_at": "2026-12-14T13:22+09:00",
+   "rules_version": "0.3",
+   "category": "알림",
+   "kind": "영화",
+   "title": "인사이드 르윈",
+   "publisher": "안다미로/더타이틀",
+   "key_date": "2026-12-02",
+   "key_date_type": "재개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "코엔 형제의 <인사이드 르윈>이 12/2 4K 리마스터링으로 재개봉한 뒤 12/13 누적 1만 관객을 넘었다. CGV 골든에그 93%로 상영 중.",
+   "reason": "겨울에 어울리는 명작 재개봉이라 상영이 끝나기 전에 권하기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "지금 상영 중이지만 재개봉한 지 2주가 지났어요"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "코엔 형제의 칸 수상작을 리마스터로 재개봉했어요"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "재개봉작이라 상영관이 한정적일 수 있어요"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터와 스틸 다운로드 링크가 있고 사용 조건은 적혀 있지 않아요"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "음악 영화를 좋아하는 사람에게 공유할 만해요"
+    }
+   },
+   "bonus": [],
+   "total": 68,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -12
+  },
+  {
    "id": "1a234f74ba7e2cf5",
    "source": "gmail",
    "subject": "<머지않아, 이별입니다> 오늘 개봉 기념, 세대별 관람 포인트 공개! #2030 오늘의 소중함 #4050 아름다운 이별",
@@ -22330,6 +22382,58 @@
    "reason_v": "2026-12-11b"
   },
   {
+   "id": "1a272bd9544166a0",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 최초 IMAX 시사부터 코스튬·체험존 이벤트까지! ‘아라키스의 밤’ 성료!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-14T13:09:15+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-14T13:22+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "12/11 CGV 용산아이파크몰에서 코스튬 시사회 '아라키스의 밤'과 최초 IMAX 시사를 열었고 언론과 관객 호평이 이어진다. 12/16 전 세계 최초 국내 개봉.",
+   "reason": "개봉 임박한 연말 최대 블록버스터라 지금 소개하기 딱 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉이 바로 코앞이에요"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "빌뇌브 감독에 티모시 샬라메가 나오는 대형 IP 완결편이에요"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장과 IMAX에서 볼 수 있어요"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터와 스틸 다운로드 링크는 있지만 사용 조건은 적혀 있지 않아요"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말에 같이 보러 가자고 보내기 좋은 영화예요"
+    }
+   },
+   "bonus": [],
+   "total": 96,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 2
+  },
+  {
    "id": "1a205db27c626102",
    "source": "gmail",
    "subject": "[포레스트북스/페이지2북스] <괴테는 모든 것을 말했다> 스즈키 유이 신작 소개 및 협업 요청",
@@ -23849,6 +23953,58 @@
    "miss": null,
    "d_day": 2,
    "decision": null
+  },
+  {
+   "id": "1a272bdd8b3c006a",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 티모시 샬라메, 캣츠아이 윤채 만났다! GQ 코리아 ‘나이스투밋큐’ 인터뷰 화제!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-14T13:09:33+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-14T13:22+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "캣츠아이 윤채가 인터뷰어로 나서 티모시 샬라메와 젠데이아 등 주역들을 만난 GQ 코리아 '나이스투밋큐' 영상이 12/12 공개돼 화제. 12/16 개봉.",
+   "reason": "캣츠아이 협업까지 더해 화제성은 크지만 같은 영화 소식이 겹쳐요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 직전이에요"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "톱 배우들에 캣츠아이 윤채까지 더해졌어요"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장에서 개봉해요"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "다운로드 링크는 있지만 사용 조건은 적혀 있지 않아요"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "팬이라면 영상과 함께 공유할 만해요"
+    }
+   },
+   "bonus": [],
+   "total": 92,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 2
   },
   {
    "id": "1a254df1d82455da",
@@ -26868,6 +27024,58 @@
    "reason_v": "2026-12-11b"
   },
   {
+   "id": "1a272c6283281aca",
+   "source": "gmail",
+   "subject": "<와일드우드> 제작기부터 압도적! 경이로운 제작기 1탄 영상 공개! 나무 한 그루부터 캐릭터의 표정 하나까지 모두 수작업 화제!",
+   "sender": "\"롯데엔터테인먼트/로커스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-14T13:13:24+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-14T13:22+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "와일드우드",
+   "publisher": "롯데엔터테인먼트/로커스",
+   "key_date": "2027-01-06",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "라이카 스튜디오의 스톱모션 판타지 <와일드우드>가 실물 퍼펫 233개와 세트 132개를 담은 제작기 영상 1탄을 공개했다. 골든글로브 후보작으로 2027년 1/6 개봉.",
+   "reason": "수작업 제작기가 볼거리라 카드로 풀기 좋은 골든글로브 후보작",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "개봉까지 3주 조금 넘게 남았어요"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "코렐라인을 만든 라이카의 신작이자 골든글로브 후보작이에요"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "극장에서 개봉해요"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터와 스틸에 출처 표기가 있지만 사용 조건은 적혀 있지 않아요"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "애니메이션 팬이라면 저장하고 같이 보자고 할 만해요"
+    }
+   },
+   "bonus": [],
+   "total": 80,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 23
+  },
+  {
    "id": "1a26343c7166b656",
    "source": "gmail",
    "subject": "<와일드우드> 개봉 3주 전부터 자신만만 최초 시사회 개최! 개봉 전까지 대규모 릴레이 시사회 진행 화제!",
@@ -27737,6 +27945,58 @@
    "miss": null,
    "d_day": 30,
    "decision": null
+  },
+  {
+   "id": "1a272c5ee968ab13",
+   "source": "gmail",
+   "subject": "<쥬만지: 오픈 월드> 드웨인 존슨, 엄마가 된 사연은?! 상상 초월 영혼 체인지 & 스펙터클 액션의 완벽 시너지, 보도스틸 전격 공개!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-14T13:13:09+09:00",
+   "n_images": 0,
+   "n_web": 41,
+   "scored_at": "2026-12-14T13:22+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "쥬만지: 오픈 월드",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2027-01-13",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "2027년 1/13 개봉하는 <쥬만지: 오픈 월드>가 현실 세계로 무대를 넓힌 쥬만지 4인방의 보도스틸 8종을 공개했다.",
+   "reason": "드웨인 존슨의 대형 IP지만 개봉까지 한 달 남아 조금 이른 소재",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "개봉까지 약 한 달 남았어요"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "드웨인 존슨과 잭 블랙이 나오는 흥행 시리즈예요"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장에서 개봉해요"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸은 있지만 출처가 Fandango로 표기돼 있고 본문에 다른 영화 정보가 섞여 있어요"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "새해 가족 영화로 공유할 만해요"
+    }
+   },
+   "bonus": [],
+   "total": 76,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 30
   },
   {
    "id": "1a272b652fab8fdf",
