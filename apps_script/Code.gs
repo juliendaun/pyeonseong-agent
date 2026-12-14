@@ -67,9 +67,8 @@ function getData_(key) {
 
 // 코치 열쇠: 이름으로 만든다 (다른 기기에서 다시 내도 한 사람 한 표)
 function coachKey_(who) { return sha256_(String(who || '').replace(/\s+/g, '')).slice(0, 12); }
-function mean_(a) { return a.reduce((x, y) => x + y, 0) / a.length; }
 
-// 시안별 평가 모음. 코치에게는 자기가 평가한 시안의 평균만, 다른 코치의 이름과 점수는 주지 않는다
+// 시안별 평가 모음. 코치에게는 자기 점수만 준다 (평균, 순위, 참여 인원, 다른 코치 점수는 주지 않는다)
 function votes_(props, role, who) {
   const out = {}, me = coachKey_(who);
   Object.keys(props).filter(k => k.startsWith('_v_')).forEach(k => {
@@ -78,9 +77,8 @@ function votes_(props, role, who) {
   });
   if (role !== 'coach') return out;
   Object.keys(out).forEach(id => {
-    const l = out[id], mine = l.find(v => v.k === me);
-    out[id] = { n: l.length };
-    if (mine && who) { out[id].mine = { s: mine.s, c: mine.c }; out[id].avg = mean_(l.map(v => mean_(v.s))); }
+    const mine = who && out[id].find(v => v.k === me);
+    if (mine) out[id] = { mine: { s: mine.s, c: mine.c } }; else delete out[id];
   });
   return out;
 }
@@ -133,9 +131,12 @@ function doPost(e) {
 
   // 코치 평가
   if (d.action === 'vote') {
+    if (role !== 'coach') return json_({ ok: false, error: '코치 비밀번호로 들어와야 평가할 수 있어요' });
     const who = String(d.who || '').trim().slice(0, 30), sc = (d.s || []).map(Number);
     if (!validId || !who || sc.length !== VOTE_AXES || sc.some(x => !(Number.isInteger(x) && x >= 1 && x <= 5)))
       return json_({ ok: false, error: '이름과 점수를 모두 채워 주세요' });
+    const sent = JSON.parse(store.getProperty('_s_' + d.id) || '{}');         // 담당자가 보낸, 아직 마감 전인 시안만
+    if (sent.state !== 'picked') return json_({ ok: false, error: '평가가 마감된 시안이에요' });
     store.setProperty('_v_' + d.id + '_' + coachKey_(who), JSON.stringify({ who, s: sc, c: String(d.note || '').slice(0, 200), at: now }));
     return json_({ ok: true, at: now, votes: votes_(store.getProperties(), role, who) });
   }
