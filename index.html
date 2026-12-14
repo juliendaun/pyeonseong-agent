@@ -425,10 +425,14 @@ body.share .snowman,body.share .cat,body.share .dogwrap,body.share .snbubble,bod
 .igar{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:#222;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}.igar.l{left:10px}.igar.r{right:10px}.igar[hidden]{display:none}
 .igdots{display:flex;justify-content:center;gap:4px;padding:10px 0 2px}.igdots i{width:6px;height:6px;border-radius:50%;background:#dbdbdb}.igdots i.on{background:#0095f6}
 .igact{display:flex;gap:15px;padding:8px 14px 10px}.igact svg:last-child{margin-left:auto}
-.igcap{padding:0 14px;white-space:pre-line;overflow-wrap:anywhere}.igcap .h{color:#00376b}.igcap button,.igcm .g{border:0;background:none;padding:0;font:inherit;color:#737373;cursor:pointer}
-.igcap.cut{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.igmore{display:block;margin:1px 14px 0;border:0;background:none;padding:0;font:inherit;color:#737373;cursor:pointer}
+.igcap{padding:0 14px;white-space:pre-line;overflow-wrap:anywhere}.igcap .h{color:#00376b}.igcm .g{border:0;background:none;padding:0;font:inherit;color:#737373;cursor:pointer}
 .igcm{display:flex;gap:10px;padding:16px 14px 6px}.igcm p{margin:1px 0 4px;white-space:pre-line;overflow-wrap:anywhere}.igcm>div{flex:1;min-width:0}.igcm .g{font-size:12px;font-weight:600;cursor:default}.igcm>svg{margin-top:14px;color:#737373}
 .igt{padding:8px 14px 26px;font-size:12px;color:#737373}
+.simcat{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.simcat.m{display:none}
+.simcat button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;font-weight:600;color:var(--sub);cursor:pointer;white-space:nowrap}.simcat button:hover{color:var(--ink);border-color:#cfccc6}
+.simcat button.on{background:#111;border-color:#111;color:#fff}.simcat span{font-size:12.5px;opacity:.65;margin-left:4px}
+.shead{font-size:13.5px;font-weight:700;color:var(--sub);padding:16px 4px 6px}.shead:first-child{padding-top:0}.shead+.srow{border-top:0}
+.igno0{grid-column:1/-1;padding:60px 20px;text-align:center;color:#737373}
 .sinfo{min-width:0}.sinfo>h2{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}.sinfo>.s{margin:0 0 16px;color:var(--sub);font-size:14px}
 .sinfo .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
 .sback{border:0;background:none;padding:0;margin:0 0 12px;font:inherit;font-size:14px;font-weight:600;color:var(--sub);cursor:pointer}.sback:hover{color:var(--ink)}
@@ -436,7 +440,7 @@ body.share .snowman,body.share .cat,body.share .dogwrap,body.share .snbubble,bod
 .srow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line2);background:none;padding:12px 4px;font:inherit;cursor:pointer}.srow:first-child{border-top:0}
 .srow img{width:52px;aspect-ratio:4/5;object-fit:cover;border-radius:8px}.srow b{display:block;font-size:15.5px;margin-bottom:5px}.srow:hover b{text-decoration:underline;text-underline-offset:3px}
 .srow .pt{text-align:right;font-size:20px;font-weight:800}.srow .pt small{display:block;font-size:11.5px;font-weight:500;color:var(--sub)}
-@media(max-width:960px){body.share main{padding-top:0}body.share main.wrap,body.share main{padding-left:0;padding-right:0}.sim{display:block}.ph{position:static;width:100%;height:auto;min-height:0;border:0;border-radius:0;box-shadow:none}.ph::before{display:none}.igar{display:none}
+@media(max-width:960px){.simcat.m{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0;padding:12px 16px;background:#fff;border-bottom:1px solid #efefef}.simcat.d{display:none}body.share main{padding-top:0}body.share main.wrap,body.share main{padding-left:0;padding-right:0}.sim{display:block}.ph{position:static;width:100%;height:auto;min-height:0;border:0;border-radius:0;box-shadow:none}.ph::before{display:none}.igar{display:none}
 .sinfo{padding:22px 16px 40px}.sim:not(.post) .sinfo{display:none}.sback{display:none}.sinfo .card{padding:18px}}
 .filters .sharelink{margin-left:auto;color:var(--ink2)}
 .opts{display:flex;align-items:center;gap:6px;flex:none}
@@ -1516,7 +1520,7 @@ function optsHTML(c, facts){
 }
 
 /* ── 팀원용 보기(?view): 우리 인스타그램 계정에 올라간 모습으로 보여 준다. 첫 화면은 썸네일, 누르면 게시물(넘겨 보기, 본문, 댓글) ── */
-let SIM = SHARE && location.hash !== "#select" ? decodeURIComponent(location.hash.slice(1)) : "", SIM_CAP = false;      // SIM: 열어 본 시안, SIM_CAP: 본문을 펼쳤는지
+let SIM = SHARE && location.hash !== "#select" ? decodeURIComponent(location.hash.slice(1)) : "", SIM_SRC = "";      // SIM: 열어 본 시안, SIM_SRC: 골라 본 분류 ("" = 전체)
 const IGI = {
   ok: `<svg class="igv" viewBox="0 0 24 24" style="stroke:none"><path fill="#0095f6" d="M12 1l2.7 2.2 3.4-.5 1.2 3.3 3.2 1.3-.6 3.4L24 13.500l-2.600 2.300.1 3.500-3.400.800-1.700 3-3.300-1.100L10 23.800l-2.200-2.700-3.500-.200-.500-3.400-3-1.700 1.200-3.300L.400 9.600l2.800-2 .300-3.400 3.500-.300L9 1.100z"/><path d="M7.500 12.500l3 3 6-6.500" stroke="#fff" stroke-width="2.400"/></svg>`,
   back: `<svg width="24" height="24" viewBox="0 0 24 24"><path d="M21 12H3M10 5l-7 7 7 7"/></svg>`,
@@ -1535,13 +1539,16 @@ const IGAV = `<span class="igav"><img src="template/assets/logo_stack.png" alt="
 function simHTML(gs){
   const g = gs.find(g => g.rep.id === SIM), src = (it, i = 0) => `${esc(it.card.slides[i])}?v=${esc(it.card.v || it.card.created_at)}`;
   if (!gs.length) return `<div class="empty">아직 시안이 없어요.</div>`;
-  if (!g) return `<div class="sim"><div class="ph"><div class="igtop">${IGNM}</div><div class="igs">
+  const bar = k => `<div class="simcat ${k}">${[["", "전체"], ["mail", SRC_NAME.mail], ["event", SRC_NAME.event], ["manual", SRC_NAME.manual]].map(([v, name]) => `<button type="button" data-simsrc="${v}" class="${SIM_SRC === v && !g ? "on" : ""}">${name}<span>${v ? gs.filter(x => srcOf(x.rep) === v).length : gs.length}</span></button>`).join("")}</div>`;
+  const l = SIM_SRC ? gs.filter(x => srcOf(x.rep) === SIM_SRC) : ["mail", "event", "manual"].flatMap(v => gs.filter(x => srcOf(x.rep) === v));      // 전체: 분류끼리 모아 보여 준다
+  const rowOf = ({rep: it}) => `<button type="button" class="srow" data-sim="${esc(it.id)}"><img src="${src(it)}" alt=""><span><b>${esc(it.title)}</b>${dateTag(it)}</span>${it.source !== "manual" && it.total ? `<span class="pt">${it.total}<small>AI 점수</small></span>` : "<span></span>"}</button>`;
+  if (!g) return `${bar("m")}<div class="sim"><div class="ph"><div class="igtop">${IGNM}</div><div class="igs">
       <div class="igpf"><div class="r">${IGAV}<div><div class="nm">LIFEPLUS 라이프플러스</div><div class="igst"><span><b>1,825</b>게시물</span><span><b>39.3만</b>팔로워</span><span><b>10</b>팔로잉</span></div></div></div>
         <p>콘텐츠 방황을 끝낼\n감도 높은 문화 콘텐츠 큐레이션</p><p class="ln">litt.ly/lifeplus</p></div>
       <div class="igtabs"><i>${IGI.grid}</i><i>${IGI.reel}</i><i>${IGI.tagd}</i></div>
-      <div class="iggrid">${gs.map(({rep: it}) => `<button type="button" data-sim="${esc(it.id)}" aria-label="${esc(it.title)} 게시물 보기"><img src="${src(it)}" alt="">${IGI.multi}</button>`).join("")}</div></div></div>
-    <div class="sinfo"><h2>올릴 예정인 시안 ${gs.length}개</h2><p class="s">휴대폰 화면의 썸네일이나 아래 제목을 누르면 게시물 모습과 소재 정보를 볼 수 있어요.</p>
-      <div class="card">${gs.map(({rep: it}) => `<button type="button" class="srow" data-sim="${esc(it.id)}"><img src="${src(it)}" alt=""><span><b>${esc(it.title)}</b>${dateTag(it)}</span><span class="pt">${it.source !== "manual" && it.total ? `${it.total}<small>AI 점수</small>` : `<small>${SRC_NAME[srcOf(it)]}</small>`}</span></button>`).join("")}</div></div></div>`;
+      <div class="iggrid">${l.map(({rep: it}) => `<button type="button" data-sim="${esc(it.id)}" aria-label="${esc(it.title)} 게시물 보기"><img src="${src(it)}" alt="">${IGI.multi}</button>`).join("") || `<div class="igno0">아직 시안이 없어요</div>`}</div></div></div>
+    <div class="sinfo"><h2>올릴 예정인 시안 ${gs.length}개</h2><p class="s">휴대폰 화면의 썸네일이나 아래 제목을 누르면 게시물 모습과 소재 정보를 볼 수 있어요.</p>${bar("d")}
+      <div class="card">${["mail", "event", "manual"].map(v => { const k = l.filter(x => srcOf(x.rep) === v); return k.length ? `${SIM_SRC ? "" : `<div class="shead">${SRC_NAME[v]} ${k.length}</div>`}${k.map(rowOf).join("")}` : "" }).join("") || `<div class="igno0">아직 시안이 없어요</div>`}</div></div></div>`;
   const it = g.rep, c = it.card, n = c.slides.length;
   const cap = esc(postText(c)).replace(/(^|\s)(#[^\s#]+)/g, `$1<span class="h">$2</span>`);
   return `<div class="sim post"><div class="ph"><div class="igtop"><button type="button" data-simback="1" aria-label="썸네일 화면으로">${IGI.back}</button>게시물</div><div class="igs">
@@ -1550,7 +1557,7 @@ function simHTML(gs){
         <button type="button" class="igar l" data-simgo="-1" aria-label="이전 장">${IGI.l}</button><button type="button" class="igar r" data-simgo="1" aria-label="다음 장">${IGI.r}</button></div>
       <div class="igdots" id="igdots">${c.slides.map(() => "<i></i>").join("")}</div>
       <div class="igact">${IGI.heart(25)}${IGI.cm}${IGI.rt}${IGI.send}${IGI.save}</div>
-      <div class="igcap${SIM_CAP ? "" : " cut"}">${IGNM} ${cap}</div><button type="button" class="igmore" data-simcap="1">${SIM_CAP ? "접기" : "더 보기"}</button>
+      <div class="igcap">${IGNM} ${cap}</div>
       ${c.comment ? `<div class="igcm">${IGAV}<div>${IGNM}<p>${esc(c.comment)}</p><span class="g">답글 달기</span></div>${IGI.heart(14)}</div>` : ""}
       <div class="igt">아직 올리기 전인 시안이에요</div></div></div>
     <div class="sinfo"><button type="button" class="sback" data-simback="1">← 시안 전체 보기</button><h2>${esc(it.title)}</h2>
@@ -1566,18 +1573,18 @@ function simSync(){
   $(".igar.l").hidden = !i; $(".igar.r").hidden = i === n - 1;
 }
 function simOpen(id, push = true){
-  SIM = id; SIM_CAP = false; LAST_HTML = ""; $("#draft").innerHTML = "";
+  SIM = id; LAST_HTML = ""; $("#draft").innerHTML = "";
   if (push) history.pushState(null, "", location.pathname + location.search + (id ? "#" + id : ""));      // 휴대폰의 뒤로 가기로 썸네일 화면에 돌아오게
   render(); scrollTo(0, 0);
 }
 const simGo = d => { const el = $("#igsl"); el?.scrollBy({left: d * el.clientWidth, behavior: "smooth"}) };
 if (SHARE){
   $("#draft").addEventListener("click", e => {
-    const b = e.target.closest("[data-sim],[data-simback],[data-simcap],[data-simgo]"); if (!b) return;
+    const b = e.target.closest("[data-sim],[data-simback],[data-simsrc],[data-simgo]"); if (!b) return;
     if (b.dataset.sim) simOpen(b.dataset.sim);
     else if (b.dataset.simback) simOpen("");
     else if (b.dataset.simgo) simGo(+b.dataset.simgo);
-    else { SIM_CAP = !SIM_CAP; LAST_HTML = ""; render() }
+    else { SIM_SRC = b.dataset.simsrc; if (SIM) simOpen(""); else { LAST_HTML = ""; render() } }
   });
   $("#draft").addEventListener("scroll", e => { if (e.target.id === "igsl") simSync() }, true);
   addEventListener("popstate", () => simOpen(decodeURIComponent(location.hash.slice(1)), false));
