@@ -438,6 +438,13 @@ body.share .tabsbar, body.share #tabhelp, body.share #filters{display:none}
 #modal.regmode #mHelp{display:flex;gap:14px;align-items:center}
 #modal.regmode #mHelp .mslide{width:84px;margin:6px 0;flex:none}
 .rnote{margin:16px 2px 6px}
+.mheld ul{list-style:none;margin:0;padding:0;max-height:46vh;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:14px}
+.mheld li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px}.mheld li+li{border-top:1px solid var(--line2)}
+.mheld .pg{width:48px;aspect-ratio:4/5;object-fit:cover;border-radius:6px;display:block}
+.mheld li b{display:block;font-size:14px;margin-bottom:2px}.mheld p{margin:2px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink2);white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.mheld p em{font-style:normal;color:var(--sub);margin-right:6px}.mheld p img{height:34px;max-width:60px;object-fit:cover;border-radius:4px;vertical-align:middle;background:#ddd}
+.mheld .lk{border:0;background:none;padding:6px 4px;font:inherit;font-size:13px;font-weight:600;color:var(--sub);cursor:pointer;white-space:nowrap}.mheld .lk:hover{color:var(--ink)}
+.mheld .add{margin:12px 0 2px}
 .regs{display:grid;gap:0;margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:4px 14px 4px}
 .reg{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line2)}
 .regs .reg:last-child{border-bottom:0}
@@ -928,6 +935,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
   <h3 id="mTitle"></h3>
   <div class="note" id="mHelp"></div>
   <div class="reasons" id="mReasons"></div>
+  <div class="mheld" id="mHeld" hidden></div>
   <div class="regs" id="mRegions" hidden>
     <div class="reg" data-reg="whole"><div class="rl"><b>📄 장 통째로 바꾸기</b><small>완성된 이미지를 이 장에 그대로 써요</small></div><div class="rc"><label class="rpick"><input type="file" accept="image/*,application/pdf,.pdf" data-regfile="whole">📎 완성본 고르기 (1080×1350)</label><span class="rthumb"></span></div></div>
     <div class="reg" data-reg="bg"><div class="rl"><b>🖼 배경 이미지</b><small>이 장의 사진을 바꿔요</small></div><div class="rc"><label class="rpick"><input type="file" accept="image/*,application/pdf,.pdf" data-regfile="bg">📎 사진·PDF 고르기</label><span class="rthumb"></span></div></div>
@@ -1742,30 +1750,53 @@ async function record(d){
   }
 }
 let PEND = null;
+// 담아 둔 수정 내용을 그대로 보여 준다: [장 그림] 몇 장 / 바꿀 글, 사진 … [고치기]
+function heldHTML(it){
+  const row = (k, v) => v ? `<p><em>${k}</em>${v}</p>` : "", pic = f => f ? `<img src="${URL.createObjectURL(f)}" alt="">` : "";
+  return `<ul>${heldOf(it.id).map(i => { const e = EDITS[it.id][i];
+    return `<li><img class="pg" src="${esc(it.card.slides[i])}?v=${esc(it.card.v || it.card.created_at)}" alt=""><div><b>${i + 1}장</b>${row("장 통째로", pic(e.reg.whole))}${row("사진", pic(e.reg.bg))}${row("글", esc(e.text))}${row("아이콘", pic(e.reg.icon) + " " + esc(e.icon)).replace(/^<p><em>아이콘<\/em> <\/p>$/, "")}${row("출처", e.credit && "©" + esc(e.credit))}${row("하단 로고", pic(e.reg.brand))}${row("그 밖에", esc(e.note))}</div>
+    <button type="button" class="lk" data-hedit="${i}">고치기</button></li>` }).join("")}</ul><button type="button" class="lk add" data-hmore="1">＋ 다른 장도 고칠 점이 있으면 적기 (선택)</button>`;
+}
+$("#mHeld").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.hedit){ const back = {note: $("#mNote").value, photos: RPHOTOS}; ask("redo", PEND.id, +b.dataset.hedit); PEND.back = back; return }
+  heldMore(); $("#mNote").focus();
+};
+const heldMore = () => { $("#mHeld [data-hmore]").hidden = true; $("#mNote").hidden = $("#mImgs").hidden = false };
+// 목록에서 '고치기'로 들어왔으면 다시 목록으로 돌아간다 (더 적어 둔 글, 사진도 그대로)
+function heldBack({id, back}){
+  if (!back || !heldOf(id).length) return false;
+  ask("redo", id);
+  if (back.note || back.photos.length){ heldMore(); $("#mNote").value = back.note; RPHOTOS = back.photos; showRThumbs() }
+  return true;
+}
 function ask(act, id, slide = null){
   if (act === "published" && heldOf(id).length) return toast(`담아 둔 ${nums(heldOf(id))} 수정이 있어요. 먼저 보내거나 비운 뒤에 발행해 주세요.`);
   const it = DB.items.find(x => x.id === id);
   PEND = {action: act, id, slide};
   $("#mTitle").textContent = `${act === "published" ? "발행하기" : ACT[act]} (${undot(it.title)})`;
-  $("#mNote").hidden = act === "published"; $("#mLink").hidden = act !== "published";
+  const sum = act === "redo" && slide == null && heldOf(id).length > 0;      // 담아 둔 장이 있으면 메모 칸 대신 담은 내용을 보여 준다
+  $("#mNote").hidden = act === "published" || sum; $("#mLink").hidden = act !== "published";
   const regMode = act === "redo" && slide != null;
   $("#modal").classList.toggle("regmode", regMode);
   $("#mRegions").hidden = !regMode; $("#mNoteLabel").hidden = !regMode;
   const was = regMode ? EDITS[id]?.[slide] : null;                     // 담아 둔 장을 다시 열면 적어 둔 그대로
   REG = {...(was?.reg || {})}; $("#rText").value = was?.text || ""; $("#rCredit").value = was?.credit || ""; $("#rIconName").value = was?.icon || ""; showReg();
   if (regMode) $("#mTitle").textContent = `${slide + 1}장 고치기 (${undot(it.title)})`;
-  $("#mDrop").hidden = !was; $("#mOk").textContent = regMode ? "✓ 담기" : act === "redo" ? "✏️ 수정하기" : "확인";
+  $("#mHeld").hidden = !sum; $("#mHeld").innerHTML = sum ? heldHTML(it) : "";
+  if (sum) $("#mTitle").textContent = `이대로 수정할까요? (${undot(it.title)})`;
+  $("#mDrop").hidden = !was; $("#mOk").textContent = regMode ? "✓ 담기" : sum ? "✏️ 이대로 수정하기" : act === "redo" ? "✏️ 수정하기" : "확인";
   $("#mRegions [data-reg=icon]").hidden = it.card?.template !== "new";
-  $("#mNote").placeholder = regMode ? "예: 사진을 조금 더 아래로, 제목 줄바꿈 바꿔 주세요 (선택)" : "";
-  $("#mImgs").hidden = act !== "redo" || regMode; RPHOTOS = []; showRThumbs();
+  $("#mNote").placeholder = regMode ? "예: 사진을 조금 더 아래로, 제목 줄바꿈 바꿔 주세요 (선택)" : sum ? "예: 전체적으로 글을 조금 짧게 (위에 적은 내용은 다시 쓰지 않아도 돼요)" : "";
+  $("#mImgs").hidden = act !== "redo" || regMode || sum; RPHOTOS = []; showRThumbs();
   $("#mNote").value = was?.note || ""; $("#mLink").value = "";
   $("#mHelp").textContent = act === "hold" ? "사유를 고르거나 적어 주세요. AI가 다음 채점 때 참고합니다 (선택)."
-    : act === "redo" ? (heldOf(id).length ? `담아 둔 ${nums(heldOf(id))} 수정이 함께 반영돼요. 더 고칠 것이 없으면 비워 둔 채 '수정하기'를 누르세요.` : "무엇을 고칠지 적어 주세요. 사진을 바꾸려면 아래에 새 사진을 첨부하고 어디에 넣을지 적어 주세요. 예: 첨부 1번 사진을 커버로, 첨부 2번을 4장 위쪽 사진으로") : "확인을 누르면 이 시안이 본문, 첫 댓글과 함께 인스타그램 계정에 바로 올라갑니다. 이미 앱에서 직접 올렸다면 아래에 게시물 링크만 붙여 주세요 (그러면 올리지 않고 기록만 합니다).";
+    : act === "redo" ? (heldOf(id).length ? "장마다 적어 둔 내용이 그대로 반영돼요. 다시 적지 않아도 돼요." : "무엇을 고칠지 적어 주세요. 사진을 바꾸려면 아래에 새 사진을 첨부하고 어디에 넣을지 적어 주세요. 예: 첨부 1번 사진을 커버로, 첨부 2번을 4장 위쪽 사진으로") : "확인을 누르면 이 시안이 본문, 첫 댓글과 함께 인스타그램 계정에 바로 올라갑니다. 이미 앱에서 직접 올렸다면 아래에 게시물 링크만 붙여 주세요 (그러면 올리지 않고 기록만 합니다).";
   if (slide != null) $("#mHelp").innerHTML = `<img class="mslide" src="${esc(it.card.slides[slide])}?v=${esc(it.card.v || it.card.created_at)}" alt="">`
     + `<span><b>이 장만</b> 고쳐요. 바꿀 곳만 채우고 <b>담기</b>를 누르세요. 다른 장도 담은 뒤 카드 아래에서 한 번에 수정해요.${it.card?.template === "new" ? " 한 번 넣은 앱 아이콘은 저장돼서 다음엔 이름만 적어도 들어가요." : ""}</span>`;
   $("#mReasons").innerHTML = act === "hold" ? (DB.hold_reasons || []).map(r => `<button type="button" data-reason="${esc(r)}">${esc(r)}</button>`).join("") : "";
   $("#modal").classList.add("on");
-  if (act !== "published") $("#mNote").focus();
+  if (sum) $("#mOk").focus(); else if (act !== "published") $("#mNote").focus();
 }
 const EORD = ["whole", "bg", "icon", "brand"];            // 첨부 순서 = 완성본, 배경, 아이콘, 하단 로고
 // 담아 둔 것 + 전체 수정 글 → 요청 글 하나와 사진 목록. 첨부 번호는 모든 장을 통틀어 차례대로
@@ -1808,7 +1839,7 @@ async function sendRedo(id, general, photos, step){
   return true;
 }
 $("#mDrop").onclick = () => { const {id, slide} = PEND; delete EDITS[id][slide]; if (!heldOf(id).length) delete EDITS[id];
-  $("#modal").classList.remove("on"); LAST_HTML = ""; render() };
+  $("#modal").classList.remove("on"); LAST_HTML = ""; render(); heldBack(PEND) };
 $("#mOk").onclick = async () => {
   let note = $("#mNote").value.trim();
   if (PEND.action === "redo" && PEND.slide != null){       // 낱장: 바로 보내지 않고 담아 둔다
@@ -1816,15 +1847,16 @@ $("#mOk").onclick = async () => {
     if (!Object.keys(e.reg).length && !e.text && !e.credit && !e.icon && !note) return toast("바꿀 곳에 사진이나 글을 넣어 주세요");
     (EDITS[PEND.id] = EDITS[PEND.id] || {})[PEND.slide] = e;
     $("#modal").classList.remove("on"); LAST_HTML = ""; render();
+    if (heldBack(PEND)) return;
     toast(`${PEND.slide + 1}장에 담았어요. 다 담았으면 카드 아래 '전체 수정하기'를 눌러 주세요.`);
     return;
   }
   if (PEND.action === "redo"){
     if (!note && !RPHOTOS.length && !heldOf(PEND.id).length) return toast("고칠 내용을 적어 주세요");
-    const okBtn = $("#mOk"); okBtn.disabled = true;
+    const okBtn = $("#mOk"), label = okBtn.textContent; okBtn.disabled = true;
     try{ await sendRedo(PEND.id, note || (RPHOTOS.length ? "첨부한 사진으로 알맞은 장의 사진을 바꿔 주세요" : ""), RPHOTOS, t => okBtn.textContent = t); $("#modal").classList.remove("on") }
     catch(e){ toast("보내지 못했습니다: " + (e.message || "연결 오류")) }
-    okBtn.disabled = false; okBtn.textContent = "✏️ 수정하기";
+    okBtn.disabled = false; okBtn.textContent = label;
     return;
   }
   const link = $("#mLink").value.trim();
