@@ -1692,7 +1692,7 @@ const HELP = {
   rules: "AI가 소재 점수를 매기는 기준이에요.",
 };
 // 시안 확인 탭 오른쪽 위: 코치 평가에 쓰는 도구만 한 묶음으로 (트라이브, 보관함을 볼 때는 쓸 일이 없어 숨긴다)
-const coachTools = () => SRC === "manual" || KEEP ? "" : `<div class="ctools"><span class="cgrp"><b>코치</b>${VOTES ? `<button data-copylink="coach">🔗 평가 링크 복사</button>` : ""}<button data-preview="1">👁 화면 보기</button></span></div>`;
+const coachTools = () => SRC === "manual" || KEEP ? "" : `<div class="ctools"><span class="cgrp"><b>코치 평가</b><button data-preview="1">👁 미리보기</button>${VOTES ? `<button data-copylink="coach">🔗 링크 복사</button>` : ""}</span></div>`;
 let LAST_HTML = "", VIEW = "all";
 const SORTS = [["new", "최근 받은 순"], ["soon", "개봉·오픈 임박 순"], ["hi", "AI 점수 높은 순"], ["lo", "AI 점수 낮은 순"]];
 let SORT_OPEN = false;
