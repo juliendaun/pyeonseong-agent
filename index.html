@@ -1457,7 +1457,7 @@ function draftHTML(g, warn){
     : ph === "wait" && !SHARE && !SL[it.id] && embargo(it) ? `<button class="txtbtn" data-sl="picked" data-id="${it.id}" ${on}>코치에게 열기</button>` : "";      // 엠바고가 확인 안 된 시안만 자동으로 열지 않는다
   const open = ["pick", "wait"].includes(ph) || st === "발행";
   const vTag = !open ? "" : v.n ? `<span class="tag ${v.avg < VPASS ? "red" : "green"}">⭐ ${v.avg.toFixed(1)}</span>` : st === "발행" ? "" : `<span class="tag">⭐ 평가 전</span>`;
-  const stTag = (laneOf(it) === "mail" && srcOf(it) === "event" && st !== "보관" ? `<span class="tag">🎪 행사</span>` : "") + (st === "검수" ? ({
+  const stTag = (srcOf(it) === "event" && st !== "보관" && ph !== "wait" ? `<span class="tag">🎪 행사</span>` : "") + (st === "검수" ? ({
       pick: (RANK[it.id] ? `<span class="tag hot">${RANK[it.id]}위</span>` : "") + vTag,
       ready: `<span class="tag green">발행 대기</span>`, 
       wait: vTag + (embargo(it) ? `<span class="tag amber">엠바고 확인 필요</span>` : "")}[ph])
@@ -1636,14 +1636,14 @@ let SRC = "all", KEEP = false;                         // KEEP: 시안 탭에서
 const srcOf = it => it.source === "manual" ? (it.kind === "행사" || /^행사 \//.test(it.title || "") ? "event" : "manual") : "mail";
 // 한쪽만 보는 중에 다른 쪽 시안으로 옮겨 가면 그쪽으로 바꿔, 찾는 시안이 안 보이는 일이 없게 한다
 function setSrc(v){ if (SRC !== "all") SRC = v === "manual" ? v : "mail" }
-// 시안 탭 목록 단계: 만드는 중 → 선정(발행 대기) → 코치 평가 중 → 기준 미달
-const PHASES = [["pick", ""], ["busy", "만드는 중"], ["wait", "뉴스레터, 행사"], ["ready", "트라이브"]];
+// 시안 확인 탭 순서: 선정(왕관) → 만드는 중 → 뉴스레터 → 행사 → 트라이브
+const PHASES = [["pick", ""], ["busy", "만드는 중"], ["mail", "📬 뉴스레터"], ["event", "🎪 행사"], ["ready", "🧩 트라이브"]];
 const phaseOf = g => phaseIt(g.rep, g.st);
 function phased(gs, fn, wait = []){                     // wait: 맥이 아직 받지 않은 자료 (만드는 중에 같이 센다)
   if (TAB !== "draft") return gs.map(fn).join("");
-  return PHASES.map(([k, name]) => { const l = gs.filter(g => phaseOf(g) === k);
+  return PHASES.map(([k, name]) => { const l = gs.filter(g => (phaseOf(g) === "wait" ? srcOf(g.rep) : phaseOf(g)) === k);
     const w = k === "busy" ? wait : [], n = l.length + w.length;
-    return n ? `${name && SRC === "all" ? `<div class="dsec">${name} <span class="c">${n}</span></div>` : ""}${w.join("")}${l.map(fn).join("")}` : "" }).join("");
+    return n ? `${name && SRC !== "manual" ? `<div class="dsec">${name} <span class="c">${n}</span></div>` : ""}${w.join("")}${l.map(fn).join("")}` : "" }).join("");
 }
 const inLane = (l, k) => k === "all" ? l : l.filter(x => (x.rep ? laneOf(x.rep) : /^행사 \//.test(x.title) ? "mail" : "manual") === k);      // 묶음, 받는 중인 자료 모두
 function split(list, fn, wait, empty){ return phased(inLane(list, SRC), fn, wait) || `<div class="empty">${empty[SRC]}</div>` }
