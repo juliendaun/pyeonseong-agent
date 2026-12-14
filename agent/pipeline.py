@@ -841,7 +841,8 @@ def main():
         dec, manual = None, {}
     # 직접 만들기: 페이지에서 넣은 글·사진·링크를 소재로 만든다 (채점 없이 바로 시안)
     for mid, meta in manual.items():
-        if mid not in items:
+        # 보관 기간이 지나 정리된 자료는 다시 받지 않는다 (버튼 기록에는 남아 있어서 매번 새 자료로 보인다)
+        if mid not in items and ts(meta.get("at")) >= now - timedelta(days=SETTINGS["keep_days"]):
             try:
                 items[mid] = ingest_manual(decisions, meta, now)
                 print("직접 자료 받음:", meta["title"])
