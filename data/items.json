@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T11:03+09:00",
+ "generated_at": "2026-12-14T11:23+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -36589,6 +36589,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a2725310aee39d0",
+   "source": "gmail",
+   "subject": "[폴인] 이용 기기 관리 - 인증번호를 확인해주세요.",
+   "sender": "\"폴인\" <cs@folin.co>",
+   "received_at": "2026-12-14T11:12:55+09:00",
+   "n_images": 0,
+   "n_web": 8,
+   "scored_at": "2026-12-14T11:23+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "[폴인] 이용 기기 관리 - 인증번호를 확인해주세요.",
+   "publisher": "폴인(중앙일보)",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "폴인에서 새 기기를 인증할 때 쓰는 인증번호를 안내하는 계정 보안 메일",
+   "reason": "계정 인증번호 안내 메일이라 문화 소재가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
