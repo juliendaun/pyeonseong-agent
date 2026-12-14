@@ -410,7 +410,6 @@ body.coach img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:n
 .cgrp{display:inline-flex;align-items:center;height:36px;background:var(--blue-bg);border-radius:999px;color:var(--blue);font-size:13px}
 .cgrp b{padding:0 5px 0 16px;font-weight:800}.cgrp button,.filters .cgrp button{border:0;background:none;box-shadow:none;border-radius:11px;height:36px;padding:0 11px;font:inherit;font-weight:600;color:var(--blue);cursor:pointer}
 .cgrp button:hover,.filters .cgrp button:hover{background:#dce6fd}.cgrp button:last-child{padding-right:16px!important}
-.filters .ctools .btn.ok{height:36px;padding:0 16px;font-size:13px;background:#111;color:#fff;border-color:#111}
 @media(max-width:900px){.ctools{margin-left:0;width:100%;flex-wrap:wrap;order:-1}}
 .vx{border:0;background:none;color:var(--sub);cursor:pointer;font-size:12px;padding:6px 8px;border-radius:8px}.vx:hover{background:#ffe9e7;color:#c62a1f}
 #gate.cgate{flex-direction:column;gap:26px}
@@ -1619,9 +1618,8 @@ const HELP = {
   done: "인스타그램에 올린 콘텐츠예요. 눌러서 펼쳐 보세요.",
   rules: "AI가 소재 점수를 매기는 기준이에요.",
 };
-const good = () => groups().filter(g => phaseOf(g) === "wait" && voteOf(g.rep).avg >= VPASS && !embargo(g.rep)).map(g => g.rep.id);
 // 시안 확인 탭 오른쪽 위: 코치 평가에 쓰는 도구만 한 묶음으로 (트라이브, 보관함을 볼 때는 쓸 일이 없어 숨긴다)
-const coachTools = () => SRC === "manual" || KEEP ? "" : `<div class="ctools"><span class="cgrp"><b>코치</b>${VOTES ? `<button data-copylink="coach">🔗 평가 링크 복사</button>` : ""}<button data-preview="1">👁 화면 보기</button></span>${good().length > 1 ? `<button class="btn ok" data-endall="1">👑 ${VPASS}점 이상 모두 선정 ${good().length}</button>` : ""}</div>`;
+const coachTools = () => SRC === "manual" || KEEP ? "" : `<div class="ctools"><span class="cgrp"><b>코치</b>${VOTES ? `<button data-copylink="coach">🔗 평가 링크 복사</button>` : ""}<button data-preview="1">👁 화면 보기</button></span></div>`;
 let LAST_HTML = "", VIEW = "all";
 const SORTS = [["new", "최근 받은 순"], ["soon", "개봉·오픈 임박 순"], ["hi", "AI 점수 높은 순"], ["lo", "AI 점수 낮은 순"]];
 let SORT_OPEN = false;
@@ -1901,7 +1899,7 @@ document.addEventListener("click", e => {
   if (SORT_OPEN && !e.target.closest(".sortdd")){ SORT_OPEN = false; LAST_HTML = ""; render() }
   const ml = e.target.closest("[data-mail]");
   if (ml){ e.preventDefault(); openMail(ml.dataset.mail); return }
-  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-copylink],[data-rename],[data-unvote],[data-endall],[data-preview],[data-cs],[data-cedit],[data-csend],[data-cback],[data-del],[data-keep],[data-unkeep],[data-keepbox],[data-ver],[data-verzip],[data-fold],[data-more],[data-sdel],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
+  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-copylink],[data-rename],[data-unvote],[data-preview],[data-cs],[data-cedit],[data-csend],[data-cback],[data-del],[data-keep],[data-unkeep],[data-keepbox],[data-ver],[data-verzip],[data-fold],[data-more],[data-sdel],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
   if (!t) return;
   if (t.dataset.sl){
     const id = t.dataset.id, x = DB.items.find(i => i.id === id);
@@ -1922,12 +1920,6 @@ document.addEventListener("click", e => {
   }
   if (t.dataset.rename){ try{ sessionStorage.removeItem(PREVIEW ? "pyeonseong_prev_in" : PWK) }catch{} location.reload(); return }
   if (t.dataset.preview){ window.open(pageLink("coach=preview")); return }
-  if (t.dataset.endall){
-    const l = good();
-    if (confirm(`코치 평균 ${VPASS}점 이상인 시안 ${l.length}건을 최종 선정할까요?\n맨 위로 올라오고, 발행은 하나씩 확인하고 직접 눌러요.`))
-      setSL(l, "picked", SELECTED).then(() => scrollTo({top: 0, behavior: "smooth"}));
-    return;
-  }
   if (t.dataset.copylink){
     navigator.clipboard?.writeText(pageLink("coach")).then(() => toast("코치 평가 링크를 복사했습니다. 코치 비밀번호와 함께 보내 주세요."));
     return;
