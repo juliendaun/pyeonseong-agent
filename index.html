@@ -415,6 +415,8 @@ body.coach img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:n
 .vlive td b{font-weight:800}.vlive td small{display:block;color:var(--sub);font-size:11px}.vlive tr>:first-child,.vlive .l{text-align:left}.vlive td.l{white-space:normal;width:34%}
 .cboard{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 12px;font-size:13px}.cboard span{background:#efede8;border-radius:999px;padding:4px 11px;font-weight:600}.cboard span.ok{background:var(--green-bg);color:var(--green)}.cboard small{color:var(--sub);font-size:12.5px}
 .vx{border:0;background:none;color:var(--sub);cursor:pointer;font-size:12px;padding:6px 8px;border-radius:8px}.vx:hover{background:#ffe9e7;color:#c62a1f}
+#gate .gk{font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:6px}
+#gate .gl{display:block;text-align:left;font-size:13px;font-weight:700;margin:14px 0 6px}
 .sharebanner span b{font-size:inherit;margin:0}
 .setupnote{background:var(--amber-bg);color:var(--amber);border-radius:14px;padding:13px 18px;margin-bottom:14px;font-size:13.5px;font-weight:600}
 .vax{display:flex;gap:6px 14px;flex-wrap:wrap;margin-bottom:6px}
@@ -947,8 +949,11 @@ if (COACH){                                            // 코치 화면: 그림�
   ["contextmenu", "dragstart"].forEach(ev => document.addEventListener(ev, e => { if (e.target.closest("img,.light,.slides")) e.preventDefault() }));
 }
 if (COACH){                                            // 누가 어떤 평가를 했는지 알 수 있게 이름부터 적고 들어간다
-  $("#gate h2").textContent = "코치 평가"; $("#gate p").textContent = PREVIEW ? "이름을 적고 들어가세요. 코치는 이 화면에서 코치 비밀번호도 함께 입력해요." : "이름과 전달받은 코치 비밀번호를 입력하세요.";
-  $("#pw").insertAdjacentHTML("beforebegin", `<input type="text" id="gwho" autocomplete="name" maxlength="30" placeholder="코치님 이름 (예: 홍길동)">`);
+  // 큰 글자는 지금 할 일, 작은 글자는 여기가 어디인지. 칸 이름은 글을 쓰는 동안에도 보이게 칸 위에 둔다
+  $("#gate h2").textContent = PREVIEW ? "이름을 적어 주세요" : "이름과 비밀번호를 적어 주세요"; $("#gate p").textContent = "이름은 누가 평가했는지 담당자가 확인할 때 써요.";
+  $("#gate h2").insertAdjacentHTML("beforebegin", `<div class="gk">인스타그램 콘텐츠 코치 평가</div>`);
+  $("#pw").insertAdjacentHTML("beforebegin", `<label class="gl" for="gwho">이름</label><input type="text" id="gwho" autocomplete="name" maxlength="30" placeholder="예: 홍길동">${PREVIEW ? "" : `<label class="gl" for="pw">코치 비밀번호</label>`}`);
+  $("#pw").placeholder = "전달받은 비밀번호"; $("#gate .btn").textContent = "평가 시작하기";
   $("#gwho").value = WHO;
   if (PREVIEW){ $("#pw").hidden = true; $("#pw").value = sessionStorage.getItem(PWK) }      // 담당자는 이미 팀 비밀번호로 들어와 있다
 }
