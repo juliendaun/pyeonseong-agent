@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T08:32+09:00",
+ "generated_at": "2026-12-15T08:35+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -11349,7 +11349,8 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -13
+   "d_day": -13,
+   "decision": null
   },
   {
    "id": "1a23e23b919057f1",
@@ -18487,7 +18488,8 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": 0
+   "d_day": 0,
+   "decision": null
   },
   {
    "id": "1a23901a19eff432",
@@ -19827,7 +19829,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 1
+   "d_day": 1,
+   "decision": null
   },
   {
    "id": "1a276ba3ac49481c",
@@ -19884,7 +19887,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 1
+   "d_day": 1,
+   "decision": null
   },
   {
    "id": "1a22fc3b4e6178e9",
@@ -22770,7 +22774,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 1
+   "d_day": 1,
+   "decision": null
   },
   {
    "id": "1a276d102ba6264a",
@@ -22822,7 +22827,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 1
+   "d_day": 1,
+   "decision": null
   },
   {
    "id": "1a205db27c626102",
@@ -24516,7 +24522,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 1
+   "d_day": 1,
+   "decision": null
   },
   {
    "id": "1a233d9b90d48647",
@@ -25390,7 +25397,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 3
+   "d_day": 3,
+   "decision": null
   },
   {
    "id": "1a1f1009154b8705",
@@ -26868,7 +26876,8 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 9
+   "d_day": 9,
+   "decision": null
   },
   {
    "id": "1a23a32168849692",
@@ -28606,7 +28615,8 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 29
+   "d_day": 29,
+   "decision": null
   },
   {
    "id": "1a271a4a97907ecb",
@@ -30629,7 +30639,8 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": null
+   "d_day": null,
+   "decision": null
   },
   {
    "id": "1a252a2de11f58de",
@@ -37853,7 +37864,8 @@
    "hot_new": false,
    "miss": null,
    "not_news": true,
-   "d_day": null
+   "d_day": null,
+   "decision": null
   },
   {
    "id": "1a275ec08b8d5b5e",
@@ -37885,7 +37897,8 @@
    "hot_new": false,
    "miss": null,
    "not_news": true,
-   "d_day": null
+   "d_day": null,
+   "decision": null
   },
   {
    "id": "1a27697fc498de59",
@@ -37917,7 +37930,8 @@
    "hot_new": false,
    "miss": null,
    "not_news": true,
-   "d_day": null
+   "d_day": null,
+   "decision": null
   },
   {
    "id": "1a276cf279a2a695",
@@ -37949,7 +37963,8 @@
    "hot_new": false,
    "miss": null,
    "not_news": true,
-   "d_day": null
+   "d_day": null,
+   "decision": null
   }
  ]
 }
