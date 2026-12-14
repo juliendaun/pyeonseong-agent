@@ -715,23 +715,34 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 @media (max-width:760px){.cat{width:35px;right:66px}.dogwrap{width:44px;height:31px}}
 @media (max-width:1380px){.snowman{width:84px;right:8px}.snbubble{right:88px;bottom:104px}.snscore{right:10px;bottom:118px}}
 @media (max-width:760px){.snowman{width:64px;right:4px}.snbubble{right:66px;bottom:80px}.snscore{bottom:94px}}
-/* 행사: 편성 에이전트 롱리스트 불러오기 */
+/* 행사: 편성 에이전트 월간 편성표에서 이번 주 소재 불러오기 */
 .evpick{margin:0 0 22px;padding:0 0 20px;border-bottom:1px solid var(--line2)}
 .mform.ev .tplpick{display:none}
 .evhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
 .evhead .step{margin:0}.evhead .step span{font-weight:500;color:var(--faint);margin-left:6px;letter-spacing:0}
-.evbar{display:flex;gap:10px;align-items:center}
-.evbar input[type=search]{flex:1;height:42px;border:1px solid var(--line);border-radius:999px;padding:0 18px;font:inherit;font-size:14.5px;background:#fafaf8}
+.evwks{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px 8px;scrollbar-width:thin}
+.evwks button{flex:none;border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 15px;font:inherit;text-align:left;cursor:pointer;line-height:1.35}
+.evwks b{display:block;font-size:14px;font-weight:700;color:var(--ink)}.evwks small{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+.evwks em{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--hot);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.evwks button:hover{border-color:#b9b5ad}.evwks button.on{background:#111;border-color:#111}.evwks .on b{color:#fff}.evwks .on small{color:#c9c6c0}
+.evbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.evcats{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 auto}
+.evcats button{border:0;background:#f1efeb;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;color:var(--sub);cursor:pointer}
+.evcats button:hover{color:var(--ink)}.evcats button.on{background:#dbe6ff;color:var(--blue)}.evcats .c{font-size:12px;opacity:.7;margin-left:3px}
+.evbar input[type=search]{flex:0 1 210px;min-width:150px;height:36px;border:1px solid var(--line);border-radius:999px;padding:0 15px;font:inherit;font-size:13.5px;background:#fafaf8}
 .evbar input[type=search]:focus{outline:0;border-color:#111;background:#fff}
-.evpast{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--sub);white-space:nowrap}
-.evlist{margin-top:10px;max-height:330px;overflow-y:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+.evlist{margin-top:10px;max-height:470px;overflow-y:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
 .evlist .evmsg{padding:18px;color:var(--sub);font-size:13.5px;text-align:center}
-.evrow{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line2);background:#fff;padding:10px 16px;font:inherit;cursor:pointer}
+.evrow{display:grid;grid-template-columns:26px 84px minmax(0,1fr) auto auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line2);background:#fff;padding:10px 16px;font:inherit;cursor:pointer}
 .evrow:first-child{border-top:0}
 .evrow:hover{background:#faf7ef}
 .evrow .d{font-size:12.5px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
 .evrow .t{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .evrow .t small{display:block;font-size:12px;font-weight:500;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evrow .no{font-size:13px;font-weight:700;color:var(--faint);text-align:center;font-variant-numeric:tabular-nums}.evrow .no.top{background:#111;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px}
+.evrow .s{font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
+.evrow .tag{margin-left:7px;vertical-align:1px}
+.evmore{display:block;width:100%;border:0;border-top:1px solid var(--line2);background:#fafaf8;padding:12px;font:inherit;font-size:13px;font-weight:600;color:var(--sub);cursor:pointer}.evmore:hover{color:var(--ink)}
 .evrow .c{font-size:11.5px;font-weight:700;color:var(--sub);background:#efede8;border-radius:999px;padding:3px 9px;white-space:nowrap}
 #mkWait:empty{display:none}
 #mkWait{display:grid;gap:8px;margin-bottom:14px}
@@ -740,6 +751,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .mkwait .meta{margin:0;color:var(--ink2)}
 .mkwait .btn{margin-left:auto}
 .mkwait .spin{width:15px;height:15px;border:2px solid #bcd0ec;border-top-color:#2f6fd0;border-radius:50%;animation:sp 1s linear infinite;flex:none}
+@media(max-width:640px){.evhead .step span{display:none}.evrow{grid-template-columns:24px minmax(0,1fr) auto;gap:4px 10px;padding:11px 12px}.evrow .t{grid-row:1;grid-column:2}.evrow .s{grid-row:1;grid-column:3}.evrow .d{grid-row:2;grid-column:2;font-weight:500;color:var(--sub)}.evrow .c{grid-row:2;grid-column:3}.evrow .t{white-space:normal}.evbar input[type=search]{flex:1 1 100%}.evsel{flex-wrap:wrap}}
 .evsel{margin-top:12px;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:#faf7ef;font-size:14px}
 .evsel b{flex:1;min-width:0}
 /* 모든 버튼은 둥근 알약 모양 */
@@ -881,9 +893,10 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
     <div id="mkWait"></div>
     <form class="mform" id="mform">
       <div class="evpick" id="evPick" hidden>
-        <div class="evhead"><p class="step">📋 편성 에이전트 롱리스트 미리보기 <span>눌러서 고르면 아래 글 칸이 채워져요</span></p>
-          <a class="btn sm" href="https://parkmuseong.github.io/pyeonseong_eval/longlist_new.html" target="_blank" rel="noopener">편성 에이전트 열기 ↗</a></div>
-        <div class="evbar"><input id="evQ" type="search" placeholder="행사명, 장소, 분류로 찾기 (예: 오페라, 국립극장, 축제)" autocomplete="off"><label class="evpast"><input type="checkbox" id="evPast"> 지난 일정도</label></div>
+        <div class="evhead"><p class="step">📋 월간 편성표 <span>AI 평점 높은 순, 눌러서 고르면 아래 글 칸이 채워져요</span></p>
+          <a class="btn sm" href="https://parkmuseong.github.io/pyeonseong_eval/pyeonseong.html" target="_blank" rel="noopener">편성 에이전트 열기 ↗</a></div>
+        <div class="evwks" id="evWks"></div>
+        <div class="evbar"><div class="evcats" id="evCats"></div><input id="evQ" type="search" placeholder="모든 주에서 찾기" aria-label="모든 주에서 찾기" autocomplete="off"></div>
         <div class="evlist" id="evList"><div class="evmsg">불러오는 중…</div></div>
         <div class="evsel" id="evSel" hidden></div>
       </div>
@@ -1522,7 +1535,7 @@ function rulesHTML(){
 const HELP = {
   pick: "AI가 채점한 보도자료 목록이에요. 올릴 소재는 <b>🎨 시안 만들기</b>를 누르세요.",
   manual: "트라이브 콘텐츠 자료(링크, 글, 사진)를 넣으면 같은 형식의 시안을 만들어요.",
-  event: "편성 에이전트 롱리스트에서 행사를 불러오면 글이 채워져요. 사진은 주관사에서 받은 것을 넣어 주세요.",
+  event: "월간 편성표에서 이번 주에 시작하는 소재를 점수 높은 순으로 보여 줘요. 고르면 글이 채워지고, 사진은 주관사에서 받은 것을 넣어 주세요.",
   done: "인스타그램에 올린 콘텐츠예요. 눌러서 펼쳐 보세요.",
   rules: "AI가 소재 점수를 매기는 기준이에요.",
 };
@@ -1569,7 +1582,7 @@ function render(){
   // 직접 만들기: 맥이 아직 받지 않은 자료는 '시안' 탭의 직접 만든 시안 칸에 '자료 받는 중'으로 보여 준다
   const waitList = Object.values(MANUAL).filter(m => !DB.items.some(it => it.id === m.id) && DEC[m.id]?.at(-1)?.action !== "hold"
     && Date.now() - new Date(m.at) < 59 * 864e5);      // 60일이 지나 목록에서 정리된 자료가 '받는 중'으로 되살아나지 않게
-  const waitHTML = m => `<div class="item" style="display:flex;align-items:center;gap:10px;padding:14px 18px"><h2 style="font-size:16px;margin:0">${esc(m.title)}</h2><span class="tag blue">자료 받는 중</span><span class="meta" style="margin:0">${fmt(m.at)} 요청, 3~5분 뒤 시안이 저절로 올라옵니다</span></div>`;
+  const waitHTML = m => `<div class="item" style="display:flex;align-items:center;gap:10px;padding:14px 18px"><h2 style="font-size:16px;margin:0">${esc(m.title.replace(/^[^/]+\/\s*/, ""))}</h2><span class="tag blue">자료 받는 중</span><span class="meta" style="margin:0">${fmt(m.at)} 요청, 3~5분 뒤 시안이 저절로 올라옵니다</span></div>`;
   by.keep.sort((a, b) => (effDec(a.rep)?.at || "") < (effDec(b.rep)?.at || "") ? 1 : -1);      // 최근에 보관한 것부터
   const byDate = (a, b) => (a.rep.key_date || "9999") < (b.rep.key_date || "9999") ? -1 : 1;
   by.draft.sort(byDate);
@@ -1917,54 +1930,114 @@ document.addEventListener("click", e => {
   }
 });
 
-/* ── 행사: 편성 에이전트 롱리스트(공개 데이터 파일)에서 골라 글 칸을 채운다. 사진은 직접 넣는다 ── */
-const EV_SRC = "https://parkmuseong.github.io/pyeonseong_eval/longlist_new_data.js";
-let EV = null, EV_PICK = null, EV_MODE = false;
+/* ── 행사: 편성 에이전트의 월간 편성표(공개 데이터 파일)에서 골라 글 칸을 채운다. 사진은 직접 넣는다.
+   오늘이 든 주를 먼저 보여 주고, 주가 바뀌면 저절로 다음 주차로 넘어간다. 점수는 편성 에이전트의 AI 평점 ── */
+const EV_BASE = "https://parkmuseong.github.io/pyeonseong_eval/";
+let EV = null, EV_PICK = null, EV_MODE = false, EV_WK = "", EV_CAT = "", EV_MAX = 10;      // EV_WK: 직접 고른 주의 월요일 ("" = 이번 주)
 function setEventMode(on){
   EV_MODE = on;
   $("#evPick").hidden = !on;
   const fm = $("#mform"); fm.classList.toggle("ev", on);
   if (on){ fm.elements.template.value = "person";
-    $("#hText").textContent = "행사 소개, 일정, 장소, 티켓, 참여 아티스트를 적어 주세요. 롱리스트에서 고르면 저절로 채워져요";
+    $("#hText").textContent = "행사 소개, 일정, 장소, 티켓, 참여 아티스트를 적어 주세요. 편성표에서 고르면 저절로 채워져요";
     $("#hPhoto").textContent = "주관사에서 받은 사진 (포스터, 현장, 행사 이미지). 5장 이상이면 좋아요";
     fm.elements.credit.placeholder = "예: 국립극장, 주최사 이름";
   } else { fm.elements.credit.placeholder = "예: ㈜마노엔터테인먼트"; tplChanged() }
+  if (on){ EV_WK = ""; EV_CAT = "" }                   // 탭을 열면 늘 이번 주부터
   if (on && !EV){
     EV = [];
-    fetch(EV_SRC + "?v=" + new Date().toISOString().slice(0, 10)).then(r => r.text()).then(t => {
-      const j = JSON.parse(t.slice(t.indexOf("{", t.indexOf("window.LONGLIST")), t.lastIndexOf("}") + 1));
-      EV = (j.works || []).filter(w => w["제목"]);
-      $("#evQ").placeholder = `행사명, 장소, 분류로 찾기 · ${EV.length.toLocaleString("ko")}건 (${j.generated_at} 기준)`;
-      evList();
-    }).catch(() => { $("#evList").innerHTML = `<div class="evmsg">편성 에이전트 목록을 불러오지 못했어요. 아래 칸에 직접 넣어도 돼요.</div>` });
-  }
+    const v = "?v=" + kst(Date.now());
+    fetch(EV_BASE + "longlist_data.js" + v).then(r => r.text()).then(t => {
+      EV = evParse(t, "window.LONGLIST_DATASETS").flatMap(d => (d.works || []).map(w => evItem(w, d)));
+      if (!EV.length) throw 0;
+      evRender(true);
+      // 찾기용: 편성표에 없는 롱리스트 소재도 함께 찾는다
+      fetch(EV_BASE + "longlist_new_data.js" + v).then(r => r.text()).then(t => {
+        const have = new Set(EV.map(x => evKey(x.t)));
+        EV.push(...evParse(t, "window.LONGLIST").works.filter(w => w["제목"] && !have.has(evKey(w["제목"]))).map(w => evItem({...w, 콘텐츠명: w["제목"], 시작일: w["공개일_정규화"] || w["공개일"], 장소지역: w["국가"],
+          예매관람: w["편성"], 출연작가: w["출연"], 주최기획: w["감독"], 개요: w["줄거리"], 평점: null}, {label: w["카테고리"], extra: true})));
+        if ($("#evQ").value.trim()) evRender();
+      }).catch(() => {});
+    }).catch(() => { EV = null; $("#evList").innerHTML = `<div class="evmsg">편성표를 불러오지 못했어요. 아래 칸에 직접 넣어도 돼요.</div>` });
+  } else if (on && EV.length) evRender(true);
 }
-const evDate = w => (w["공개일_정규화"] || w["공개일"] || "").slice(0, 10);
-function evList(){
+// 데이터 파일은 'window.이름 = {…};' 꼴이다. 그 값만 잘라 읽는다 (코드로 실행하지 않는다)
+function evParse(t, name){
+  const i = t.indexOf(name + " ="), j = t.slice(i).search(/[[{]/) + i, e = t.indexOf(";\nwindow.", j);
+  return JSON.parse(t.slice(j, e > 0 ? e : t.lastIndexOf(t[j] === "[" ? "]" : "}") + 1));
+}
+const kst = ms => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10);
+const addDay = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
+const monOf = d => addDay(d, -((new Date(d).getUTCDay() + 6) % 7));             // 그 날이 든 주의 월요일
+const wkName = mon => { const t = addDay(mon, 3); return `${+t.slice(5, 7)}월 ${Math.ceil(+t.slice(8) / 7)}주차` };      // 두 달에 걸친 주는 목요일이 든 달로 센다
+const evKey = t => String(t || "").replace(/\[[^\]]*\]|\([^)]*\)/g, "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+// 편성팀끼리 쓰는 메모가 든 문장은 소개 글에서 뺀다 (시안 글에 섞이지 않게)
+const evDesc = t => String(t || "").split(/(?<=[.!?])\s+/).filter(x => !/윈도우|창 안에서|이번 창|직전 회차에|지난 회차|수집 데이터|상품 페이지|입력 개요|비어 있음|편성회의|화제성|평점|본 목록|이 목록/.test(x)).join(" ").trim();
+let EV_N = 0;
+function evItem(w, ds){
+  const ds2 = String(w["공개일"] || w["시작일"] || w["출간일"] || ""), range = String(w["기간"] || "").match(/\d{4}-\d\d-\d\d/g) || [];
+  const day = (ds2.match(/\d{4}-\d\d-\d\d/) || [""])[0], cat = String(ds.label || "기타").replace("·", "/");
+  return {id: "e" + EV_N++, t: String(w["콘텐츠명"] || "").trim(), cat, extra: !!ds.extra, day, when: range[1] ? `${range[0]} ~ ${range[1]}` : day ? day : String(w["기간"] || ds2).replace(/\s*\(.*$/, ""), end: range[1] || "", score: w["평점"] === null || isNaN(+w["평점"]) ? null : +w["평점"],
+    sub: w["유형"] || w["종목"] || w["분류"] || w["장르"] || "", genre: w["장르"] || w["형태장르"] || w["장르형태"] || w["세부/리그"] || "",
+    place: w["장소지역"] || w["개최지"] || w["플랫폼"] || w["출판사"] || "", ticket: w["예매관람"] || w["중계"] || "", who: w["출연진"] || w["출연작가"] || w["주요참가"] || w["저자역자"] || "",
+    by: w["주최주관"] || w["주최기획"] || w["주최"] || w["감독"] || w["출판사"] || "", desc: evDesc(w["개요"] || w["줄거리"]), url: w.URL || ""};
+}
+// 날짜 이름표: 개봉, 공개, 오픈, 출간, 행사
+const evType = x => x.cat === "영상" ? (x.sub === "영화" ? "개봉" : "공개") : x.cat === "도서" ? "출간" : /전시/.test(x.cat + x.sub) && x.sub !== "공연" ? "오픈" : "행사";
+// 이미 가진 소재인지: 시안이나 보도자료 메일의 제목과 견준다
+function evHave(x){
+  const inq = (x.t.match(/[《〈<«'‘]([^》〉>»'’]+)[》〉>»'’]/) || [])[1], ks = [evKey(x.t), evKey(inq)].filter(Boolean);
+  const same = k => k && ks.some(a => a === k || (Math.min(a.length, k.length) >= 5 && (a.includes(k) || k.includes(a))));
+  const l = DB.items.filter(it => !it.not_news && same(evKey(String(it.title || "").replace(/^[^/]+\/\s/, ""))));
+  const has = st => l.find(it => st.includes(eff(it)) && (it.card || eff(it) === "제작"));
+  const done = has(["발행"]), made = has(["검수", "제작", "수정 중", "보관"]), mail = l.find(it => it.source !== "manual");
+  return done ? {it: done, go: 1, tag: "발행함", c: "green"} : made ? {it: made, go: 1, tag: "시안 있음", c: "blue"} : mail ? {it: mail, tag: "보도자료 있음", c: "amber"} : null;
+}
+function evRender(fresh){
   if (!EV || !EV.length) return;
-  const q = $("#evQ").value.trim().toLowerCase(), past = $("#evPast").checked;
-  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-  const hit = EV.filter(w => (past || !/^\d{4}-\d\d-\d\d$/.test(evDate(w)) || evDate(w) >= today)
-    && (!q || [w["제목"], w["국가"], w["카테고리"], w["장르"], w["감독"]].join(" ").toLowerCase().includes(q)))
-    .sort((a, b) => (evDate(a) || "9999") < (evDate(b) || "9999") ? -1 : 1).slice(0, 80);
-  $("#evList").innerHTML = hit.map(w => `<button type="button" class="evrow" data-ev="${esc(w.id)}"><span class="d">${esc(evDate(w) ? mdw(evDate(w)) : "날짜 미정")}</span>
-    <span class="t">${esc(w["제목"])}<small>${esc(w["국가"] || "")}</small></span><span class="c">${esc(w["카테고리"] || "")}</span></button>`).join("")
-    || `<div class="evmsg">찾는 행사가 없어요. 아래 칸에 직접 넣어도 돼요.</div>`;
+  if (fresh) EV_MAX = 10;
+  const now = monOf(kst(Date.now())), wk = EV_WK || now, sun = addDay(wk, 6), q = $("#evQ").value.trim().toLowerCase();
+  const tab = EV.filter(x => !x.extra), days = tab.map(x => x.day).filter(Boolean).sort();
+  const wks = []; for (let d = monOf(days[0] < now ? days[0] : now); d <= days.at(-1); d = addDay(d, 7)) wks.push(d);
+  if (!wks.includes(now)) wks.push(now);
+  $("#evWks").innerHTML = wks.map(d => `<button type="button" data-evwk="${d}" class="${!q && d === wk ? "on" : ""}"><b>${wkName(d)}${d === now ? "<em>이번 주</em>" : ""}</b><small>${md(d)} ~ ${md(addDay(d, 6))}</small></button>`).join("");
+  if (fresh){ const b = $("#evWks .on"); if (b) $("#evWks").scrollLeft = b.offsetLeft - $("#evWks").offsetLeft - 130 }
+  const best = (a, b) => (b.score ?? -1) - (a.score ?? -1) || (a.day < b.day ? -1 : 1);
+  const on = x => x.day < wk && x.end >= wk;                              // 전에 시작했지만 이 주에도 하고 있는 것
+  const week = q ? EV.filter(x => [x.t, x.place, x.cat, x.sub, x.genre, x.by, x.who].join(" ").toLowerCase().includes(q)) : tab.filter(x => x.day >= wk && x.day <= sun);
+  const run = q ? [] : tab.filter(on), cats = [...new Set(week.map(x => x.cat))].sort((a, b) => evOrd(a) - evOrd(b));
+  if (EV_CAT && EV_CAT !== "run" && !cats.includes(EV_CAT) || (EV_CAT === "run" && !run.length)) EV_CAT = "";
+  const chip = (k, name, n) => `<button type="button" data-evcat="${esc(k)}" class="${EV_CAT === k ? "on" : ""}">${esc(name)}<span class="c">${n}</span></button>`;
+  $("#evCats").innerHTML = chip("", "전체", week.length) + cats.map(c => chip(c, c, week.filter(x => x.cat === c).length)).join("") + (run.length ? chip("run", "전에 시작해 진행 중", run.length) : "");
+  const past = x => x.day && (x.end || x.day) < kst(Date.now()) ? 1 : 0;
+  const l = (EV_CAT === "run" ? run : EV_CAT ? week.filter(x => x.cat === EV_CAT) : week).sort((a, b) => (q ? past(a) - past(b) : 0) || best(a, b));
+  $("#evList").innerHTML = l.slice(0, EV_MAX).map((x, i) => { const h = evHave(x);
+    return `<button type="button" class="evrow" data-ev="${x.id}" title="${esc(x.desc)}"><span class="no${!q && i < 3 ? " top" : ""}">${i + 1}</span><span class="d">${esc(x.day ? mdw(x.day) : openYm(x.when))}</span>
+    <span class="t">${esc(x.t)}${h ? `<span class="tag ${h.c}">${h.tag}</span>` : ""}<small>${esc([x.sub !== x.cat ? x.sub : "", x.place].filter(Boolean).join(" / "))}</small></span><span class="c">${esc(x.cat)}</span><span class="s" title="편성 에이전트 AI 평점 (10점 만점)">${x.score == null ? "" : x.score.toFixed(1)}</span></button>` }).join("")
+    + (l.length > EV_MAX ? `<button type="button" class="evmore" data-evmore="1">더 보기 (${l.length - EV_MAX}건)</button>` : "")
+    || `<div class="evmsg">${q ? "찾는 소재가 없어요. 아래 칸에 직접 넣어도 돼요." : "이 주에는 편성표에 올라온 소재가 없어요. 다른 주를 눌러 보세요."}</div>`;
 }
-$("#evQ").addEventListener("input", evList);
-$("#evPast").addEventListener("change", evList);
-$("#evList").addEventListener("click", e => {
-  const b = e.target.closest("[data-ev]"); if (!b) return;
-  const w = EV.find(x => x.id === b.dataset.ev); if (!w) return;
-  EV_PICK = w; const y0 = scrollY;
-  const el = $("#mform").elements, line = (k, v) => v ? `${k}: ${v}` : "";
-  el.text.value = [w["제목"], line("일정", w["공개일"]), line("장소", w["국가"]), line("분류", [w["카테고리"], w["장르"]].filter(Boolean).join(" / ")),
-    line("티켓", w["편성"]), line("출연·참여", w["출연"]), line("주최·제작", w["감독"]), "", w["줄거리"] || ""].filter((x, i) => x || i === 7).join("\n").trim();
-  el.links.value = String(w.URL || "").split(/\s*;\s*/).filter(Boolean).join("\n");
-  if (!el.credit.value && w["감독"]) el.credit.value = String(w["감독"]).split(/[(,/]/)[0].trim();
+const evOrd = c => { const i = ["영상", "공연/전시", "빅이벤트", "스포츠", "도서"].indexOf(c); return i < 0 ? 9 : i };
+const openYm = s => { const m = /^(\d{4})-(\d\d)/.exec(s || ""); return m ? `${+m[2]}월 중` : "날짜 미정" };
+$("#evQ").addEventListener("input", () => { EV_CAT = ""; evRender(true) });
+$("#evPick").addEventListener("click", e => {
+  const b = e.target.closest("[data-ev],[data-evwk],[data-evcat],[data-evmore]"); if (!b) return;
+  if (b.dataset.evwk){ EV_WK = b.dataset.evwk === monOf(kst(Date.now())) ? "" : b.dataset.evwk; EV_CAT = ""; $("#evQ").value = ""; $("#evList").scrollTop = 0; EV_MAX = 10; return evRender() }
+  if (b.dataset.evcat !== undefined){ EV_CAT = b.dataset.evcat; $("#evList").scrollTop = 0; EV_MAX = 10; return evRender() }
+  if (b.dataset.evmore){ EV_MAX += 30; return evRender() }
+  const x = EV.find(x => x.id === b.dataset.ev); if (!x) return;
+  EV_PICK = x; const y0 = scrollY;
+  const el = $("#mform").elements, line = (k, v) => v ? `${k}: ${v}` : "", same = x.cat === "영상" ? "감독" : x.cat === "도서" ? "출판사" : "주최·제작";
+  el.text.value = [x.t, line("일정", x.when), line(x.cat === "영상" ? "극장·플랫폼" : "장소", x.cat === "도서" ? "" : x.place), line("분류", [...new Set([x.cat, x.sub, x.genre])].filter(Boolean).join(" / ")),
+    line(x.cat === "스포츠" ? "중계" : "티켓", x.ticket), line(x.cat === "도서" ? "지은이" : "출연·참여", x.who), line(same, x.by)].filter(Boolean).join("\n") + (x.desc ? "\n\n" + x.desc : "");
+  el.links.value = String(x.url).split(/\s*;\s*/).filter(u => /^https?:/.test(u)).join("\n");
+  el.credit.value = x.cat === "영상" ? "" : String(x.by).split(/[(,/]/)[0].replace(/^(제작|주최|주관)\s+/, "").trim();
+  const h = evHave(x);
   $("#evSel").hidden = false;
-  $("#evSel").innerHTML = `<span>✓</span><b>${esc(w["제목"])}</b><span class="tag">${esc(evDate(w) ? mdw(evDate(w)) : "날짜 미정")}</span><button type="button" class="btn ghost sm" id="evClear">지우기</button>`;
-  toast("아래 글 칸을 채웠어요. 주관사 사진을 넣고 시안 만들기를 누르세요.");
+  $("#evSel").innerHTML = `<span>✓</span><b>${esc(x.t)}</b><span class="tag">${esc(x.day ? `${evType(x)} ${mdw(x.day)}` : openYm(x.when))}</span>`
+    + (h ? h.go ? `<button type="button" class="btn sm" data-goto="${esc(h.it.id)}">${h.tag === "발행함" ? "발행한 콘텐츠 보기" : "만든 시안 보기"} →</button>` : `<button type="button" class="btn sm" data-detail="${esc(h.it.id)}">받은 보도자료 보기</button>` : "")
+    + `<button type="button" class="btn ghost sm" id="evClear">지우기</button>`;
+  toast(h ? h.go ? "이미 만든 시안이 있는 소재예요. 새로 만들 때만 아래 글로 계속하세요." : "받은 보도자료가 있는 소재예요. 사진이 함께 왔는지 먼저 확인해 보세요." : "아래 글 칸을 채웠어요. 주관사 사진을 넣고 시안 만들기를 누르세요.");
   b.blur(); requestAnimationFrame(() => scrollTo(0, y0));            // 화면은 그 자리에 (아래로 떨어지지 않게)
 });
 $("#mkWait").addEventListener("click", e => { const b = e.target.closest("[data-gosrc]"); if (b){ setSrc(b.dataset.gosrc); showTab("draft"); scrollTo(0, 0) } });
@@ -2074,8 +2147,8 @@ $("#mform").onsubmit = async e => {
   const links = f.links.split(/\s+/).filter(u => /^https?:\/\//.test(u));
   const auto = (f.text.trim().split("\n").find(l => l.trim()) || PHOTOS[0]?.name || links[0] || "").trim().slice(0, 40);
   f.title = `${{new: "신작 소개", expert: "전문가 픽"}[f.template] || "화제작"} / ${auto || new Date().toLocaleDateString("ko")}`;
-  if (EV_MODE) f.title = `행사 / ${(EV_PICK?.["제목"] || auto || new Date().toLocaleDateString("ko")).slice(0, 40)}`;
-  const evd = EV_MODE && EV_PICK && /^\d{4}-\d\d-\d\d$/.test(evDate(EV_PICK)) ? evDate(EV_PICK) : "";
+  if (EV_MODE) f.title = `행사 / ${(EV_PICK?.t || auto || new Date().toLocaleDateString("ko")).slice(0, 40)}`;
+  const evd = EV_MODE && EV_PICK?.day || "";
   const cards = [];      // 12/10: 첫 화면은 글, 사진 통으로만. 작품별 수정은 시안이 나온 뒤 카드마다 한다
   if (!links.length && !f.text.trim() && !PHOTOS.length && !DOCS.length && !cards.length) return toast("링크, 글, 사진, 자료 파일 중 하나 이상 넣어 주세요");
   const nFiles = PHOTOS.length + DOCS.length + cards.reduce((n, c) => n + c.photos.length + (c.logo ? 1 : 0), 0);
@@ -2121,7 +2194,7 @@ $("#mform").onsubmit = async e => {
     }
     if (DOCS.length) f.text = (f.text || "") + "\n\n<<DOCS>>" + JSON.stringify(docMeta);
     st.textContent = "자료 저장 중…";
-    const r = await post({action: "manual", id, template: tplSend, title: f.title.trim(), kind: EV_MODE ? "행사" : {new: "신작", expert: "전문가 픽"}[f.template] || "화제작", date: evd, date_type: evd ? (EV_PICK["카테고리"] === "전시" ? "오픈" : "행사") : "",
+    const r = await post({action: "manual", id, template: tplSend, title: f.title.trim(), kind: EV_MODE ? "행사" : {new: "신작", expert: "전문가 픽"}[f.template] || "화제작", date: evd, date_type: evd ? evType(EV_PICK) : "",
       links, text: f.text, credit: f.credit.trim(), note: f.note.trim(), files});
     MANUAL[id] = {id, title: f.title.trim(), at: r.at}; setSrc(EV_MODE ? "event" : "manual");
     (DEC[id] = DEC[id] || []).push({at: r.at, action: "make", note: "", link: "", who: ""});
@@ -2443,7 +2516,7 @@ async function boot(){
   const busy = () => DB.items.some(it => ["제작", "수정 중"].includes(eff(it)) || (eff(it) === "발행" && igWait(it)))
     || Object.values(MANUAL).some(m => !DB.items.some(it => it.id === m.id) && Date.now() - new Date(m.at) < 864e5);
   setInterval(() => { if (!document.hidden){ n++; refresh(busy() || n % 6 === 0) } }, 10000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(true) });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden){ refresh(true); if (EV_MODE) evRender() } });      // 주가 바뀌었으면 편성표도 이번 주로
   setInterval(renderLive, 30000);
   // 페이지(index.html)가 새로 올라오면 브라우저에 남은 예전 화면 대신 저절로 새 화면으로 바꾼다
   // 새 버전 확인: 지금 돌고 있는 스크립트와 서버의 최신 스크립트를 비교한다
