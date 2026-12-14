@@ -398,9 +398,6 @@ body:has(.modal.on), body:has(.light.on){overflow:hidden}
 .sharebanner a{margin-left:auto;font-size:13px;color:var(--sub)}
 body.coach .live,body.coach .snowman,body.coach .dogwrap,body.coach .snbubble,body.coach .dogbub,body.coach .paw,body.coach #gen{display:none!important}
 body.coach main{padding-top:18px}
-.wkrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.wk{display:inline-flex;gap:5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-size:13px;color:var(--sub);margin-right:6px}
-.wk b{color:var(--ink)}.wk.good b{color:var(--green)}.wk.low b{color:var(--red)}
 .vax{display:flex;gap:6px 14px;flex-wrap:wrap;margin-bottom:6px}
 .sharebanner.coach{background:#fff;border-color:var(--line);padding:16px 20px;gap:4px 12px}
 .sharebanner.coach b{font-size:16.5px;letter-spacing:-.02em;flex:1 1 60%}
@@ -1315,7 +1312,7 @@ function canDrop(it, c, i){
 }
 /* ── 코치 평가 (12/14, PO 컨펌 대신): 코치가 ?coach 링크에서 기준 4개에 1~5점을 준다.
    VMIN명 이상 평가하고 평균이 VPASS점 이상이면 '선정', 선정된 시안은 평균 높은 순으로 순위가 붙는다. 트라이브 시안은 평가 없이 바로 발행 ── */
-const VMIN = 3, VPASS = 3.5, WEEK_GOAL = 3;
+const VMIN = 3, VPASS = 3.5;
 const CQ = [["시의성", "지금 소개하기 좋은 때인가요?"], ["화제성", "사람들이 관심 가질 만한가요?"],
   ["경험 가능", "직접 보러 가거나 즐길 수 있나요?"], ["저장/공유", "저장하거나 친구에게 보내고 싶나요?"]];
 const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
@@ -1369,13 +1366,6 @@ async function sendVote(id, b){
     VOTES = r.votes; delete CV[id]; LAST_HTML = ""; render(); toast("평가를 보냈습니다. 고맙습니다!");
     const nx = document.querySelector("#draft .cform"); if (nx) nx.closest("article").scrollIntoView({block: "start"}); else scrollTo(0, 0);
   }catch(e){ LAST_HTML = ""; render(); b.disabled = false; b.textContent = "평가 보내기"; toast("보내지 못했습니다: " + (e.message || "연결 오류")) }
-}
-// 이번 주(월~일) 발행 수와 쌓아 둔 시안
-function weekLine(by){
-  const k = new Date(Date.now() + 9 * 3600e3), mon = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate() - (k.getUTCDay() + 6) % 7) - 9 * 3600e3;
-  const pub = by.done.filter(g => +new Date(effDec(g.rep)?.at || 0) >= mon).length;
-  const q = by.draft.filter(g => ["pick", "ready"].includes(phaseIt(g.rep, g.st))).length;
-  return `<span class="wk ${pub >= WEEK_GOAL ? "good" : ""}">이번 주 발행 <b>${pub} / ${WEEK_GOAL}</b></span><span class="wk ${q ? "" : "low"}">발행 대기 <b>${q}개</b>${q ? ` (매일 올리면 ${q}일치)` : ""}</span>`;
 }
 function draftHTML(g, warn){
   const it = g.rep, c = it.card, st = g.st, d = lastDec(it);
@@ -1572,8 +1562,8 @@ const HELP = {
   done: "인스타그램에 올린 콘텐츠예요. 눌러서 펼쳐 보세요.",
   rules: "AI가 소재 점수를 매기는 기준이에요.",
 };
-const draftHelp = by => `<span class="wkrow">${weekLine(by)}</span>` + (SRC === "manual" ? "트라이브 시안은 평가 없이 확인하고 바로 발행해요."
-  : `코치 ${VMIN}명 이상이 평가해 평균 ${VPASS}점 이상이면 선정돼요. ${VOTES ? `<button class="btn sm" data-copylink="coach">🔗 코치 평가 링크 복사</button> ` : `<b>코치 평가는 아직 켜기 전이에요.</b> `}<button class="btn sm" data-copylink="po">👀 PO와 함께 보기 링크 복사</button>`);
+const draftHelp = () => (SRC === "manual" ? "트라이브 시안은 평가 없이 확인하고 바로 발행해요."
+  : `코치 ${VMIN}명 이상이 평가해 평균 ${VPASS}점 이상이면 선정돼요. ${VOTES ? `<button class="btn sm" data-copylink="coach">🔗 코치 평가 링크 복사</button> ` : `<b>코치 평가는 아직 켜기 전이에요.</b> `}<button class="btn sm" data-copylink="po">📊 평가 결과 링크 복사</button>`);
 let LAST_HTML = "", VIEW = "all";
 const SORTS = [["new", "최근 받은 순"], ["soon", "개봉·오픈 임박 순"], ["hi", "AI 점수 높은 순"], ["lo", "AI 점수 낮은 순"]];
 let SORT_OPEN = false;
@@ -1629,7 +1619,7 @@ function render(){
   $("#n-draft").textContent = nGo ? `대기 ${nGo}` : by.draft.length || "";
   $("#n-done").textContent = by.done.length;
 
-  $("#tabhelp").innerHTML = KEEP ? "지우기 아까운 시안을 모아 두는 곳이에요. <b>📤 꺼내기</b>를 누르면 시안 목록으로 돌아가요." : TAB === "draft" ? draftHelp(by) : HELP[TAB]; $("#tabhelp").hidden = !HELP[TAB];
+  $("#tabhelp").innerHTML = KEEP ? "지우기 아까운 시안을 모아 두는 곳이에요. <b>📤 꺼내기</b>를 누르면 시안 목록으로 돌아가요." : TAB === "draft" ? draftHelp() : HELP[TAB]; $("#tabhelp").hidden = !HELP[TAB];
   $("#filters").hidden = !["pick", "draft", "done"].includes(TAB);
   const srcList = TAB === "done" ? by.done : by.draft;
   const nW = k => TAB === "draft" ? waitList.filter(m => /^행사 \//.test(m.title) === (k === "event")).length : 0;
@@ -1657,7 +1647,7 @@ function render(){
   const html = {
     pick: shown.map(itemHTML).join("") || `<div class="empty">${VIEW === "rec" ? "AI 추천 소재가 없습니다." : "해당하는 메일이 없습니다."}</div>`,
     draft: COACH ? coachHTML(by.draft)
-      : SHARE ? `<div class="sharebanner"><b>👀 시안 함께 보기</b><span>${weekLine(by)}</span><a href="${location.pathname}">전체 페이지 열기</a></div>`
+      : SHARE ? `<div class="sharebanner"><b>📊 코치 평가 결과</b><span>점수가 높은 순이에요.</span><a href="${location.pathname}">전체 페이지 열기</a></div>`
         + (phased(by.draft, g => draftHTML(g)) || `<div class="empty">시안이 없습니다.</div>`)
       : KEEP ? by.keep.map(g => draftHTML(g)).join("") || `<div class="empty">보관한 시안이 없습니다. 시안의 <b>📦 보관</b>을 누르면 여기에 모여요.</div>`
       : split(by.draft, g => draftHTML(g, warn[g.rep.id]), waiting,
@@ -1862,7 +1852,7 @@ document.addEventListener("click", e => {
   }
   if (t.dataset.copylink){
     const co = t.dataset.copylink === "coach";
-    navigator.clipboard?.writeText(pageLink(co ? "coach" : "po")).then(() => toast(co ? "코치 평가 링크를 복사했습니다. 코치 비밀번호와 함께 보내 주세요." : "함께 보기 링크를 복사했습니다. 보기만 되는 화면이에요. 팀 비밀번호로 들어와요."));
+    navigator.clipboard?.writeText(pageLink(co ? "coach" : "po")).then(() => toast(co ? "코치 평가 링크를 복사했습니다. 코치 비밀번호와 함께 보내 주세요." : "평가 결과 링크를 복사했습니다. 보기만 되는 화면이에요. 팀 비밀번호로 들어와요."));
     return;
   }
   if (t.dataset.cs){ const id = t.dataset.cs; (CV[id] = CV[id] || [...(voteOf({id}).mine?.s || [])])[+t.dataset.q] = +t.dataset.n; keepPlace(id); return }
