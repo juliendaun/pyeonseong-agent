@@ -475,6 +475,13 @@ body.share .tabsbar, body.share #tabhelp, body.share #filters{display:none}
 .slides .sw img{display:block}
 .slides .sedit{position:absolute;left:10px;bottom:10px;border:0;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font:inherit;font-size:12px;font-weight:700;padding:3px 10px;line-height:1.35;cursor:pointer;opacity:.9}
 .slides .sedit:hover{opacity:1;background:#111}
+/* 낱장 수정: 장마다 고칠 점을 담아 두었다가 한 번에 보낸다 */
+.slides .sw.held img{outline:3px solid var(--blue);outline-offset:-3px}.slides .sw.held .sedit{background:var(--blue);opacity:1}
+.ebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 2px;padding:8px 8px 8px 16px;background:#dbe6ff;border-radius:14px;color:var(--ink2);font-size:13.5px}
+.ebar span{flex:1;min-width:180px}.ebar b{color:var(--blue)}
+.slides .sw.fix img{filter:brightness(.55)}
+.slides .sw.fix::after{content:"고치는 중";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;pointer-events:none}
+.fixbar{display:flex;align-items:center;gap:8px;margin:6px 0 2px;font-size:13.5px;color:var(--sub)}.fixbar .spin{display:inline-block;width:14px;height:14px;border:2px solid #ccc;border-top-color:var(--ink);border-radius:50%;animation:sp 1s linear infinite;flex:none}
 #mHelp .mslide{display:block;width:120px;aspect-ratio:4/5;object-fit:cover;border-radius:8px;margin:8px 0 4px}
 #modal.regmode .box{width:min(640px,100%);max-height:90vh;overflow:auto;overscroll-behavior:contain}
 #modal.regmode #mHelp{display:flex;gap:14px;align-items:center}
@@ -973,7 +980,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
     <div class="drop sm" id="rdrop"><input type="file" id="rfiles" accept="image/*,application/pdf,.pdf" multiple><span>📎 바꿔 넣을 사진이나 PDF 첨부 (선택), 눌러서 고르거나 끌어다 놓기</span></div>
     <div class="thumbs" id="rthumbs"></div>
   </div>
-  <div class="row"><button class="btn ghost" data-close>취소</button><button class="btn ok" id="mOk">확인</button></div>
+  <div class="row"><button class="btn ghost" id="mDrop" hidden>이 장 담은 것 빼기</button><button class="btn ghost" data-close>취소</button><button class="btn ok" id="mOk">확인</button></div>
 </div></div>
 
 <div class="modal" id="dmodal"><div class="box">
@@ -1067,7 +1074,7 @@ function eff(it){
   const d = effDec(it), card = it.card;
   if (!d) return it.source === "manual" && card ? "검수" : it.ai_status || it.status;
   if (d.action === "make") return card ? "검수" : "제작";
-  if (d.action === "redo") return card && new Date(card.created_at) >= new Date(d.at) ? "검수" : "수정 중";
+  if (d.action === "redo") return card && new Date(card.done_at || card.created_at) >= new Date(d.at) ? "검수" : "수정 중";
   // 시안을 지운 뉴스레터는 흔적 없이 처음 받은 상태로 보인다 (직접 만든 시안은 목록에서 사라진다)
   if (d.action === "hold" && d.note === KEPT && card) return "보관";
   if (d.action === "hold") return d.note === DEL ? (it.source === "manual" ? "삭제" : it.ai_status || it.status) : "보류";
@@ -1503,12 +1510,21 @@ async function sendVotes(){
   $("#cdoneMsg").textContent = `시안 ${ok}개의 평가가 담당자에게 전달됐어요. 이제 창을 닫아도 돼요.` + (closed ? ` (${closed}개는 그사이 평가가 끝나 제외됐어요.)` : "");
   $("#cdone").classList.add("on"); $("#cdone .btn").focus();
 }
+/* ── 낱장 수정 담아 두기: {시안 id: {장 번호(0부터): {reg: {자리: 사진}, text, credit, icon, note}}} ── */
+let EDITS = {}, ESEND = "";
+const heldOf = id => Object.keys(EDITS[id] || {}).map(Number).sort((a, b) => a - b);
+const nums = l => l.map(i => `${i + 1}장`).join(", ");
+// 고치는 중인 장: 요청 글의 '[2장 수정]' 표시. 전체 수정 요청이면 빈 목록 (모든 장)
+const fixTargets = note => /\[전체 수정\]/.test(note || "") ? [] : [...new Set([...String(note || "").matchAll(/\[(\d+)장 (?:수정|삭제)\]/g)].map(m => +m[1] - 1))];
 function draftHTML(g, warn){
   const it = g.rep, c = it.card, st = g.st, d = lastDec(it);
   const failed = it.card_error && !(d && new Date(d.at) > new Date(it.card_error_at || 0));
-  const body = c && st !== "수정 중"
-    ? `<div class="slides">${c.slides.map((s,i) => `<div class="sw"><img loading="lazy" src="${esc(s)}?v=${esc(c.v || c.created_at)}" data-id="${it.id}" data-i="${i}" alt="${i+1}번째 장">${st === "검수" && decOn() && !SHARE && canDrop(it, c, i) ? `<button class="sdel" data-sdel="${it.id}" data-i="${i}" title="${i + 1}장 빼기" aria-label="${i + 1}장 빼기">✕</button>` : ""}${st === "검수" && decOn() && !SHARE ? `<button class="sedit" data-sedit="${it.id}" data-i="${i}">✏️ 수정</button>` : ""}</div>`).join("")}</div>`
-    : `<div class="wait">${failed ? `⚠️ ${esc(it.card_error)}` : `<span class="spin"></span>${st === "수정 중" ? "수정 요청을 반영해 다시 만드는 중" : "카드 시안 만드는 중"} (보통 2~4분). 다 되면 새로고침 없이 바로 바뀝니다`}</div>`;
+  const can = st === "검수" && decOn() && !SHARE, held = heldOf(it.id), fixing = c && st === "수정 중" && !failed ? fixTargets(d?.note) : null;
+  const body = c && (st !== "수정 중" || fixing)
+    ? `<div class="slides">${c.slides.map((s,i) => `<div class="sw${can && held.includes(i) ? " held" : ""}${fixing && (!fixing.length || fixing.includes(i)) ? " fix" : ""}"><img loading="lazy" src="${esc(s)}?v=${esc(c.v || c.created_at)}" data-id="${it.id}" data-i="${i}" alt="${i+1}번째 장">${can && canDrop(it, c, i) ? `<button class="sdel" data-sdel="${it.id}" data-i="${i}" title="${i + 1}장 빼기" aria-label="${i + 1}장 빼기">✕</button>` : ""}${can ? `<button class="sedit" data-sedit="${it.id}" data-i="${i}">${held.includes(i) ? "✓ 담음" : "✏️ 수정"}</button>` : ""}</div>`).join("")}</div>`
+      + (can && held.length ? `<div class="ebar"><span><b>${nums(held)}</b> 고칠 점을 담았어요. 더 고칠 장이 있으면 이어서 담아 주세요.</span><button class="btn line sm" data-eclear="${it.id}">비우기</button><button class="btn ok sm" data-esend="${it.id}" ${ESEND ? "disabled" : ""}>${ESEND || held.length > 1 ? `✏️ ${held.map(i => i + 1).join(", ")}장 한 번에 수정하기` : `✏️ ${nums(held)} 수정하기`}</button></div>` : "")
+      + (fixing ? `<div class="fixbar"><span class="spin"></span>${fixing.length ? nums(fixing) + " " : ""}고치는 중이에요. 보통 1~2분이면 저절로 바뀌어요.</div>` : "")
+    : `<div class="wait">${failed ? `⚠️ ${esc(it.card_error)}` : `<span class="spin"></span>카드 시안 만드는 중 (보통 2~4분). 다 되면 새로고침 없이 바로 바뀝니다`}</div>`;
   const tplName = {new: "🎬 신작 소개", person: "🔎 화제작 / 화제인물", expert: "🎓 전문가 픽"}[c?.template];
   const warnChecks = (c?.checks || []).filter(k => k.result !== "통과");
   const facts = [
@@ -1523,7 +1539,7 @@ function draftHTML(g, warn){
     decOn() ? `<button class="btn del2" data-del="${esc(it.id)}" title="이 시안을 목록에서 삭제">🗑 삭제</button>` : "",
     st === "검수" && decOn() ? `<button class="btn line" data-keep="${esc(it.id)}" title="지우지 않고 보관함으로 옮기기">📦 보관</button>` : "",
     st === "보관" && decOn() ? `<button class="btn line" data-unkeep="${esc(it.id)}" title="시안 목록으로 되돌리기">📤 꺼내기</button>` : "",
-    st === "검수" ? btn("redo", it.id, "✏️ 수정 요청", "line") : ""].join("");
+    st === "검수" ? btn("redo", it.id, "✏️ 전체 수정 요청", "line") : ""].join("");
   const next = SHARE || st !== "검수" ? ""
     : ph === "pick" || ph === "ready" ? btn("published", it.id, "🚀 발행하기", "ok wide")
     : `<button class="btn ok wide" data-sl="picked" data-note="${SELECTED}" data-id="${it.id}" title="맨 위로 올리고 발행 준비하기 (자동으로 발행되지 않아요)" ${on}>👑 최종 선정</button>`;
@@ -1539,7 +1555,7 @@ function draftHTML(g, warn){
     : st === "발행" ? pubTag(it) + (v.n ? vTag : "") : st === "보관" ? `<span class="tag">${SRC_NAME[srcOf(it)]}</span>` : "");
   const olds = SHARE || busyOf(st) ? [] : (it.card_versions || []).slice().reverse();      // 이전 버전: 최근 것부터
   const busy = ["제작","수정 중"].includes(st);
-  const rowTag = busy ? (failed ? `<span class="tag red">⚠️ 만들지 못함</span>` : `<span class="tag blue"><span class="spin sm"></span> ${st === "수정 중" ? "고치는 중" : "만드는 중"} (2~4분)</span>`) : stTag;
+  const rowTag = busy ? (failed ? `<span class="tag red">⚠️ 만들지 못함</span>` : `<span class="tag blue"><span class="spin sm"></span> ${st === "수정 중" ? "고치는 중 (1~2분)" : "만드는 중 (2~4분)"}</span>`) : stTag;
   if (isFolded(it, st)) return `<article class="draft folded" id="${esc(it.id)}" data-fold="${esc(it.id)}">
     ${c && !busy ? `<img class="fthumb" loading="lazy" src="${esc(c.slides[0])}?v=${esc(c.v || c.created_at)}" alt="">` : `<span class="fph">${busy && !failed ? `<span class="spin"></span>` : "🎨"}</span>`}
     <div class="ttl"><h2>${esc(it.title)}</h2>${rowTag}${dateTag(it)}${link}</div>
@@ -1840,14 +1856,33 @@ function renderLive(){
   if (!BEAT){ el.classList.add("off"); t.textContent = "에이전트 신호 없음"; return }
   const m = (Date.now() - new Date(BEAT.at)) / 6e4;
   el.classList.add(m < 12 ? "on" : m < 40 ? "late" : "off");
-  t.textContent = m < 40 ? `에이전트 작동 중 / ${BEAT.msg && BEAT.msg !== "대기 중" ? BEAT.msg + " / " : ""}${ago(BEAT.at)} 확인`
+  t.textContent = m < 40 ? `에이전트 작동 중 / ${beatMsg() && beatMsg() !== "대기 중" ? beatMsg() + " / " : ""}${ago(BEAT.at)} 확인`
     : `에이전트 멈춤 / ${ago(BEAT.at)} 마지막 확인 (맥이 꺼졌거나 잠자기)`;
 }
 
 /* ── 불러오기 (자동 새로고침) ── */
+// 맥 에이전트가 알려 준 커밋 번호로 GitHub 에서 바로 받는다. 홈페이지 반영(30~50초)을 기다리지 않는다
+const RAW = /^([^.]+)\.github\.io$/.test(location.hostname) ? `https://raw.githubusercontent.com/${location.hostname.split(".")[0]}/${location.pathname.split("/")[1]}/` : "";
+const beatMsg = () => (BEAT?.msg || "").replace(/\s*⟦.*?⟧/, "");
+let LOADED = ""; const FRESH = {};                        // FRESH: 홈페이지에 아직 없을 수 있는 새 시안의 그림 주소
+const revOf = () => RAW && (/⟦([0-9a-f]{40})⟧/.exec(BEAT?.msg || "") || [])[1] || "";
+function freshSlides(db, rev){
+  for (const it of db.items){ const c = it.card; if (!c) continue;
+    const k = it.id + (c.v || c.created_at);
+    if (!FRESH[k] && rev && Date.now() - new Date(c.v || c.created_at) < 6e5) FRESH[k] = RAW + rev + "/";
+    if (!FRESH[k]) continue;
+    const at = p => /^https?:/.test(p) ? p : FRESH[k] + p;
+    c.slides = c.slides.map(at); (it.card_versions || []).forEach(v => v.slides = v.slides.map(at));
+  }
+}
 async function loadItems(){
-  const get = f => fetch(`data/${f}.json?t=${Date.now()}`).then(r => r.ok ? r.json() : null).catch(() => null);
-  const [db, inbox, scored, rules] = await Promise.all(["items", "inbox", "scored", "rules"].map(get));
+  const rev = revOf();
+  if (rev && rev === LOADED && DB.items.length) return;
+  const from = base => Promise.all(["items", "inbox", "scored", "rules"].map(f => fetch(`${base}data/${f}.json${base ? "" : "?t=" + Date.now()}`).then(r => r.ok ? r.json() : null).catch(() => null)));
+  let got = rev ? await from(RAW + rev + "/") : [null];
+  if (got[0]) LOADED = rev; else got = await from("");
+  const [db, inbox, scored, rules] = got;
+  if (db) freshSlides(db, got[0] && LOADED === rev ? rev : "");
   if (!db){ if (!DB.items.length) $("#pick").innerHTML = `<div class="empty">아직 데이터가 없습니다.</div>`; return }
   DB = db; if (rules){ RULES = rules; AX = Object.entries(rules.axes).map(([name, a]) => [a.key, name]) }
   const done = new Set(scored?.ids || []);
@@ -1862,7 +1897,7 @@ async function loadDecisions(){
     if (r.ok && w === WRITES && !WRITING){ DEC = r.decisions || {}; MANUAL = r.manual || {}; SL = r.shortlist || {}; BEAT = r.heartbeat; VOTES = r.votes || null }
   }catch{}
 }
-async function refresh(full){ if (full) await loadItems(); await loadDecisions(); render(); renderLive() }
+async function refresh(full){ await loadDecisions(); if (full || (revOf() && revOf() !== LOADED)) await loadItems(); render(); renderLive() }
 
 /* ── 버튼 ── */
 async function record(d){
@@ -1880,8 +1915,9 @@ async function record(d){
     if (!now) show(); else { LAST_HTML = ""; render() }
     toast(d.note === KEPT ? "보관함으로 옮겼습니다. 위쪽 📦 보관함에서 볼 수 있어요." : d.note === UNKEPT ? "시안 목록으로 꺼냈습니다."
         : d.action === "make" ? "시안 만들기 요청됨. 보통 2~4분 뒤 시안이 저절로 올라옵니다."
-        : d.action === "redo" ? "수정 요청됨. 2~4분 뒤 미리보기와 내려받기 파일이 저절로 바뀝니다."
+        : d.action === "redo" ? "수정 요청을 보냈어요. 보통 1~2분이면 저절로 바뀌어요."
         : d.note === DEL ? "목록에서 삭제했습니다." : `'${ACT[d.action]}' 기록됨`);
+    return true;
   }catch(e){
     const i = (DEC[d.id] || []).indexOf(e0);           // 기록에 실패하면 화면도 누르기 전으로 되돌린다
     if (i >= 0) DEC[d.id].splice(i, 1);
@@ -1891,6 +1927,7 @@ async function record(d){
 }
 let PEND = null;
 function ask(act, id, slide = null){
+  if (act === "published" && heldOf(id).length) return toast(`담아 둔 ${nums(heldOf(id))} 수정이 있어요. 먼저 보내거나 비운 뒤에 발행해 주세요.`);
   const it = DB.items.find(x => x.id === id);
   PEND = {action: act, id, slide};
   $("#mTitle").textContent = `${act === "published" ? "발행하기" : ACT[act]} (${undot(it.title)})`;
@@ -1898,62 +1935,99 @@ function ask(act, id, slide = null){
   const regMode = act === "redo" && slide != null;
   $("#modal").classList.toggle("regmode", regMode);
   $("#mRegions").hidden = !regMode; $("#mNoteLabel").hidden = !regMode;
-  REG = {}; $("#rText").value = ""; $("#rCredit").value = ""; $("#rIconName").value = ""; showReg();
+  const was = regMode ? EDITS[id]?.[slide] : null;                     // 담아 둔 장을 다시 열면 적어 둔 그대로
+  REG = {...(was?.reg || {})}; $("#rText").value = was?.text || ""; $("#rCredit").value = was?.credit || ""; $("#rIconName").value = was?.icon || ""; showReg();
+  if (regMode) $("#mTitle").textContent = `${slide + 1}장 고치기 (${undot(it.title)})`;
+  $("#mDrop").hidden = !was; $("#mOk").textContent = regMode ? "✓ 담기" : act === "redo" ? "✏️ 수정하기" : "확인";
   $("#mRegions [data-reg=icon]").hidden = it.card?.template !== "new";
   $("#mNote").placeholder = regMode ? "예: 사진을 조금 더 아래로, 제목 줄바꿈 바꿔 주세요 (선택)" : "";
   $("#mImgs").hidden = act !== "redo" || regMode; RPHOTOS = []; showRThumbs();
-  $("#mNote").value = ""; $("#mLink").value = "";
+  $("#mNote").value = was?.note || ""; $("#mLink").value = "";
   $("#mHelp").textContent = act === "hold" ? "사유를 고르거나 적어 주세요. AI가 다음 채점 때 참고합니다 (선택)."
-    : act === "redo" ? "무엇을 고칠지 적어 주세요. 사진을 바꾸려면 아래에 새 사진을 첨부하고 어디에 넣을지 적어 주세요. 예: 첨부 1번 사진을 커버로, 첨부 2번을 4장 위쪽 사진으로" : "확인을 누르면 이 시안이 본문, 첫 댓글과 함께 인스타그램 계정에 바로 올라갑니다. 이미 앱에서 직접 올렸다면 아래에 게시물 링크만 붙여 주세요 (그러면 올리지 않고 기록만 합니다).";
+    : act === "redo" ? (heldOf(id).length ? `담아 둔 ${nums(heldOf(id))} 수정도 함께 보내요. ` : "") + "무엇을 고칠지 적어 주세요. 사진을 바꾸려면 아래에 새 사진을 첨부하고 어디에 넣을지 적어 주세요. 예: 첨부 1번 사진을 커버로, 첨부 2번을 4장 위쪽 사진으로" : "확인을 누르면 이 시안이 본문, 첫 댓글과 함께 인스타그램 계정에 바로 올라갑니다. 이미 앱에서 직접 올렸다면 아래에 게시물 링크만 붙여 주세요 (그러면 올리지 않고 기록만 합니다).";
   if (slide != null) $("#mHelp").innerHTML = `<img class="mslide" src="${esc(it.card.slides[slide])}?v=${esc(it.card.v || it.card.created_at)}" alt="">`
-    + `<span><b>이 장만</b> 고치고 나머지 장은 그대로 둡니다. 바꿀 영역에만 사진이나 글을 넣어 주세요.${it.card?.template === "new" ? " 한 번 넣은 앱 아이콘은 저장돼서 다음엔 이름만 적어도 들어가요." : ""}</span>`;
+    + `<span><b>이 장만</b> 고쳐요. 바꿀 곳만 채우고 <b>담기</b>를 누르세요. 다른 장도 담은 뒤 카드 아래에서 한 번에 수정해요.${it.card?.template === "new" ? " 한 번 넣은 앱 아이콘은 저장돼서 다음엔 이름만 적어도 들어가요." : ""}</span>`;
   $("#mReasons").innerHTML = act === "hold" ? (DB.hold_reasons || []).map(r => `<button type="button" data-reason="${esc(r)}">${esc(r)}</button>`).join("") : "";
   $("#modal").classList.add("on");
   if (act !== "published") $("#mNote").focus();
 }
+const EORD = ["whole", "bg", "icon", "brand"];            // 첨부 순서 = 완성본, 배경, 아이콘, 하단 로고
+// 담아 둔 것 + 전체 수정 글 → 요청 글 하나와 사진 목록. 첨부 번호는 모든 장을 통틀어 차례대로
+function editRequest(id, general = "", photos = []){
+  const files = [...photos], secs = [];
+  for (const i of heldOf(id)){
+    const e = EDITS[id][i], no = {};
+    EORD.forEach(k => { if (e.reg[k]){ files.push(e.reg[k]); no[k] = files.length } });
+    secs.push(`[${i + 1}장 수정] ` + [
+      no.whole ? `- [장 통째로] 첨부 ${no.whole}번 이미지를 이 장으로 그대로 씁니다 (다시 그리지 않음)` : "",
+      no.bg ? `- 배경 이미지: 첨부 ${no.bg}번 사진으로 바꿔 주세요` : "",
+      no.icon ? `- 제목 위 앱 아이콘·로고: 첨부 ${no.icon}번 이미지를 넣어 주세요${e.icon ? ` (로고 이름: ${e.icon})` : ""}` : e.icon ? `- 제목 위 앱 아이콘·로고: 저장된 '${e.icon}' 로고를 넣어 주세요` : "",
+      e.text ? `- 텍스트: ${e.text}` : "",
+      e.credit ? `- 출처 표기: ©${e.credit} 로 바꿔 주세요` : "",
+      no.brand ? `- [하단 로고] 첨부 ${no.brand}번 이미지를 LIFEPLUS TV 하단 로고 자리에 넣어 주세요` : "",
+      e.note ? `- 그 밖에: ${e.note}` : ""].filter(Boolean).join("\n"));
+  }
+  if (general) secs.push(secs.length ? `[전체 수정] ${general}` : general);
+  return {note: secs.join("\n\n") + (files.length ? `\n[첨부 사진 ${files.length}장: 첨부 1번부터 차례대로]` : ""), files};
+}
+const NOTE_MAX = 780, FILE_MAX = 10;                      // 기록 장치 한도: 글 800자, 파일 10개. 긴 글은 글 파일로 올린다
+async function sendRedo(id, general, photos, step){
+  const {note, files} = editRequest(id, general, photos), long = note.length > NOTE_MAX;
+  if (files.length + (long ? 1 : 0) > FILE_MAX) throw new Error(`사진은 한 번에 ${FILE_MAX - (long ? 1 : 0)}장까지 보낼 수 있어요`);
+  let done = 0; const total = files.length + (long ? 1 : 0);
+  if (total) step(`올리는 중 0/${total}`);
+  const up = async (name, mime, data) => { const r = await post({action: "upload", id, name, mime, data}); step(`올리는 중 ${++done}/${total}`); return r.file };
+  const ids = await Promise.all(files.map(async f => {
+    const png = f.type === "image/png" && !f.asPhoto;      // 로고, 아이콘은 투명 배경을 살려 PNG 그대로
+    return up(f.name, png ? "image/png" : "image/jpeg", await shrink(f, png));
+  }));
+  let short = note;
+  if (long){
+    const bytes = new TextEncoder().encode(note); let bin = ""; bytes.forEach(b => bin += String.fromCharCode(b));
+    ids.push(await up("note.txt", "text/plain", btoa(bin)));
+    short = (heldOf(id).map(i => `[${i + 1}장 수정]`).join(" ") + (general ? " [전체 수정] " + general.slice(0, 200) : "")).slice(0, 700) + " [요청 글 파일]";
+  }
+  const held = EDITS[id]; delete EDITS[id];
+  if (!await record({action: "redo", id, note: short, link: "", files: ids})){ if (held) EDITS[id] = held; LAST_HTML = ""; render(); return false }
+  return true;
+}
+$("#mDrop").onclick = () => { const {id, slide} = PEND; delete EDITS[id][slide]; if (!heldOf(id).length) delete EDITS[id];
+  $("#modal").classList.remove("on"); LAST_HTML = ""; render() };
 $("#mOk").onclick = async () => {
   let note = $("#mNote").value.trim();
-  if (PEND.action === "redo" && PEND.slide != null){       // 영역별 수정: 첨부 순서 = 배경, 아이콘, 하단 로고
-    const ORD = ["whole", "bg", "icon", "brand"];
-    RPHOTOS = ORD.filter(k => REG[k]).map(k => REG[k]);
-    const no = k => ORD.filter(x => REG[x]).indexOf(k) + 1;
-    const icon = $("#rIconName").value.trim(), text = $("#rText").value.trim(), credit = $("#rCredit").value.trim().replace(/^©\s*/, "");
-    const lines = [
-      REG.whole ? `- [장 통째로] 첨부 ${no("whole")}번 이미지를 이 장으로 그대로 씁니다 (다시 그리지 않음)` : "",
-      REG.bg ? `- 배경 이미지: 첨부 ${no("bg")}번 사진으로 바꿔 주세요` : "",
-      REG.icon ? `- 제목 위 앱 아이콘·로고: 첨부 ${no("icon")}번 이미지를 넣어 주세요${icon ? ` (로고 이름: ${icon})` : ""}` : icon ? `- 제목 위 앱 아이콘·로고: 저장된 '${icon}' 로고를 넣어 주세요` : "",
-      text ? `- 텍스트: ${text}` : "",
-      credit ? `- 출처 표기: ©${credit} 로 바꿔 주세요` : "",
-      REG.brand ? `- [하단 로고] 첨부 ${no("brand")}번 이미지를 LIFEPLUS TV 하단 로고 자리에 넣어 주세요` : "",
-      note ? `- 그 밖에: ${note}` : "",
-    ].filter(Boolean);
-    if (!lines.length) return toast("바꿀 영역에 사진이나 글을 넣어 주세요");
-    note = lines.join("\n");
+  if (PEND.action === "redo" && PEND.slide != null){       // 낱장: 바로 보내지 않고 담아 둔다
+    const e = {reg: {...REG}, text: $("#rText").value.trim(), credit: $("#rCredit").value.trim().replace(/^©\s*/, ""), icon: $("#rIconName").value.trim(), note};
+    if (!Object.keys(e.reg).length && !e.text && !e.credit && !e.icon && !note) return toast("바꿀 곳에 사진이나 글을 넣어 주세요");
+    (EDITS[PEND.id] = EDITS[PEND.id] || {})[PEND.slide] = e;
+    $("#modal").classList.remove("on"); LAST_HTML = ""; render();
+    toast(`${PEND.slide + 1}장에 담았어요. 다 담았으면 카드 아래 파란 칸에서 '수정하기'를 눌러 주세요.`);
+    return;
   }
-  if (PEND.action === "redo" && !note && !RPHOTOS.length) return toast("고칠 내용을 적어 주세요");
-  if (PEND.action === "redo" && !note) note = PEND.slide != null ? "첨부한 사진으로 이 장의 사진을 바꿔 주세요" : "첨부한 사진으로 알맞은 장의 사진을 바꿔 주세요";
-  if (PEND.action === "redo" && PEND.slide != null) note = `[${PEND.slide + 1}장 수정] ` + note;
-  const okBtn = $("#mOk"), files = [];
-  if (PEND.action === "redo" && RPHOTOS.length){
-    okBtn.disabled = true;
-    try{
-      for (const [i, f] of RPHOTOS.entries()){
-        okBtn.textContent = `사진 올리는 중 ${i + 1}/${RPHOTOS.length}`;
-        const png = f.type === "image/png" && !f.asPhoto;            // 로고, 아이콘은 투명 배경을 살려 PNG 그대로
-        files.push((await post({action: "upload", id: PEND.id, name: f.name, mime: png ? "image/png" : "image/jpeg", data: await shrink(f, png)})).file);
-      }
-    }catch(e){ okBtn.disabled = false; okBtn.textContent = "확인"; return toast("사진을 올리지 못했습니다: " + (e.message || "연결 오류")) }
-    okBtn.disabled = false; okBtn.textContent = "확인";
-    note += `\n[첨부 사진 ${files.length}장: 첨부 1번부터 차례대로]`;
+  if (PEND.action === "redo"){
+    if (!note && !RPHOTOS.length) return toast("고칠 내용을 적어 주세요");
+    const okBtn = $("#mOk"); okBtn.disabled = true;
+    try{ await sendRedo(PEND.id, note || "첨부한 사진으로 알맞은 장의 사진을 바꿔 주세요", RPHOTOS, t => okBtn.textContent = t); $("#modal").classList.remove("on") }
+    catch(e){ toast("보내지 못했습니다: " + (e.message || "연결 오류")) }
+    okBtn.disabled = false; okBtn.textContent = "✏️ 수정하기";
+    return;
   }
   const link = $("#mLink").value.trim();
   if (PEND.action === "published" && !link){
     if (!confirm("인스타그램에 지금 올릴까요?\n올린 뒤에는 인스타그램 앱에서만 지울 수 있어요.")) return;
     note = IGN;
   }
-  record({...PEND, note, link, files});
+  record({...PEND, note, link, files: []});
   $("#modal").classList.remove("on");
 };
+async function sendHeld(id){                               // '한 번에 수정하기'
+  if (ESEND) return;
+  const show = t => { ESEND = t; LAST_HTML = ""; render() };
+  show("보내는 중…");
+  try{ await sendRedo(id, "", [], show) }
+  catch(e){ toast("보내지 못했습니다. 담아 둔 내용은 그대로 있어요: " + (e.message || "연결 오류")) }
+  show("");
+}
+addEventListener("beforeunload", e => { if (Object.keys(EDITS).length){ e.preventDefault(); e.returnValue = "" } });   // 담아 둔 것이 있으면 창을 닫기 전에 묻는다
 /* 수정 요청에 사진 첨부 */
 let RPHOTOS = [], REG = {};
 function showReg(){
@@ -1983,7 +2057,7 @@ document.addEventListener("click", e => {
   if (SORT_OPEN && !e.target.closest(".sortdd")){ SORT_OPEN = false; LAST_HTML = ""; render() }
   const ml = e.target.closest("[data-mail]");
   if (ml){ e.preventDefault(); openMail(ml.dataset.mail); return }
-  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-copylink],[data-rename],[data-unvote],[data-preview],[data-cs],[data-cedit],[data-csend],[data-cback],[data-del],[data-keep],[data-unkeep],[data-keepbox],[data-ver],[data-verzip],[data-fold],[data-more],[data-sdel],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
+  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-copylink],[data-rename],[data-unvote],[data-preview],[data-cs],[data-cedit],[data-csend],[data-cback],[data-del],[data-keep],[data-unkeep],[data-keepbox],[data-ver],[data-verzip],[data-fold],[data-more],[data-sdel],[data-esend],[data-eclear],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
   if (!t) return;
   if (t.dataset.sl){
     const id = t.dataset.id, x = DB.items.find(i => i.id === id);
@@ -2029,7 +2103,10 @@ document.addEventListener("click", e => {
     OPEN = OPEN === it.id ? "" : it.id;
     keepPlace(it.id); return;
   }
+  if (t.dataset.esend){ sendHeld(t.dataset.esend); return }
+  if (t.dataset.eclear){ if (!ESEND && confirm("담아 둔 수정 내용을 모두 비울까요?")){ delete EDITS[t.dataset.eclear]; LAST_HTML = ""; render() } return }
   if (t.dataset.sdel){
+    if (heldOf(t.dataset.sdel).length) return toast("담아 둔 수정을 먼저 보내거나 비운 뒤에 장을 빼 주세요 (장 번호가 바뀌어요)");
     const i = +t.dataset.i;
     if (confirm(`${i + 1}장을 시안에서 뺄까요?\n나머지 장은 그대로 두고 1~2분 뒤 다시 그려져요.`))
       record({action: "redo", id: t.dataset.sdel, note: `[${i + 1}장 삭제]`});
@@ -2050,7 +2127,7 @@ document.addEventListener("click", e => {
   if (t.dataset.sort){ SORT_OPEN = false; SORT = t.dataset.sort; localStorage.setItem("pyeonseong_sort", SORT); LAST_HTML = ""; render(); scrollTo(0, 0); return }
   if (t.dataset.view){ VIEW = t.dataset.view; LAST_HTML = ""; render(); scrollTo(0, 0) }
   if (t.dataset.hot !== undefined){ HOT = !HOT; LAST_HTML = ""; render() }
-  if (t.dataset.sedit){ ask("redo", t.dataset.sedit, +t.dataset.i); return }
+  if (t.dataset.sedit){ if (!ESEND) ask("redo", t.dataset.sedit, +t.dataset.i); return }
   if (t.dataset.act){
     const a = t.dataset.act, id = t.dataset.id;
     if (a === "make" || a === "undo") record({action: a, id}); else ask(a, id);
@@ -2608,7 +2685,7 @@ async function boot(){
   const MINE = sha256([...document.scripts].filter(x => !x.src).map(x => x.textContent).reduce((a, b) => b.length > a.length ? b : a, ""));
   const check = async () => {
     if (COACH && Object.keys(CV).length) return;        // 코치가 점수를 매기는 중에는 화면을 새로 열지 않는다
-    if (document.hidden || $("#modal").classList.contains("on")) return;
+    if (document.hidden || $("#modal").classList.contains("on") || Object.keys(EDITS).length || ESEND) return;
     try{
       const t = await (await fetch(location.pathname + "?v=" + Date.now(), {cache: "no-store"})).text();
       if (await sha256(scriptOf(t)) !== await MINE) location.reload();

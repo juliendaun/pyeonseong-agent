@@ -8,6 +8,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
+SEEN = ROOT / "logs/.seen"           # 이번 실행이 읽은 마지막 버튼 시각 (wait 가 그 뒤에 눌린 버튼을 찾는다)
 CFG = Path.home() / ".config/pyeonseong-agent/decisions.json"
 
 
@@ -76,14 +78,53 @@ def open_to_coaches(ids):
     return len(new)
 
 
+def _last(dec, manual):
+    return max([h[-1].get("at", "") for h in dec.values() if h] + [m.get("at", "") for m in manual.values()] + [""])
+
+
+def mark_seen(dec, manual):
+    SEEN.parent.mkdir(exist_ok=True)
+    SEEN.write_text(_last(dec, manual))
+
+
+def wait(seconds=50, every=8):
+    """할 일이 끝난 뒤 다음 실행(1분)까지 그냥 쉬지 않고, 새 버튼이 눌렸는지 자주 본다. 눌렸으면 True."""
+    import time
+    end = time.time() + seconds
+    while time.time() + every < end:
+        time.sleep(every)
+        try:
+            if _last(*fetch_all()) > (SEEN.read_text() if SEEN.exists() else ""):
+                return True
+        except Exception:
+            pass
+    return False
+
+
+def _rev():
+    """지금 GitHub 에 올라가 있는 커밋 번호. 페이지가 이 번호로 새 시안을 바로 받아 간다 (GitHub Pages 반영을 기다리지 않게)."""
+    import subprocess
+    r = subprocess.run(["git", "rev-parse", "origin/main"], cwd=ROOT, capture_output=True, text=True)
+    return r.stdout.strip()[:40] if r.returncode == 0 else ""
+
+
 def heartbeat(msg):
     """페이지에 '에이전트 작동 중'과 지금 하는 일을 알린다. 실패해도 무시."""
     c = _cfg()
     if not c:
         return
-    body = json.dumps({"key": c["token"], "action": "heartbeat", "msg": msg}).encode()
+    rev = _rev()
+    body = json.dumps({"key": c["token"], "action": "heartbeat", "msg": msg + (f" ⟦{rev}⟧" if rev else "")}).encode()
     req = urllib.request.Request(c["url"], data=body, headers={"Content-Type": "text/plain;charset=utf-8"})
     try:
         urllib.request.urlopen(req, timeout=20).read()
     except Exception:
         pass
+
+
+if __name__ == "__main__":           # run_agent.sh 가 부른다
+    import sys
+    if sys.argv[1:] == ["wait"]:
+        sys.exit(0 if wait() else 1)
+    if sys.argv[1:] == ["pushed"]:
+        heartbeat("대기 중")

@@ -28,7 +28,7 @@ def _clean(s):
     return "".join(ch for ch in s if ch in "\n\t" or ord(ch) >= 32)
 
 
-def _call(model, system, prompt, schema, images=None, timeout=900):
+def _call(model, system, prompt, schema, images=None, timeout=900, effort=None):
     prompt, system = _clean(prompt), _clean(system)
     cmd = [CLAUDE, "-p", prompt,
            "--model", model,
@@ -37,6 +37,8 @@ def _call(model, system, prompt, schema, images=None, timeout=900):
            "--json-schema", json.dumps(schema, ensure_ascii=False),
            "--no-session-persistence",
            "--setting-sources", ""]
+    if effort:
+        cmd += ["--effort", effort]
     if images:   # 이미지는 Read 도구로만 열게 한다 (그 밖의 도구는 쓰지 않음)
         cmd += ["--tools", "Read", "--allowedTools", "Read"]
     else:
@@ -495,3 +497,74 @@ def draft(model, mail, item, images, feedback=None, link_text="", template="pers
     if feedback:
         prompt += f"\n\n[담당자 수정 요청]\n{feedback}"
     return _call(model, system, prompt, schema, images=images)
+
+
+# ── 3. 고친 곳만 고치기 (12/14): 시안 전체를 다시 쓰지 않고, 지금 그려진 장을 눈으로 보면서 요청한 장만 바꾼다 ──
+_OPT = {"cover_title", "cover_sub", "credit", "cover_image", "cover_focus", "cover_zoom", "work_title",
+        "caption", "hashtags", "comment", "end_image", "end_focus", "experts"}
+
+
+def _edit_schema(template):
+    full = {"new": NEW_SCHEMA, "expert": EXPERT_SCHEMA}.get(template, PERSON_SCHEMA)["properties"]
+    page = full["works" if template == "new" else "pages"]["items"]
+    edit = {"type": "object", "properties": dict({"slide": {"type": "integer"}}, **page["properties"]),
+            "required": ["slide"] + page["required"], "additionalProperties": False}
+    return {"type": "object", "properties": {
+        "cover": {"type": "object", "properties": {k: v for k, v in full.items() if k in _OPT}, "additionalProperties": False},
+        "edits": {"type": "array", "items": edit},
+        "feedback_reply": _REPLY,
+        "outside_facts": {"type": "array", "items": {"type": "string"}},
+        "needs_full": {"type": "boolean"}},
+        "required": ["cover", "edits", "feedback_reply", "outside_facts", "needs_full"], "additionalProperties": False}
+
+
+_EDIT_RULES = """지금 하는 일: 이미 만든 캐러셀에서 담당자가 요청한 곳만 고칩니다. 시안 전체를 다시 쓰지 않습니다.
+
+순서
+1. [지금 그려진 장] 이미지를 Read 로 먼저 열어, 요청이 화면의 어느 부분을 말하는지 눈으로 확인합니다.
+2. 사진 위치, 크기를 고칠 때는 그 장에 쓴 원본 사진도 열어 봅니다. 사진을 바꿔야 할 때만 다른 원본 사진을 엽니다. 필요 없는 사진은 열지 않습니다.
+3. 고친 장만 edits 에 넣습니다. slide 는 화면의 장 번호(1=커버, 2=첫 내지)입니다. 그 장의 모든 항목을 적되, 요청하지 않은 항목은 [지금 시안] 값을 한 글자도 바꾸지 않고 옮깁니다.
+4. 커버, 인스타 본문(caption), 해시태그, 댓글을 고칠 때는 cover 에 바뀐 항목만 넣습니다. 바꿀 것이 없으면 cover 는 빈 객체입니다.
+   cover 의 cover_focus, cover_zoom 은 커버 사진이 놓이는 자리입니다.
+5. '[N장 수정]' 아래 요청은 그 장만 고칩니다. '[전체 수정]' 아래 요청은 글을 읽고 해당하는 장을 찾아 고칩니다.
+
+사진이 놓이는 방식 (정확히 계산하세요)
+- 사진은 칸을 꽉 채우는 크기(zoom 1.0)로 놓이고 zoom 배로 커집니다. 칸보다 작아질 수는 없습니다.
+- 칸에서 넘치는 길이 안에서만 움직입니다. focus x=0 왼쪽 끝, 1 오른쪽 끝. y=0 사진 맨 위, 1 사진 맨 아래를 보여 줍니다.
+- 넘치는 길이가 없는 방향으로는 focus 를 바꿔도 움직이지 않습니다. 그때는 zoom 을 조금 키워야 움직일 수 있습니다.
+- "사진을 위로 올려 줘"는 focus y 를 키우는 것, "아래로 내려 줘"는 y 를 줄이는 것입니다. 눈에 띄게 달라지도록 충분히 바꿉니다.
+- 사진 속 글자, 로고를 지워 달라면 그 부분이 칸 밖으로 완전히 나가게 zoom 과 focus 를 정하거나, 다른 사진으로 바꿉니다.
+- 담당자가 첨부한 사진, 로고는 작품과 어울리지 않아 보여도 반드시 그 자리에 씁니다. 걱정되는 점은 how 끝에 한 문장으로만 덧붙입니다.
+
+글
+- 담당자가 바꿀 문구를 그대로 적어 주면 글자, 문단 나누기, 띄어쓰기를 하나도 바꾸지 않고 그대로 씁니다. 줄 수가 넘쳐도 마음대로 줄이지 않고 feedback_reply 에 알립니다.
+- 첫 줄이 제목(heading), 빈 줄 다음이 본문(body)인 경우가 많습니다.
+- 정보 박스(info)는 글이 길면 저절로 넓어집니다. 박스를 넓혀 달라는 요청이면 줄여 쓴 값을 원래대로 되돌리고 done=true 로 적습니다.
+- 자료에 없는 사실을 새로 썼을 때만 outside_facts 에 적습니다.
+
+feedback_reply: 요청을 항목별로 하나씩. 정말 바꾼 것만 done=true. 할 수 없으면 done=false 와 이유, 담당자가 할 수 있는 방법을 짧게.
+needs_full: 장을 새로 추가하거나 순서를 바꾸거나 전부 다시 써 달라는 요청처럼, 장 하나하나 고치는 것으로 안 될 때만 true.
+"""
+
+
+def edit_slides(model, mail, item, images, current, feedback, template="person", shots=(), problems=(), check=None, said=()):
+    """고칠 장만 돌려받는다. shots = [(장 번호, 지금 그려진 이미지 경로)]. check = 방금 고쳐 그린 뒤 확인할 때의 [(장 번호, 고치기 전 이미지)]."""
+    rules = {"new": NEW_RULES, "expert": EXPERT_RULES}.get(template, PERSON_RULES)
+    system = ("당신은 LIFEPLUS TV 인스타그램(@lifeplus_h) 캐러셀(1080×1350)을 고치는 문화 에디터입니다.\n\n" + _EDIT_RULES
+              + "\n아래는 처음 만들 때 쓴 규칙입니다. 글자 수와 항목의 뜻만 참고하세요.\n\n" + rules)
+    prompt = ("[지금 그려진 장]\n" + "\n".join(f"{n}장: {Path(p).resolve()}" for n, p in shots)
+              + "\n\n[원본 사진 목록] (번호: 파일)\n" + "\n".join(f"{i}: {Path(p).resolve()}" for i, p in enumerate(images))
+              + "\n\n[지금 시안]\n" + json.dumps(current, ensure_ascii=False)
+              + f"\n\n소재: {item['title']} ({item['kind']})\n<press_release>\n{mail['text'][:8000]}\n</press_release>"
+              + f"\n\n[담당자 수정 요청]\n{feedback}")
+    if problems:
+        prompt += "\n\n[방금 고친 글이 칸을 넘칩니다]\n" + "\n".join(problems) + \
+                  "\n담당자가 그대로 적어 준 문구면 고치지 말고 feedback_reply 에만 알리세요. 직접 쓴 글이면 줄여서 다시 주세요."
+    if check:
+        prompt += ("\n\n[고치기 전 장]\n" + "\n".join(f"{n}장: {Path(p).resolve()}" for n, p in check)
+                   + "\n\n위 [지금 그려진 장]은 이 요청을 방금 반영해 다시 그린 결과입니다. 고치기 전과 비교해 요청이 눈에 보이게 반영됐는지, "
+                     "얼굴이 잘리거나 글에 가리지 않는지 확인하세요. 잘 됐으면 edits 와 feedback_reply 를 빈 배열, cover 를 빈 객체로 두세요. "
+                     "덜 됐으면 다시 고친 장을 edits(커버면 cover)에 넣으세요. 그때 feedback_reply 는 [앞서 적은 반영 결과]를 바탕으로, 달라진 항목만 고쳐 전체를 다시 적습니다 "
+                     "(담당자는 고치기 전과 최종 결과만 봅니다. 중간 과정은 쓰지 않습니다)."
+                     "\n\n[앞서 적은 반영 결과]\n" + json.dumps(list(said), ensure_ascii=False))
+    return _call(model, system, prompt, _edit_schema(template), images=images, timeout=600, effort="medium")

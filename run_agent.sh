@@ -16,6 +16,7 @@ if ! mkdir "$LOCK" 2>/dev/null; then
 fi
 trap 'rm -rf "$LOCK"' EXIT
 
+work() {
 OUT=$(
   {
     git pull --rebase --autostash -q || { echo "git pull 실패"; exit 1; }
@@ -27,7 +28,7 @@ OUT=$(
     git add data/items.json data/scored.json data/rules.json; [ -d data/drafts ] && git add data/drafts
     if ! git diff --cached --quiet; then
       git commit -q -m "편성 평가 업데이트 $(date '+%m/%d %H:%M')"
-      git pull --rebase -q && git push -q && echo "페이지에 반영 완료"
+      git pull --rebase -q && git push -q && echo "페이지에 반영 완료" && .venv/bin/python -W ignore agent/decisions.py pushed
     fi
     [ $rc -ne 0 ] && echo "종료 코드 $rc"
   } 2>&1
@@ -37,4 +38,9 @@ if [ -n "$OUT" ]; then
   [ -t 1 ] && echo "$OUT"
 fi
 [ -t 1 ] && [ -z "$OUT" ] && echo "할 일 없음 (새 메일·버튼 없음)"
+}
+
+work
+# 다음 실행까지 남은 시간 동안 새 버튼이 눌렸는지 8초마다 보고, 눌렸으면 바로 이어서 처리한다 (수정 요청을 오래 기다리지 않게)
+if .venv/bin/python -W ignore agent/decisions.py wait; then work; fi
 exit 0

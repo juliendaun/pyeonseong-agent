@@ -47,7 +47,7 @@ S = {
     "heading": dict(font="Bold", size=39, track=-0.02, x=46, top=688, width=990),
     "body": dict(font="Regular", size=39, track=-0.012, x=46, top=779, leading=62, width=990, max_lines=8),
     "credit": dict(font="Regular", size=20, right=1028, top=1297),
-    "info_box": dict(x=776, y=44, w=228, pad_x=21, first=23, size=25, label_value=36, value_pitch=35,
+    "info_box": dict(x=776, y=44, w=228, max_w=460, pad_x=21, first=23, size=25, label_value=36, value_pitch=35,
                      group=59, bottom=56),
     # 전문가 픽 내지 (12/10, 박진영 필모그래피 발행본 기준. 글씨는 화제작 본문과 같은 39px, 줄마다 점선)
     "ex_body": dict(font="Regular", size=39, track=-0.012, x=46, top=52, leading=72, width=988, max_lines=11),
@@ -371,7 +371,7 @@ def render_cover(c):
     if sub:
         draw_tracked(d, ((W - text_width(sub, fs, sb["track"])) / 2, sb["y"]), sub, fs, sb["track"], WHITE)
     logo(cv, 0, S["cover_logo_y"], center=True)
-    who = credit_label(c)
+    who = (c.get("cover_credit") or "").replace("©", "").strip() or credit_label(c)
     if c.get("template") == "new":                  # 12/10: 신작은 커버도 오른쪽 위 (모든 장 같은 자리)
         draw_credit(cv, c.get("cover_credit") or who)
     elif who:
@@ -542,7 +542,12 @@ def info_box(cv, info):
     """사진 오른쪽 위 정보 박스 (공개일·작가·출판사 등)."""
     b = S["info_box"]
     fb, fr = font("Bold", b["size"]), font("Regular", b["size"])
-    inner = b["w"] - b["pad_x"] - 8
+    # 글이 길면 박스를 왼쪽으로 넓힌다 (오른쪽 끝은 그대로). 최대 폭에서도 넘칠 때만 줄을 나눈다 (12/14)
+    need = max([text_width(v.strip(), fr, 0) for it in info for v in it["value"].split(",")]
+               + [text_width(it["label"], fb, 0) for it in info] + [0])
+    w = max(b["w"], min(b["max_w"], round(need + 2 * b["pad_x"])))
+    x = b["x"] + b["w"] - w
+    inner = w - b["pad_x"] - 8
     rows, top = [], b["y"] + b["first"]
     for i, it in enumerate(info):
         if i:
@@ -558,12 +563,12 @@ def info_box(cv, info):
             top += b["value_pitch"]
     bottom = top - b["value_pitch"] + b["bottom"]
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(layer).rectangle((b["x"], b["y"], b["x"] + b["w"], bottom),
+    ImageDraw.Draw(layer).rectangle((x, b["y"], x + w, bottom),
                                     fill=(255, 255, 255, 240), outline=(210, 210, 208, 255), width=1)
     cv.alpha_composite(layer)
     d = ImageDraw.Draw(cv)
     for f, s, t in rows:
-        put(d, b["x"] + b["pad_x"], t, s, f, 0, (13, 13, 13))
+        put(d, x + b["pad_x"], t, s, f, 0, (13, 13, 13))
 
 
 def render_page(c, page):
@@ -579,7 +584,7 @@ def render_page(c, page):
     d = ImageDraw.Draw(cv)
     block(d, page["heading"], S["heading"], INK)
     block(d, page["body"], S["body"], (30, 30, 30))
-    who = credit_label(c)
+    who = credit_label(page) or credit_label(c)        # 이 장만 출처가 다를 수 있다
     if who:
         cs = S["credit"]
         fc = spec_font(cs)
@@ -666,7 +671,7 @@ def render_expert_page(c, page):
                 ty = y0 + hh + g["cap_gap"] + j * g["cap_pitch"]
                 tx = x if (len(ims) == 1 or k == 0) else x + w - text_width(t, fc)
                 put(d, tx, ty, t, fc, 0, (88, 88, 88))
-    who = credit_label(c)
+    who = credit_label(page) or credit_label(c)        # 이 장만 출처가 다를 수 있다
     if who:
         cs = S["credit"]
         fc = spec_font(cs)

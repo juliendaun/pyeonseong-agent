@@ -155,12 +155,15 @@ def to_render_content(d, images, template="person", curator=True):
          "cover_title": d["cover_title"], "cover_image": img(d["cover_image"], d["cover_focus"], d.get("cover_zoom"))}
     if d.get("brand_logo"):
         c["brand_logo"] = d["brand_logo"]
+    if d.get("cover_credit"):
+        c["cover_credit"] = d["cover_credit"]
     if template == "expert":
         c["work_title"] = d["work_title"]
         c["end_image"] = img(d["end_image"], d["end_focus"])
         c["experts"] = d.get("experts", [])
         c["pages"] = [{"body": p["body"], "images": [dict(img(im["image"], [0.5, 0.5]), caption_title=im["caption_title"],
-                                                           caption_sub=im["caption_sub"]) for im in p["images"][:2]]}
+                                                           caption_sub=im["caption_sub"]) for im in p["images"][:2]],
+                       **({"credit": p["credit"]} if p.get("credit") else {})}
                       for p in d["pages"]]
         return c
     if template == "new":
@@ -179,7 +182,8 @@ def to_render_content(d, images, template="person", curator=True):
     else:
         c["work_title"] = d["work_title"]
         c["pages"] = [{"heading": p["heading"], "body": p["body"], "style": p["style"],
-                       "image": img(p["image"], p["focus"], p.get("zoom")), "info": p["info"] if i == 0 else []}
+                       "image": img(p["image"], p["focus"], p.get("zoom")), "info": p["info"] if i == 0 else [],
+                       **({"credit": p["credit"]} if p.get("credit") else {})}
                       for i, p in enumerate(d["pages"])]
         cur = SETTINGS.get("curator")
         if curator and cur and cur.get("name"):            # 12/11: 뉴스레터 시안에는 Curated by(기자) 장을 넣지 않는다
@@ -283,12 +287,15 @@ def save_attachments(item, files):
     n = len(list(src.glob("attach_*.*")))
     got = []
     for fid in files:
-        try:
-            im = Image.open(BytesIO(decisions.file(fid)))
-            im.load()
-        except Exception as e:
-            print("  첨부 사진을 받지 못함:", e)
-            continue
+        for again in (True, False):
+            try:
+                im = Image.open(BytesIO(decisions.file(fid)))
+                im.load()
+                break
+            except Exception as e:                      # 하나를 건너뛰면 '첨부 2번'이 다른 사진이 된다 → 멈추고 알린다
+                print("  첨부 사진을 받지 못함:", e)
+                if not again:
+                    raise RuntimeError("첨부한 사진을 받지 못했어요. 사진을 다시 첨부해 수정 요청을 보내 주세요") from e
         n += 1
         if im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info):   # 로고·아이콘: 투명 배경 그대로
             name = f"attach_{n:02d}.png"
@@ -394,13 +401,262 @@ def keep_version(item, why=""):
     print(f"이전 버전 {n} 보관:", item["title"])
 
 
+NOTE_FILE = "[요청 글 파일]"      # 페이지: 요청 글이 길면(800자에서 잘린다) 글을 파일로 올리고 files 의 맨 끝에 붙인다
+
+
+def full_request(fb, files):
+    """수정 요청 글 전체와 사진 파일 목록. 긴 요청은 files 의 마지막 파일에 글이 들어 있다."""
+    import decisions
+    if NOTE_FILE in (fb or "") and files:
+        return decisions.file(files[-1]).decode("utf-8"), files[:-1]
+    return fb, files
+
+
+SEC = re.compile(r"\[(?:(\d+)장|(전체)) 수정\]")
+
+
+def split_feedback(fb):
+    """'[2장 수정] … [4장 수정] … [전체 수정] …' → ({2: 글, 4: 글}, 전체 요청 글)."""
+    fb = re.sub(r"\n\[(?:첨부 사진 \d+장:|이번 요청에 첨부한 사진 파일\])[\s\S]*$", "", fb or "")
+    parts, out = SEC.split(fb), {}
+    rest = [parts[0].strip()]
+    for k in range(1, len(parts), 3):
+        text = parts[k + 2].strip()
+        if parts[k]:
+            n = int(parts[k])
+            out[n] = (out[n] + "\n" + text) if n in out else text
+        else:
+            rest.append(text)
+    return out, "\n".join(x for x in rest if x)
+
+
+def same_images(prev, content, images, src):
+    """이전 시안이 쓰던 사진 번호를 지킨다. 웹에서 다시 모은 목록은 순서가 달라질 수 있어, 그때 엉뚱한 사진으로 바뀌었다.
+    draft.json 에 목록(images)이 있으면 그대로, 없으면 content.json 에 실제로 쓰인 파일에 맞춰 번호를 고친다."""
+    saved = prev.get("images")
+    if saved and all((ROOT / p).exists() for p in saved):
+        images = list(saved)
+    else:
+        images = list(images() if callable(images) else images)
+        def fix(holder, key, im):
+            f = (im or {}).get("file")
+            i = holder.get(key)
+            if not f or not isinstance(i, int) or i < 0 or (images and images[i % len(images)] == f):
+                return
+            if f not in images:
+                images.append(f)
+            holder[key] = images.index(f)
+        fix(prev, "cover_image", content.get("cover_image"))
+        fix(prev, "end_image", content.get("end_image"))
+        for a, b in zip(prev.get("works") or [], content.get("works") or []):
+            fix(a, "image", b.get("image")); fix(a, "image2", b.get("image2"))
+        for a, b in zip(prev.get("pages") or [], content.get("pages") or []):
+            if "images" in a:
+                for x, y in zip(a["images"], b.get("images") or []):
+                    fix(x, "image", y)
+            else:
+                fix(a, "image", b.get("image"))
+    new = [str(p.relative_to(ROOT)) for p in sorted(src.glob("attach_*.*")) if p.suffix in (".jpg", ".png")]
+    return images + [p for p in new if p not in images]
+
+
+def edit_card(llm, item, feedback, got, siblings):
+    """요청한 장만 고친다 (12/14). 시안 전체를 다시 쓰지 않아 빠르고, 지금 그려진 장을 AI가 직접 보고 고친 뒤 결과도 확인한다.
+    돌려주는 값: (초안, 사진 목록, 메일). 이 방법으로 안 되는 요청이면 None → 전체를 다시 만든다."""
+    import copy
+    import tempfile
+    out, src = DATA / "drafts" / item["id"], DATA / "sources" / item["id"]
+    template = item.get("template") or "person"
+    key = "works" if template == "new" else "pages"
+    content, prev, card = load(out / "content.json", None), load(out / "draft.json", None), item.get("card") or {}
+    mail = load(src / "mail.json", None)
+    if not content or not card or not mail:
+        return None
+    if prev is None:
+        if template != "person":
+            return None
+        images0 = gather(item, siblings)[1]
+        prev = content_to_draft(content, images0, card)
+    else:
+        images0 = lambda: gather(item, siblings)[1]
+    if len(prev.get(key) or []) != len(content.get(key) or []):
+        return None
+    images = same_images(prev, content, images0, src)
+    for k in CAPTION_KEYS:                               # 본문은 시안을 만든 뒤 따로 다시 썼을 수 있다
+        if card.get(k) is not None:
+            prev[k] = card[k]
+    d = copy.deepcopy(prev)
+    d["images"], d["feedback_reply"] = images, []
+    reply = d["feedback_reply"]
+    d["slide_logo"], d["slide_images"] = dict(d.get("slide_logo") or {}), dict(d.get("slide_images") or {})
+    secs, general = split_feedback(feedback)
+    inner = len(d[key])
+    last = inner + 2
+    if any(n < 1 or n > last for n in secs):
+        return None
+    path = lambda no: f"data/sources/{item['id']}/{got[no - 1]}" if 0 < no <= len(got) else None
+    def number(text):                                    # '첨부 2번' → 사진 목록 번호까지 알려 준다
+        def f(m):
+            p = path(int(m.group(1)))
+            return f"{m.group(0)}(원본 사진 목록 {images.index(p)}번)" if p in images else m.group(0)
+        return re.sub(r"첨부 (\d+)번", f, text)
+
+    # 1) AI 없이 바로 되는 것: 완성본 이미지, 하단 로고, 출처. 첨부한 배경 사진도 여기서 넣고, AI는 자리만 맞춘다
+    ask, forced = {}, {}
+
+    def put_photo(x):
+        """담당자가 고른 사진은 AI 판단과 상관없이 반드시 그 장에 들어간다."""
+        for n, i in forced.items():
+            if n in (1, last):
+                x["cover_image"] = i
+            elif template == "expert":
+                x[key][n - 2]["images"][0]["image"] = i
+            else:
+                x[key][n - 2]["image"] = i
+
+    for n, text in secs.items():
+        left = []
+        for ln in text.split("\n"):
+            m = re.search(r"\[장 통째로\] 첨부 (\d+)번", ln)
+            if m and path(int(m.group(1))):
+                d["slide_images"][str(n)] = path(int(m.group(1)))
+                d["slide_logo"].pop(str(n), None)
+                reply.append({"request": f"{n}장 통째로 바꾸기", "done": True, "how": "주신 완성본 이미지를 그대로 넣었습니다."})
+                continue
+            m = re.search(r"\[하단 로고\] 첨부 (\d+)번", ln)
+            if m and path(int(m.group(1))):
+                if str(n) in d["slide_images"]:
+                    d["slide_logo"][str(n)] = path(int(m.group(1)))
+                else:
+                    d["brand_logo"] = path(int(m.group(1)))
+                reply.append({"request": f"{n}장 하단 로고 바꾸기", "done": True, "how": "주신 로고를 커버 로고와 같은 크기, 같은 자리에 넣었습니다."})
+                continue
+            m = re.match(r"- 출처 표기: ©(.+?) 로 바꿔 주세요$", ln)
+            if m:
+                who = m.group(1).strip()
+                if 2 <= n <= inner + 1:
+                    d[key][n - 2]["credit"] = who
+                else:
+                    d["cover_credit"] = who
+                reply.append({"request": f"{n}장 출처 표기", "done": True, "how": f"©{who} 로 바꿨습니다."})
+                continue
+            m = re.match(r"- 배경 이미지: 첨부 (\d+)번", ln)
+            if m and path(int(m.group(1))) in images and str(n) not in d["slide_images"] and not (n == last and template == "person"):
+                forced[n] = images.index(path(int(m.group(1))))
+                tgt = d if n in (1, last) else d[key][n - 2]
+                pre = "cover_" if n in (1, last) else ""
+                if template != "expert" or pre:
+                    tgt[pre + "focus"], tgt[pre + "zoom"] = [0.5, 0.35], 1.0
+                ln = (f"- 배경 이미지: 원본 사진 목록 {forced[n]}번으로 이미 바꿔 넣었습니다(사진 번호는 바꾸지 마세요, 아직 [지금 그려진 장]에는 안 보입니다). "
+                      "그 사진을 열어 보고 얼굴이 잘리거나 글, 박스에 가리지 않게 focus 와 zoom 만 맞추세요")
+            left.append(ln)
+        text = "\n".join(left).strip()
+        if not text:
+            continue
+        if str(n) in d["slide_images"]:                  # 완성본 이미지로 바꾼 장: 글과 사진이 한 장으로 굳어 있다
+            if "로고" in text:
+                d["slide_logo"][str(n)] = "default"
+                reply.append({"request": f"{n}장 하단 로고 바꾸기", "done": True, "how": "원래 로고를 지우고 커버와 같은 크기, 같은 자리에 넣었습니다."})
+            else:
+                reply.append({"request": f"{n}장: {text[:60]}", "done": False,
+                              "how": "완성본 이미지를 통째로 넣은 장이라 글과 사진을 따로 고칠 수 없어요. 고친 이미지로 '장 통째로 바꾸기'를 해 주세요."})
+            continue
+        if n == last and template == "person":
+            reply.append({"request": f"{n}장: {text[:60]}", "done": False,
+                          "how": "마지막 장은 모든 시안에 똑같이 들어가는 고정 장이에요. 바꾸려면 '장 통째로 바꾸기'로 이미지를 넣어 주세요."})
+            continue
+        ask[n] = text
+    put_photo(d)
+    if not ask and not general:
+        return d, images, mail
+
+    # 2) 나머지는 AI가 지금 그려진 장을 보고 고친다
+    shots = sorted(out.glob("slide_*.jpg"))
+    see = sorted(ask) if not general else list(range(1, len(shots) + 1))
+    request = "\n\n".join([f"[{n}장 수정]\n{number(t)}" for n, t in sorted(ask.items())]
+                          + ([f"[전체 수정]\n{number(general)}"] if general else []))
+    hide = {"images", "feedback_reply", "slide_logo", "slide_images", "brand_logo", "checks", "outside_facts"}
+    cur = lambda x: {k: v for k, v in x.items() if k not in hide}
+    paths = [ROOT / p for p in images]
+    allowed = set(ask) if not general else set(range(1, last + 1))
+
+    def merge(x, res):
+        """AI가 돌려준 장만 바꾼다. 요청하지 않은 장은 돌려줘도 무시한다. 바뀐 장 번호를 돌려준다."""
+        hit = set()
+        cv = {k: v for k, v in (res.get("cover") or {}).items() if v not in (None, "", [])}
+        if not general and not re.search(r"본문|캡션|댓글|해시태그|태그", request):
+            cv = {k: v for k, v in cv.items() if k not in CAPTION_KEYS}
+        if not (allowed & {1, last}):
+            cv = {k: v for k, v in cv.items() if k in CAPTION_KEYS}
+        for k, v in cv.items():
+            if x.get(k) != v:
+                x[k] = v
+                if k not in CAPTION_KEYS:
+                    hit.add(1)
+        for e in res.get("edits") or []:
+            n = e.get("slide")
+            if n in allowed and 2 <= n <= inner + 1:
+                new = {k: v for k, v in e.items() if k != "slide"}
+                new["credit"] = new.get("credit") or x[key][n - 2].get("credit", "")
+                if not new["credit"]:
+                    new.pop("credit")
+                if template == "person" and n > 2:
+                    new["info"] = []
+                if new != x[key][n - 2]:
+                    x[key][n - 2] = new
+                    hit.add(n)
+        put_photo(x)
+        return hit
+
+    res = llm.edit_slides(SETTINGS["model"], mail, item, paths, cur(d), request, template, [(n, shots[n - 1]) for n in see])
+    if res.get("needs_full"):
+        return None
+    was = set(check_lengths(d, template))
+    before = copy.deepcopy(d)
+    hit = merge(d, res)
+    said = res.get("feedback_reply") or []
+    facts = list(res.get("outside_facts") or [])
+    over = [p for p in check_lengths(d, template) if p not in was]
+    if over:
+        res = llm.edit_slides(SETTINGS["model"], mail, item, paths, cur(d), request, template,
+                              [(n, shots[n - 1]) for n in see], problems=over)
+        hit |= merge(d, res)
+        said = res.get("feedback_reply") or said
+        facts += res.get("outside_facts") or []
+    # 3) 사진 자리를 건드렸으면 그려진 결과를 한 번 눈으로 확인하고, 덜 됐으면 고친다
+    pic = lambda x, n: json.dumps([{k: v for k, v in (x[key][n - 2] if 2 <= n <= inner + 1 else x).items()
+                                    if re.search(r"image|focus|zoom", k) and k not in hide}], sort_keys=True)
+    looked = sorted({n for n in hit if pic(before, n) != pic(d, n)} | set(forced))
+    if looked:
+        with tempfile.TemporaryDirectory(dir=out) as tmp:
+            tmp = Path(tmp)
+            save(tmp / "content.json", to_render_content(d, images, template, wants_curator(item)))
+            now = render_cards.render(tmp / "content.json", tmp)
+            res = llm.edit_slides(SETTINGS["model"], mail, item, paths, cur(d), request, template,
+                                  [(n, now[n - 1]) for n in looked], check=[(n, shots[n - 1]) for n in looked], said=said)
+        if merge(d, res):
+            print("  결과를 확인하고 한 번 더 고침")
+            said = res.get("feedback_reply") or said
+            facts += res.get("outside_facts") or []
+    reply += said
+    d["outside_facts"] = list(dict.fromkeys((d.get("outside_facts") or []) + facts))
+    return d, images, mail
+
+
 def make_card(llm, item, feedback=None, siblings=(), files=()):
     got = []
+    if feedback:
+        feedback, files = full_request(feedback, list(files))
     if feedback and files:
         got = save_attachments(item, files)
         if got:
             feedback += ("\n[이번 요청에 첨부한 사진 파일] " + ", ".join(got)
                          + " (요청 글의 '첨부 1번'이 맨 앞 파일. 요청한 자리에 반드시 이 사진을 쓰세요)")
+    done = edit_card(llm, item, feedback, got, siblings) if feedback else None
+    if done:
+        d, images, mail = done
+        finish_card(llm, item, d, images, mail, feedback)
+        return
     mail, images, link_text = gather(item, siblings)
     if not images:
         item["card_error"] = ("메일 첨부, 본문 이미지, 링크된 페이지 어디에서도 쓸 수 있는 사진(가로·세로 600px 이상)을 찾지 못했습니다. "
@@ -448,6 +704,19 @@ def make_card(llm, item, feedback=None, siblings=(), files=()):
     if m and 0 < int(m.group(2)) <= len(got):
         d["slide_images"][m.group(1)] = f"data/sources/{item['id']}/{got[int(m.group(2)) - 1]}"
         d["slide_logo"].pop(m.group(1), None)
+    d["images"] = images                                 # 다음 수정 때 사진 번호가 바뀌지 않게 목록을 남긴다
+    if prev:
+        for a, b in zip(prev.get("pages") or [], d.get("pages") or []):
+            if a.get("credit") and len(prev["pages"]) == len(d["pages"]):
+                b.setdefault("credit", a["credit"])
+        if prev.get("cover_credit"):
+            d["cover_credit"] = prev["cover_credit"]
+    finish_card(llm, item, d, images, mail, feedback)
+
+
+def finish_card(llm, item, d, images, mail, feedback):
+    """초안 → 그림, 카드 정보. 처음 만들 때와 고칠 때 모두 여기서 끝낸다."""
+    template, out = item.get("template") or "person", DATA / "drafts" / item["id"]
     keep_version(item, feedback or "")
     for old in out.glob("slide_*.jpg"):
         old.unlink()
@@ -529,6 +798,9 @@ def drop_slide(item, n):
     save(out / "content.json", content)
     if draft and len(draft.get(key) or []) == len(lst) + 1:
         draft[key].pop(j)
+        for k in ("slide_images", "slide_logo"):         # 완성본으로 바꾼 장 번호도 한 칸씩 당긴다
+            if draft.get(k):
+                draft[k] = {str(int(a) - (int(a) > n)): b for a, b in draft[k].items() if int(a) != n}
         save(out / "draft.json", draft)
     for old in out.glob("slide_*.jpg"):
         old.unlink()
@@ -615,7 +887,9 @@ def apply_decision(it, hist):
         retry_ok = not it.get("card_error") or ts(it.get("card_error_at")) < ts(last["at"])
         if a == "make" and not card and retry_ok:
             return True, None
-        if a == "redo" and (not card or ts(card["created_at"]) < ts(last["at"])) and retry_ok:
+        # 만드는 사이에 또 들어온 요청도 놓치지 않게, 다 만든 시각이 아니라 '어느 요청까지 반영했나'로 본다 (12/14)
+        seen = (card or {}).get("done_at") or (card or {}).get("created_at")
+        if a == "redo" and (not card or ts(seen) < ts(last["at"])) and retry_ok:
             it["status"] = "제작"
             return True, last["note"] or "전체적으로 다시 써 주세요"
     elif a == "hold":
@@ -828,6 +1102,8 @@ def publish_now(items, now, today, msg):
         git("commit", "-q", "-m", f"시안 완성: {msg}")
         if git("pull", "--rebase", "--autostash", "-q").returncode == 0 and git("push", "-q").returncode == 0:
             print("  페이지에 먼저 올림:", msg)
+            import decisions
+            decisions.heartbeat("시안을 올렸어요")             # 새 커밋 번호도 함께 가서 페이지가 바로 받아 간다
 
 
 def main():
@@ -845,6 +1121,7 @@ def main():
 
     try:
         dec, manual = decisions.fetch_all()
+        decisions.mark_seen(dec, manual)
     except Exception as e:
         print("버튼 기록을 읽지 못함(이번에는 건너뜀):", e)
         dec, manual = None, {}
@@ -898,15 +1175,18 @@ def main():
                     if not drop_slide(it, int(m.group(1))):   # 뺄 수 없는 장이면 다시 시도하지 않게 표시만
                         it["card_error"], it["card_error_at"] = "그 장은 뺄 수 없어요 (커버, 마지막 장, 남은 내지 1장)", now.isoformat(timespec="seconds")
                     it["status"] = "검수"
+                    it["card"]["done_at"] = (it.get("decision") or {}).get("at") or it["card"]["created_at"]
                     made += 1
+                    publish_now(items, now, today, it["title"])
                     continue
                 files = ((it.get("decision") or {}).get("files") or []) if fb else []
                 make_card(llm, it, fb, sibs, files)
                 made += 1
                 if it.get("card"):
                     it["status"] = "검수"
-                    if made < len(todo):          # 뒤에 더 만들 것이 있으면 이것부터 페이지에 올린다
-                        publish_now(items, now, today, it["title"])
+                    if fb:
+                        it["card"]["done_at"] = (it.get("decision") or {}).get("at") or it["card"]["created_at"]
+                    publish_now(items, now, today, it["title"])     # 뒷일(채점, 이유 다시 쓰기)을 기다리지 않고 바로 올린다
                 else:
                     it["card_error_at"] = now.isoformat(timespec="seconds")
             except llm.UsageLimit:
