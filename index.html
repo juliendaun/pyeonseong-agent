@@ -407,9 +407,11 @@ body.coach main{padding-top:18px}
 body.coach img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 .mform .seg.tplpick{margin-bottom:22px}
 .ctools{margin-left:auto;display:flex;align-items:center;gap:10px}
-.cgrp{display:inline-flex;align-items:center;height:36px;background:var(--blue-bg);border-radius:999px;color:var(--blue);font-size:13px}
-.cgrp b{padding:0 5px 0 16px;font-weight:800}.cgrp button,.filters .cgrp button{border:0;background:none;box-shadow:none;border-radius:11px;height:36px;padding:0 6px;font:inherit;font-weight:600;color:var(--blue);cursor:pointer}
-.cgrp button:hover,.filters .cgrp button:hover{background:#dce6fd}.cgrp button:last-child{padding-right:16px!important}
+.cgrp{display:inline-flex;align-items:center;gap:9px;height:36px;padding:0 4px 0 15px;background:var(--blue-bg);border-radius:999px;color:var(--blue);font-size:13px}
+.cgrp b{font-weight:800}.cseg{display:inline-flex;height:28px;background:#fff;border-radius:999px;overflow:hidden;box-shadow:0 1px 2px rgba(30,60,140,.1)}
+.cseg button,.filters .cseg button{border:0;background:none;box-shadow:none;border-radius:0!important;height:28px;padding:0 9px;font:inherit;font-weight:600;color:var(--blue);cursor:pointer;transition:background .15s}
+.cseg button:first-child{padding-left:12px!important}.cseg button:last-child{padding-right:13px!important}.cseg button+button,.filters .cseg button+button{border-left:1px solid #dfe7fb}
+.cseg button:hover,.filters .cseg button:hover{background:#dce6fd}.cseg button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:999px}
 @media(max-width:900px){.ctools{margin-left:0;width:100%;flex-wrap:wrap;order:-1}}
 .vx{border:0;background:none;color:#b5b0a8;cursor:pointer;font-size:10px;line-height:1;padding:5px;margin:-3px -5px -3px -1px;border-radius:999px}.vx:hover,.vx:focus-visible{background:#ffe9e7;color:#c62a1f}
 #gate.cgate{flex-direction:column;gap:26px}
@@ -1692,7 +1694,7 @@ const HELP = {
   rules: "AI가 소재 점수를 매기는 기준이에요.",
 };
 // 시안 확인 탭 오른쪽 위: 코치 평가에 쓰는 도구만 한 묶음으로 (트라이브, 보관함을 볼 때는 쓸 일이 없어 숨긴다)
-const coachTools = () => SRC === "manual" || KEEP ? "" : `<div class="ctools"><span class="cgrp"><b>코치 평가</b><button data-preview="1">👁 미리보기</button>${VOTES ? `<button data-copylink="coach">🔗 링크 복사</button>` : ""}</span></div>`;
+const coachTools = () => SRC === "manual" || KEEP ? "" : `<div class="ctools"><span class="cgrp"><b>코치 평가</b><span class="cseg"><button data-preview="1">👁 미리보기</button>${VOTES ? `<button data-copylink="coach">🔗 링크 복사</button>` : ""}</span></span></div>`;
 let LAST_HTML = "", VIEW = "all";
 const SORTS = [["new", "최근 받은 순"], ["soon", "개봉·오픈 임박 순"], ["hi", "AI 점수 높은 순"], ["lo", "AI 점수 낮은 순"]];
 let SORT_OPEN = false;
