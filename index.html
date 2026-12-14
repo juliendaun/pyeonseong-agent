@@ -590,16 +590,19 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .light .cnt{position:absolute;bottom:18px;color:#ddd;font-size:14px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 20px;border-radius:14px;font-size:14px;z-index:90;display:none;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast.on{display:block;animation:fade .2s ease-out}
-#gate{position:fixed;inset:0;background:#0c0c0c;display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
-#gate form{background:#fff;border-radius:22px;padding:32px;width:min(390px,100%);box-shadow:0 30px 80px rgba(0,0,0,.4)}
-#gate .glogo{background:#0c0c0c;border-radius:12px;padding:12px 14px;display:inline-block;margin-bottom:18px}
-#gate .glogo img{height:15px;display:block}
-#gate h2{margin:0 0 4px;font-size:19px;letter-spacing:-.03em}
-#gate p{margin:0 0 18px;color:var(--sub);font-size:14px}
-#gate input{width:100%;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:11px;margin-bottom:10px}
-#gate input:focus{outline:0;border-color:#111;box-shadow:0 0 0 3px rgba(17,17,17,.08)}
-#gate .err{color:var(--red);font-size:13px;min-height:18px}
-#gate .btn{padding:11px}
+/* 비밀번호 창: 가운데 카드(제목, 칸, 버튼), 로고는 화면 맨 아래 */
+#gate{position:fixed;inset:0;background:#f4f4f2;display:flex;flex-direction:column;align-items:center;z-index:100;padding:24px 20px 40px;overflow-y:auto}
+#gate form{box-sizing:border-box;margin:auto;background:#fff;border-radius:28px;padding:48px 40px 40px;width:min(420px,100%);text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.04),0 24px 60px rgba(0,0,0,.08)}
+#gate h2{margin:0;font-size:27px;font-weight:800;line-height:1.3;letter-spacing:-.04em;color:#111;word-break:keep-all}
+#gate p{margin:10px 0 32px;color:var(--sub);font-size:15px;line-height:1.5;letter-spacing:-.01em}
+#gate input{box-sizing:border-box;width:100%;height:54px;font:inherit;font-size:16px;text-align:center;padding:0 18px;border:1px solid transparent;border-radius:999px;background:#f4f4f2;color:#111;transition:background .15s,border-color .15s}
+#gate input::placeholder{color:#8f8b84}#gate input:focus::placeholder{color:transparent}
+#gate input:focus{outline:0;background:#fff;border-color:#111}
+#gate input.bad{border-color:var(--red);background:#fff}
+#gate .err{color:var(--red);font-size:13.5px;line-height:20px;min-height:20px;margin:6px 0}
+#gate .btn{width:100%;height:54px;padding:0;border-radius:999px;font-size:16px;letter-spacing:-.01em;justify-content:center}
+#gate .glogo{flex:none;padding-top:28px}#gate .glogo img{height:16px;display:block;filter:brightness(0)}
+@media(max-width:480px){#gate form{padding:40px 24px 28px;border-radius:24px}#gate h2{font-size:24px}}
 
 @media (max-width:860px){
   .summary-bar{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -807,13 +810,13 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 <body>
 <div id="gate">
   <form id="gateForm">
-    <div class="glogo"><img src="template/assets/lifeplus_tv_logo.png" alt="LIFEPLUS TV"></div>
     <h2>인스타그램 콘텐츠 에이전트</h2>
-    <p>팀 공용 비밀번호를 입력하세요.</p>
-    <input type="password" id="pw" autocomplete="current-password" placeholder="비밀번호">
-    <div class="err" id="pwErr"></div>
-    <button class="btn ok" style="width:100%">입장</button>
+    <p>팀 비밀번호를 입력해 주세요</p>
+    <input type="password" id="pw" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호" autofocus>
+    <div class="err" id="pwErr" role="alert"></div>
+    <button class="btn ok">들어가기</button>
   </form>
+  <div class="glogo"><img src="template/assets/lifeplus_tv_logo.png" alt="LIFEPLUS TV"></div>
 </div>
 
 <header><div class="wrap">
@@ -1027,9 +1030,9 @@ async function sha256(s){
 }
 const PWK = SHARE ? "pyeonseong_view_pw" : "pyeonseong_pw";      // 보기 화면에서 넣은 비밀번호로 전체 화면이 저절로 열리지 않게 따로 둔다
 const pwOk = async p => await sha256(p) === SITE.passwordHash;
-if (SHARE){ document.title = "인스타그램 시안"; $("#gate h2").textContent = "인스타그램 시안 보기" }
+if (SHARE){ document.title = "인스타그램 시안"; $("#gate h2").textContent = "인스타그램 시안 미리보기" }
 if (ENDED){
-  $("#gate h2").textContent = "코치 평가는 끝났어요"; $("#gate p").textContent = "이 창은 닫아도 돼요."; document.querySelectorAll("#pw,#pwErr,#gateForm .btn").forEach(x => x.hidden = true);
+  $("#gate h2").textContent = "코치 평가는 끝났어요"; $("#gate p").textContent = "이 창은 닫아도 돼요."; $("#gate p").style.margin = "10px 0 0"; document.querySelectorAll("#pw,#pwErr,#gateForm .btn").forEach(x => x.hidden = true);
 }
 $("#gateForm").onsubmit = async e => {
   e.preventDefault();
@@ -1037,8 +1040,9 @@ $("#gateForm").onsubmit = async e => {
     PW = $("#pw").value;
     try{ sessionStorage.setItem(PWK, PW) }catch{}
     $("#gate").remove(); boot();
-  } else $("#pwErr").textContent = "비밀번호가 맞지 않습니다.";
+  } else { $("#pwErr").textContent = "비밀번호가 맞지 않아요"; $("#pw").classList.add("bad"); $("#pw").select() }
 };
+$("#pw").addEventListener("input", () => { $("#pw").classList.remove("bad"); $("#pwErr").textContent = "" });
 
 /* ── 도우미 ── */
 const dday = n => n == null ? "" : n === 0 ? "D-DAY" : n > 0 ? `D-${n}` : `D+${-n}`;
