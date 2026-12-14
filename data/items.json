@@ -25463,15 +25463,15 @@
    "bonus": [],
    "total": 0,
    "ai_status": "직접",
-   "status": "검수",
+   "status": "보류",
    "format": "",
    "hot_new": false,
    "miss": null,
    "template": "person",
    "decision": {
-    "at": "2026-12-14T02:29:29.648Z",
-    "action": "redo",
-    "note": "2번째 장\n> 수여됩니다. 다음 문단 띄어쓰기\n\n4번째 장\n> 들여다봅니다. 다음 문단 띄어쓰기\n\n5번째 장\n> 흘러나옵니다. 다음에 문단 띄어쓰기",
+    "at": "2026-12-14T05:41:23.612Z",
+    "action": "hold",
+    "note": "[보관]",
     "link": "",
     "who": "",
     "files": []
@@ -25671,7 +25671,8 @@
      "why": "2번째 장\n> 수여됩니다. 다음 문단 띄어쓰기\n\n4번째 장\n> 들여다봅니다. 다음 문단 띄어쓰기\n\n5번째 장\n> 흘러나옵니다. 다음에 문단 띄어쓰기"
     }
    ],
-   "curator_name": "이은선 기자"
+   "curator_name": "이은선 기자",
+   "planner_note": "[보관]"
   },
   {
    "id": "1a253d376543cac5",
