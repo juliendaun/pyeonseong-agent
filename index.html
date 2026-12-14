@@ -397,10 +397,12 @@ body:has(.modal.on), body:has(.light.on){overflow:hidden}
 .slmain .row .sp{flex:1}
 .slmain .by{font-size:12px;color:var(--faint)}
 .spin.sm{display:inline-block;width:10px;height:10px;border:2px solid #b9cdf3;border-top-color:#2f5fd0;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-1px;margin-right:3px}
-.sharebanner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff4f3;border:1px solid #f3b4ae;border-radius:var(--r);padding:12px 16px;margin-bottom:14px;font-size:14px}
+.sharebanner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-bottom:14px;font-size:14px}
 .sharebanner a{margin-left:auto;font-size:13px;color:var(--sub)}
 .mform .seg.tplpick{margin-bottom:22px}
-body.share .tabsbar, body.share #tabhelp, body.share #filters{display:none}
+body.share .tabsbar, body.share #tabhelp, body.share #filters, body.share .live, body.share #gen{display:none}
+body.share main{padding-top:22px}
+.filters .sharelink{margin-left:auto;color:var(--ink2)}
 .opts{display:flex;align-items:center;gap:6px;flex:none}
 .opt{position:relative}
 .opt summary{list-style:none;cursor:pointer;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sub);white-space:nowrap}
@@ -972,10 +974,10 @@ const $ = s => document.querySelector(s);
 const undot = s => String(s ?? "").replace(/\s+\u00b7\s+/g, " / ").replace(/\u00b7/g, ", ");
 const esc = s => undot(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let DB = {items:[], scoring:{}}, RULES = null, DEC = {}, MANUAL = {}, BEAT = null, PENDING = 0, PW = "";
-// 함께 보기 링크: ?po (예전 ?po=<종류> 링크도 그대로 열린다)
+// 팀원용 보기 링크: ?view (예전 ?po 링크도 그대로 열린다). 시안만 보이고 수정, 보관, 삭제, 발행 버튼은 없다
 const QS = new URLSearchParams(location.search);
 const ENDED = QS.has("coach");                         // 예전 코치 평가 링크: 평가가 끝났다는 안내만 보여 준다
-const SHARE = QS.has("po") || location.hash === "#select";   // 함께 보기: 시안을 보기만 한다
+const SHARE = QS.has("view") || QS.has("po") || location.hash === "#select";   // 함께 보기: 시안을 보기만 한다
 if (QS.has("home")) history.replaceState(null, "", location.pathname);   // 로고로 새로 불러온 표시는 주소에서 지운다
 const SRC_NAME = {mail: "📬 보도자료", manual: "🧩 트라이브", event: "🎪 행사"};
 let TAB = "pick", CAT = "", HOT = false;
@@ -987,8 +989,9 @@ async function sha256(s){
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join("");
 }
-const PWK = "pyeonseong_pw";
+const PWK = SHARE ? "pyeonseong_view_pw" : "pyeonseong_pw";      // 보기 화면에서 넣은 비밀번호로 전체 화면이 저절로 열리지 않게 따로 둔다
 const pwOk = async p => await sha256(p) === SITE.passwordHash;
+if (SHARE){ document.title = "인스타그램 시안"; $("#gate h2").textContent = "인스타그램 시안 보기" }
 if (ENDED){
   $("#gate h2").textContent = "코치 평가는 끝났어요"; $("#gate p").textContent = "이 창은 닫아도 돼요."; document.querySelectorAll("#pw,#pwErr,#gateForm .btn").forEach(x => x.hidden = true);
 }
@@ -1420,7 +1423,7 @@ function draftHTML(g, warn){
   return `<article class="draft" id="${esc(it.id)}">
     <div class="head">
       <div class="ttl"><h2>${esc(it.title)}</h2>${rowTag}${dateTag(it)}${warn ? `<span class="tag amber">⚠ ${esc(warn)}</span>` : ""}</div>
-      <div class="opts">${SHARE ? "" : optsHTML(c, facts)}${it.source !== "manual" && it.scores ? `<button class="infolink" data-detail="${it.id}">소재 정보 · 점수 보기 <i>›</i></button>` : ""}${["발행", "보관"].includes(st) ? `<button class="fbtn" data-fold="${esc(it.id)}">접기 ▴</button>` : ""}</div>
+      <div class="opts">${SHARE ? "" : optsHTML(c, facts)}${!SHARE && it.source !== "manual" && it.scores ? `<button class="infolink" data-detail="${it.id}">소재 정보 · 점수 보기 <i>›</i></button>` : ""}${["발행", "보관"].includes(st) ? `<button class="fbtn" data-fold="${esc(it.id)}">접기 ▴</button>` : ""}</div>
     </div>
     <div class="meta">${esc(it.category)}<span class="dot">/</span>발행처 ${esc(it.publisher)}${c ? `<span class="dot">/</span>만든 시각 ${fmt(c.created_at)}` : ""}</div>
     ${body}
@@ -1607,7 +1610,7 @@ function render(){
       + `<div class="sortdd"><button data-sortdd="1">${SORTS.find(([v]) => v === SORT)[1]} ▾</button>${SORT_OPEN ? `<div class="menu">${SORTS.map(([v, name]) => `<button data-sort="${v}" class="${SORT === v ? "on" : ""}">${name}</button>`).join("")}</div>` : ""}</div>`
     : TAB === "draft" || TAB === "done" ? [["all", "전체"], ["mail", "📬 보도자료, 행사"], ["manual", "🧩 트라이브"]].map(([v, name]) =>
     `<button data-src="${v}" class="${SRC === v && !KEEP ? "on" : ""}">${name} <span class="c">${srcCnt(v)}</span></button>`).join("")
-      + (TAB === "draft" ? `<button data-keepbox="1" class="${KEEP ? "on" : ""}">📦 보관함 <span class="c">${by.keep.length}</span></button>` : "") : "";
+      + (TAB === "draft" ? `<button data-keepbox="1" class="${KEEP ? "on" : ""}">📦 보관함 <span class="c">${by.keep.length}</span></button><button class="sharelink" data-sharelink="1" title="시안만 보이는 팀원용 링크 (수정, 발행 버튼 없음)">🔗 팀원용 링크 복사</button>` : "") : "";
   const shown = mail.filter(g => VIEW === "all" ? true : viewOf(g) === VIEW);
   // 정렬: 최근 받은 순 / 개봉·오픈 임박 순 / AI 점수 순 (같으면 최근 받은 순)
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
@@ -1624,8 +1627,8 @@ function render(){
   const pub = by.done, warn = publisherWarnings(by.draft, pub);
   const html = {
     pick: shown.map(itemHTML).join("") || `<div class="empty">${VIEW === "rec" ? "AI 추천 소재가 없습니다." : "해당하는 메일이 없습니다."}</div>`,
-    draft: SHARE ? `<div class="sharebanner"><b>🎨 시안 함께 보기</b><span>보기만 할 수 있어요.</span><a href="${location.pathname}">전체 페이지 열기</a></div>`
-        + (phased(by.draft.filter(g => g.st === "검수"), g => draftHTML(g, warn[g.rep.id])) || `<div class="empty">아직 시안이 없어요.</div>`)
+    draft: SHARE ? `<div class="sharebanner"><b>🎨 인스타그램 시안</b><span>그림을 누르면 크게 볼 수 있어요. 글은 '본문 · 댓글'에 있어요.</span></div>`
+        + (phased(by.draft.filter(g => g.rep.card), g => draftHTML(g, warn[g.rep.id])) || `<div class="empty">아직 시안이 없어요.</div>`)
       : KEEP ? by.keep.map(g => draftHTML(g)).join("") || `<div class="empty">보관한 시안이 없습니다. 시안의 <b>📦 보관</b>을 누르면 여기에 모여요.</div>`
       : split(by.draft, g => draftHTML(g, warn[g.rep.id]), inLane(waitList, SRC).map(waitHTML),
       {all: "아직 시안이 없습니다. <b>1 시안 만들기</b>에서 만들면 여기로 옵니다.", mail: "아직 시안이 없습니다. 보도자료나 행사 탭에서 <b>시안 만들기</b>를 누르면 여기로 옵니다.", manual: "아직 트라이브 시안이 없습니다. <b>트라이브</b> 탭에서 자료를 올리면 여기로 옵니다."}),
@@ -1897,8 +1900,14 @@ document.addEventListener("click", e => {
   if (SORT_OPEN && !e.target.closest(".sortdd")){ SORT_OPEN = false; LAST_HTML = ""; render() }
   const ml = e.target.closest("[data-mail]");
   if (ml){ e.preventDefault(); openMail(ml.dataset.mail); return }
-  const t = e.target.closest("[data-sedit],[data-slmake],[data-del],[data-keep],[data-unkeep],[data-keepbox],[data-ver],[data-verzip],[data-fold],[data-more],[data-sdel],[data-eclear],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
+  const t = e.target.closest("[data-sedit],[data-sharelink],[data-slmake],[data-del],[data-keep],[data-unkeep],[data-keepbox],[data-ver],[data-verzip],[data-fold],[data-more],[data-sdel],[data-eclear],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
   if (!t) return;
+  if (t.dataset.sharelink){
+    const url = location.origin + location.pathname + "?view";
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast("팀원용 링크를 복사했어요. 시안만 보이고 수정, 발행 버튼은 없어요. 열 때 팀 비밀번호를 넣어야 해요."))
+      .catch(() => prompt("이 링크를 복사해 주세요", url));
+    return;
+  }
   if (t.dataset.slmake){ makeMany([t.dataset.slmake]); return }
   if (t.dataset.del){
     const it = DB.items.find(x => x.id === t.dataset.del);
@@ -2148,6 +2157,7 @@ function shrink(file, png = false){
 }
 let WRITES = 0, WRITING = 0;                           // 버튼을 기록하는 중인지: loadDecisions 가 옛 상태로 덮어쓰지 않게
 async function post(body){
+  if (SHARE) throw new Error("보기만 할 수 있는 화면이에요");
   WRITES++; WRITING++;
   try{
     const r = await (await fetch(SITE.decisionsUrl, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
@@ -2256,7 +2266,7 @@ document.addEventListener("keydown", e => {
 });
 
 // 좌상단 로고(와 제목)를 누르면 처음 화면(보도자료 탭)으로 새로 불러온다 (공유 링크 ?po, #소재 도 떼고)
-$("#home").addEventListener("click", e => { e.preventDefault(); window.scrollTo(0, 0); location.replace(location.origin + location.pathname + "?home=" + Date.now()) });
+$("#home").addEventListener("click", e => { e.preventDefault(); window.scrollTo(0, 0); location.replace(location.origin + location.pathname + (SHARE ? "?view&t=" : "?home=") + Date.now()) });
 addEventListener("hashchange", () => { if (location.hash === "#select") location.reload() });
 /* ── 시즌 장식: 12/1 ~ 1/15 겨울(눈, 눈사람, 전구). 헤더의 ❄️ 버튼으로 끄고 켤 수 있다 ── */
 (function season(){
