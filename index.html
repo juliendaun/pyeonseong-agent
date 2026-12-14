@@ -411,13 +411,14 @@ body.coach img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:n
 .cgrp b{padding:0 5px 0 16px;font-weight:800}.cgrp button,.filters .cgrp button{border:0;background:none;box-shadow:none;border-radius:11px;height:36px;padding:0 11px;font:inherit;font-weight:600;color:var(--blue);cursor:pointer}
 .cgrp button:hover,.filters .cgrp button:hover{background:#dce6fd}.cgrp button:last-child{padding-right:16px!important}
 @media(max-width:900px){.ctools{margin-left:0;width:100%;flex-wrap:wrap;order:-1}}
-.vx{border:0;background:none;color:var(--sub);cursor:pointer;font-size:12px;padding:6px 8px;border-radius:8px}.vx:hover{background:#ffe9e7;color:#c62a1f}
+.vx{border:0;background:none;color:#b5b0a8;cursor:pointer;font-size:10px;line-height:1;padding:5px;margin:-3px -5px -3px -1px;border-radius:999px}.vx:hover,.vx:focus-visible{background:#ffe9e7;color:#c62a1f}
 #gate.cgate{flex-direction:column;gap:26px}
 #gate.cgate h2{margin:0 0 18px;font-size:20px;text-align:center}
 #gate.cgate .glogo{background:none;padding:0;margin:0;opacity:.75}
 #gate.cgate .err{text-align:center}#gate.cgate .err:empty{min-height:4px}
 .setupnote{background:var(--amber-bg);color:var(--amber);border-radius:14px;padding:13px 18px;margin-bottom:14px;font-size:13.5px;font-weight:600}
-.vax{display:flex;gap:6px 14px;flex-wrap:wrap;margin-bottom:6px}
+.vax{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;color:var(--sub);font-size:11.5px;line-height:1.3;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.vax b{display:block;margin-top:2px;font-size:15px;font-weight:700;color:var(--ink)}
 .sharebanner.coach{background:#fff;border-color:var(--line);padding:16px 20px;gap:4px 12px}
 .sharebanner.coach{gap:6px 10px}.sharebanner.coach b,.sharebanner.coach span,.sharebanner.coach .txtbtn{font-size:15px;line-height:1.5;letter-spacing:-.02em;margin:0}
 .sharebanner.coach span{flex:1 1 100%;color:var(--ink)}
@@ -446,10 +447,15 @@ body.share .tabsbar, body.share #tabhelp, body.share #filters{display:none}
 .opt summary{list-style:none;cursor:pointer;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sub);white-space:nowrap}
 .opt summary::-webkit-details-marker{display:none}
 .opt.amber summary{color:#a15c00;border-color:#f1d9b0}
-.opt.green summary{color:#1f7a3d;border-color:#cde9d6}
 .opt .pop{position:absolute;right:0;top:calc(100% + 6px);z-index:20;width:min(420px,80vw);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:10px 12px;font-size:12px;line-height:1.5;color:var(--ink2)}
 .opt .pop ul{margin:0;padding-left:0;list-style:none}.opt .pop li{margin:4px 0}
-.opt .pop.votes ul{max-height:260px;overflow-y:auto;overscroll-behavior:contain}
+.opt .pop.votes{width:min(380px,80vw);padding:12px 14px;line-height:1.4}.opt .pop.votes.wide{width:min(560px,80vw)}
+.vwho{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;max-height:150px;overflow-y:auto}
+.vp{display:inline-flex;align-items:center;gap:5px;background:#f5f3ef;border-radius:999px;padding:3px 10px;font-size:12px;color:var(--ink2);white-space:nowrap}.vp b{font-weight:700;color:var(--ink)}
+.opt .pop .vsay{margin-top:10px;max-height:220px;overflow-y:auto;overscroll-behavior:contain}
+.opt .pop .vsay li{margin:0 0 5px;break-inside:avoid;overflow-wrap:anywhere;color:var(--ink2)}.vsay li b{margin-right:6px;color:var(--ink)}
+.wide .vsay{columns:2;column-gap:18px}
+@media (max-width:760px){.wide .vsay{columns:1}.draft .head{position:relative}.opts .opt{position:static}.opt .pop,.opt .pop.votes,.opt .pop.votes.wide{left:0;right:0;width:auto}}
 .opt .pop li span{display:block;color:var(--sub);margin-left:14px}
 .opt .pop .q{margin:0 0 6px;color:var(--sub);white-space:pre-wrap}
 .fbtn:hover{color:var(--ink);border-color:#cfccc6}
@@ -1431,8 +1437,12 @@ function phaseIt(it, st){
 }
 let RANK = {};                                         // 선정된 시안의 순위
 // 점수 자세히: 이름을 누르면 펼쳐진다. 발행 전에는 잘못 들어온 평가를 지울 수 있다
-const votePop = (v, id = "") => v.list.length ? `<details class="opt"><summary>평가 ${v.n}명</summary><div class="pop votes"><div class="vax">${CQ.map(([nm], i) => `<span>${nm} <b>${mean(v.list.map(x => x.s[i])).toFixed(1)}</b></span>`).join("")}</div>
-  <ul>${v.list.slice().sort((a, b) => mean(b.s) - mean(a.s)).map(x => `<li><b>${esc(x.who)}</b> ${mean(x.s).toFixed(1)}점${id && x.k ? ` <button class="vx" data-unvote="${esc(id)}" data-k="${esc(x.k)}" data-who="${esc(x.who)}" title="이 평가 지우기" aria-label="${esc(x.who)} 평가 지우기">✕</button>` : ""}${x.c ? `<span>${esc(x.c)}</span>` : ""}</li>`).join("")}</ul></div></details>` : "";
+// 평가 창: 항목 평균 → 평가자(옆으로 나열) → 의견. 의견이 넷 이상이면 두 줄기로 나눈다
+const votePop = (v, id = "") => { if (!v.list.length) return "";
+  const l = v.list.slice().sort((a, b) => mean(b.s) - mean(a.s)), said = l.filter(x => x.c);
+  return `<details class="opt"><summary>평가 ${v.n}명</summary><div class="pop votes${said.length > 3 ? " wide" : ""}"><div class="vax">${CQ.map(([nm], i) => `<span>${nm}<b>${mean(v.list.map(x => x.s[i])).toFixed(1)}</b></span>`).join("")}</div>
+  <div class="vwho">${l.map(x => `<span class="vp">${esc(x.who)}<b>${mean(x.s).toFixed(1)}</b>${id && x.k ? `<button class="vx" data-unvote="${esc(id)}" data-k="${esc(x.k)}" data-who="${esc(x.who)}" title="이 평가 지우기" aria-label="${esc(x.who)} 평가 지우기">✕</button>` : ""}</span>`).join("")}</div>
+  ${said.length ? `<ul class="vsay">${said.map(x => `<li><b>${esc(x.who)}</b>${esc(x.c)}</li>`).join("")}</ul>` : ""}</div></details>` };
 // 코치가 매기는 중인 점수와 한마디 {id: {s: [n,n,n,n], c: ""}}. 제출하기 전까지 이 기기에 이름별로 남겨, 새로고침돼도 사라지지 않는다
 let CV = {}, SENDING = false;
 const cvKey = () => "pyeonseong_cv_" + nameKey(WHO);
@@ -1596,11 +1606,11 @@ async function makeMany(ids){
   toast(`${n}건 시안 만들기 요청됨. 시안 확인 탭에서 진행 상황이 보여요. 완성되면 코치 화면에도 저절로 열려요.`);
 }
 
-/* 카드 오른쪽 위 작은 옵션: 수정 요청 반영 결과, 발행 전 확인 (눌러야 펼쳐진다) */
+/* 카드 오른쪽 위 작은 옵션: 반영하지 못한 수정 요청(다 반영됐으면 안 보임), 발행 전 확인 (눌러야 펼쳐진다) */
 function optsHTML(c, facts){
   const fr = c?.feedback_reply || [], miss = fr.filter(x => !x.done).length;
   const pop = (cls, label, rows) => `<details class="opt ${cls}"><summary>${label}</summary><div class="pop">${rows}</div></details>`;
-  return (fr.length ? pop(miss ? "amber" : "green", `수정 반영 ${fr.length - miss}/${fr.length}`,
+  return (miss ? pop("amber", `수정 ${miss}건 안 됨`,
       `<p class="q">요청: ${esc(c.feedback)}</p><ul>${fr.map(x => `<li>${x.done ? "✓" : "✗"} ${esc(x.request)}<span>${esc(x.how)}</span></li>`).join("")}</ul>`) : "")
     + (facts.length ? pop("amber", `확인 ${facts.length}건`, `<ul>${facts.map(f => `<li>${f}</li>`).join("")}</ul>`) : "");
 }
