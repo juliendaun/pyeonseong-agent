@@ -415,15 +415,16 @@ body.coach img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:n
 .vlive td b{font-weight:800}.vlive td small{display:block;color:var(--sub);font-size:11px}.vlive tr>:first-child,.vlive .l{text-align:left}.vlive td.l{white-space:normal;width:34%}
 .cboard{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 12px;font-size:13px}.cboard span{background:#efede8;border-radius:999px;padding:4px 11px;font-weight:600}.cboard span.ok{background:var(--green-bg);color:var(--green)}.cboard small{color:var(--sub);font-size:12.5px}
 .vx{border:0;background:none;color:var(--sub);cursor:pointer;font-size:12px;padding:6px 8px;border-radius:8px}.vx:hover{background:#ffe9e7;color:#c62a1f}
-#gate .gk{font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:6px}
-#gate .gl{display:block;text-align:left;font-size:13px;font-weight:700;margin:14px 0 6px}
-.sharebanner.coach span b{font-size:inherit;letter-spacing:inherit}
+#gate.cgate{flex-direction:column;gap:26px}
+#gate.cgate h2{margin:0 0 18px;font-size:20px;text-align:center}
+#gate.cgate .glogo{background:none;padding:0;margin:0;opacity:.75}
+#gate.cgate .err{text-align:center}#gate.cgate .err:empty{min-height:4px}
 .setupnote{background:var(--amber-bg);color:var(--amber);border-radius:14px;padding:13px 18px;margin-bottom:14px;font-size:13.5px;font-weight:600}
 .vax{display:flex;gap:6px 14px;flex-wrap:wrap;margin-bottom:6px}
 .sharebanner.coach{background:#fff;border-color:var(--line);padding:16px 20px;gap:4px 12px}
-.sharebanner.coach b{font-size:16.5px;letter-spacing:-.02em;flex:1 1 60%}
-.sharebanner.coach span{flex:1 1 100%;order:3;color:var(--sub);font-size:13.5px}
-.sharebanner.coach em{font-style:normal;font-weight:800;font-size:13.5px;background:#f1efeb;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.sharebanner.coach{gap:6px 10px}.sharebanner.coach b,.sharebanner.coach span,.sharebanner.coach .txtbtn{font-size:15px;line-height:1.5;letter-spacing:-.02em;margin:0}
+.sharebanner.coach span{flex:1 1 100%;color:var(--ink)}
+.txtbtn{border:0;background:none;padding:0;font:inherit;color:var(--sub);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .cbody{margin:12px 0 0;font-size:13.5px}.cbody summary{cursor:pointer;color:var(--sub);font-weight:600}
 .cform{margin-top:14px;border-top:1px solid var(--line2)}
 .cq{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line2)}
@@ -953,11 +954,11 @@ if (COACH){                                            // 코치 화면: 그림�
   ["contextmenu", "dragstart"].forEach(ev => document.addEventListener(ev, e => { if (e.target.closest("img,.light,.slides")) e.preventDefault() }));
 }
 if (COACH){                                            // 누가 어떤 평가를 했는지 알 수 있게 이름부터 적고 들어간다
-  // 큰 글자는 지금 할 일, 작은 글자는 여기가 어디인지. 칸 이름은 글을 쓰는 동안에도 보이게 칸 위에 둔다
-  $("#gate h2").textContent = PREVIEW ? "이름을 적어 주세요" : "이름과 비밀번호를 적어 주세요"; $("#gate p").textContent = "이름은 누가 평가했는지 담당자가 확인할 때 써요.";
-  $("#gate h2").insertAdjacentHTML("beforebegin", `<div class="gk">인스타그램 콘텐츠 코치 평가</div>`);
-  $("#pw").insertAdjacentHTML("beforebegin", `<label class="gl" for="gwho">이름</label><input type="text" id="gwho" autocomplete="name" maxlength="30" placeholder="예: 홍길동">${PREVIEW ? "" : `<label class="gl" for="pw">코치 비밀번호</label>`}`);
-  $("#pw").placeholder = "전달받은 비밀번호"; $("#gate .btn").textContent = "평가 시작하기";
+  // 제목 한 줄, 칸, 버튼만. 로고는 창 아래에 작게
+  $("#gate").classList.add("cgate"); $("#gate h2").textContent = PREVIEW ? "이름을 적어 주세요" : "이름과 비밀번호를 적어 주세요"; $("#gate p").remove();
+  $("#gate").append($("#gate .glogo"));
+  $("#pw").insertAdjacentHTML("beforebegin", `<input type="text" id="gwho" autocomplete="name" maxlength="30" placeholder="이름" aria-label="이름">`);
+  $("#pw").placeholder = "코치 비밀번호"; $("#pw").setAttribute("aria-label", "코치 비밀번호"); $("#gate .btn").textContent = "시작하기";
   $("#gwho").value = WHO;
   if (PREVIEW){ $("#pw").hidden = true; $("#pw").value = sessionStorage.getItem(PWK) }      // 담당자는 이미 팀 비밀번호로 들어와 있다
 }
@@ -1412,7 +1413,7 @@ function coachHTML(gs){
   const todo = l.filter(g => !voteOf(g.rep).mine), did = l.filter(g => voteOf(g.rep).mine);      // 제출한 것은 고치는 중에도 제자리에 둔다
   if (!VOTES && !PREVIEW) return `<div class="empty">아직 평가를 준비하고 있어요. 담당자에게 알려 주세요.</div>`;
   const end = l.length && !todo.length;
-  return `${VOTES ? "" : `<div class="setupnote">⚠️ 아직 점수가 저장되지 않아요. 담당자가 구글 설정을 마치면 여기서 바로 제출할 수 있어요.</div>`}<div class="sharebanner coach"><b>${end ? `🎉 ${esc(WHO)} 코치님, 모두 제출했어요. 이제 창을 닫아도 돼요` : `${esc(WHO)} 코치님, 인스타그램에 올릴 콘텐츠를 골라 주세요`} <button class="btn sm line" data-rename="1">이름 바꾸기</button></b><span>${end ? "점수를 바꾸고 싶으면 '점수 고치기'를 누르고 맨 아래에서 다시 제출해 주세요." : `시안마다 기준 4개에 1점(아니다)부터 5점(매우 그렇다)까지 누르고, 맨 아래 <b>전체 평가 제출하기</b>를 한 번만 누르면 끝나요. 다른 코치의 점수와 순위는 보이지 않으니 편하게 평가해 주세요.`}</span></div>`
+  return `${VOTES ? "" : `<div class="setupnote">⚠️ 아직 점수가 저장되지 않아요. 담당자가 구글 설정을 마치면 여기서 바로 제출할 수 있어요.</div>`}<div class="sharebanner coach"><b>${esc(WHO)} 코치님</b><button class="txtbtn" data-rename="1">이름 바꾸기</button><span>${end ? "🎉 모두 제출했어요. 이제 창을 닫아도 돼요." : "1점(아니다)부터 5점(매우 그렇다)까지 누르고, 맨 아래에서 한 번에 제출해 주세요."}</span></div>`
     + (todo.map(coachCard).join("") || (l.length ? "" : `<div class="empty">지금은 평가할 시안이 없어요.</div>`))
     + (did.length ? `<div class="dsec">제출한 시안 <span class="c">${did.length}</span></div>${did.map(coachCard).join("")}` : "")
     + sendBar(l);
