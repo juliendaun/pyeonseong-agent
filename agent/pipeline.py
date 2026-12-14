@@ -186,7 +186,7 @@ def to_render_content(d, images, template="person", curator=True):
                        **({"credit": p["credit"]} if p.get("credit") else {})}
                       for i, p in enumerate(d["pages"])]
         cur = SETTINGS.get("curator")
-        if curator and cur and cur.get("name"):            # 12/11: 뉴스레터 시안에는 Curated by(기자) 장을 넣지 않는다
+        if curator and cur and cur.get("name"):            # 12/11: 보도자료 시안에는 Curated by(기자) 장을 넣지 않는다
             c["curator"] = dict(cur, photo={"file": cur["photo"], "focus": [0.5, 0.4]})
         else:
             c["follow"] = True                             # 대신 커버 사진 위 '팔로우' 장으로 마무리
@@ -814,12 +814,12 @@ def drop_slide(item, n):
 
 
 def wants_curator(item):
-    """기자(Curated by) 장은 트라이브 시안에만. 뉴스레터, 행사 시안에는 넣지 않는다 (12/11)."""
+    """기자(Curated by) 장은 트라이브 시안에만. 보도자료, 행사 시안에는 넣지 않는다 (12/11)."""
     return item.get("source") == "manual" and item.get("kind") != "행사"
 
 
 def strip_curator(item):
-    """12/11: 이미 만든 뉴스레터 시안에서 Curated by(기자) 장과 본문 끝 Curated by 줄을 뺀다.
+    """12/11: 이미 만든 보도자료 시안에서 Curated by(기자) 장과 본문 끝 Curated by 줄을 뺀다.
     만든 시각(created_at)은 그대로 둬서 PO 컨펌 상태가 흔들리지 않게 하고, 이미지 새로고침용 v 만 바꾼다."""
     out = DATA / "drafts" / item["id"]
     content = load(out / "content.json", None)
@@ -857,15 +857,6 @@ def ts(s):
 def is_kept(it):
     d = it.get("decision") or {}
     return d.get("action") == "hold" and d.get("note") == KEEP_NOTE
-
-
-def coach_ready(it):
-    """코치가 평가할 시안: 완성된 뉴스레터, 행사 시안. 엠바고가 확인되지 않은 것은 뺀다."""
-    if not it.get("card") or it.get("status") != "검수":
-        return False
-    if it.get("source") == "manual" and not (it.get("kind") == "행사" or (it.get("title") or "").startswith("행사 /")):
-        return False
-    return not any(k.get("item") == "엠바고" and k.get("result") != "통과" for k in it["card"].get("checks") or [])
 
 
 def apply_decision(it, hist):
@@ -908,7 +899,7 @@ def apply_decision(it, hist):
 
 
 def ingest_manual(decisions, meta, now):
-    """직접 만들기 자료 → data/sources/<id>/mail.json (뉴스레터 메일과 같은 모양) + 소재 한 건."""
+    """직접 만들기 자료 → data/sources/<id>/mail.json (보도자료 메일과 같은 모양) + 소재 한 건."""
     import web_assets
     mid = meta["id"]
     src = DATA / "sources" / mid
@@ -1320,14 +1311,6 @@ def main():
     if json.dumps(out, ensure_ascii=False, sort_keys=True) != before:
         save(DATA / "items.json", dict({"generated_at": now.isoformat(timespec="minutes")}, **out))
         print(f"완료: 소재 {len(keep)}개, 평가 대기 {len(pending) - len([x for x in pending if x in done])}통, 실패 {failed}통")
-    # 완성된 뉴스레터, 행사 시안은 코치 화면에 자동으로 연다 (트라이브는 평가 없음, 엠바고 확인이 필요한 시안은 담당자가 직접 연다)
-    if dec is not None:
-        try:
-            n = decisions.open_to_coaches([it["id"] for it in items.values() if coach_ready(it)])
-            if n:
-                print(f"코치 화면에 시안 {n}건 열림")
-        except Exception as e:
-            print("코치 화면에 열지 못함(다음에 다시):", e)
     decisions.heartbeat("대기 중" if not failed else f"대기 중 (채점 실패 {failed}통은 다음에 다시)")
     return 1 if failed else 0
 

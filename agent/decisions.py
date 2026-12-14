@@ -53,31 +53,6 @@ def file(file_id):
     return base64.b64decode(res["data"])
 
 
-def open_to_coaches(ids):
-    """완성된 시안(ids)을 코치 화면에 연다: 선별 기록이 없으면 'picked' 로 만든다. 이미 있는 기록(선정 등)은 건드리지 않는다.
-    12/14 이전 방식으로 선정한 것(ok)은 새 표시(picked + [선정])로 옮겨, 선정한 뒤에도 평가를 받을 수 있게 한다. 연 개수를 돌려준다."""
-    c = _cfg()
-    if not c or not ids:
-        return 0
-    with urllib.request.urlopen(c["url"] + "?" + urllib.parse.urlencode({"key": c["token"]}), timeout=30) as r:
-        res = json.loads(r.read().decode())
-    if not res.get("ok"):
-        return 0
-    sl = res.get("shortlist", {})
-    new = [i for i in ids if i not in sl]
-    old = [i for i in ids if sl.get(i, {}).get("state") == "ok"]
-    for group, note in ((new, ""), (old, "[선정]")):
-        if not group:
-            continue
-        body = json.dumps({"key": c["token"], "action": "shortlist", "ids": group[:50], "state": "picked", "note": note}).encode()
-        req = urllib.request.Request(c["url"], data=body, headers={"Content-Type": "text/plain;charset=utf-8"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            out = json.loads(r.read().decode())
-        if not out.get("ok"):
-            raise RuntimeError(f"코치 화면에 열지 못함: {out.get('error')}")
-    return len(new)
-
-
 def _last(dec, manual):
     return max([h[-1].get("at", "") for h in dec.values() if h] + [m.get("at", "") for m in manual.values()] + [""])
 

@@ -492,7 +492,7 @@ def render_follow(c):
 
 
 def render_app_end(c):
-    """뉴스레터·행사 시안 마지막 장 (12/11): 커버 사진 위 'PLUS 트라이브 앱에서 더 다양한 콘텐츠' 안내 + 앱 카드."""
+    """보도자료·행사 시안 마지막 장 (12/11): 커버 사진 위 'PLUS 트라이브 앱에서 더 다양한 콘텐츠' 안내 + 앱 카드."""
     cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
     place(cv, c["cover_image"], (0, 0, W, H))
     shade(cv, 0.62)
@@ -777,7 +777,7 @@ def render(content_path, out_dir):
         slides = [render_cover(c)] + [render_page(c, p) for p in c["pages"]]
         if c.get("curator"):
             slides.append(render_curator(c["curator"]))
-        elif c.get("follow"):                          # 12/11: 뉴스레터·행사 시안은 PLUS 트라이브 앱 안내 장으로 마무리
+        elif c.get("follow"):                          # 12/11: 보도자료·행사 시안은 PLUS 트라이브 앱 안내 장으로 마무리
             slides.append(render_app_end(c))
     paths = []
     for i, s in enumerate(slides, 1):
