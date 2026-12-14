@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T10:09+09:00",
+ "generated_at": "2026-12-14T10:54+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -11245,6 +11245,58 @@
    "d_day": -12,
    "decision": null,
    "reason_v": "2026-12-11b"
+  },
+  {
+   "id": "1a2723c35d12f320",
+   "source": "gmail",
+   "subject": "<인사이드 르윈> 재개봉 1만 관객 돌파! 10여 년이 흘러도 변함없는 명작의 저력! 실관람객 호평 릴레이!",
+   "sender": "\"(주)안다미로/(주)더타이틀\" <press@ziness.com>",
+   "received_at": "2026-12-14T10:47:56+09:00",
+   "n_images": 0,
+   "n_web": 58,
+   "scored_at": "2026-12-14T10:54+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "인사이드 르윈",
+   "publisher": "(주)안다미로/(주)더타이틀",
+   "key_date": "2026-12-02",
+   "key_date_type": "재개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "코엔 형제 감독의 칸 심사위원대상 수상작 <인사이드 르윈>이 12/2 4K 리마스터링으로 재개봉했고 12/13 누적 1만 관객을 넘었다는 보도자료. CGV 골든에그지수 93%이며 전국 극장에서 상영 중이다.",
+   "reason": "코엔 형제 명작이 재개봉 후 입소문을 타는 중이라 겨울 추천작으로 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "재개봉 2주 차로 상영 중이지만 개봉 직후는 지남"
+    },
+    "buzz": {
+     "score": 18,
+     "reason": "코엔 형제의 칸 수상작 리마스터 재개봉이고 관객 호평이 이어짐"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장에서 상영 중이나 재개봉작이라 상영관이 적을 수 있음"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터와 보도스틸 다운로드 링크가 있지만 사용 조건은 적혀 있지 않음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "음악 영화를 좋아하는 사람에게 겨울 영화로 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 70,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -12
   },
   {
    "id": "1a23e23b919057f1",
