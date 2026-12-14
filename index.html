@@ -283,7 +283,7 @@ body:has(.modal.on), body:has(.light.on){overflow:hidden}
 .sibs{margin:0;padding-left:18px;color:var(--sub)}
 
 /* 카드 시안 */
-.dsec{display:flex;align-items:baseline;gap:8px;margin:22px 2px 10px;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.dsec{display:flex;align-items:baseline;gap:8px;margin:44px 2px 10px;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
 .dsec:first-child{margin-top:4px}
 .draft.crown{position:relative;border:1.5px solid #e3bf62;background:linear-gradient(#fffaec,var(--panel) 110px);margin-top:20px}
 .draft.crown::before{content:"👑";position:absolute;left:14px;top:-19px;font-size:27px;line-height:1;transform:rotate(-12deg)}
@@ -402,7 +402,7 @@ body:has(.modal.on), body:has(.light.on){overflow:hidden}
 .spin.sm{display:inline-block;width:10px;height:10px;border:2px solid #b9cdf3;border-top-color:#2f5fd0;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-1px;margin-right:3px}
 .sharebanner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff4f3;border:1px solid #f3b4ae;border-radius:var(--r);padding:12px 16px;margin-bottom:14px;font-size:14px}
 .sharebanner a{margin-left:auto;font-size:13px;color:var(--sub)}
-body.coach .live,body.coach .snowman,body.coach .dogwrap,body.coach .snbubble,body.coach .dogbub,body.coach .paw,body.coach #gen{display:none!important}
+body.coach .live,body.coach .snowman,body.coach .cat,body.coach .dogwrap,body.coach .snbubble,body.coach .dogbub,body.coach .paw,body.coach #gen{display:none!important}
 body.coach main{padding-top:18px}
 body.coach img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 .mform .seg.tplpick{margin-bottom:22px}
@@ -449,6 +449,7 @@ body.share .tabsbar, body.share #tabhelp, body.share #filters{display:none}
 .opt.green summary{color:#1f7a3d;border-color:#cde9d6}
 .opt .pop{position:absolute;right:0;top:calc(100% + 6px);z-index:20;width:min(420px,80vw);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:10px 12px;font-size:12px;line-height:1.5;color:var(--ink2)}
 .opt .pop ul{margin:0;padding-left:0;list-style:none}.opt .pop li{margin:4px 0}
+.opt .pop.votes ul{max-height:260px;overflow-y:auto;overscroll-behavior:contain}
 .opt .pop li span{display:block;color:var(--sub);margin-left:14px}
 .opt .pop .q{margin:0 0 6px;color:var(--sub);white-space:pre-wrap}
 .fbtn:hover{color:var(--ink);border-color:#cfccc6}
@@ -694,7 +695,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .gmemo button.done{background:#f3f8fd;box-shadow:inset 0 0 0 1.5px #b9d2ee;animation:none}
 @keyframes flip{from{transform:scaleX(.1)}}
 .ghud{font-size:12.5px;color:#7b7f87;font-variant-numeric:tabular-nums;font-weight:600}
-/* 배경 강아지: 가끔 화면 아래를 달려와 눈사람한테 인사하고 간다. 누르면 멍! */
+/* 배경 강아지: 고양이 옆에 앉아 있다가 가끔 화면 아래를 한 바퀴 달리고 돌아온다. 누르면 멍! */
 .dogwrap{position:fixed;left:0;bottom:2px;width:80px;height:56px;z-index:19;display:none;cursor:pointer;will-change:transform}
 .seasonon .dogwrap.go{display:block}
 .dogwrap svg{width:100%;height:100%;overflow:visible;display:block}
@@ -716,7 +717,24 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .paw{position:fixed;bottom:3px;width:6px;height:5px;border-radius:50%;background:rgba(140,165,195,.4);z-index:-1;pointer-events:none;animation:pawfade 3.5s ease-out forwards}
 @keyframes pawfade{to{opacity:0}}
 .dogbub{position:fixed;bottom:64px;z-index:21;transform:translateX(-50%);background:#fff;color:#2b2f36;border:1px solid #e6e1d6;border-radius:14px;padding:5px 10px;font-size:12.5px;font-weight:700;white-space:nowrap;box-shadow:0 6px 18px rgba(30,40,60,.12);pointer-events:none;animation:pop .25s cubic-bezier(.3,1.5,.5,1)}
-@media (prefers-reduced-motion:reduce){.dogwrap{display:none!important}}
+@media (prefers-reduced-motion:reduce){.dogwrap *{animation:none!important}}
+/* 눈사람 옆 샴고양이: 앉아서 앞발을 핥는다. 누르는 것을 막지 않게 클릭은 통과시킨다 */
+.cat{position:fixed;right:132px;bottom:4px;width:84px;z-index:20;pointer-events:none;display:none;overflow:visible;filter:drop-shadow(0 4px 10px rgba(40,60,90,.12))}
+.xmas .cat{display:block}
+.cat .chead{transform-origin:56px 62px;animation:catHead 5.6s ease-in-out infinite}
+.cat .cpaw{transform-origin:40px 88px;animation:catPaw 5.6s ease-in-out infinite}
+.cat .ctng{transform-origin:45px 52px;animation:catTng 5.6s ease-in-out infinite}
+.cat .ctail{transform-origin:78px 120px;animation:catTail 2.8s ease-in-out infinite}
+.cat .copen{animation:catOpen 5.6s step-end infinite}.cat .cshut{animation:catShut 5.6s step-end infinite}
+@keyframes catHead{0%,14%,28%,42%,56%{transform:rotate(-9deg) translateY(1px)}7%,21%,35%,49%{transform:rotate(-5deg) translateY(-3px)}66%,94%{transform:none}100%{transform:rotate(-9deg) translateY(1px)}}
+@keyframes catPaw{0%,56%,100%{transform:none}7%,21%,35%,49%{transform:rotate(3deg)}66%,94%{transform:rotate(-7deg) translateY(5px)}}
+@keyframes catTng{0%,14%,28%,42%,56%,100%{transform:scaleY(1)}7%,21%,35%,49%{transform:scaleY(.55)}62%,95%{transform:scaleY(0)}}
+@keyframes catTail{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
+@keyframes catOpen{0%{opacity:0}64%{opacity:1}96%{opacity:0}}
+@keyframes catShut{0%{opacity:1}64%{opacity:0}96%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.cat *{animation:none!important}.cat .copen{opacity:0}}
+@media (max-width:1380px){.cat{width:60px;right:86px}.dogwrap{width:58px;height:41px;pointer-events:none}.dogbub{bottom:50px}}
+@media (max-width:760px){.cat{width:46px;right:64px}.dogwrap{width:44px;height:31px}}
 @media (max-width:1380px){.snowman{width:84px;right:8px}.snbubble{right:88px;bottom:104px}.snscore{right:10px;bottom:118px}}
 @media (max-width:760px){.snowman{width:64px;right:4px}.snbubble{right:66px;bottom:80px}.snscore{bottom:94px}}
 /* 행사: 편성 에이전트 롱리스트 불러오기 */
@@ -802,6 +820,39 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
   <path d="M48 66 h64" stroke="#e0d3b6" stroke-width="2" stroke-dasharray="3 3"/>
   <circle cx="80" cy="28" r="9" fill="#f4ede0"/><circle cx="77" cy="25" r="3" fill="#fff" opacity=".8"/>
   <path d="M124 70 l2.2 4.6 5 .7 -3.6 3.5 .9 5 -4.5 -2.4 -4.5 2.4 .9 -5 -3.6 -3.5 5 -.7Z" fill="#d9b46a" opacity=".9"/>
+</svg>
+<svg class="cat" id="cat" viewBox="0 0 110 128" aria-hidden="true">
+  <defs>
+    <linearGradient id="ctB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f2ec"/><stop offset="1" stop-color="#e2ddd6"/></linearGradient>
+    <radialGradient id="ctM" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#6d727c"/><stop offset=".55" stop-color="#7b808a"/><stop offset="1" stop-color="#7b808a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="60" cy="123" rx="40" ry="4" fill="#1b2a3a" opacity=".08"/>
+  <path class="ctail" d="M78 118 Q104 120 103 98 Q102 86 95 82" stroke="#717681" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M44 62 Q34 82 35 108 Q35 121 48 121 L78 121 Q91 120 90 104 Q88 78 72 62Z" fill="url(#ctB)"/>
+  <path d="M66 121 Q62 98 78 94 Q91 96 90 108 Q89 121 78 121Z" fill="#d9d3cb"/>
+  <path d="M51 84 Q49 100 51 116" stroke="#cfc8bf" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <path d="M52 84 Q50 104 52 118 L64 118 Q66 102 65 86Z" fill="#f1ece5"/>
+  <path d="M51.5 108 Q51 114 51 118 L65 118 Q65 113 65 108 Q58 112 51.5 108Z" fill="#8d929b"/>
+  <ellipse cx="57" cy="118.500" rx="9" ry="4.200" fill="#717681"/><ellipse cx="78" cy="119" rx="10" ry="4" fill="#717681"/>
+  <path d="M54 116.500v3.500M59 116.500v3.500M76 117v3.500M81 117v3.500" stroke="#555a64" stroke-width="1.100" stroke-linecap="round"/>
+  <g class="chead">
+    <path d="M33 32 L29 7 Q30 3 34 5 L52 20Z" fill="#717681"/><path d="M36 25 L33.500 11 L46 20Z" fill="#d9a9ab"/>
+    <path d="M79 32 L83 7 Q82 3 78 5 L60 20Z" fill="#717681"/><path d="M76 25 L78.500 11 L66 20Z" fill="#d9a9ab"/>
+    <path d="M56 16 Q84 16 84 40 Q83 62 56 64 Q29 62 28 40 Q28 16 56 16Z" fill="url(#ctB)"/>
+    <ellipse cx="56" cy="46" rx="22" ry="19" fill="url(#ctM)"/>
+    <g class="copen"><ellipse cx="45" cy="39" rx="5" ry="5.200" fill="#5aa9e6"/><ellipse cx="67" cy="39" rx="5" ry="5.200" fill="#5aa9e6"/><ellipse cx="45" cy="39" rx="2" ry="3.800" fill="#20242b"/><ellipse cx="67" cy="39" rx="2" ry="3.800" fill="#20242b"/><circle cx="46.600" cy="37.200" r="1.300" fill="#fff"/><circle cx="68.600" cy="37.200" r="1.300" fill="#fff"/></g>
+    <g class="cshut" stroke="#2b2f36" stroke-width="2.200" stroke-linecap="round" fill="none"><path d="M40 39 q5 4.500 10 0"/><path d="M62 39 q5 4.500 10 0"/></g>
+    <path d="M53 47 h6 l-3 3.200Z" fill="#3d424b"/>
+    <path class="cmouth" d="M56 50 v2 M49.500 52 q3.200 3 6.500 0 q3.300 3 6.500 0" stroke="#3d424b" stroke-width="1.500" fill="none" stroke-linecap="round"/>
+    <path d="M36 48 l-13 -2 M36 52 l-12 3 M76 48 l13 -2 M76 52 l12 3" stroke="#a9adb5" stroke-width="1" stroke-linecap="round"/>
+    <path class="ctng" d="M50.500 53 h7 v5 q0 4 -3.500 4 q-3.500 0 -3.500 -4Z" fill="#f0899a"/>
+  </g>
+  <g class="cpaw">
+    <path d="M42 92 Q27 84 38 70" stroke="#ddd6cd" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <path d="M35.500 74 Q38 69 44 65" stroke="#8d929b" stroke-width="11.500" stroke-linecap="round" fill="none"/>
+    <ellipse cx="46" cy="64" rx="7.500" ry="6.200" fill="#717681"/>
+    <path d="M47 59.500 q2 2 1.500 4.500 M51 61.500 q1 2 0 3.800" stroke="#555a64" stroke-width="1.100" stroke-linecap="round" fill="none"/>
+  </g>
 </svg>
 <div class="dogwrap" id="dog" aria-hidden="true"><svg viewBox="0 0 120 84"><g class="dog">
   <ellipse cx="62" cy="81" rx="40" ry="3.2" fill="#1b2a3a" opacity=".08"/>
@@ -1368,7 +1419,7 @@ function phaseIt(it, st){
 }
 let RANK = {};                                         // 선정된 시안의 순위
 // 점수 자세히: 이름을 누르면 펼쳐진다. 발행 전에는 잘못 들어온 평가를 지울 수 있다
-const votePop = (v, id = "") => v.list.length ? `<details class="opt green"><summary>${v.n < 3 ? v.list.map(x => esc(x.who)).join(", ") : `코치 ${v.n}명`}</summary><div class="pop"><div class="vax">${CQ.map(([nm], i) => `<span>${nm} <b>${mean(v.list.map(x => x.s[i])).toFixed(1)}</b></span>`).join("")}</div>
+const votePop = (v, id = "") => v.list.length ? `<details class="opt"><summary>평가 ${v.n}명</summary><div class="pop votes"><div class="vax">${CQ.map(([nm], i) => `<span>${nm} <b>${mean(v.list.map(x => x.s[i])).toFixed(1)}</b></span>`).join("")}</div>
   <ul>${v.list.slice().sort((a, b) => mean(b.s) - mean(a.s)).map(x => `<li><b>${esc(x.who)}</b> ${mean(x.s).toFixed(1)}점${id && x.k ? ` <button class="vx" data-unvote="${esc(id)}" data-k="${esc(x.k)}" data-who="${esc(x.who)}" title="이 평가 지우기" aria-label="${esc(x.who)} 평가 지우기">✕</button>` : ""}${x.c ? `<span>${esc(x.c)}</span>` : ""}</li>`).join("")}</ul></div></details>` : "";
 // 코치가 매기는 중인 점수와 한마디 {id: {s: [n,n,n,n], c: ""}}. 제출하기 전까지 이 기기에 이름별로 남겨, 새로고침돼도 사라지지 않는다
 let CV = {}, SENDING = false;
@@ -2432,9 +2483,9 @@ addEventListener("hashchange", () => { if (location.hash === "#select") location
     });
   }
   // ── 배경 강아지 ──
-  const dogEl = $("#dog"), DW = 80, DOGL = ["멍!", "킁킁…", "🐾", "왈!", "눈이다 눈!"],
+  const dogEl = $("#dog"), DOGL = ["멍!", "킁킁…", "🐾", "왈!", "눈이다 눈!"],
     MEET = ["어, 멍뭉이 왔다! 🐶", "간지러워! 냄새 맡지 마 ㅋㅋ", "내 당근 코는 간식 아니야…!", "같이 눈 구경할래?"];
-  let dogX = -120, boostUntil = 0;
+  let DW = 80, dogX = -120, boostUntil = 0;      // DW: 강아지 폭 (좁은 창에서는 CSS와 같이 작아진다)
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const dogPos = () => dogEl.style.transform = `translateX(${dogX}px)`;
   const dogSay = t => { const d = document.createElement("div"); d.className = "dogbub"; d.textContent = t; d.style.left = dogX + DW / 2 + "px"; document.body.appendChild(d); setTimeout(() => d.remove(), 1500) };
@@ -2443,35 +2494,36 @@ addEventListener("hashchange", () => { if (location.hash === "#select") location
     const dir = Math.sign(to - dogX); if (!dir) return res();
     dogEl.classList.toggle("left", dir < 0); dogEl.classList.add("run"); dogEl.classList.remove("sit");
     let last = performance.now(), lastPaw = dogX;
-    const step = t => { const dt = Math.min(.05, (t - last) / 1000); last = t;
+    const step = t => { const dt = Math.min(.05, Math.max(0, (t - last) / 1000)); last = t;
       dogX += dir * speed * (boostUntil > t ? 2.6 : 1) * dt; const done = dir > 0 ? dogX >= to : dogX <= to; if (done) dogX = to; dogPos();
       if (Math.abs(dogX - lastPaw) > 34){ lastPaw = dogX; paw(dogX + DW / 2) }
       if (!done && on && !document.hidden) requestAnimationFrame(step); else { dogEl.classList.remove("run"); res() } };
     requestAnimationFrame(step) });
   dogEl.addEventListener("click", () => { dogEl.classList.remove("hop"); dogEl.offsetWidth; dogEl.classList.add("hop"); dogSay(["멍멍! 🐾", "왈! 간식 있어?", "낑~ 쓰다듬어 줘"][Math.floor(Math.random() * 3)]); boostUntil = performance.now() + 1500 });
   dogEl.addEventListener("animationend", e => { if (e.animationName === "hop") dogEl.classList.remove("hop") });
+  // 쉬는 자리: 겨울에는 고양이 바로 옆, 다른 계절에는 오른쪽 아래
+  const home = () => { const l = $("#cat").getBoundingClientRect().left; return Math.max(0, (l || innerWidth - 10) - DW - 2) };
+  let resting = false;
+  const rest = () => { DW = innerWidth > 1380 ? 80 : innerWidth > 760 ? 58 : 44; resting = true; dogX = home(); dogPos(); dogEl.classList.add("go", "sit"); dogEl.classList.remove("left", "run") };
+  addEventListener("resize", () => { if (resting) rest() });
   (async function dogLoop(){
     if (still) return;
-    await wait(4000);
     for (;;){
-      if (!on || document.hidden || game || wrap){ await wait(3000); continue }
-      const fromLeft = Math.random() < .6; dogX = fromLeft ? -DW - 10 : innerWidth + 10; dogPos(); dogEl.classList.add("go");
-      const snowX = sm.getBoundingClientRect().left, meet = Math.random() < .5;
-      await dogRun(meet ? snowX - DW - 4 : 60 + Math.random() * innerWidth * .6, 190 + Math.random() * 90);
+      await wait(11000 + Math.random() * 9000);
+      if (!on || document.hidden || game || wrap){ rest(); continue }
+      resting = false;
+      await dogRun(20 + Math.random() * Math.max(0, home() - 260), 190 + Math.random() * 90);      // 왼쪽으로 달려갔다가
       dogEl.classList.add("sit"); dogEl.classList.remove("left");
-      if (meet && on){ dogSay("멍!"); setTimeout(() => { anim("boing"); say(MEET[Math.floor(Math.random() * MEET.length)], 2200) }, 500) }
-      else if (Math.random() < .6) dogSay(DOGL[Math.floor(Math.random() * DOGL.length)]);
+      if (Math.random() < .6) dogSay(DOGL[Math.floor(Math.random() * DOGL.length)]);
       await wait(2200 + Math.random() * 1800);
-      if (Math.random() < .35){ const x0 = dogX; await dogRun(Math.max(20, dogX - 160), 330); await dogRun(Math.min(innerWidth - DW, x0 + 40), 330) }   // 신나서 한 바퀴
-      await dogRun(Math.random() < .5 ? -DW - 20 : innerWidth + 20, 230);
-      dogEl.classList.remove("go", "sit");
-      await wait(9000 + Math.random() * 14000);
+      await dogRun(home(), 260); rest();                                                         // 제자리로 돌아온다
+      if (on && !game && !wrap && Math.random() < .5){ dogSay("멍!"); setTimeout(() => { if (game) return; anim("boing"); say(MEET[Math.floor(Math.random() * MEET.length)], 2200) }, 500) }
     }
   })();
-  btn.onclick = () => { on = !on; try{ localStorage.setItem("pyeonseong_snow2", on ? "on" : "off") }catch{} apply() };
+  btn.onclick = () => { on = !on; try{ localStorage.setItem("pyeonseong_snow2", on ? "on" : "off") }catch{} apply(); if (resting) rest() };
   addEventListener("resize", () => { if (on){ size() } });
   document.addEventListener("visibilitychange", () => { if (on && !document.hidden && !still){ cancelAnimationFrame(raf); draw() } else cancelAnimationFrame(raf) });
-  apply();
+  apply(); rest();                    // 고양이가 나온 뒤에 그 옆자리를 잰다
 })();
 async function boot(){
   $("#noDecisions").hidden = decOn();
