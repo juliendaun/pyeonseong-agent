@@ -406,7 +406,16 @@ body:has(.modal.on), body:has(.light.on){overflow:hidden}
 body.coach .live,body.coach .snowman,body.coach .dogwrap,body.coach .snbubble,body.coach .dogbub,body.coach .paw,body.coach #gen{display:none!important}
 body.coach main{padding-top:18px}
 body.coach img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
-.hbtns{display:inline-flex;gap:8px;flex-wrap:wrap;vertical-align:middle;margin-left:6px}
+.filters.ft{gap:0 22px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:0;margin-bottom:18px}
+.filters.ft>button,.filters.ft>button.on,.filters.ft>button:hover{background:none;border:0;border-bottom:2.5px solid transparent;border-radius:0!important;box-shadow:none;color:var(--sub);padding:13px 1px 11px;margin:0 0 -1px;height:auto;font-size:14.5px;font-weight:600}
+.filters.ft>button:hover{color:var(--ink)}.filters.ft>button.on{color:var(--ink);border-bottom-color:#111;font-weight:800}
+.filters.ft>button .c{color:inherit;opacity:.6;margin-left:2px}
+.ctools{margin-left:auto;display:flex;align-items:center;gap:10px;padding:6px 0}
+.cgrp{display:inline-flex;align-items:center;height:36px;background:var(--blue-bg);border-radius:999px;color:var(--blue);font-size:13px}
+.cgrp b{padding:0 5px 0 16px;font-weight:800}.cgrp button,.filters .cgrp button{border:0;background:none;box-shadow:none;border-radius:11px;height:36px;padding:0 11px;font:inherit;font-weight:600;color:var(--blue);cursor:pointer}
+.cgrp button:hover,.filters .cgrp button:hover{background:#dce6fd}.cgrp button:last-child{padding-right:16px!important}
+.filters .ctools .btn.ok{height:36px;padding:0 16px;font-size:13px;background:#111;color:#fff;border-color:#111}
+@media(max-width:900px){.ctools{margin-left:0;width:100%;flex-wrap:wrap;order:-1}}
 .vx{border:0;background:none;color:var(--sub);cursor:pointer;font-size:12px;padding:6px 8px;border-radius:8px}.vx:hover{background:#ffe9e7;color:#c62a1f}
 #gate.cgate{flex-direction:column;gap:26px}
 #gate.cgate h2{margin:0 0 18px;font-size:20px;text-align:center}
@@ -1617,14 +1626,13 @@ const HELP = {
   pick: "AI가 채점한 보도자료 목록이에요. 올릴 소재는 <b>🎨 시안 만들기</b>를 누르세요.",
   manual: "트라이브 콘텐츠 자료(링크, 글, 사진)를 넣으면 같은 형식의 시안을 만들어요.",
   event: "편성 에이전트 롱리스트에서 행사를 불러오면 글이 채워져요. 사진은 주관사에서 받은 것을 넣어 주세요.",
-  draft: "draft",                                      // 시안 탭은 아래 draftHelp() 가 채운다
   done: "인스타그램에 올린 콘텐츠예요. 눌러서 펼쳐 보세요.",
   rules: "AI가 소재 점수를 매기는 기준이에요.",
 };
 const inVote = () => groups().filter(g => phaseOf(g) === "wait").map(g => g.rep);
 const canEnd = () => inVote().filter(it => voteOf(it).n);
-const draftHelp = () => SRC === "manual" ? "트라이브 시안은 평가 없이 확인하고 바로 발행해요."
-  : `코치 점수가 들어오면 마감하고 발행하세요. ${VOTES ? "" : "<b>코치 평가는 아직 켜기 전이에요.</b> "}<span class="hbtns">${canEnd().length ? `<button class="btn sm ok" data-endall="1">🏁 전체 마감하기 ${canEnd().length}</button>` : ""}${VOTES ? `<button class="btn sm" data-copylink="coach">🔗 코치 평가 링크 복사</button>` : ""}<button class="btn sm" data-preview="1">👁 코치용 화면 보기</button></span>`;
+// 시안 확인 탭 오른쪽 위: 코치 평가에 쓰는 도구만 한 묶음으로 (트라이브, 보관함을 볼 때는 쓸 일이 없어 숨긴다)
+const coachTools = () => SRC === "manual" || KEEP ? "" : `<div class="ctools"><span class="cgrp"><b>코치</b>${VOTES ? `<button data-copylink="coach">🔗 평가 링크 복사</button>` : ""}<button data-preview="1">👁 화면 보기</button></span>${canEnd().length ? `<button class="btn ok" data-endall="1">🏁 전체 마감하기 ${canEnd().length}</button>` : ""}</div>`;
 let LAST_HTML = "", VIEW = "all";
 const SORTS = [["new", "최근 받은 순"], ["soon", "개봉·오픈 임박 순"], ["hi", "AI 점수 높은 순"], ["lo", "AI 점수 낮은 순"]];
 let SORT_OPEN = false;
@@ -1680,16 +1688,17 @@ function render(){
   const total = {draft: by.draft.length + waitList.length, done: by.done.length};
   Object.entries(total).forEach(([k, n]) => $("#n-" + k).textContent = n);
 
-  $("#tabhelp").innerHTML = KEEP ? "지우기 아까운 시안을 모아 두는 곳이에요. <b>📤 꺼내기</b>를 누르면 시안 목록으로 돌아가요." : TAB === "draft" ? draftHelp() : HELP[TAB]; $("#tabhelp").hidden = !HELP[TAB];
+  $("#tabhelp").innerHTML = KEEP ? "지우기 아까운 시안을 모아 두는 곳이에요. <b>📤 꺼내기</b>를 누르면 시안 목록으로 돌아가요." : HELP[TAB] || ""; $("#tabhelp").hidden = !KEEP && !HELP[TAB];
   $("#filters").hidden = !["pick", "draft", "done"].includes(TAB);
   const srcList = TAB === "done" ? by.done : by.draft;
   const srcCnt = k => inLane(srcList, k).length + (TAB === "draft" ? inLane(waitList, k).length : 0);
+  $("#filters").classList.toggle("ft", TAB !== "pick");      // 시안 확인, 발행 완료: 목록 고르기는 밑줄 탭 모양
   $("#filters").innerHTML = TAB === "pick" ? VIEWS.map(([v, name]) =>
     `<button data-view="${v}" class="${VIEW === v ? "on" : ""}">${name} <span class="c">${cnt[v] || 0}</span></button>`).join("")
       + `<div class="sortdd"><button data-sortdd="1">${SORTS.find(([v]) => v === SORT)[1]} ▾</button>${SORT_OPEN ? `<div class="menu">${SORTS.map(([v, name]) => `<button data-sort="${v}" class="${SORT === v ? "on" : ""}">${name}</button>`).join("")}</div>` : ""}</div>`
     : TAB === "draft" || TAB === "done" ? [["all", "전체"], ["mail", "📬 뉴스레터, 행사" + (TAB === "draft" ? " (코치 평가)" : "")], ["manual", "🧩 트라이브" + (TAB === "draft" ? " (바로 발행)" : "")]].map(([v, name]) =>
     `<button data-src="${v}" class="${SRC === v && !KEEP ? "on" : ""}">${name} <span class="c">${srcCnt(v)}</span></button>`).join("")
-      + (TAB === "draft" ? `<button data-keepbox="1" class="keepchip ${KEEP ? "on" : ""}">📦 보관함 <span class="c">${by.keep.length}</span></button>` : "") : "";
+      + (TAB === "draft" ? `<button data-keepbox="1" class="keepchip ${KEEP ? "on" : ""}">📦 보관함 <span class="c">${by.keep.length}</span></button>` + coachTools() : "") : "";
   const shown = mail.filter(g => VIEW === "all" ? true : viewOf(g) === VIEW);
   // 정렬: 최근 받은 순 / 개봉·오픈 임박 순 / AI 점수 순 (같으면 최근 받은 순)
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
