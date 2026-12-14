@@ -414,6 +414,9 @@ body.coach img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:n
 .vlive th,.vlive td{padding:7px 8px;text-align:center;border-top:1px solid var(--line2);white-space:nowrap;font-weight:500}.vlive th{color:var(--sub);font-size:12px;border-top:0}
 .vlive td b{font-weight:800}.vlive td small{display:block;color:var(--sub);font-size:11px}.vlive tr>:first-child,.vlive .l{text-align:left}.vlive td.l{white-space:normal;width:34%}
 .cboard{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 12px;font-size:13px}.cboard span{background:#efede8;border-radius:999px;padding:4px 11px;font-weight:600}.cboard span.ok{background:var(--green-bg);color:var(--green)}.cboard small{color:var(--sub);font-size:12.5px}
+.vx{border:0;background:none;color:var(--sub);cursor:pointer;font-size:12px;padding:6px 8px;border-radius:8px}.vx:hover{background:#ffe9e7;color:#c62a1f}
+.sharebanner span b{font-size:inherit;margin:0}
+.setupnote{background:var(--amber-bg);color:var(--amber);border-radius:14px;padding:13px 18px;margin-bottom:14px;font-size:13.5px;font-weight:600}
 .vax{display:flex;gap:6px 14px;flex-wrap:wrap;margin-bottom:6px}
 .sharebanner.coach{background:#fff;border-color:var(--line);padding:16px 20px;gap:4px 12px}
 .sharebanner.coach b{font-size:16.5px;letter-spacing:-.02em;flex:1 1 60%}
@@ -920,7 +923,7 @@ const esc = s => undot(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"
 let DB = {items:[], scoring:{}}, RULES = null, DEC = {}, MANUAL = {}, SL = {}, VOTES = null, BEAT = null, PENDING = 0, PW = "";
 // 공유 화면: ?coach 코치 평가, ?po 함께 보기 (예전 ?po=<종류> 링크도 그대로 열린다)
 const QS = new URLSearchParams(location.search);
-// 담당자가 자기 화면에서 연 코치용 화면 (보내기는 안 됨). 이 주소를 코치가 받아서 열면 보통 코치 화면이 된다
+// 담당자가 자기 화면에서 연 코치용 화면 (팀 비밀번호로 이미 들어와 있어 이름만 적는다). 이 주소를 코치가 받아서 열면 보통 코치 화면이 된다
 const PREVIEW = QS.get("coach") === "preview" && (() => { try{ return !!sessionStorage.getItem("pyeonseong_pw") }catch{ return false } })();
 const COACH = QS.has("coach");                         // 코치 평가 링크: 평가할 시안과 점수 칸만 보여 준다
 let SHARE = COACH || QS.has("po") || location.hash === "#select";   // 함께 보기 링크(?po): 시안 순위를 보기만 한다
@@ -1361,12 +1364,12 @@ let RANK = {};                                         // 선정된 시안의 �
 const votePop = v => v.list.length ? `<details class="opt green"><summary>코치 평가 ${v.n}명</summary><div class="pop"><div class="vax">${CQ.map(([nm], i) => `<span>${nm} <b>${mean(v.list.map(x => x.s[i])).toFixed(1)}</b></span>`).join("")}</div>
   <ul>${v.list.slice().sort((a, b) => mean(b.s) - mean(a.s)).map(x => `<li><b>${esc(x.who)}</b> ${mean(x.s).toFixed(1)}점${x.c ? `<span>${esc(x.c)}</span>` : ""}</li>`).join("")}</ul></div></details>` : "";
 // 담당자에게만: 코치들이 평가하는 과정을 시안마다 실시간으로 (10초마다 새로 읽는다)
-function voteLive(v){
+function voteLive(v, id){
   if (!VOTES) return `<div class="vlive"><div class="vh"><b>👀 코치 평가 과정</b><span>코치 설정이 끝나면 누가 몇 점을 줬는지 여기에 바로 나와요</span></div></div>`;
   const l = v.list.slice().sort((a, b) => a.at < b.at ? -1 : 1), left = VMIN - v.n;
   return `<div class="vlive"><div class="vh"><b>👀 코치 평가 과정</b><span>${!v.n ? "아직 평가한 코치가 없어요. 평가하면 여기에 바로 나와요" : left > 0 ? `${left}명 더 평가하면 마감할 수 있어요` : "이제 마감할 수 있어요"}</span>${v.n ? `<em>중간 평균 <b>${v.avg.toFixed(1)}</b></em>` : ""}</div>
-    ${v.n ? `<div class="vt"><table><tr><th>코치</th>${CQ.map(([nm]) => `<th>${nm}</th>`).join("")}<th>평균</th><th class="l">한마디</th></tr>
-      ${l.map(x => `<tr><td><b>${esc(x.who)}</b><small>${fmt(x.at)}</small></td>${x.s.map(n => `<td>${n}</td>`).join("")}<td><b>${mean(x.s).toFixed(1)}</b></td><td class="l">${esc(x.c || "")}</td></tr>`).join("")}</table></div>` : ""}</div>`;
+    ${v.n ? `<div class="vt"><table><tr><th>코치</th>${CQ.map(([nm]) => `<th>${nm}</th>`).join("")}<th>평균</th><th class="l">한마디</th><th></th></tr>
+      ${l.map(x => `<tr><td><b>${esc(x.who)}</b><small>${fmt(x.at)}</small></td>${x.s.map(n => `<td>${n}</td>`).join("")}<td><b>${mean(x.s).toFixed(1)}</b></td><td class="l">${esc(x.c || "")}</td><td>${x.k ? `<button class="vx" data-unvote="${esc(id)}" data-k="${esc(x.k)}" data-who="${esc(x.who)}" title="이 평가 지우기" aria-label="${esc(x.who)} 평가 지우기">✕</button>` : ""}</td></tr>`).join("")}</table></div>` : ""}</div>`;
 }
 // 코치마다 보낸 시안 중 몇 건을 평가했는지 한 줄로
 function coachBoard(gs){
@@ -1385,7 +1388,7 @@ function coachCard(g){
     <details class="cbody"><summary>인스타 본문 보기</summary><pre class="cap">${esc(postText(c))}</pre></details>
     ${v.mine && !ed ? `<div class="cdone"><span>✓ 평가 완료, 내 점수 <b>${mean(v.mine.s).toFixed(1)}</b></span><button class="btn sm line" data-cedit="${it.id}">다시 평가</button></div>`
       : `<div class="cform">${CQ.map(([nm, q], i) => `<div class="cq"><div><b>${nm}</b><span>${q}</span></div><div class="cs">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="${s[i] === n ? "on" : ""}" data-cs="${it.id}" data-q="${i}" data-n="${n}" aria-label="${nm} ${n}점">${n}</button>`).join("")}</div></div>`).join("")}
-        <div class="cend"><input type="text" id="cc-${it.id}" maxlength="200" placeholder="한마디 (선택)" value="${esc(v.mine?.c || "")}"><button class="btn ok" data-cvote="${it.id}" ${left || PREVIEW ? "disabled" : ""}>${PREVIEW ? "담당자는 보기만 할 수 있어요" : left ? `${left}개 남았어요` : "평가 보내기"}</button></div></div>`}
+        <div class="cend"><input type="text" id="cc-${it.id}" maxlength="200" placeholder="한마디 (선택)" value="${esc(v.mine?.c || "")}"><button class="btn ok" data-cvote="${it.id}" ${left || !VOTES ? "disabled" : ""}>${!VOTES ? "구글 설정이 끝나면 보낼 수 있어요" : left ? `${left}개 남았어요` : "✓ 평가 제출하기"}</button></div></div>`}
   </article>`;
 }
 function coachHTML(gs){
@@ -1394,7 +1397,8 @@ function coachHTML(gs){
   l.sort((a, b) => mix(a) - mix(b));
   const todo = l.filter(g => !voteOf(g.rep).mine || CV[g.rep.id]), did = l.filter(g => !todo.includes(g));
   if (!VOTES && !PREVIEW) return `<div class="empty">아직 평가를 준비하고 있어요. 담당자에게 알려 주세요.</div>`;
-  return `<div class="sharebanner coach"><b>${esc(WHO)} 코치님, 인스타그램에 올릴 콘텐츠를 골라 주세요 <button class="btn sm line" data-rename="1">이름 바꾸기</button></b><span>기준 4개에 1점(아니다)부터 5점(매우 그렇다)까지 눌러 주세요. 다른 코치의 점수와 순위는 보이지 않으니 편하게 평가해 주세요.</span><em>${did.length} / ${l.length} 완료</em></div>`
+  const end = l.length && !todo.length;
+  return `${VOTES ? "" : `<div class="setupnote">⚠️ 아직 점수가 저장되지 않아요. 담당자가 구글 설정을 마치면 여기서 바로 제출할 수 있어요.</div>`}<div class="sharebanner coach"><b>${end ? `🎉 ${esc(WHO)} 코치님, 모두 평가했어요. 이제 창을 닫아도 돼요` : `${esc(WHO)} 코치님, 인스타그램에 올릴 콘텐츠를 골라 주세요`} <button class="btn sm line" data-rename="1">이름 바꾸기</button></b><span>기준 4개에 1점(아니다)부터 5점(매우 그렇다)까지 누르고 <b>✓ 평가 제출하기</b>를 누르면 끝나요. 다른 코치의 점수와 순위는 보이지 않으니 편하게 평가해 주세요.</span><em>${did.length} / ${l.length} 완료</em></div>`
     + (todo.map(coachCard).join("") || `<div class="empty">${l.length ? "모두 평가했어요. 고맙습니다! 새 시안이 나오면 여기에 올라와요." : "지금은 평가할 시안이 없어요."}</div>`)
     + (did.length ? `<div class="dsec">평가 완료 <span class="c">${did.length}</span></div>${did.map(coachCard).join("")}` : "");
 }
@@ -1405,7 +1409,7 @@ async function sendVote(id, b){
     const r = await post({action: "vote", id, s, note: $("#cc-" + id)?.value.trim() || "", who: WHO});
     VOTES = r.votes; delete CV[id]; LAST_HTML = ""; render(); toast("평가를 보냈습니다. 고맙습니다!");
     const nx = document.querySelector("#draft .cform"); if (nx) nx.closest("article").scrollIntoView({block: "start"}); else scrollTo(0, 0);
-  }catch(e){ LAST_HTML = ""; render(); b.disabled = false; b.textContent = "평가 보내기"; toast("보내지 못했습니다: " + (e.message || "연결 오류")) }
+  }catch(e){ LAST_HTML = ""; render(); toast("보내지 못했습니다: " + (e.message || "연결 오류")) }
 }
 function draftHTML(g, warn){
   const it = g.rep, c = it.card, st = g.st, d = lastDec(it);
@@ -1461,7 +1465,7 @@ function draftHTML(g, warn){
     </div>
     <div class="meta">${esc(it.category)}<span class="dot">/</span>발행처 ${esc(it.publisher)}${c ? `<span class="dot">/</span>만든 시각 ${fmt(c.created_at)}` : ""}</div>
     ${body}
-    ${ph === "wait" && !SHARE ? voteLive(v) : ""}
+    ${ph === "wait" && !SHARE ? voteLive(v, it.id) : ""}
     <div class="drow">
       <div class="dtools">${c && !busy ? `<button class="btn sm line" data-zip="${it.id}">⬇ 전체 내려받기</button><button class="btn sm line" data-more="${esc(it.id)}">본문 · 댓글 ${more ? "▴" : "▾"}</button>${olds.length ? `<button class="btn sm line" data-ver="${esc(it.id)}">🕘 이전 버전 ${olds.length} ${VER.has(it.id) ? "▴" : "▾"}</button>` : ""}` : ""}${link}</div>
       <div class="dacts">${acts}</div>
@@ -1888,7 +1892,7 @@ document.addEventListener("click", e => {
   if (SORT_OPEN && !e.target.closest(".sortdd")){ SORT_OPEN = false; LAST_HTML = ""; render() }
   const ml = e.target.closest("[data-mail]");
   if (ml){ e.preventDefault(); openMail(ml.dataset.mail); return }
-  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-copylink],[data-rename],[data-end],[data-endall],[data-preview],[data-cs],[data-cedit],[data-cvote],[data-del],[data-keep],[data-unkeep],[data-keepbox],[data-ver],[data-verzip],[data-fold],[data-more],[data-sdel],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
+  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-copylink],[data-rename],[data-unvote],[data-end],[data-endall],[data-preview],[data-cs],[data-cedit],[data-cvote],[data-del],[data-keep],[data-unkeep],[data-keepbox],[data-ver],[data-verzip],[data-fold],[data-more],[data-sdel],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
   if (!t) return;
   if (t.dataset.sl){
     const st = t.dataset.sl, id = t.dataset.id, x = DB.items.find(i => i.id === id);
@@ -1900,6 +1904,12 @@ document.addEventListener("click", e => {
   if (t.dataset.slmake){ makeMany([t.dataset.slmake]); return }
   if (t.dataset.slmakeall !== undefined){
     makeMany(DB.items.filter(it => SL[it.id] && SL[it.id].state !== "reject" && SL_CHECK[it.id] !== false && !it.card && !["제작","수정 중","검수","발행"].includes(eff(it))).map(it => it.id));
+    return;
+  }
+  if (t.dataset.unvote){
+    if (confirm(`${t.dataset.who} 코치의 이 시안 평가를 지울까요? 지우면 되돌릴 수 없어요.`))
+      post({action: "unvote", id: t.dataset.unvote, k: t.dataset.k}).then(r => { VOTES = r.votes; LAST_HTML = ""; render(); toast("평가를 지웠습니다.") })
+        .catch(e => toast("지우지 못했습니다: " + (e.message || "연결 오류")));
     return;
   }
   if (t.dataset.rename){ if (!PREVIEW) try{ sessionStorage.removeItem(PWK) }catch{} location.reload(); return }

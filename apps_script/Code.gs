@@ -131,7 +131,7 @@ function doPost(e) {
 
   // 코치 평가
   if (d.action === 'vote') {
-    if (role !== 'coach') return json_({ ok: false, error: '코치 비밀번호로 들어와야 평가할 수 있어요' });
+    if (role === 'agent') return json_({ ok: false, error: 'role' });          // 코치, 또는 이름을 적고 코치용 화면에 들어온 담당자
     const who = String(d.who || '').trim().slice(0, 30), sc = (d.s || []).map(Number);
     if (!validId || !who || sc.length !== VOTE_AXES || sc.some(x => !(Number.isInteger(x) && x >= 1 && x <= 5)))
       return json_({ ok: false, error: '이름과 점수를 모두 채워 주세요' });
@@ -141,6 +141,13 @@ function doPost(e) {
     return json_({ ok: true, at: now, votes: votes_(store.getProperties(), role, who) });
   }
   if (role === 'coach') return json_({ ok: false, error: '코치 비밀번호로는 평가만 할 수 있어요' });
+
+  // 담당자: 시험 삼아 했거나 잘못 들어온 코치 평가 지우기
+  if (d.action === 'unvote') {
+    if (role !== 'page' || !validId || !/^[0-9a-f]{6,64}$/.test(String(d.k || ''))) return json_({ ok: false, error: 'unvote' });
+    store.deleteProperty('_v_' + d.id + '_' + d.k);
+    return json_({ ok: true, at: now, votes: votes_(store.getProperties(), role) });
+  }
 
   // 맥 에이전트: 살아 있다는 신호와 지금 하는 일
   if (d.action === 'heartbeat') {
