@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T14:04+09:00",
+ "generated_at": "2026-12-14T14:09+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -37134,6 +37134,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a272f1c15f21663",
+   "source": "gmail",
+   "subject": "AI가 줄 수 없는 인사이트, 어디서 찾고 있나요?",
+   "sender": "\"folin 폴인\" <folin@folin.co>",
+   "received_at": "2026-12-14T14:06:14+09:00",
+   "n_images": 0,
+   "n_web": 21,
+   "scored_at": "2026-12-14T14:09+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "AI가 줄 수 없는 인사이트, 어디서 찾고 있나요?",
+   "publisher": "폴인(folin)",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "폴인이 2027년 연간 구독을 43% 할인가로 권하는 프로모션 메일로 세미나 무료와 브랜드 할인 혜택을 안내함",
+   "reason": "구독 할인을 권하는 광고 메일이라 다룰 문화 소재가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
