@@ -194,7 +194,7 @@ details.more[open]>summary::before{content:"▾ ";}
 .dv .bonus{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .dv .bonus span{font-size:12.5px;padding:4px 10px;border-radius:999px;background:#eef4ff;color:#2f5bc4;font-weight:600}
 .dv .bonus span.minus{background:#fdeeee;color:#c0281f}
-.dv .lbl .hint{cursor:help;font-weight:500}
+.dv .lbl .hint{font-weight:500;color:var(--sub);margin-left:6px}
 .srcfold{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
 .srchead{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:#fbfaf8;padding:14px 16px;cursor:pointer}
 .srchead:hover{background:#f6f5f1}
@@ -397,11 +397,47 @@ body:has(.modal.on), body:has(.light.on){overflow:hidden}
 .slmain .row .sp{flex:1}
 .slmain .by{font-size:12px;color:var(--faint)}
 .spin.sm{display:inline-block;width:10px;height:10px;border:2px solid #b9cdf3;border-top-color:#2f5fd0;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-1px;margin-right:3px}
-.sharebanner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-bottom:14px;font-size:14px}
-.sharebanner a{margin-left:auto;font-size:13px;color:var(--sub)}
-.mform .seg.tplpick{margin-bottom:22px}
 body.share .tabsbar, body.share #tabhelp, body.share #filters, body.share .live, body.share #gen{display:none}
-body.share main{padding-top:22px}
+body.share main{padding-top:30px}
+body.share .snowman,body.share .cat,body.share .dogwrap,body.share .snbubble,body.share .dogbub,body.share .paw{display:none!important}
+/* 팀원용 보기: 왼쪽은 인스타그램 화면(밝은 모드), 오른쪽은 소재 정보와 점수 */
+.sim{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:start}
+.ph{position:sticky;top:20px;box-sizing:border-box;width:clamp(316px,calc((100vh - 124px)*.48),400px);height:min(820px,calc(100vh - 124px));min-height:600px;border:9px solid #17171a;border-radius:48px;background:#fff;color:#0c1014;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.18);font-size:14px;line-height:1.42;display:flex;flex-direction:column}
+.ph::before{content:"";flex:none;width:96px;height:24px;border-radius:999px;background:#17171a;margin:9px auto 3px}
+.ph svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.igtop{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;font-size:17px;font-weight:700}
+.igtop button{border:0;background:none;padding:6px;margin:0 4px 0 -8px;color:inherit;cursor:pointer}
+.igv{flex:none;width:15px;height:15px}.igname{display:inline-flex;align-items:center;gap:4px;font-weight:700}
+.igs{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.igs::-webkit-scrollbar{display:none}
+.igav{flex:none;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid #dbdbdb;width:32px;height:32px}.igav img{width:56%;filter:brightness(0)}
+.igpf{padding:8px 16px 16px}.igpf .r{display:flex;align-items:center;gap:22px;margin-bottom:12px}.igpf .igav{width:84px;height:84px}
+.igpf .nm{font-weight:700;margin-bottom:6px}.igst{display:flex;gap:22px}.igst b{display:block;font-size:16px}.igst span{font-size:13px}
+.igpf p{margin:0;white-space:pre-line}.igpf .ln{color:#00376b;font-weight:600}
+.igtabs{display:flex;justify-content:space-around;border-top:1px solid #efefef;color:#737373}.igtabs i{flex:1;display:grid;place-items:center;height:44px}.igtabs i:first-child{color:#0c1014;box-shadow:inset 0 -1.5px #0c1014}
+.iggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.iggrid button{position:relative;border:0;padding:0;aspect-ratio:3/4;background:#efefef;cursor:pointer;overflow:hidden}.iggrid img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .15s}
+.iggrid button:hover img{filter:brightness(.86)}.iggrid button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.iggrid svg{position:absolute;right:7px;top:7px;color:#fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.45))}
+.igac{display:flex;align-items:center;gap:10px;padding:8px 14px 10px}.igcar{position:relative}
+.igsl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#efefef}.igsl::-webkit-scrollbar{display:none}
+.igsl img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:center;scroll-snap-stop:always;cursor:zoom-in}
+.igno{position:absolute;right:12px;top:12px;background:rgba(18,18,18,.72);color:#fff;font-size:12px;border-radius:999px;padding:4px 10px}
+.igar{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:#222;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}.igar.l{left:10px}.igar.r{right:10px}.igar[hidden]{display:none}
+.igdots{display:flex;justify-content:center;gap:4px;padding:10px 0 2px}.igdots i{width:6px;height:6px;border-radius:50%;background:#dbdbdb}.igdots i.on{background:#0095f6}
+.igact{display:flex;gap:15px;padding:8px 14px 10px}.igact svg:last-child{margin-left:auto}
+.igcap{padding:0 14px;white-space:pre-line;overflow-wrap:anywhere}.igcap .h{color:#00376b}.igcap button,.igcm .g{border:0;background:none;padding:0;font:inherit;color:#737373;cursor:pointer}
+.igcap.cut{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.igmore{display:block;margin:1px 14px 0;border:0;background:none;padding:0;font:inherit;color:#737373;cursor:pointer}
+.igcm{display:flex;gap:10px;padding:16px 14px 6px}.igcm p{margin:1px 0 4px;white-space:pre-line;overflow-wrap:anywhere}.igcm>div{flex:1;min-width:0}.igcm .g{font-size:12px;font-weight:600;cursor:default}.igcm>svg{margin-top:14px;color:#737373}
+.igt{padding:8px 14px 26px;font-size:12px;color:#737373}
+.sinfo{min-width:0}.sinfo>h2{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}.sinfo>.s{margin:0 0 16px;color:var(--sub);font-size:14px}
+.sinfo .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
+.sback{border:0;background:none;padding:0;margin:0 0 12px;font:inherit;font-size:14px;font-weight:600;color:var(--sub);cursor:pointer}.sback:hover{color:var(--ink)}
+.stags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0 18px}.stags .btn{margin-left:auto}
+.srow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line2);background:none;padding:12px 4px;font:inherit;cursor:pointer}.srow:first-child{border-top:0}
+.srow img{width:52px;aspect-ratio:4/5;object-fit:cover;border-radius:8px}.srow b{display:block;font-size:15.5px;margin-bottom:5px}.srow:hover b{text-decoration:underline;text-underline-offset:3px}
+.srow .pt{text-align:right;font-size:20px;font-weight:800}.srow .pt small{display:block;font-size:11.5px;font-weight:500;color:var(--sub)}
+@media(max-width:960px){body.share main{padding-top:0}body.share main.wrap,body.share main{padding-left:0;padding-right:0}.sim{display:block}.ph{position:static;width:100%;height:auto;min-height:0;border:0;border-radius:0;box-shadow:none}.ph::before{display:none}.igar{display:none}
+.sinfo{padding:22px 16px 40px}.sim:not(.post) .sinfo{display:none}.sback{display:none}.sinfo .card{padding:18px}}
 .filters .sharelink{margin-left:auto;color:var(--ink2)}
 .opts{display:flex;align-items:center;gap:6px;flex:none}
 .opt{position:relative}
@@ -1163,7 +1199,7 @@ function detailHTML(it, sibs){
   const t = it.total >= 85 ? "t1" : it.total >= 70 ? "t2" : "";
   const hero = it.not_news ? "" : `<div class="hero"><div class="tot ${t}">${it.total ?? "–"}<small>/ 100</small></div>
     <div class="hs">${it.ai_status === "후보" ? `<span class="tag hot">⭐ AI 추천</span><br>` : ""}${[esc(it.kind), esc(it.publisher)].filter(Boolean).join(" · ")}${it.key_date ? `<br>${esc(it.key_date_type)} ${md(it.key_date)}${it.end_date ? "~" + md(it.end_date) : ""} · ${dday(ddayOf(it.key_date))}` : ""}${it.deadline ? `<br>마감 ${esc(it.deadline)}` : ""}</div></div>`;
-  const axes = it.not_news || !it.scores ? "" : `<div><div class="lbl">항목별 점수 <span class="hint" title="총점 = 다섯 항목 합 × 0.8 + 가점/감점">ⓘ</span></div><div class="axes">${AX.map(([k, name]) => {
+  const axes = it.not_news || !it.scores ? "" : `<div><div class="lbl">항목별 점수 <span class="hint">총점 = 다섯 항목 합 × 0.8 + 가점/감점</span></div><div class="axes">${AX.map(([k, name]) => {
       const s = it.scores[k] || {score:0, reason:""};
       return `<div class="ax ${s.score <= 10 ? "low" : ""}"><span class="nm">${name}</span><span class="sv">${s.score}<small>/25</small><span class="tr"><i style="width:${s.score / 25 * 100}%"></i></span></span><span class="rs">${esc(s.reason)}</span></div>`}).join("")}</div>
     ${(it.bonus || []).length ? `<div class="bonus">${it.bonus.map(b => `<span class="${b.points < 0 ? "minus" : ""}">${b.points > 0 ? "+" : ""}${b.points} ${esc(b.rule)}</span>`).join("")}</div>` : ""}</div>`;
@@ -1171,7 +1207,7 @@ function detailHTML(it, sibs){
     ${hero}
     <div class="judge"><div class="jl">💡 AI 판단 · 이 점수를 준 이유</div><p>${esc(it.reason)}</p></div>
     ${whyNow(it, sibs)}
-    ${it.summary ? `<div><div class="lbl">보도자료 내용 요약 <span class="hint" title="이 메일이 무엇을 알리는지 요약한 것이에요. 고른 이유는 위에 있어요.">ⓘ</span></div><p class="sum">${esc(it.summary)}</p></div>` : ""}
+    ${it.summary ? `<div><div class="lbl">보도자료 내용 요약</div><p class="sum">${esc(it.summary)}</p></div>` : ""}
     ${axes}
     <div class="srcfold">
       <button class="srchead" data-srcfold="${esc(it.id)}"><span class="ic">📄</span><span class="tx"><small>보도자료 원문${sibs.length ? ` · 메일 ${sibs.length + 1}통` : ""}</small><b>${esc(it.subject)}</b></span><span class="chev">펼치기</span></button>
@@ -1475,6 +1511,76 @@ function optsHTML(c, facts){
     + (facts.length ? pop("amber", `확인 ${facts.length}건`, `<ul>${facts.map(f => `<li>${f}</li>`).join("")}</ul>`) : "");
 }
 
+/* ── 팀원용 보기(?view): 우리 인스타그램 계정에 올라간 모습으로 보여 준다. 첫 화면은 썸네일, 누르면 게시물(넘겨 보기, 본문, 댓글) ── */
+let SIM = SHARE && location.hash !== "#select" ? decodeURIComponent(location.hash.slice(1)) : "", SIM_CAP = false;      // SIM: 열어 본 시안, SIM_CAP: 본문을 펼쳤는지
+const IGI = {
+  ok: `<svg class="igv" viewBox="0 0 24 24" style="stroke:none"><path fill="#0095f6" d="M12 1l2.7 2.2 3.4-.5 1.2 3.3 3.2 1.3-.6 3.4L24 13.500l-2.600 2.300.1 3.500-3.400.800-1.700 3-3.300-1.100L10 23.800l-2.200-2.700-3.500-.200-.500-3.400-3-1.700 1.200-3.300L.400 9.600l2.800-2 .300-3.400 3.500-.300L9 1.100z"/><path d="M7.500 12.500l3 3 6-6.500" stroke="#fff" stroke-width="2.400"/></svg>`,
+  back: `<svg width="24" height="24" viewBox="0 0 24 24"><path d="M21 12H3M10 5l-7 7 7 7"/></svg>`,
+  multi: `<svg width="18" height="18" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><rect x="2" y="2" width="16" height="16" rx="4"/><path d="M20.500 7v9.500a4 4 0 0 1-4 4H7" style="fill:none;stroke:currentColor;stroke-width:2.500"/></svg>`,
+  grid: `<svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>`,
+  reel: `<svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8.500v7l6-3.500z"/></svg>`,
+  tagd: `<svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 5h5l3-3 3 3h5v16H4z"/><circle cx="12" cy="11" r="2.600"/><path d="M7 18c1-3 9-3 10 0"/></svg>`,
+  heart: n => `<svg width="${n}" height="${n}" viewBox="0 0 24 24"><path d="M12 20.500S3 15.300 3 8.900A4.900 4.900 0 0 1 12 6.200a4.900 4.900 0 0 1 9 2.700c0 6.400-9 11.600-9 11.600z"/></svg>`,
+  cm: `<svg width="25" height="25" viewBox="0 0 24 24"><path d="M20.700 17A9.800 9.800 0 1 0 17 20.700L22 22z"/></svg>`,
+  rt: `<svg width="25" height="25" viewBox="0 0 24 24"><path d="M7 21l-4-4 4-4M3 17h13a3 3 0 0 0 3-3v-2M17 3l4 4-4 4M21 7H8a3 3 0 0 0-3 3v2"/></svg>`,
+  send: `<svg width="25" height="25" viewBox="0 0 24 24"><path d="M22 3L9.500 10.200M22 3l-7.600 18-4.900-10.800L2 3z"/></svg>`,
+  save: `<svg width="25" height="25" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-6.500L5 21z"/></svg>`,
+  l: `<svg width="14" height="14" viewBox="0 0 24 24" style="stroke-width:3"><path d="M15 5l-7 7 7 7"/></svg>`, r: `<svg width="14" height="14" viewBox="0 0 24 24" style="stroke-width:3"><path d="M9 5l7 7-7 7"/></svg>`,
+};
+const IGAV = `<span class="igav"><img src="template/assets/logo_stack.png" alt=""></span>`, IGNM = `<span class="igname">lifeplus_h${IGI.ok}</span>`;
+function simHTML(gs){
+  const g = gs.find(g => g.rep.id === SIM), src = (it, i = 0) => `${esc(it.card.slides[i])}?v=${esc(it.card.v || it.card.created_at)}`;
+  if (!gs.length) return `<div class="empty">아직 시안이 없어요.</div>`;
+  if (!g) return `<div class="sim"><div class="ph"><div class="igtop">${IGNM}</div><div class="igs">
+      <div class="igpf"><div class="r">${IGAV}<div><div class="nm">LIFEPLUS 라이프플러스</div><div class="igst"><span><b>1,825</b>게시물</span><span><b>39.3만</b>팔로워</span><span><b>10</b>팔로잉</span></div></div></div>
+        <p>콘텐츠 방황을 끝낼\n감도 높은 문화 콘텐츠 큐레이션</p><p class="ln">litt.ly/lifeplus</p></div>
+      <div class="igtabs"><i>${IGI.grid}</i><i>${IGI.reel}</i><i>${IGI.tagd}</i></div>
+      <div class="iggrid">${gs.map(({rep: it}) => `<button type="button" data-sim="${esc(it.id)}" aria-label="${esc(it.title)} 게시물 보기"><img src="${src(it)}" alt="">${IGI.multi}</button>`).join("")}</div></div></div>
+    <div class="sinfo"><h2>올릴 예정인 시안 ${gs.length}개</h2><p class="s">휴대폰 화면의 썸네일이나 아래 제목을 누르면 게시물 모습과 소재 정보를 볼 수 있어요.</p>
+      <div class="card">${gs.map(({rep: it}) => `<button type="button" class="srow" data-sim="${esc(it.id)}"><img src="${src(it)}" alt=""><span><b>${esc(it.title)}</b>${dateTag(it)}</span><span class="pt">${it.source !== "manual" && it.total ? `${it.total}<small>AI 점수</small>` : `<small>${SRC_NAME[srcOf(it)]}</small>`}</span></button>`).join("")}</div></div></div>`;
+  const it = g.rep, c = it.card, n = c.slides.length;
+  const cap = esc(postText(c)).replace(/(^|\s)(#[^\s#]+)/g, `$1<span class="h">$2</span>`);
+  return `<div class="sim post"><div class="ph"><div class="igtop"><button type="button" data-simback="1" aria-label="썸네일 화면으로">${IGI.back}</button>게시물</div><div class="igs">
+      <div class="igac">${IGAV}${IGNM}</div>
+      <div class="igcar"><div class="igsl" id="igsl">${c.slides.map((_, i) => `<img src="${src(it, i)}" data-id="${esc(it.id)}" data-i="${i}" alt="${i + 1}번째 장">`).join("")}</div><span class="igno" id="igno">1/${n}</span>
+        <button type="button" class="igar l" data-simgo="-1" aria-label="이전 장">${IGI.l}</button><button type="button" class="igar r" data-simgo="1" aria-label="다음 장">${IGI.r}</button></div>
+      <div class="igdots" id="igdots">${c.slides.map(() => "<i></i>").join("")}</div>
+      <div class="igact">${IGI.heart(25)}${IGI.cm}${IGI.rt}${IGI.send}${IGI.save}</div>
+      <div class="igcap${SIM_CAP ? "" : " cut"}">${IGNM} ${cap}</div><button type="button" class="igmore" data-simcap="1">${SIM_CAP ? "접기" : "더 보기"}</button>
+      ${c.comment ? `<div class="igcm">${IGAV}<div>${IGNM}<p>${esc(c.comment)}</p><span class="g">답글 달기</span></div>${IGI.heart(14)}</div>` : ""}
+      <div class="igt">아직 올리기 전인 시안이에요</div></div></div>
+    <div class="sinfo"><button type="button" class="sback" data-simback="1">← 시안 전체 보기</button><h2>${esc(it.title)}</h2>
+      <div class="stags"><span class="tag">${SRC_NAME[srcOf(it)]}</span>${dateTag(it)}${embargo(it) ? `<span class="tag amber">엠바고 확인 필요</span>` : ""}<button type="button" class="btn sm line" data-zip="${esc(it.id)}">⬇ 이미지 내려받기</button></div>
+      <div class="card">${it.source === "manual" ? `<div class="dv">${it.publisher ? `<div><div class="lbl">제공</div><p class="sum">${esc(it.publisher)}</p></div>` : ""}<p class="sum">담당자가 직접 고른 소재라 AI 점수가 없어요.</p>
+        <div class="srcfold"><button class="srchead" data-srcfold="${esc(it.id)}"><span class="ic">📄</span><span class="tx"><small>소재 자료</small><b>${esc(it.title)}</b></span><span class="chev">펼치기</span></button><div class="srcbody" hidden></div></div></div>` : detailHTML(it, g.sibs)}</div></div></div>`;
+}
+// 몇 번째 장인지(숫자, 점, 화살표)를 넘긴 자리에 맞춘다
+function simSync(){
+  const el = $("#igsl"); if (!el) return;
+  const n = el.children.length, i = Math.min(n - 1, Math.round(el.scrollLeft / (el.clientWidth || 1)));
+  $("#igno").textContent = `${i + 1}/${n}`; [...$("#igdots").children].forEach((d, k) => d.classList.toggle("on", k === i));
+  $(".igar.l").hidden = !i; $(".igar.r").hidden = i === n - 1;
+}
+function simOpen(id, push = true){
+  SIM = id; SIM_CAP = false; LAST_HTML = ""; $("#draft").innerHTML = "";
+  if (push) history.pushState(null, "", location.pathname + location.search + (id ? "#" + id : ""));      // 휴대폰의 뒤로 가기로 썸네일 화면에 돌아오게
+  render(); scrollTo(0, 0);
+}
+const simGo = d => { const el = $("#igsl"); el?.scrollBy({left: d * el.clientWidth, behavior: "smooth"}) };
+if (SHARE){
+  $("#draft").addEventListener("click", e => {
+    const b = e.target.closest("[data-sim],[data-simback],[data-simcap],[data-simgo]"); if (!b) return;
+    if (b.dataset.sim) simOpen(b.dataset.sim);
+    else if (b.dataset.simback) simOpen("");
+    else if (b.dataset.simgo) simGo(+b.dataset.simgo);
+    else { SIM_CAP = !SIM_CAP; LAST_HTML = ""; render() }
+  });
+  $("#draft").addEventListener("scroll", e => { if (e.target.id === "igsl") simSync() }, true);
+  addEventListener("popstate", () => simOpen(decodeURIComponent(location.hash.slice(1)), false));
+  addEventListener("resize", simSync);
+  document.addEventListener("keydown", e => { if (SIM && !$("#light").classList.contains("on") && !e.target.closest("input,textarea")){ if (e.key === "ArrowLeft") simGo(-1); if (e.key === "ArrowRight") simGo(1) } });
+}
+
 /* 인스타 본문 완성본 (예전 시안은 본문, 해시태그만 있음) */
 // 문단 사이 빈 줄 없이 줄바꿈 한 번만 (12/3 요청)
 function postText(c){ const t = (c.post_text || `${c.caption}\n${(c.hashtags || []).map(h => "#" + h).join(" ")}`);
@@ -1627,8 +1733,7 @@ function render(){
   const pub = by.done, warn = publisherWarnings(by.draft, pub);
   const html = {
     pick: shown.map(itemHTML).join("") || `<div class="empty">${VIEW === "rec" ? "AI 추천 소재가 없습니다." : "해당하는 메일이 없습니다."}</div>`,
-    draft: SHARE ? `<div class="sharebanner"><b>🎨 인스타그램 시안</b><span>그림을 누르면 크게 볼 수 있어요. 글은 '본문 · 댓글'에 있어요.</span></div>`
-        + (phased(by.draft.filter(g => g.rep.card), g => draftHTML(g, warn[g.rep.id])) || `<div class="empty">아직 시안이 없어요.</div>`)
+    draft: SHARE ? simHTML(by.draft.filter(g => g.rep.card))
       : KEEP ? by.keep.map(g => draftHTML(g)).join("") || `<div class="empty">보관한 시안이 없습니다. 시안의 <b>📦 보관</b>을 누르면 여기에 모여요.</div>`
       : split(by.draft, g => draftHTML(g, warn[g.rep.id]), inLane(waitList, SRC).map(waitHTML),
       {all: "아직 시안이 없습니다. <b>1 시안 만들기</b>에서 만들면 여기로 옵니다.", mail: "아직 시안이 없습니다. 보도자료나 행사 탭에서 <b>시안 만들기</b>를 누르면 여기로 옵니다.", manual: "아직 트라이브 시안이 없습니다. <b>트라이브</b> 탭에서 자료를 올리면 여기로 옵니다."}),
@@ -1649,7 +1754,7 @@ function render(){
   const open = [...document.querySelectorAll("details[open]")].map(d => [d.closest("article")?.id, [...d.classList].map(c => "." + c).join("")]);
   const y = scrollY;
   const tpl = document.createElement("div"); tpl.innerHTML = html[TAB]; morph($("#" + TAB), tpl, true);   // 바뀐 곳만 고쳐 반짝임 없이
-  hydrateSrc();
+  hydrateSrc(); if (SHARE) simSync();
   open.forEach(([id, cls]) => id && document.querySelector(`[id="${id}"] details${cls}`)?.setAttribute("open", ""));
   scrollTo(0, y);
 }
@@ -1904,7 +2009,7 @@ document.addEventListener("click", e => {
   if (!t) return;
   if (t.dataset.sharelink){
     const url = location.origin + location.pathname + "?view";
-    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast("링크를 복사했어요. 시안만 보이고 수정, 발행 버튼은 없어요. 열 때 팀 비밀번호를 넣어야 해요."))
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast("링크를 복사했어요. 인스타그램 화면처럼 보이고 수정, 발행 버튼은 없어요. 열 때 팀 비밀번호를 넣어야 해요."))
       .catch(() => prompt("이 링크를 복사해 주세요", url));
     return;
   }
