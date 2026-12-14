@@ -770,6 +770,50 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 @media (max-width:760px){.cat{width:35px;right:66px}.dogwrap{width:44px;height:31px}}
 @media (max-width:1380px){.snowman{width:84px;right:8px}.snbubble{right:88px;bottom:104px}.snscore{right:10px;bottom:118px}}
 @media (max-width:760px){.snowman{width:64px;right:4px}.snbubble{right:66px;bottom:80px}.snscore{bottom:94px}}
+/* 시안 확인 안에서 목록과 편성표를 오가는 전환 버튼 */
+.dsw{display:flex;gap:4px;width:max-content;max-width:100%;box-sizing:border-box;margin:0 auto 18px;background:#ebe8e2;border-radius:999px;padding:4px}.dsw[hidden]{display:none}
+.dsw button{border:0;background:none;border-radius:999px;padding:10px 22px;font:inherit;font-size:15px;font-weight:700;color:var(--sub);cursor:pointer;white-space:nowrap}.dsw button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+@media(max-width:960px){body.share .dsw{margin:14px auto}}body.share .pc{cursor:default}body.share .pc[data-sim]{cursor:pointer}body.share.planon main{padding-left:20px;padding-right:20px}
+.pc.im{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center;padding:4px 8px 4px 4px}.pc.im img{display:block;width:34px;height:42px;object-fit:cover;border-radius:2px;pointer-events:none}.pc.im .st{display:block;margin:2px 0 0;font-weight:600;opacity:.85}
+/* 월간 편성표: 왼쪽 소재함에서 끌어다 달력에 놓는다 */
+body.planon main{max-width:1640px}body.planon .snowman,body.planon .cat,body.planon .dogwrap,body.planon .snbubble,body.planon .dogbub,body.planon .paw{display:none!important}      /* 달력 칸을 가리지 않게 */
+.pl{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:start}
+.ptray{position:sticky;top:16px;box-sizing:border-box;height:calc(100vh - 32px);display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 14px 0;overflow:hidden}
+.ptray.over{border-color:var(--blue);box-shadow:0 0 0 3px #dbe6ff}
+.ptabs{display:grid;grid-template-columns:1fr 1fr;background:#f1efeb;border-radius:999px;padding:3px;margin-bottom:12px}.ptabs button{border:0;background:none;border-radius:999px;padding:8px 0;font:inherit;font-size:13.5px;font-weight:700;color:var(--sub);cursor:pointer}.ptabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.psrc{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}.psrc button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:600;color:var(--sub);cursor:pointer}.psrc button.on{background:#111;border-color:#111;color:#fff}
+#plQ{box-sizing:border-box;width:100%;height:36px;border:1px solid var(--line);border-radius:999px;padding:0 14px;font:inherit;font-size:13.5px;background:#fafaf8;margin-bottom:10px}#plQ:focus{outline:0;border-color:#111;background:#fff}
+.plist{flex:1;overflow-y:auto;overscroll-behavior:contain;margin:0 -14px;padding:2px 14px 18px}
+.phint{font-size:12.5px;line-height:1.5;color:var(--sub);margin:0 2px 10px}
+.ps{position:relative;display:block;border:1px solid var(--line);border-left:5px solid var(--pc);border-radius:10px;background:#fff;padding:9px 34px 9px 11px;margin-bottom:7px;cursor:grab;user-select:none}
+.ps:hover{border-color:#b9b5ad;border-left-color:var(--pc);box-shadow:0 3px 10px rgba(0,0,0,.07)}.ps b{display:block;font-size:13.5px;line-height:1.35;letter-spacing:-.02em;overflow-wrap:anywhere}.ps small{display:block;font-size:12px;color:var(--sub);margin-top:3px}
+.ps.in{opacity:.5}.ps.sel,.pc.sel{outline:3px solid var(--blue);outline-offset:1px}
+.ps .add{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:50%;background:#f1efeb;font:inherit;font-size:16px;font-weight:700;line-height:1;color:var(--ink2);cursor:pointer}.ps .add:hover{background:#111;color:#fff}
+.pcal{min-width:0;background:#f7f6f2;border:1px solid var(--line);border-radius:var(--r);padding:24px 26px 26px}
+.phead{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-bottom:18px}.phead h2{margin:0;font-size:30px;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+.pnav{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#fff;font:inherit;font-size:17px;line-height:1;cursor:pointer}.pnav:hover{border-color:#111}
+.pact{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}.pact .btn{padding:8px 13px;font-size:13px}.pact .btn:disabled{opacity:.4;cursor:default}
+.pleg{display:flex;gap:6px 18px;flex-wrap:wrap;margin:0 0 14px;font-size:13.5px;font-weight:700}.pleg span{display:inline-flex;align-items:center;gap:7px}.pleg i{width:12px;height:12px;background:var(--pc)}.pleg em{font-style:normal;font-weight:500;color:var(--sub)}
+.pwd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;font-size:13.5px;font-weight:700;color:var(--sub)}.pwd span{border-bottom:2px solid #111;padding:0 2px 6px}
+.pwk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:8px;border-bottom:1.5px solid #111;padding:8px 0 12px}
+.pday{position:relative;min-height:104px;padding:6px 4px 20px;border-radius:8px;transition:background .12s}.pwk:nth-child(odd) .pday{background:#efeee9}
+.pday.over{background:#dbe6ff!important;box-shadow:inset 0 0 0 2px var(--blue)}.pday.hit{box-shadow:inset 0 0 0 2px var(--hot)}.pday.hit::after{content:attr(data-hit);position:absolute;right:5px;top:8px;font-size:11px;font-weight:700;color:var(--hot)}
+.pday .dt{display:flex;align-items:baseline;gap:7px;font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px 2px;font-variant-numeric:tabular-nums}.pday .dt small{font-size:12px;font-weight:700;color:var(--hot);letter-spacing:-.02em}
+.pday.we .dt,.pday.ho .dt{color:#8d8a83}.pday.off .dt{color:#bdbab3}.pday.off .pc{opacity:.5}.pday.now .dt b{background:var(--hot);color:#fff;border-radius:6px;padding:0 6px}
+.pday .new{position:absolute;left:4px;right:4px;bottom:3px;height:18px;border:0;border-radius:5px;background:none;font:inherit;font-size:14px;line-height:1;color:transparent;cursor:pointer}.pday:hover .new,.pday .new:focus-visible{color:var(--sub);background:rgba(0,0,0,.05)}
+.pc{position:relative;display:block;box-sizing:border-box;background:var(--pc);color:var(--pt);padding:5px 8px;margin-bottom:4px;border-radius:3px;font-size:13px;font-weight:700;line-height:1.35;letter-spacing:-.03em;cursor:grab;user-select:none;overflow-wrap:anywhere}
+.pc:hover{filter:brightness(1.08)}.pc:focus-visible{outline:3px solid var(--blue);outline-offset:1px}.pc.x{background:#e3e0d9;color:#77736b;box-shadow:inset 4px 0 var(--pc);padding-left:11px}.pc .st{font-size:11px;margin-left:4px}
+.pc .out{position:absolute;right:2px;top:2px;width:20px;height:20px;border:0;border-radius:50%;background:#fff;color:#111;font-size:10px;line-height:1;cursor:pointer;opacity:0;box-shadow:0 1px 4px rgba(0,0,0,.3)}.pc:hover .out,.pc .out:focus-visible{opacity:1}
+.pc.drag,.ps.drag{opacity:.35}.pspan{grid-row:2;margin:4px 0 0}.pspans{grid-column:1/-1;display:grid;grid-template-columns:subgrid;grid-auto-flow:row}.pspans .pc{margin:4px 0 0}
+.pform{width:min(480px,100%)!important}.pform label,.pfl{display:block;font-size:13.5px;font-weight:700;margin-top:14px}.pform small{font-weight:500;color:var(--sub);font-size:12.5px}
+.pform input:not([type=checkbox]),.pform textarea{box-sizing:border-box;width:100%;margin-top:6px;font:inherit;font-weight:400;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fcfcfb}
+.pf2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.pfc{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.pfc button{border:2px solid transparent;border-radius:8px;background:var(--pc);color:var(--pt);padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;opacity:.45}.pfc button.on{opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 4px #111}
+.pform .pfx{display:flex;align-items:center;gap:8px;font-weight:600}.pform .pfx input{width:17px;height:17px}#pfLink .btn{margin-top:14px}.pform .row{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+body.meet header,body.meet .tabsbar,body.meet .dsw,body.meet #tabhelp,body.meet .ptray,body.meet #snow,body.meet .snowman,body.meet .cat,body.meet .dogwrap,body.meet .snbubble,body.meet .dogbub,body.meet .paw{display:none!important}
+body.meet main{max-width:none;padding:18px 24px}body.meet .pl{display:block}body.meet .pday{min-height:118px}body.meet .pc{font-size:14.5px}
+@media(max-width:1000px){.pl{grid-template-columns:1fr}.ptray{position:static;height:380px}.pcal{overflow-x:auto;padding:18px 16px}.pwd,.pwk{min-width:820px}.phead h2{font-size:24px}.pact{margin-left:0}}
+@media print{@page{size:A4 landscape;margin:8mm}body.planon header,body.planon .tabsbar,body.planon .dsw,body.planon .simcat,body.planon #tabhelp,body.planon .ptray,body.planon .pact,body.planon .pnav,body.planon #snow,body.planon svg,body.planon .dogwrap,body.planon #toast,body.planon .pday .new{display:none!important}
+body.planon main{max-width:none;padding:0}body.planon .pl{display:block}body.planon .pcal{border:0;padding:0;background:#fff;overflow:visible}body.planon *{-webkit-print-color-adjust:exact;print-color-adjust:exact}body.planon .pday{min-height:78px;padding-bottom:4px}body.planon .pwk{break-inside:avoid}body.planon .pc{font-size:11px;padding:3px 6px}}
 /* 행사: 편성 에이전트 월간 편성표에서 이번 주 소재 불러오기 */
 .evpick{margin:0 0 22px;padding:0 0 20px;border-bottom:1px solid var(--line2)}
 .mform.ev .tplpick{display:none}
@@ -940,6 +984,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
     <span class="sep"></span>
     <button class="util" data-tab="rules">📐 채점 기준</button>
   </nav></div>
+  <div class="dsw" id="dsw" hidden><button type="button" data-tab="draft">🎨 시안 목록</button><button type="button" data-tab="plan">🗓 월간 편성표</button></div>
   <div class="tabhelp" id="tabhelp"></div>
   <div class="filters" id="filters"></div>
 
@@ -948,7 +993,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
     <div id="mkWait"></div>
     <form class="mform" id="mform">
       <div class="evpick" id="evPick" hidden>
-        <div class="evhead"><p class="step">📋 월간 편성표 <span>AI 평점 높은 순, 눌러서 고르면 아래 글 칸이 채워져요</span></p>
+        <div class="evhead"><p class="step">📋 편성 에이전트 주차별 소재 <span>AI 평점 높은 순, 눌러서 고르면 아래 글 칸이 채워져요</span></p>
           <a class="btn sm" href="https://parkmuseong.github.io/pyeonseong_eval/pyeonseong.html" target="_blank" rel="noopener">편성 에이전트 열기 ↗</a></div>
         <div class="evwks" id="evWks"></div>
         <div class="evbar"><div class="evcats" id="evCats"></div><input id="evQ" type="search" placeholder="모든 주에서 찾기" aria-label="모든 주에서 찾기" autocomplete="off"></div>
@@ -976,9 +1021,20 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
   </section>
   <section id="draft" hidden></section>
   <section id="done" hidden></section>
+  <section id="plan" hidden></section>
   <section id="rules" class="rules" hidden></section>
 </main>
 
+<div class="modal" id="pmodal"><form class="box pform" id="pform">
+  <h3 id="pfTitle">카드 고치기</h3>
+  <label>제목<input id="pfT" maxlength="60" autocomplete="off" placeholder="예: HOT&NEW 해밀턴"></label>
+  <div class="pfl">분류</div><div class="pfc" id="pfC"></div>
+  <div class="pf2"><label>발행일<input type="date" id="pfD"></label><label>끝나는 날 <small>여러 날 이어질 때만</small><input type="date" id="pfE"></label></div>
+  <label>메모 <small>회의 내용, 담당자 등</small><textarea id="pfM" maxlength="200" rows="2"></textarea></label>
+  <label class="pfx"><input type="checkbox" id="pfX"> 아직 정해지지 않은 후보 <small>흐리게 표시돼요</small></label>
+  <div id="pfLink"></div>
+  <div class="row"><button type="button" class="btn del2" id="pfDel">🗑 삭제</button><button type="button" class="btn line" id="pfOut">소재함으로 빼기</button><span style="flex:1"></span><button type="button" class="btn ghost" id="pfNo">취소</button><button class="btn ok">저장</button></div>
+</form></div>
 <div class="modal" id="modal"><div class="box">
   <h3 id="mTitle"></h3>
   <div class="note" id="mHelp"></div>
@@ -1523,7 +1579,7 @@ function optsHTML(c, facts){
 }
 
 /* ── 팀원용 보기(?view): 우리 인스타그램 계정에 올라간 모습으로 보여 준다. 첫 화면은 썸네일, 누르면 게시물(넘겨 보기, 본문, 댓글) ── */
-let SIM = SHARE && location.hash !== "#select" ? decodeURIComponent(location.hash.slice(1)) : "", SIM_SRC = "";      // SIM: 열어 본 시안, SIM_SRC: 골라 본 분류 ("" = 전체)
+let SIM = SHARE && location.hash !== "#select" ? decodeURIComponent(location.hash.slice(1)) : "", SIM_SRC = "", SIM_CAL = false;      // SIM: 열어 본 시안, SIM_SRC: 골라 본 분류 ("" = 전체)
 const IGI = {
   ok: `<svg class="igv" viewBox="0 0 24 24" style="stroke:none"><path fill="#0095f6" d="M12 1l2.7 2.2 3.4-.5 1.2 3.3 3.2 1.3-.6 3.4L24 13.500l-2.600 2.300.1 3.500-3.400.800-1.700 3-3.300-1.100L10 23.800l-2.200-2.700-3.500-.200-.500-3.400-3-1.700 1.200-3.300L.400 9.600l2.800-2 .300-3.400 3.500-.300L9 1.100z"/><path d="M7.500 12.500l3 3 6-6.500" stroke="#fff" stroke-width="2.400"/></svg>`,
   back: `<svg width="24" height="24" viewBox="0 0 24 24"><path d="M21 12H3M10 5l-7 7 7 7"/></svg>`,
@@ -1541,11 +1597,14 @@ const IGI = {
 const IGAV = `<span class="igav"><img src="template/assets/logo_stack.png" alt=""></span>`, IGNM = `<span class="igname">lifeplus_h${IGI.ok}</span>`;
 function simHTML(gs){
   const g = gs.find(g => g.rep.id === SIM), src = (it, i = 0) => `${esc(it.card.slides[i])}?v=${esc(it.card.v || it.card.created_at)}`;
-  if (!gs.length) return `<div class="empty">등록된 시안이 없습니다.</div>`;
+  const sw = `<div class="dsw"><button type="button" data-simback="1" class="${SIM === "plan" ? "" : "on"}">🎨 시안</button><button type="button" data-sim="plan" class="${SIM === "plan" ? "on" : ""}">🗓 월간 편성표</button></div>`;
+  document.body.classList.toggle("planon", SIM === "plan");
+  if (SIM === "plan") return sw + planHTML([]);
+  if (!gs.length) return sw + `<div class="empty">등록된 시안이 없습니다.</div>`;
   const bar = k => `<div class="simcat ${k}">${[["", "전체"], ["mail", SRC_NAME.mail], ["event", SRC_NAME.event], ["manual", SRC_NAME.manual]].map(([v, name]) => `<button type="button" data-simsrc="${v}" class="${SIM_SRC === v && !g ? "on" : ""}">${name}<span>${v ? gs.filter(x => srcOf(x.rep) === v).length : gs.length}</span></button>`).join("")}</div>`;
   const l = SIM_SRC ? gs.filter(x => srcOf(x.rep) === SIM_SRC) : ["mail", "event", "manual"].flatMap(v => gs.filter(x => srcOf(x.rep) === v));      // 전체: 분류끼리 모아 보여 준다
   const rowOf = ({rep: it}) => `<button type="button" class="srow" data-sim="${esc(it.id)}"><img src="${src(it)}" alt=""><span><b>${esc(it.title)}</b>${dateTag(it)}</span>${it.source !== "manual" && it.total ? `<span class="pt">${it.total}<small>AI 점수</small></span>` : "<span></span>"}</button>`;
-  if (!g) return `${bar("m")}<div class="sim"><div class="ph"><div class="igtop">${IGNM}</div><div class="igs">
+  if (!g) return `${sw}${bar("m")}<div class="sim"><div class="ph"><div class="igtop">${IGNM}</div><div class="igs">
       <div class="igpf"><div class="r">${IGAV}<div><div class="nm">LIFEPLUS 라이프플러스</div><div class="igst"><span><b>1,825</b>게시물</span><span><b>39.3만</b>팔로워</span><span><b>10</b>팔로잉</span></div></div></div>
         <p>콘텐츠 방황을 끝낼\n감도 높은 문화 콘텐츠 큐레이션</p><p class="ln">litt.ly/lifeplus</p></div>
       <div class="igtabs"><i>${IGI.grid}</i><i>${IGI.reel}</i><i>${IGI.tagd}</i></div>
@@ -1563,7 +1622,7 @@ function simHTML(gs){
       <div class="igcap">${IGNM} ${cap}</div>
       ${c.comment ? `<div class="igcm">${IGAV}<div>${IGNM}<p>${esc(c.comment)}</p><span class="g">답글 달기</span></div>${IGI.heart(14)}</div>` : ""}
       <div class="igt">발행 전 시안</div></div></div>
-    <div class="sinfo"><button type="button" class="sback" data-simback="1">← 전체 목록</button><h2>${esc(it.title)}</h2>
+    <div class="sinfo"><button type="button" class="sback" data-simback="1">${SIM_CAL ? "← 편성표로" : "← 전체 목록"}</button><h2>${esc(it.title)}</h2>
       <div class="stags"><span class="tag">${SRC_NAME[srcOf(it)]}</span>${dateTag(it)}${embargo(it) ? `<span class="tag amber">엠바고 확인 필요</span>` : ""}<button type="button" class="btn sm line" data-zip="${esc(it.id)}">⬇ 이미지 내려받기</button></div>
       <div class="card">${it.source === "manual" ? `<div class="dv">${it.publisher ? `<div><div class="lbl">제공</div><p class="sum">${esc(it.publisher)}</p></div>` : ""}<p class="sum">담당자가 직접 선정한 소재로, AI 평가 점수가 없습니다.</p>
         <div class="srcfold"><button class="srchead" data-srcfold="${esc(it.id)}"><span class="ic">📄</span><span class="tx"><small>소재 자료</small><b>${esc(it.title)}</b></span><span class="chev">펼치기</span></button><div class="srcbody" hidden></div></div></div>` : detailHTML(it, g.sibs)}</div></div></div>`;
@@ -1583,9 +1642,10 @@ function simOpen(id, push = true){
 const simGo = d => { const el = $("#igsl"); el?.scrollBy({left: d * el.clientWidth, behavior: "smooth"}) };
 if (SHARE){
   $("#draft").addEventListener("click", e => {
-    const b = e.target.closest("[data-sim],[data-simback],[data-simsrc],[data-simgo]"); if (!b) return;
-    if (b.dataset.sim) simOpen(b.dataset.sim);
-    else if (b.dataset.simback) simOpen("");
+    const b = e.target.closest("[data-sim],[data-simback],[data-simsrc],[data-simgo],[data-pmon]"); if (!b) return;
+    if (b.dataset.pmon) return planMon(+b.dataset.pmon);
+    if (b.dataset.sim){ SIM_CAL = SIM === "plan"; simOpen(b.dataset.sim) }
+    else if (b.dataset.simback){ const cal = SIM_CAL && SIM && SIM !== "plan"; SIM_CAL = false; simOpen(cal ? "plan" : "") }      // 편성표에서 연 시안은 편성표로 돌아간다
     else if (b.dataset.simgo) simGo(+b.dataset.simgo);
     else { SIM_SRC = b.dataset.simsrc; if (SIM) simOpen(""); else { LAST_HTML = ""; render() } }
   });
@@ -1664,9 +1724,10 @@ function rulesHTML(){
 
 /* ── 그리기 ── */
 const HELP = {
+  plan: "왼쪽 소재함의 카드를 끌어다 날짜에 놓으세요. 놓은 카드는 다른 날로 옮기거나, 눌러서 고치거나, 소재함으로 다시 뺄 수 있어요. 바꾼 내용은 저절로 저장돼요.",
   pick: "AI가 채점한 보도자료 목록이에요. 올릴 소재는 <b>🎨 시안 만들기</b>를 누르세요.",
   manual: "트라이브 콘텐츠 자료(링크, 글, 사진)를 넣으면 같은 형식의 시안을 만들어요.",
-  event: "월간 편성표에서 이번 주에 시작하는 소재를 점수 높은 순으로 보여 줘요. 고르면 글이 채워지고, 사진은 주관사에서 받은 것을 넣어 주세요.",
+  event: "편성 에이전트 자료에서 이번 주에 시작하는 소재를 점수 높은 순으로 보여 줘요. 고르면 글이 채워지고, 사진은 주관사에서 받은 것을 넣어 주세요.",
   done: "인스타그램에 올린 콘텐츠예요. 눌러서 펼쳐 보세요.",
   rules: "AI가 소재 점수를 매기는 기준이에요.",
 };
@@ -1753,6 +1814,7 @@ function render(){
       {all: "아직 시안이 없습니다. <b>1 시안 만들기</b>에서 만들면 여기로 옵니다.", mail: "아직 시안이 없습니다. 보도자료나 행사 탭에서 <b>시안 만들기</b>를 누르면 여기로 옵니다.", manual: "아직 트라이브 시안이 없습니다. <b>트라이브</b> 탭에서 자료를 올리면 여기로 옵니다."}),
     done: split(pub, g => draftHTML(g), [], {all: "아직 발행한 콘텐츠가 없습니다.", mail: "아직 발행한 보도자료 콘텐츠가 없습니다.", manual: "아직 발행한 트라이브 콘텐츠가 없습니다."}),
     rules: rulesHTML(),
+    plan: TAB === "plan" ? planHTML(G) : "",
   };
   if (TAB === "manual" || TAB === "event"){                              // 직접 만들기 탭은 입력 양식 + 위에 '만드는 중' 띠
     const ev = TAB === "event";
@@ -1763,6 +1825,7 @@ function render(){
     return;
   }
   const key = TAB + "\u0000" + html[TAB];
+  if (TAB === "plan" && PDRAG) return;                 // 끄는 동안에는 화면을 다시 그리지 않는다
   if (key === LAST_HTML) return;                       // 바뀐 게 없으면 화면을 건드리지 않는다
   LAST_HTML = key;
   const open = [...document.querySelectorAll("details[open]")].map(d => [d.closest("article")?.id, [...d.classList].map(c => "." + c).join("")]);
@@ -1783,7 +1846,8 @@ function keepPlace(id){
 function showTab(t){
   if (t !== TAB) VIEW = SRC = "all";                   // 탭을 열면 늘 전체부터: 탭 숫자 = 처음 보이는 목록
   TAB = t; CAT = ""; HOT = false; KEEP = false; LAST_HTML = "";
-  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === (t === "plan" ? "draft" : t)));
+  $("#dsw").hidden = SHARE || !["draft", "plan"].includes(t); document.querySelectorAll("#dsw button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
   const sub = ["pick", "event", "manual"];
   $("#tabs .grp").classList.toggle("on", sub.includes(t));
   if (sub.includes(t)){                                 // 스위치 손잡이 위치 (다른 단계에 있을 땐 마지막으로 고른 쪽)
@@ -1791,7 +1855,9 @@ function showTab(t){
     setEventMode(t === "event");
     document.querySelectorAll("#tabs .seg button").forEach(b => b.classList.toggle("last", b.dataset.tab === t));
   }
-  ["pick","manual","draft","done","rules"].forEach(s => $("#" + s).hidden = !(s === t || (s === "manual" && t === "event")));
+  document.body.classList.toggle("planon", t === "plan"); if (t === "plan") evLoad(); else { document.body.classList.remove("meet"); PSEL = null }
+  if (!SHARE && (t === "plan") !== (location.hash === "#plan")) history.replaceState(null, "", location.pathname + location.search + (t === "plan" ? "#plan" : ""));      // 새로고침해도 편성표에 그대로 있게
+  ["pick","manual","draft","done","rules","plan"].forEach(s => $("#" + s).hidden = !(s === t || (s === "manual" && t === "event")));
   render();
 }
 
@@ -1840,7 +1906,7 @@ async function loadDecisions(){
   const w = WRITES;                                    // 읽는 사이에 버튼을 눌렀으면 옛 상태이므로 버린다 (보관한 시안이 잠깐 되살아나지 않게)
   try{
     const r = await (await fetch(`${SITE.decisionsUrl}?key=${encodeURIComponent(PW)}`)).json();
-    if (r.ok && w === WRITES && !WRITING){ DEC = r.decisions || {}; MANUAL = r.manual || {}; BEAT = r.heartbeat }
+    if (r.ok && w === WRITES && !WRITING){ DEC = r.decisions || {}; MANUAL = r.manual || {}; BEAT = r.heartbeat; planLoad(r.shortlist || {}) }
   }catch{}
 }
 async function refresh(full){ await loadDecisions(); if (full || (revOf() && revOf() !== LOADED)) await loadItems(); render(); renderLive() }
@@ -2104,13 +2170,16 @@ function setEventMode(on){
     fm.elements.credit.placeholder = "예: 국립극장, 주최사 이름";
   } else { fm.elements.credit.placeholder = "예: ㈜마노엔터테인먼트"; tplChanged() }
   if (on){ EV_WK = ""; EV_CAT = "" }                   // 탭을 열면 늘 이번 주부터
-  if (on && !EV){
+  if (on && EV?.length) evRender(true); else if (on) evLoad();
+}
+function evLoad(){
+  if (!EV){
     EV = [];
     const v = "?v=" + kst(Date.now());
     fetch(EV_BASE + "longlist_data.js" + v).then(r => r.text()).then(t => {
       EV = evParse(t, "window.LONGLIST_DATASETS").flatMap(d => (d.works || []).map(w => evItem(w, d)));
       if (!EV.length) throw 0;
-      evRender(true);
+      evRender(true); if (TAB === "plan"){ LAST_HTML = ""; render() }
       // 찾기용: 편성표에 없는 롱리스트 소재도 함께 찾는다
       fetch(EV_BASE + "longlist_new_data.js" + v).then(r => r.text()).then(t => {
         const have = new Set(EV.map(x => evKey(x.t)));
@@ -2119,7 +2188,7 @@ function setEventMode(on){
         if ($("#evQ").value.trim()) evRender();
       }).catch(() => {});
     }).catch(() => { EV = null; $("#evList").innerHTML = `<div class="evmsg">편성표를 불러오지 못했어요. 아래 칸에 직접 넣어도 돼요.</div>` });
-  } else if (on && EV.length) evRender(true);
+  }
 }
 // 데이터 파일은 'window.이름 = {…};' 꼴이다. 그 값만 잘라 읽는다 (코드로 실행하지 않는다)
 function evParse(t, name){
@@ -2145,10 +2214,11 @@ function evItem(w, ds){
 // 날짜 이름표: 개봉, 공개, 오픈, 출간, 행사
 const evType = x => x.cat === "영상" ? (x.sub === "영화" ? "개봉" : "공개") : x.cat === "도서" ? "출간" : /전시/.test(x.cat + x.sub) && x.sub !== "공연" ? "오픈" : "행사";
 // 이미 가진 소재인지: 시안이나 보도자료 메일의 제목과 견준다
+const IKEY = new Map(), itKey = t => { if (!IKEY.has(t)) IKEY.set(t, evKey(String(t || "").replace(/^[^/]+\/\s/, ""))); return IKEY.get(t) };
 function evHave(x){
   const inq = (x.t.match(/[《〈<«'‘]([^》〉>»'’]+)[》〉>»'’]/) || [])[1], ks = [evKey(x.t), evKey(inq)].filter(Boolean);
   const same = k => k && ks.some(a => a === k || (Math.min(a.length, k.length) >= 5 && (a.includes(k) || k.includes(a))));
-  const l = DB.items.filter(it => !it.not_news && same(evKey(String(it.title || "").replace(/^[^/]+\/\s/, ""))));
+  const l = DB.items.filter(it => !it.not_news && same(itKey(it.title)));
   const has = st => l.find(it => st.includes(eff(it)) && (it.card || eff(it) === "제작"));
   const done = has(["발행"]), made = has(["검수", "제작", "수정 중", "보관"]), mail = l.find(it => it.source !== "manual");
   return done ? {it: done, go: 1, tag: "발행함", c: "green"} : made ? {it: made, go: 1, tag: "시안 있음", c: "blue"} : mail ? {it: mail, tag: "보도자료 있음", c: "amber"} : null;
@@ -2202,6 +2272,194 @@ $("#evPick").addEventListener("click", e => {
 });
 $("#mkWait").addEventListener("click", e => { const b = e.target.closest("[data-gosrc]"); if (b){ setSrc(b.dataset.gosrc); showTab("draft"); scrollTo(0, 0) } });
 $("#evSel").addEventListener("click", e => { if (e.target.id === "evClear"){ EV_PICK = null; $("#evSel").hidden = true; const el = $("#mform").elements; el.text.value = ""; el.links.value = ""; el.credit.value = "" } });
+/* ── 월간 편성표 (12/14): 카드 하나 = 기록 장치의 기록 하나. 앱스 스크립트의 'shortlist' 자리를 쓴다 (열쇠는 ca1e 로 시작, 내용은 note 에 JSON).
+   카드: t 제목, c 분류, d 발행일("" = 소재함에 담아 둔 것), e 끝나는 날, o 같은 날 안의 순서, m 메모, x 후보, r 소재 열쇠, k 소재 날짜, n 날짜 이름표 ── */
+const PCAT = {nl: ["보도자료", "#dca54c", "#1c1608"], ev: ["행사", "#457a5c", "#fff"], tr: ["트라이브", "#141414", "#fff"], yt: ["유튜브", "#b83f33", "#fff"], et: ["이벤트", "#3f6fe0", "#fff"]};
+const pcss = c => `--pc:${(PCAT[c] || PCAT.nl)[1]};--pt:${(PCAT[c] || PCAT.nl)[2]}`;
+const HOLI = {"2026-12-25": "성탄절", "2027-01-01": "신정", "2027-02-06": "설 연휴", "2027-02-07": "설날", "2027-02-08": "설 연휴", "2027-02-09": "대체공휴일", "2027-03-01": "삼일절", "2027-05-05": "어린이날", "2027-05-13": "부처님오신날"};
+const SERIES = [[0, "SPOTLIGHT", "tr", 1], [1, "HOT&NEW", "yt"], [2, "전문가 픽", "tr", 1], [3, "딥다이브", "yt"], [4, "신작 (앱+라플TV)", "tr"], [4, "TALK", "yt"]];      // 매주 나가는 것: 요일(월=0), 이름, 분류, 호수 붙임
+const volOf = mon => 41 + Math.round((Date.parse(mon) - Date.parse("2027-01-04")) / 6048e5);      // 1/4 주 = Vol.41
+let PL = {}, PBASE = {}, PWAIT = {}, PFLY = {}, PUNDO = [], PDRAG = null, PSEL = null, PTAB = "find", PSRC = "draft", PEDIT = null, PSRCS = new Map(), PREADY = false;
+const addMon = (m, n) => { const d = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1 + n, 1)); return d.toISOString().slice(0, 7) };
+let PMON = ""; try{ PMON = localStorage.getItem("pyeonseong_plan_month") || "" }catch{}
+if (!/^\d{4}-\d\d$/.test(PMON) || PMON < kst(Date.now()).slice(0, 7)) PMON = addMon(kst(Date.now()).slice(0, 7), 1);      // 처음에는 다음 달
+function planLoad(sl){
+  PREADY = true; const n = {};
+  for (const [id, v] of Object.entries(sl)) if (id.startsWith("ca1e")) try{ n[id] = JSON.parse(v.note) }catch{}
+  PBASE = {...n};                                        // 기록 장치에 저장된 모습: 저장하지 못하면 여기로 되돌린다
+  for (const [id, c] of Object.entries({...PFLY, ...PWAIT})) if (c) n[id] = c; else delete n[id];      // 아직 저장 중인 것은 내 화면이 우선
+  PL = n;
+}
+const planNew = c => ({["ca1e" + [...crypto.getRandomValues(new Uint8Array(10))].map(b => b.toString(16).padStart(2, "0")).join("")]: c});
+// ch = {열쇠: 카드 | null(삭제)}. 화면에 먼저 반영하고 뒤에서 저장한다
+function planSave(ch, undo = true){
+  const prev = {};
+  for (const [id, c] of Object.entries(ch)){ prev[id] = PL[id] || null; if (c) PL[id] = c; else delete PL[id]; PWAIT[id] = c }
+  if (undo){ PUNDO.push(prev); if (PUNDO.length > 30) PUNDO.shift() }
+  LAST_HTML = ""; render();
+  for (let i = 0; i < 3; i++) planPush();
+}
+let PWORK = 0;
+async function planPush(){
+  if (PWORK >= 3) return; PWORK++;
+  for (let id; (id = Object.keys(PWAIT).find(x => !(x in PFLY)));){
+    const c = PWAIT[id]; delete PWAIT[id]; PFLY[id] = c;
+    const slim = c && Object.fromEntries(Object.entries(c).filter(([, v]) => v !== "" && v != null && v !== false));
+    while (c && JSON.stringify(slim).length > 500 && slim.m) slim.m = slim.m.slice(0, -10);      // 기록 한 칸은 500자까지
+    try{ await post({action: "shortlist", ids: [id], state: c ? "picked" : "none", note: c ? JSON.stringify(slim) : "", who: ""}); if (c) PBASE[id] = c; else delete PBASE[id] }
+    catch(e){ if (!(id in PWAIT)){ if (PBASE[id]) PL[id] = PBASE[id]; else delete PL[id] } toast("저장하지 못해 되돌렸어요: " + (e.message || "연결 오류")) }
+    delete PFLY[id];
+  }
+  PWORK--; LAST_HTML = ""; if (TAB === "plan") render();
+}
+function planUndo(){
+  const p = PUNDO.pop(); if (!p) return;
+  planSave(p, false); toast("방금 한 것을 되돌렸어요");
+}
+// 같은 날 카드들의 순서: 사이에 끼워 넣는다
+const dayCards = d => Object.entries(PL).filter(([, c]) => c.d === d && !(c.e > c.d)).sort((a, b) => (a[1].o || 0) - (b[1].o || 0) || (a[0] < b[0] ? -1 : 1));
+function ordAt(d, id, before){
+  const l = dayCards(d).filter(([x]) => x !== id), i = before ? l.findIndex(([x]) => x === before) : -1;
+  if (i < 0) return l.length ? (l.at(-1)[1].o || 0) + 1 : 1;
+  const hi = l[i][1].o || 0, lo = i ? l[i - 1][1].o || 0 : hi - 2;
+  return (lo + hi) / 2;
+}
+// 소재 찾기 목록: 편성 에이전트(그 달) / 추천 보도자료(그 달) / 만든 시안(모두)
+function planSources(G){
+  const q = ($("#plQ")?.value || "").trim().toLowerCase(), hit = t => !q || t.toLowerCase().includes(q), inM = d => q || d.slice(0, 7) === PMON;
+  let l = [];
+  if (PSRC === "ev") l = (EV || []).filter(x => !x.extra && x.day && inM(x.day) && hit([x.t, x.cat, x.sub, x.place].join(" "))).map(x => ({r: "e:" + evKey(x.t).slice(0, 30), t: x.t, c: ["영상", "도서"].includes(x.cat) ? "nl" : "ev", k: x.day, n: evType(x), s: x.score, w: x.cat}));
+  if (PSRC === "mail") l = G.filter(g => viewOf(g) === "rec" && tabOf(g.st) === "pick" && g.rep.key_date && inM(g.rep.key_date) && hit(g.rep.title)).map(g => ({r: "i:" + g.rep.id, t: g.rep.title, c: "nl", k: g.rep.key_date, n: g.rep.key_date_type, s: g.rep.total, w: g.rep.kind}));
+  if (PSRC === "draft") l = G.filter(g => g.rep.card && tabOf(g.st) === "draft" && hit(g.rep.title)).map(g => ({r: "i:" + g.rep.id, t: g.rep.title, c: {mail: "nl", event: "ev", manual: "tr"}[srcOf(g.rep)], k: g.rep.key_date || "", n: g.rep.key_date_type, s: null, w: "시안"}));
+  return l.sort((a, b) => (b.s ?? 0) - (a.s ?? 0) || (a.k < b.k ? -1 : 1));
+}
+const pTitle = t => undot(t).replace(/^\[[^\]]*\]\s*/, "").trim().slice(0, 60);
+const planHas = x => Object.values(PL).some(c => c.r === x.r || evKey(c.t) === evKey(pTitle(x.t)));
+const srcCard = x => ({t: pTitle(x.t), c: x.c, d: "", r: x.r, k: x.k, n: x.n === "없음" ? "" : x.n});
+const kTxt = c => c.k ? `${c.n || "날짜"} ${mdw(c.k)}` : "";
+// 카드에 이어진 시안: 시안에서 만든 카드는 그 열쇠로, 나머지는 제목으로 찾는다
+function pHave(c){
+  const it = c.r?.startsWith("i:") && DB.items.find(x => x.id === c.r.slice(2)), st = it && eff(it);
+  return it?.card && ["검수", "제작", "수정 중", "보관", "발행"].includes(st) ? {it, go: 1, tag: st === "발행" ? "발행함" : "시안 있음"} : evHave({t: c.t});
+}
+function planCard(id, c, span = ""){
+  const h = pHave(c), st = h?.go ? (h.tag === "발행함" ? "✅ 발행함" : "시안 있음") : "", im = h?.go && h.it.card?.slides?.[0];
+  return `<div class="pc${c.x ? " x" : ""}${im ? " im" : ""}${PSEL?.id === id ? " sel" : ""}" style="${pcss(c.c)}${span}" ${SHARE ? im && eff(h.it) === "검수" ? `data-sim="${esc(h.it.id)}" role="button" tabindex="0"` : "" : `draggable="true" tabindex="0" role="button" data-pc="${id}"`} title="${esc([c.t, kTxt(c), SHARE ? "" : c.m].filter(Boolean).join("\n"))}">${im ? `<img src="${esc(im)}?v=${esc(h.it.card.v || h.it.card.created_at)}" alt="">` : ""}<span>${esc(c.t)}${c.m && !SHARE ? `<span class="st" style="display:inline"> 📝</span>` : ""}${st ? `<span class="st">${st}</span>` : ""}</span>${SHARE ? "" : `<button type="button" class="out" data-pout="${id}" aria-label="소재함으로 빼기" title="소재함으로 빼기">✕</button>`}</div>`;
+}
+function planHTML(G){
+  const box = Object.entries(PL).filter(([, c]) => !c.d).sort((a, b) => ((a[1].k || "9") < (b[1].k || "9") ? -1 : 1)), src = PTAB === "find" && !SHARE ? planSources(G) : [];
+  PSRCS = new Map(src.map(x => [x.r, x]));
+  const y = +PMON.slice(0, 4), m = +PMON.slice(5, 7), first = PMON + "-01", last = addDay(addMon(PMON, 1) + "-01", -1), today = kst(Date.now());
+  const wks = []; for (let d = monOf(first); d <= last; d = addDay(d, 7)) wks.push(d);
+  const inMon = Object.values(PL).filter(c => c.d && c.d <= last && (c.e || c.d) >= first);
+  const tray = PTAB === "box"
+    ? `<p class="phint">회의에서 고른 소재를 모아 두는 곳이에요. 달력에서 뺀 카드도 여기로 와요.</p><div class="plist">${box.map(([id, c]) => `<div class="ps${PSEL?.id === id ? " sel" : ""}" style="${pcss(c.c)}" draggable="true" data-pc="${id}"><b>${esc(c.t)}</b><small>${esc([PCAT[c.c]?.[0], kTxt(c)].filter(Boolean).join(" / "))}</small><button type="button" class="add" data-pdel="${id}" aria-label="소재함에서 지우기" title="지우기">✕</button></div>`).join("") || `<div class="phint">아직 담은 소재가 없어요. '소재 찾기'에서 ＋를 누르면 여기에 담겨요.</div>`}</div>`
+    : `<div class="psrc">${[["draft", "만든 시안"], ["mail", "추천 보도자료"], ["ev", "편성 에이전트"]].map(([k, n]) => `<button type="button" data-psrc="${k}" class="${PSRC === k ? "on" : ""}">${n}</button>`).join("")}</div>
+      <input id="plQ" type="search" placeholder="제목으로 찾기 (모든 달)" aria-label="소재 찾기" autocomplete="off">
+      <div class="plist">${src.slice(0, 120).map(x => { const has = planHas(x); return `<div class="ps${has ? " in" : ""}${PSEL?.r === x.r ? " sel" : ""}" style="${pcss(x.c)}" draggable="true" data-psr="${esc(x.r)}"><b>${esc(pTitle(x.t))}</b><small>${esc([x.w, kTxt(x), has ? "담음" : x.s ? x.s + "점" : ""].filter(Boolean).join(" / "))}</small>${has ? "" : `<button type="button" class="add" data-padd="${esc(x.r)}" aria-label="소재함에 담기" title="소재함에 담기">＋</button>`}</div>` }).join("")
+        || `<div class="phint">${PSRC === "ev" && !EV?.length ? "편성 에이전트 자료를 불러오는 중이에요…" : PSRC === "draft" ? "확인할 시안이 없어요." : `${m}월 소재가 아직 없어요.`}</div>`}</div>`;
+  const week = mon => {
+    const sun = addDay(mon, 6), sp = Object.entries(PL).filter(([, c]) => c.d && c.e > c.d && c.d <= sun && c.e >= mon).sort((a, b) => a[1].d < b[1].d ? -1 : 1);
+    return `<div class="pwk">${[0, 1, 2, 3, 4, 5, 6].map(i => { const d = addDay(mon, i);
+      return `<div class="pday${d.slice(0, 7) !== PMON ? " off" : ""}${i > 4 ? " we" : ""}${HOLI[d] ? " ho" : ""}${d === today ? " now" : ""}" data-day="${d}"><div class="dt"><b>${md(d)}</b>${HOLI[d] ? `<small>${HOLI[d]}</small>` : ""}</div>${dayCards(d).map(([id, c]) => planCard(id, c)).join("")}${SHARE ? "" : `<button type="button" class="new" data-pnew="${d}" aria-label="${md(d)}에 새 카드" title="새 카드 적기">＋</button>`}</div>` }).join("")}
+      ${sp.length ? `<div class="pspans">${sp.map(([id, c]) => { const a = c.d < mon ? 0 : (Date.parse(c.d) - Date.parse(mon)) / 864e5, b = c.e > sun ? 6 : (Date.parse(c.e) - Date.parse(mon)) / 864e5; return planCard(id, c, `;grid-column:${a + 1}/${b + 2}`) }).join("")}</div>` : ""}</div>` };
+  const saving = Object.keys(PWAIT).length + Object.keys(PFLY).length;
+  return `<div class="pl"${SHARE ? ' style="display:block"' : ""}>${SHARE ? "" : `<aside class="ptray"><div class="ptabs"><button type="button" data-ptab="find" class="${PTAB === "find" ? "on" : ""}">🔍 소재 찾기</button><button type="button" data-ptab="box" class="${PTAB === "box" ? "on" : ""}">📌 소재함 ${box.length}</button></div>${tray}</aside>`}
+    <div class="pcal"><div class="phead"><button type="button" class="pnav" data-pmon="-1" aria-label="이전 달">‹</button><h2>${y}년 ${m}월 편성표</h2><button type="button" class="pnav" data-pmon="1" aria-label="다음 달">›</button>
+      ${SHARE ? "" : `<div class="pact"><span class="phint" style="margin:0;align-self:center">${saving ? "저장 중…" : PREADY ? "저장됨" : ""}</span><button type="button" class="btn line" data-pundo="1" ${PUNDO.length ? "" : "disabled"}>↩ 되돌리기</button><button type="button" class="btn line" data-pfill="1">🔁 정기 콘텐츠 채우기</button><button type="button" class="btn line" data-pprint="1">🖨 인쇄, PDF</button><button type="button" class="btn ok" data-pmeet="1">${document.body.classList.contains("meet") ? "✕ 회의 화면 닫기" : "🖥 회의 화면"}</button></div>`}</div>
+      <div class="pleg">${Object.entries(PCAT).map(([k, [n]]) => `<span style="${pcss(k)}"><i></i>${n}<em>${inMon.filter(c => c.c === k).length}</em></span>`).join("")}</div>
+      <div class="pwd">${[..."월화수목금토일"].map(x => `<span>${x}</span>`).join("")}</div><div>${wks.map(week).join("")}</div></div></div>`;
+}
+// 끌거나 고른 것(카드 또는 찾은 소재)을 날짜에 놓는다. day 가 "" 이면 소재함으로
+function planPut(x, day, before){
+  let id = x.id, c = id ? PL[id] : null;
+  if (!id){ const s = PSRCS.get(x.r); if (!s) return; [[id, c]] = Object.entries(planNew(srcCard(s))) }
+  if (!c) return;
+  const n = {...c, d: day};
+  if (!day) n.e = "";
+  else if (c.e > c.d && c.d) n.e = addDay(c.e, (Date.parse(day) - Date.parse(c.d)) / 864e5);      // 여러 날짜리는 길이를 그대로 옮긴다
+  if (day && !(n.e > day)) n.o = ordAt(day, id, before);
+  if (c.d === n.d && c.o === n.o && PL[id]) return;
+  PSEL = null; planSave({[id]: n});
+}
+function planMark(x){                                    // 끄는 동안 소재의 개봉일, 시작일을 달력에 표시
+  document.querySelectorAll("#plan .pday.hit").forEach(e => e.classList.remove("hit"));
+  const c = x && (x.id ? PL[x.id] : PSRCS.get(x.r)), el = c?.k && document.querySelector(`#plan .pday[data-day="${c.k}"]`);
+  if (el){ el.dataset.hit = c.n && c.n !== "없음" ? c.n : "날짜"; el.classList.add("hit") }
+}
+function planEdit(id, day = ""){
+  const c = id ? PL[id] : {t: "", c: "nl", d: day}; if (!c) return;
+  PEDIT = {id, c: c.c, base: c};
+  $("#pfTitle").textContent = id ? "카드 고치기" : "새 카드"; $("#pfT").value = c.t; $("#pfD").value = c.d || ""; $("#pfE").value = c.e || ""; $("#pfM").value = c.m || ""; $("#pfX").checked = !!c.x;
+  $("#pfDel").hidden = !id; $("#pfOut").hidden = !id || !c.d;
+  const h = id && pHave(c);
+  $("#pfLink").innerHTML = (c.k ? `<div class="pfl">${esc(kTxt(c))}</div>` : "") + (h ? h.go ? `<button type="button" class="btn sm line" data-goto="${esc(h.it.id)}">${h.tag === "발행함" ? "발행한 콘텐츠" : "만든 시안"} 보기 →</button>` : `<button type="button" class="btn sm line" data-detail="${esc(h.it.id)}">보도자료 소재 정보 보기</button>` : "");
+  pfCat(); $("#pmodal").classList.add("on"); $("#pfT").focus();
+}
+const pfCat = () => $("#pfC").innerHTML = Object.entries(PCAT).map(([k, [n]]) => `<button type="button" data-pfc="${k}" style="${pcss(k)}" class="${PEDIT.c === k ? "on" : ""}" aria-pressed="${PEDIT.c === k}">${n}</button>`).join("");
+const pfClose = () => { $("#pmodal").classList.remove("on"); PEDIT = null };
+$("#pmodal").addEventListener("click", e => {
+  const b = e.target.closest("[data-pfc],#pfNo,#pfDel,#pfOut,[data-goto],[data-detail]");
+  if (e.target.id === "pmodal" || b?.id === "pfNo" || b?.dataset.goto || b?.dataset.detail) return pfClose();
+  if (b?.dataset.pfc){ PEDIT.c = b.dataset.pfc; pfCat() }
+  if (b?.id === "pfDel"){ const id = PEDIT.id; pfClose(); planSave({[id]: null}); toast("카드를 지웠어요. '되돌리기'로 살릴 수 있어요.") }
+  if (b?.id === "pfOut"){ const id = PEDIT.id; pfClose(); planPut({id}, "") }
+});
+$("#pform").onsubmit = e => {
+  e.preventDefault();
+  const t = $("#pfT").value.trim(), d = $("#pfD").value, en = $("#pfE").value; if (!t) return toast("제목을 적어 주세요");
+  if (en && (!d || en < d)) return toast("끝나는 날은 발행일보다 뒤여야 해요");
+  const {id, c, base} = PEDIT, n = {...base, t, c, d, e: en > d ? en : "", m: $("#pfM").value.trim(), x: $("#pfX").checked ? 1 : 0};
+  if (d && (d !== base.d || !id)) n.o = ordAt(d, id);
+  pfClose(); planSave(id ? {[id]: n} : planNew(n));
+};
+function planFill(){
+  const last = addDay(addMon(PMON, 1) + "-01", -1), ch = {}; let n = 0;
+  for (let d = PMON + "-01"; d <= last; d = addDay(d, 1)) for (const [w, name, c, vol] of SERIES){
+    if ((new Date(d).getUTCDay() + 6) % 7 !== w || Object.values(PL).some(x => x.d === d && x.t.includes(name))) continue;
+    Object.assign(ch, planNew({t: (vol ? `Vol.${volOf(monOf(d))} ` : "") + name, c, d, o: (dayCards(d).at(-1)?.[1].o || 0) + ++n})) }
+  if (!n) return toast("이 달에는 정기 콘텐츠가 이미 다 들어 있어요");
+  if (confirm(`${+PMON.slice(5)}월에 매주 나가는 콘텐츠 ${n}개를 넣을까요?\n\n월: SPOTLIGHT / 화: HOT&NEW / 수: 전문가 픽\n목: 딥다이브 / 금: 신작, TALK\n\n필요 없는 것은 하나씩 빼거나, '되돌리기'로 한 번에 지울 수 있어요.`)) planSave(ch);
+}
+function planMeet(on){
+  document.body.classList.toggle("meet", on); LAST_HTML = ""; render(); scrollTo(0, 0);
+  if (on) document.documentElement.requestFullscreen?.().catch(() => {}); else if (document.fullscreenElement) document.exitFullscreen();
+}
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && document.body.classList.contains("meet")) planMeet(false) });
+(function planEvents(){
+  const P = $("#plan"), over = el => P.querySelectorAll(".over").forEach(x => x !== el && x.classList.remove("over"));
+  const pick = el => el.dataset.pc ? {id: el.dataset.pc} : {r: el.dataset.psr};
+  P.addEventListener("dragstart", e => { const el = e.target.closest?.("[data-pc],[data-psr]"); if (!el) return;
+    PDRAG = pick(el); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", el.textContent.trim()); setTimeout(() => el.classList.add("drag")); planMark(PDRAG) });
+  P.addEventListener("dragover", e => { if (!PDRAG) return; const z = e.target.closest(".pday,.ptray") || document.elementsFromPoint(e.clientX, e.clientY).find(x => x.matches?.(".pday")); if (!z) return over();
+    e.preventDefault(); e.dataTransfer.dropEffect = "move"; over(z); z.classList.add("over") });
+  P.addEventListener("drop", e => { if (!PDRAG) return; e.preventDefault(); const z = P.querySelector(".over"), x = PDRAG; PDRAG = null; over(); planMark(); if (!z) return;
+    if (z.matches(".ptray")){ if (x.r) PTAB = "box"; planPut(x, ""); return }
+    const b = [...z.querySelectorAll(".pc")].find(c => c.dataset.pc !== x.id && e.clientY < c.getBoundingClientRect().top + c.offsetHeight / 2);
+    planPut(x, z.dataset.day, b?.dataset.pc) });
+  P.addEventListener("dragend", () => { PDRAG = null; over(); planMark(); P.querySelectorAll(".drag").forEach(x => x.classList.remove("drag")); LAST_HTML = ""; render() });
+  P.addEventListener("input", e => { if (e.target.id === "plQ"){ LAST_HTML = ""; render() } });
+  P.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches(".pc")) planEdit(e.target.dataset.pc) });
+  P.addEventListener("click", e => {
+    const b = e.target.closest("button,[data-pc],[data-psr],.pday"); if (!b) return; const d = b.dataset, redraw = () => { LAST_HTML = ""; render(); planMark(PSEL) };
+    if (d.pmon) return planMon(+d.pmon);
+    if (d.ptab){ PTAB = d.ptab; PSEL = null; return redraw() }
+    if (d.psrc){ PSRC = d.psrc; PSEL = null; return redraw() }
+    if (d.pundo) return planUndo();
+    if (d.pfill) return planFill();
+    if (d.pprint) return print();
+    if (d.pmeet) return planMeet(!document.body.classList.contains("meet"));
+    if (d.padd){ planPut2(d.padd); return }
+    if (d.pdel){ planSave({[d.pdel]: null}); toast("소재함에서 지웠어요. '되돌리기'로 살릴 수 있어요."); return }
+    if (d.pout){ planPut({id: d.pout}, ""); toast("소재함으로 뺐어요"); return }
+    if (PSEL && b.closest(".pday")){ const x = PSEL; PSEL = null; planPut(x, b.closest(".pday").dataset.day); planMark(); return }      // 끌기 대신: 소재를 누르고, 날짜를 누른다
+    if (d.pnew) return planEdit(null, d.pnew);
+    if (b.matches(".pc")) return planEdit(d.pc);
+    if (b.matches(".ps")){ const x = pick(b); PSEL = PSEL && PSEL.id === x.id && PSEL.r === x.r ? null : x; redraw(); if (PSEL) toast("넣을 날짜를 누르세요"); }
+  });
+})();
+function planMon(n){ PMON = addMon(PMON, n); try{ localStorage.setItem("pyeonseong_plan_month", PMON) }catch{} LAST_HTML = ""; render(); planMark(PSEL) }
+function planPut2(r){ const s = PSRCS.get(r); if (s && !planHas(s)){ planSave(planNew(srcCard(s))); toast("소재함에 담았어요") } }
 /* ── 직접 만들기 ── */
 let PHOTOS = [], DOCS = [];   // DOCS: PDF, 한글, 워드 — 맥 에이전트가 글과 안에 든 사진을 꺼내 쓴다
 const DOC_RE = /\.(pdf|hwp|hwpx|docx|txt)$/i;
@@ -2377,7 +2635,7 @@ $("#light").onclick = e => {
   else $("#light").classList.remove("on");
 };
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape"){ $("#modal").classList.remove("on"); $("#dmodal").classList.remove("on") }
+  if (e.key === "Escape"){ $("#modal").classList.remove("on"); $("#dmodal").classList.remove("on"); $("#pmodal").classList.remove("on"); if (PSEL){ PSEL = null; LAST_HTML = ""; render() } }
   if (!$("#light").classList.contains("on")) return;
   if (e.key === "ArrowLeft") step(-1);
   if (e.key === "ArrowRight") step(1);
@@ -2668,6 +2926,7 @@ async function boot(){
   $("#noDecisions").hidden = decOn();
   await refresh(true);
   if (SHARE){ document.body.classList.add("share"); showTab("draft") }
+  else if (location.hash === "#plan") showTab("plan");
   else if (location.hash){
     const id = location.hash.slice(1), it = DB.items.find(x => x.id === id);
     if (it){ showTab(tabOf(eff(it))); document.getElementById(id)?.scrollIntoView() }
@@ -2685,6 +2944,7 @@ async function boot(){
   const scriptOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).reduce((a, b) => b.length > a.length ? b : a, "");
   const MINE = sha256([...document.scripts].filter(x => !x.src).map(x => x.textContent).reduce((a, b) => b.length > a.length ? b : a, ""));
   const check = async () => {
+    if (PDRAG || $("#pmodal").classList.contains("on") || document.body.classList.contains("meet") || Object.keys(PWAIT).length) return;
     if (document.hidden || $("#modal").classList.contains("on") || Object.keys(EDITS).length) return;
     try{
       const t = await (await fetch(location.pathname + "?v=" + Date.now(), {cache: "no-store"})).text();
