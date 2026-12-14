@@ -417,7 +417,7 @@ body.coach img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:n
 .vx{border:0;background:none;color:var(--sub);cursor:pointer;font-size:12px;padding:6px 8px;border-radius:8px}.vx:hover{background:#ffe9e7;color:#c62a1f}
 #gate .gk{font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:6px}
 #gate .gl{display:block;text-align:left;font-size:13px;font-weight:700;margin:14px 0 6px}
-.sharebanner span b{font-size:inherit;margin:0}
+.sharebanner.coach span b{font-size:inherit;letter-spacing:inherit}
 .setupnote{background:var(--amber-bg);color:var(--amber);border-radius:14px;padding:13px 18px;margin-bottom:14px;font-size:13.5px;font-weight:600}
 .vax{display:flex;gap:6px 14px;flex-wrap:wrap;margin-bottom:6px}
 .sharebanner.coach{background:#fff;border-color:var(--line);padding:16px 20px;gap:4px 12px}
@@ -434,8 +434,11 @@ body.coach img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:n
 .cs button.on{background:#111;border-color:#111;color:#fff}
 .cend{display:flex;gap:10px;margin-top:14px}
 .cend input{flex:1;min-width:0;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:11px;padding:10px 13px}
-.cend .btn{flex:none;min-width:130px;height:44px;justify-content:center}
-.cend .btn:disabled{opacity:.4}
+.cend .btn{flex:none;height:44px;justify-content:center}
+.csend{position:sticky;bottom:14px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px 12px 20px;margin-top:18px;box-shadow:0 10px 30px rgba(0,0,0,.14);font-size:14px}
+.csend .btn{min-width:210px;height:48px;justify-content:center;font-size:15px}.csend .btn.dim{background:#8d8a85;border-color:#8d8a85}.csend .btn:disabled{opacity:.5}
+.draft.need{box-shadow:0 0 0 3px #ffb4ac}
+@media(max-width:600px){.csend{flex-direction:column;align-items:stretch;gap:8px;padding:12px 14px;text-align:center}}
 .cdone{display:flex;align-items:center;gap:16px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line2);font-size:14px;color:var(--sub)}
 .cdone b{color:var(--ink);font-size:16px}.cdone .btn{margin-left:auto}
 @media(max-width:600px){.cq{flex-direction:column;align-items:stretch;gap:9px}.cs{justify-content:space-between}.cs button{width:52px;height:44px;border-radius:12px}.cend{flex-direction:column}}
@@ -883,6 +886,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
   <section id="rules" class="rules" hidden></section>
 </main>
 
+<div class="modal" id="cdone"><div class="box" style="text-align:center;max-width:380px"><h3 style="margin:6px 0 8px;font-size:20px">🎉 제출했어요</h3><p id="cdoneMsg" style="margin:0 0 18px;color:var(--sub)"></p><button class="btn ok" style="width:100%;justify-content:center" onclick="document.getElementById('cdone').classList.remove('on');scrollTo(0,0)">확인</button></div></div>
 <div class="modal" id="modal"><div class="box">
   <h3 id="mTitle"></h3>
   <div class="note" id="mHelp"></div>
@@ -962,7 +966,7 @@ $("#gateForm").onsubmit = async e => {
   if (COACH){
     WHO = $("#gwho").value.trim();
     if (!WHO){ $("#pwErr").textContent = "이름을 적어 주세요."; return }
-    try{ localStorage.setItem("pyeonseong_who", WHO) }catch{}
+    try{ localStorage.setItem("pyeonseong_who", WHO); if (PREVIEW) sessionStorage.setItem("pyeonseong_prev_in", "1") }catch{}
   }
   if (await pwOk($("#pw").value)){
     PW = $("#pw").value;
@@ -1383,38 +1387,63 @@ function coachBoard(gs){
   if (!VOTES || !sent.length) return "";
   return `<div class="cboard"><b>코치별 진행</b>${[...m.values()].sort((a, b) => b.n - a.n).map(o => `<span class="${o.n === sent.length ? "ok" : ""}">${o.n === sent.length ? "✓ " : ""}${esc(o.who)} ${o.n} / ${sent.length}</span>`).join("") || `<small>아직 들어와 평가한 코치가 없어요</small>`}</div>`;
 }
-const CV = {};                                         // 코치가 고르는 중인 점수 {id: [n,n,n,n]}
+// 코치가 매기는 중인 점수와 한마디 {id: {s: [n,n,n,n], c: ""}}. 제출하기 전까지 이 기기에 이름별로 남겨, 새로고침돼도 사라지지 않는다
+let CV = {}, SENDING = false;
+const cvKey = () => "pyeonseong_cv_" + nameKey(WHO);
+const cvLoad = () => { try{ CV = JSON.parse(localStorage.getItem(cvKey())) || {} }catch{ CV = {} } };
+const cvSave = () => { try{ localStorage.setItem(cvKey(), JSON.stringify(CV)) }catch{} };
+const cvOf = id => CV[id] = CV[id] || {s: [...(voteOf({id}).mine?.s || [])], c: voteOf({id}).mine?.c || ""};
+const cvFull = id => CQ.every((_, i) => CV[id]?.s[i]);
 function coachCard(g){
-  const it = g.rep, c = it.card, v = voteOf(it), ed = CV[it.id], s = ed || v.mine?.s || [];
-  const left = CQ.filter((_, i) => !s[i]).length;
+  const it = g.rep, c = it.card, v = voteOf(it), ed = CV[it.id], s = ed?.s || v.mine?.s || [];
   return `<article class="draft" id="${esc(it.id)}">
-    <div class="head"><div class="ttl"><h2>${esc(it.title)}</h2>${srcOf(it) === "event" ? `<span class="tag">🎪 행사</span>` : ""}${dateTag(it)}</div></div>
+    <div class="head"><div class="ttl"><h2>${esc(it.title)}</h2>${srcOf(it) === "event" ? `<span class="tag">🎪 행사</span>` : ""}${dateTag(it)}${ed && cvFull(it.id) ? `<span class="tag green">✓ 점수 매김</span>` : ""}</div></div>
     <div class="slides">${c.slides.map((x, i) => `<div class="sw"><img loading="lazy" src="${esc(x)}?v=${esc(c.v || c.created_at)}" data-id="${it.id}" data-i="${i}" alt="${i + 1}번째 장"></div>`).join("")}</div>
     <details class="cbody"><summary>인스타 본문 보기</summary><pre class="cap">${esc(postText(c))}</pre></details>
-    ${v.mine && !ed ? `<div class="cdone"><span>✓ 평가 완료, 내 점수 <b>${mean(v.mine.s).toFixed(1)}</b></span><button class="btn sm line" data-cedit="${it.id}">다시 평가</button></div>`
+    ${v.mine && !ed ? `<div class="cdone"><span>✓ 제출함, 내 점수 <b>${mean(v.mine.s).toFixed(1)}</b></span><button class="btn sm line" data-cedit="${it.id}">점수 고치기</button></div>`
       : `<div class="cform">${CQ.map(([nm, q], i) => `<div class="cq"><div><b>${nm}</b><span>${q}</span></div><div class="cs">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="${s[i] === n ? "on" : ""}" data-cs="${it.id}" data-q="${i}" data-n="${n}" aria-label="${nm} ${n}점">${n}</button>`).join("")}</div></div>`).join("")}
-        <div class="cend"><input type="text" id="cc-${it.id}" maxlength="200" placeholder="한마디 (선택)" value="${esc(v.mine?.c || "")}"><button class="btn ok" data-cvote="${it.id}" ${left || !VOTES ? "disabled" : ""}>${!VOTES ? "구글 설정이 끝나면 보낼 수 있어요" : left ? `${left}개 남았어요` : "✓ 평가 제출하기"}</button></div></div>`}
+        <div class="cend"><input type="text" id="cc-${it.id}" maxlength="200" placeholder="한마디 (선택)" value="${esc(ed ? ed.c : "")}">${v.mine ? `<button class="btn line" data-cback="${it.id}">고치기 취소</button>` : ""}</div></div>`}
   </article>`;
 }
 function coachHTML(gs){
   const l = gs.filter(g => g.st === "검수" && laneOf(g.rep) === "mail" && sentTo(g.rep));
   const mix = g => [...(nameKey(WHO) + g.rep.id)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7);      // 코치마다 순서를 다르게 (앞에 나온 시안이 유리하지 않게)
   l.sort((a, b) => mix(a) - mix(b));
-  const todo = l.filter(g => !voteOf(g.rep).mine || CV[g.rep.id]), did = l.filter(g => !todo.includes(g));
+  const todo = l.filter(g => !voteOf(g.rep).mine), did = l.filter(g => voteOf(g.rep).mine);      // 제출한 것은 고치는 중에도 제자리에 둔다
   if (!VOTES && !PREVIEW) return `<div class="empty">아직 평가를 준비하고 있어요. 담당자에게 알려 주세요.</div>`;
   const end = l.length && !todo.length;
-  return `${VOTES ? "" : `<div class="setupnote">⚠️ 아직 점수가 저장되지 않아요. 담당자가 구글 설정을 마치면 여기서 바로 제출할 수 있어요.</div>`}<div class="sharebanner coach"><b>${end ? `🎉 ${esc(WHO)} 코치님, 모두 평가했어요. 이제 창을 닫아도 돼요` : `${esc(WHO)} 코치님, 인스타그램에 올릴 콘텐츠를 골라 주세요`} <button class="btn sm line" data-rename="1">이름 바꾸기</button></b><span>기준 4개에 1점(아니다)부터 5점(매우 그렇다)까지 누르고 <b>✓ 평가 제출하기</b>를 누르면 끝나요. 다른 코치의 점수와 순위는 보이지 않으니 편하게 평가해 주세요.</span><em>${did.length} / ${l.length} 완료</em></div>`
-    + (todo.map(coachCard).join("") || `<div class="empty">${l.length ? "모두 평가했어요. 고맙습니다! 새 시안이 나오면 여기에 올라와요." : "지금은 평가할 시안이 없어요."}</div>`)
-    + (did.length ? `<div class="dsec">평가 완료 <span class="c">${did.length}</span></div>${did.map(coachCard).join("")}` : "");
+  return `${VOTES ? "" : `<div class="setupnote">⚠️ 아직 점수가 저장되지 않아요. 담당자가 구글 설정을 마치면 여기서 바로 제출할 수 있어요.</div>`}<div class="sharebanner coach"><b>${end ? `🎉 ${esc(WHO)} 코치님, 모두 제출했어요. 이제 창을 닫아도 돼요` : `${esc(WHO)} 코치님, 인스타그램에 올릴 콘텐츠를 골라 주세요`} <button class="btn sm line" data-rename="1">이름 바꾸기</button></b><span>${end ? "점수를 바꾸고 싶으면 '점수 고치기'를 누르고 맨 아래에서 다시 제출해 주세요." : `시안마다 기준 4개에 1점(아니다)부터 5점(매우 그렇다)까지 누르고, 맨 아래 <b>전체 평가 제출하기</b>를 한 번만 누르면 끝나요. 다른 코치의 점수와 순위는 보이지 않으니 편하게 평가해 주세요.`}</span></div>`
+    + (todo.map(coachCard).join("") || (l.length ? "" : `<div class="empty">지금은 평가할 시안이 없어요.</div>`))
+    + (did.length ? `<div class="dsec">제출한 시안 <span class="c">${did.length}</span></div>${did.map(coachCard).join("")}` : "")
+    + sendBar(l);
 }
-async function sendVote(id, b){
-  b.disabled = true; b.textContent = "보내는 중…";
-  const s = CV[id] || voteOf({id}).mine?.s;
-  try{
-    const r = await post({action: "vote", id, s, note: $("#cc-" + id)?.value.trim() || "", who: WHO});
-    VOTES = r.votes; delete CV[id]; LAST_HTML = ""; render(); toast("평가를 보냈습니다. 고맙습니다!");
-    const nx = document.querySelector("#draft .cform"); if (nx) nx.closest("article").scrollIntoView({block: "start"}); else scrollTo(0, 0);
-  }catch(e){ LAST_HTML = ""; render(); toast("보내지 못했습니다: " + (e.message || "연결 오류")) }
+// 맨 아래 하나뿐인 제출 버튼
+const cvPend = l => l.map(g => g.rep.id).filter(id => !voteOf({id}).mine || CV[id]);
+function sendBar(l){
+  const p = cvPend(l), left = p.filter(id => !cvFull(id)).length;
+  if (!p.length) return "";
+  return `<div class="csend"><span>${SENDING ? "창을 닫지 말고 잠시만 기다려 주세요" : left ? `시안 ${p.length}개 중 <b>${left}개</b>가 남았어요` : `시안 ${p.length}개에 점수를 다 매겼어요`}</span><button class="btn ok ${left ? "dim" : ""}" data-csend="1" ${SENDING || !VOTES ? "disabled" : ""}>${!VOTES ? "구글 설정이 끝나면 제출할 수 있어요" : SENDING ? "제출하는 중…" : "✓ 전체 평가 제출하기"}</button></div>`;
+}
+async function sendVotes(){
+  const ids = cvPend([...document.querySelectorAll("#draft article")].map(x => ({rep: {id: x.id}}))), miss = ids.find(id => !cvFull(id));
+  if (miss){                                           // 덜 매긴 시안이 있으면 그 시안을 보여 준다
+    const el = document.getElementById(miss); el.scrollIntoView({block: "center", behavior: "smooth"});
+    el.classList.add("need"); setTimeout(() => el.classList.remove("need"), 2500);
+    return toast("점수를 덜 매긴 시안이 있어요. 기준 4개를 모두 눌러 주세요.");
+  }
+  SENDING = true; LAST_HTML = ""; render();
+  const q = [...ids]; let ok = 0, closed = 0, err = "";
+  const work = async () => { for (let id; (id = q.shift());){
+    try{ const r = await post({action: "vote", id, s: CV[id].s, note: CV[id].c.trim(), who: WHO}); VOTES = r.votes; delete CV[id]; ok++ }
+    catch(e){ if (/마감/.test(e.message)){ closed++; delete CV[id] } else err = e.message || "연결 오류" }
+    cvSave();
+  } };
+  await Promise.all([work(), work(), work()]);
+  await loadDecisions();
+  SENDING = false; LAST_HTML = ""; render();
+  if (err) return toast(`${ids.length - ok - closed}개를 제출하지 못했어요. 점수는 남아 있으니 다시 눌러 주세요. (${err})`);
+  $("#cdoneMsg").textContent = `시안 ${ok}개의 평가가 담당자에게 전달됐어요. 이제 창을 닫아도 돼요.` + (closed ? ` (${closed}개는 그사이 평가가 마감돼 제외됐어요.)` : "");
+  $("#cdone").classList.add("on"); $("#cdone .btn").focus();
 }
 function draftHTML(g, warn){
   const it = g.rep, c = it.card, st = g.st, d = lastDec(it);
@@ -1897,7 +1926,7 @@ document.addEventListener("click", e => {
   if (SORT_OPEN && !e.target.closest(".sortdd")){ SORT_OPEN = false; LAST_HTML = ""; render() }
   const ml = e.target.closest("[data-mail]");
   if (ml){ e.preventDefault(); openMail(ml.dataset.mail); return }
-  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-copylink],[data-rename],[data-unvote],[data-end],[data-endall],[data-preview],[data-cs],[data-cedit],[data-cvote],[data-del],[data-keep],[data-unkeep],[data-keepbox],[data-ver],[data-verzip],[data-fold],[data-more],[data-sdel],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
+  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-copylink],[data-rename],[data-unvote],[data-end],[data-endall],[data-preview],[data-cs],[data-cedit],[data-csend],[data-cback],[data-del],[data-keep],[data-unkeep],[data-keepbox],[data-ver],[data-verzip],[data-fold],[data-more],[data-sdel],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
   if (!t) return;
   if (t.dataset.sl){
     const st = t.dataset.sl, id = t.dataset.id, x = DB.items.find(i => i.id === id);
@@ -1917,7 +1946,7 @@ document.addEventListener("click", e => {
         .catch(e => toast("지우지 못했습니다: " + (e.message || "연결 오류")));
     return;
   }
-  if (t.dataset.rename){ if (!PREVIEW) try{ sessionStorage.removeItem(PWK) }catch{} location.reload(); return }
+  if (t.dataset.rename){ try{ sessionStorage.removeItem(PREVIEW ? "pyeonseong_prev_in" : PWK) }catch{} location.reload(); return }
   if (t.dataset.preview){ window.open(pageLink("coach=preview")); return }
   if (t.dataset.end){ setSL([t.dataset.end], "ok", ENDED); return }
   if (t.dataset.endall){
@@ -1931,9 +1960,10 @@ document.addEventListener("click", e => {
     navigator.clipboard?.writeText(pageLink(co ? "coach" : "po")).then(() => toast(co ? "코치 평가 링크를 복사했습니다. 코치 비밀번호와 함께 보내 주세요." : "평가 결과 링크를 복사했습니다. 보기만 되는 화면이에요. 팀 비밀번호로 들어와요."));
     return;
   }
-  if (t.dataset.cs){ const id = t.dataset.cs; (CV[id] = CV[id] || [...(voteOf({id}).mine?.s || [])])[+t.dataset.q] = +t.dataset.n; keepPlace(id); return }
-  if (t.dataset.cedit){ const id = t.dataset.cedit; CV[id] = [...voteOf({id}).mine.s]; LAST_HTML = ""; render(); document.getElementById(id)?.scrollIntoView({block: "center"}); return }
-  if (t.dataset.cvote){ sendVote(t.dataset.cvote, t); return }
+  if (t.dataset.cs){ if (SENDING) return; const id = t.dataset.cs; cvOf(id).s[+t.dataset.q] = +t.dataset.n; cvSave(); keepPlace(id); return }
+  if (t.dataset.cedit){ const id = t.dataset.cedit; cvOf(id); cvSave(); keepPlace(id); return }
+  if (t.dataset.cback){ const id = t.dataset.cback; delete CV[id]; cvSave(); keepPlace(id); return }
+  if (t.dataset.csend){ sendVotes(); return }
   if (t.dataset.del){
     const it = DB.items.find(x => x.id === t.dataset.del);
     if (confirm(`'${it.title}' 시안을 목록에서 삭제할까요?` + (it.source === "manual" ? "" : "\n(뉴스레터 탭에는 처음 받은 상태로 남아요)")))
@@ -2481,6 +2511,7 @@ addEventListener("hashchange", () => { if (location.hash === "#select") location
 })();
 async function boot(){
   $("#noDecisions").hidden = decOn();
+  if (COACH){ cvLoad(); $("#draft").addEventListener("input", e => { const id = /^cc-(.+)/.exec(e.target.id)?.[1]; if (id){ cvOf(id).c = e.target.value; cvSave() } }) }
   await refresh(true);
   if (SHARE){ document.body.classList.add("share"); showTab("draft") }
   else if (location.hash){
@@ -2500,6 +2531,7 @@ async function boot(){
   const scriptOf = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).reduce((a, b) => b.length > a.length ? b : a, "");
   const MINE = sha256([...document.scripts].filter(x => !x.src).map(x => x.textContent).reduce((a, b) => b.length > a.length ? b : a, ""));
   const check = async () => {
+    if (COACH && Object.keys(CV).length) return;        // 코치가 점수를 매기는 중에는 화면을 새로 열지 않는다
     if (document.hidden || $("#modal").classList.contains("on")) return;
     try{
       const t = await (await fetch(location.pathname + "?v=" + Date.now(), {cache: "no-store"})).text();
@@ -2510,7 +2542,7 @@ async function boot(){
 }
 (async () => {
   let saved = ""; try{ saved = sessionStorage.getItem(PWK) || "" }catch{}
-  if (PREVIEW) return;                                 // 이름을 적어야 들어간다
+  if (PREVIEW && !sessionStorage.getItem("pyeonseong_prev_in")) return;      // 처음 열 때는 이름을 적어야 들어간다 (새로고침하면 그대로)
   if (!SITE.passwordHash || (saved && await pwOk(saved) && (!COACH || WHO))){ PW = saved; $("#gate").remove(); boot() }
 })();
 </script>
