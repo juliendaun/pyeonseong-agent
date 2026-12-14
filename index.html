@@ -1645,7 +1645,7 @@ function phased(gs, fn, wait = []){                     // wait: 맥이 아직 �
   if (TAB !== "draft") return gs.map(fn).join("");
   return PHASES.map(([k, name]) => { const l = gs.filter(g => phaseOf(g) === k);
     const w = k === "busy" ? wait : [], n = l.length + w.length;
-    return n ? `${name ? `<div class="dsec">${name} <span class="c">${n}</span></div>` : ""}${w.join("")}${l.map(fn).join("")}` : "" }).join("");
+    return n ? `${name && SRC === "all" ? `<div class="dsec">${name} <span class="c">${n}</span></div>` : ""}${w.join("")}${l.map(fn).join("")}` : "" }).join("");
 }
 const inLane = (l, k) => k === "all" ? l : l.filter(x => (x.rep ? laneOf(x.rep) : /^행사 \//.test(x.title) ? "mail" : "manual") === k);      // 묶음, 받는 중인 자료 모두
 function split(list, fn, wait, empty){ return phased(inLane(list, SRC), fn, wait) || `<div class="empty">${empty[SRC]}</div>` }
