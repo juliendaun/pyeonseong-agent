@@ -1944,7 +1944,7 @@ function ask(act, id, slide = null){
   $("#mImgs").hidden = act !== "redo" || regMode; RPHOTOS = []; showRThumbs();
   $("#mNote").value = was?.note || ""; $("#mLink").value = "";
   $("#mHelp").textContent = act === "hold" ? "사유를 고르거나 적어 주세요. AI가 다음 채점 때 참고합니다 (선택)."
-    : act === "redo" ? (heldOf(id).length ? `담아 둔 ${nums(heldOf(id))} 수정도 함께 보내요. ` : "") + "무엇을 고칠지 적어 주세요. 사진을 바꾸려면 아래에 새 사진을 첨부하고 어디에 넣을지 적어 주세요. 예: 첨부 1번 사진을 커버로, 첨부 2번을 4장 위쪽 사진으로" : "확인을 누르면 이 시안이 본문, 첫 댓글과 함께 인스타그램 계정에 바로 올라갑니다. 이미 앱에서 직접 올렸다면 아래에 게시물 링크만 붙여 주세요 (그러면 올리지 않고 기록만 합니다).";
+    : act === "redo" ? (heldOf(id).length ? `담아 둔 ${nums(heldOf(id))} 수정이 함께 반영돼요. 더 고칠 것이 없으면 비워 둔 채 '수정하기'를 누르세요.` : "무엇을 고칠지 적어 주세요. 사진을 바꾸려면 아래에 새 사진을 첨부하고 어디에 넣을지 적어 주세요. 예: 첨부 1번 사진을 커버로, 첨부 2번을 4장 위쪽 사진으로") : "확인을 누르면 이 시안이 본문, 첫 댓글과 함께 인스타그램 계정에 바로 올라갑니다. 이미 앱에서 직접 올렸다면 아래에 게시물 링크만 붙여 주세요 (그러면 올리지 않고 기록만 합니다).";
   if (slide != null) $("#mHelp").innerHTML = `<img class="mslide" src="${esc(it.card.slides[slide])}?v=${esc(it.card.v || it.card.created_at)}" alt="">`
     + `<span><b>이 장만</b> 고쳐요. 바꿀 곳만 채우고 <b>담기</b>를 누르세요. 다른 장도 담은 뒤 카드 아래에서 한 번에 수정해요.${it.card?.template === "new" ? " 한 번 넣은 앱 아이콘은 저장돼서 다음엔 이름만 적어도 들어가요." : ""}</span>`;
   $("#mReasons").innerHTML = act === "hold" ? (DB.hold_reasons || []).map(r => `<button type="button" data-reason="${esc(r)}">${esc(r)}</button>`).join("") : "";
@@ -2004,9 +2004,9 @@ $("#mOk").onclick = async () => {
     return;
   }
   if (PEND.action === "redo"){
-    if (!note && !RPHOTOS.length) return toast("고칠 내용을 적어 주세요");
+    if (!note && !RPHOTOS.length && !heldOf(PEND.id).length) return toast("고칠 내용을 적어 주세요");
     const okBtn = $("#mOk"); okBtn.disabled = true;
-    try{ await sendRedo(PEND.id, note || "첨부한 사진으로 알맞은 장의 사진을 바꿔 주세요", RPHOTOS, t => okBtn.textContent = t); $("#modal").classList.remove("on") }
+    try{ await sendRedo(PEND.id, note || (RPHOTOS.length ? "첨부한 사진으로 알맞은 장의 사진을 바꿔 주세요" : ""), RPHOTOS, t => okBtn.textContent = t); $("#modal").classList.remove("on") }
     catch(e){ toast("보내지 못했습니다: " + (e.message || "연결 오류")) }
     okBtn.disabled = false; okBtn.textContent = "✏️ 수정하기";
     return;
