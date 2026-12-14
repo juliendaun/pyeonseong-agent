@@ -62,7 +62,7 @@ nav.tabs button .n:empty{display:none}
 nav.tabs button.on{background:#fff;color:var(--ink);box-shadow:none}
 nav.tabs button.on .n{background:var(--ink);color:#fff}
 nav.tabs .sep{flex:1}
-/* 흐름형 탭: 1 만들기(뉴스레터 | 직접 만들기) › 2 시안 / 코치 평가 (선정된 시안은 맨 위) › 3 발행 완료
+/* 흐름형 탭: 1 시안 만들기(뉴스레터 | 행사 | 트라이브) › 2 시안 확인 (선정된 시안은 맨 위) › 3 발행 완료
    단계(1, 2, 3)는 글자 + 번호, 만들기 안의 두 가지는 늘 버튼으로 보이게 (흰 칩, 고른 것은 검정) */
 nav.tabs.flow{align-items:center;gap:6px;padding:6px;background:#ecebe7;border-radius:999px}
 nav.tabs .stp{display:flex;align-items:center;gap:8px;height:42px;box-sizing:border-box;border-radius:999px;padding:0 16px 0 10px;font-size:14px;font-weight:700;line-height:1;color:#77746e;flex:none;background:transparent}
@@ -830,10 +830,10 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 
 
   <div class="tabsbar"><nav class="tabs flow" id="tabs">
-    <div class="stp grp on" data-step="make"><span class="no" data-tab="pick">1</span><span class="sl" data-tab="pick" style="cursor:pointer">소재 준비</span>
+    <div class="stp grp on" data-step="make"><span class="no" data-tab="pick">1</span><span class="sl" data-tab="pick" style="cursor:pointer">시안 만들기</span>
       <div class="seg"><button data-tab="pick" class="on last">📬 뉴스레터</button><button data-tab="event">🎪 행사</button><button data-tab="manual">🧩 트라이브</button></div></div>
     <span class="arr">›</span>
-    <button class="stp" data-tab="draft"><span class="no">2</span>시안 · 코치 평가 <span class="n" id="n-draft"></span></button>
+    <button class="stp" data-tab="draft"><span class="no">2</span>시안 확인 <span class="n" id="n-draft"></span></button>
     <span class="arr">›</span>
     <button class="stp" data-tab="done"><span class="no">3</span>발행 완료 <span class="n" id="n-done"></span></button>
     <span class="sep"></span>
@@ -920,7 +920,8 @@ const esc = s => undot(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"
 let DB = {items:[], scoring:{}}, RULES = null, DEC = {}, MANUAL = {}, SL = {}, VOTES = null, BEAT = null, PENDING = 0, PW = "";
 // 공유 화면: ?coach 코치 평가, ?po 함께 보기 (예전 ?po=<종류> 링크도 그대로 열린다)
 const QS = new URLSearchParams(location.search);
-const PREVIEW = QS.get("coach") === "preview";         // 담당자가 코치 화면을 그대로 미리 보기 (보내기는 안 됨)
+// 담당자가 자기 화면에서 연 코치용 화면 (보내기는 안 됨). 이 주소를 코치가 받아서 열면 보통 코치 화면이 된다
+const PREVIEW = QS.get("coach") === "preview" && (() => { try{ return !!sessionStorage.getItem("pyeonseong_pw") }catch{ return false } })();
 const COACH = QS.has("coach");                         // 코치 평가 링크: 평가할 시안과 점수 칸만 보여 준다
 let SHARE = COACH || QS.has("po") || location.hash === "#select";   // 함께 보기 링크(?po): 시안 순위를 보기만 한다
 if (QS.has("home")) history.replaceState(null, "", location.pathname);   // 로고로 새로 불러온 표시는 주소에서 지운다
@@ -938,19 +939,19 @@ async function sha256(s){
 const PWK = COACH && !PREVIEW ? "pyeonseong_coach_pw" : "pyeonseong_pw";
 const pwOk = async p => { const h = await sha256(p); return h === (COACH && !PREVIEW ? SITE.coachHash : SITE.passwordHash) };
 let WHO = ""; try{ WHO = localStorage.getItem("pyeonseong_who") || "" }catch{}
-if (PREVIEW) WHO = "담당자";
 if (COACH){                                            // 코치 화면: 그림을 저장하지 못하게 오른쪽 클릭, 끌어다 놓기를 막는다
   document.title = "코치 평가"; document.body.classList.add("coach");
   ["contextmenu", "dragstart"].forEach(ev => document.addEventListener(ev, e => { if (e.target.closest("img,.light,.slides")) e.preventDefault() }));
 }
-if (COACH && !PREVIEW){
-  $("#gate h2").textContent = "코치 평가"; $("#gate p").textContent = "이름과 전달받은 코치 비밀번호를 입력하세요.";
+if (COACH){                                            // 누가 어떤 평가를 했는지 알 수 있게 이름부터 적고 들어간다
+  $("#gate h2").textContent = "코치 평가"; $("#gate p").textContent = PREVIEW ? "이름을 적고 들어가세요. 코치는 이 화면에서 코치 비밀번호도 함께 입력해요." : "이름과 전달받은 코치 비밀번호를 입력하세요.";
   $("#pw").insertAdjacentHTML("beforebegin", `<input type="text" id="gwho" autocomplete="name" maxlength="30" placeholder="코치님 이름 (예: 홍길동)">`);
   $("#gwho").value = WHO;
+  if (PREVIEW){ $("#pw").hidden = true; $("#pw").value = sessionStorage.getItem(PWK) }      // 담당자는 이미 팀 비밀번호로 들어와 있다
 }
 $("#gateForm").onsubmit = async e => {
   e.preventDefault();
-  if (COACH && !PREVIEW){
+  if (COACH){
     WHO = $("#gwho").value.trim();
     if (!WHO){ $("#pwErr").textContent = "이름을 적어 주세요."; return }
     try{ localStorage.setItem("pyeonseong_who", WHO) }catch{}
@@ -1393,7 +1394,7 @@ function coachHTML(gs){
   l.sort((a, b) => mix(a) - mix(b));
   const todo = l.filter(g => !voteOf(g.rep).mine || CV[g.rep.id]), did = l.filter(g => !todo.includes(g));
   if (!VOTES && !PREVIEW) return `<div class="empty">아직 평가를 준비하고 있어요. 담당자에게 알려 주세요.</div>`;
-  return `<div class="sharebanner coach"><b>${PREVIEW ? "👁 코치용 화면 (지금은 담당자로 보는 중)" : esc(WHO) + " 코치님, 인스타그램에 올릴 콘텐츠를 골라 주세요"}</b><span>기준 4개에 1점(아니다)부터 5점(매우 그렇다)까지 눌러 주세요. 다른 코치의 점수와 순위는 보이지 않으니 편하게 평가해 주세요.</span><em>${did.length} / ${l.length} 완료</em></div>`
+  return `<div class="sharebanner coach"><b>${esc(WHO)} 코치님, 인스타그램에 올릴 콘텐츠를 골라 주세요 <button class="btn sm line" data-rename="1">이름 바꾸기</button></b><span>기준 4개에 1점(아니다)부터 5점(매우 그렇다)까지 눌러 주세요. 다른 코치의 점수와 순위는 보이지 않으니 편하게 평가해 주세요.</span><em>${did.length} / ${l.length} 완료</em></div>`
     + (todo.map(coachCard).join("") || `<div class="empty">${l.length ? "모두 평가했어요. 고맙습니다! 새 시안이 나오면 여기에 올라와요." : "지금은 평가할 시안이 없어요."}</div>`)
     + (did.length ? `<div class="dsec">평가 완료 <span class="c">${did.length}</span></div>${did.map(coachCard).join("")}` : "");
 }
@@ -1489,13 +1490,14 @@ const versHTML = (it, olds) => `<div class="vers">${olds.map(v => `<div class="v
 let SL_CHECK = {};
 async function setSL(ids, state, note = ""){
   if (!decOn()) return toast("버튼 기록 장치가 연결되지 않았습니다");
-  const who = "";
+  const who = "", old = ids.map(id => [id, SL[id]]);
+  const put = at => { ids.forEach(id => { if (state === "none") delete SL[id]; else SL[id] = {state, at, note, who} }); LAST_HTML = ""; render() };
+  put(new Date().toISOString());                       // 누르는 즉시 반영하고, 실패하면 되돌린다
   try{
-    const r = await post({action: "shortlist", ids, state, note, who});
-    ids.forEach(id => { if (state === "none") delete SL[id]; else SL[id] = {state, at: r.at, note, who} });
-    LAST_HTML = ""; render();
+    put((await post({action: "shortlist", ids, state, note, who})).at);
     toast(note === ENDED ? "마감했습니다. 선정된 시안이 왕관을 쓰고 맨 위로 올라왔어요" : {picked: VOTES ? "코치에게 보냈습니다. 코치 화면에 바로 보여요" : "보냈습니다. 코치 평가 설정이 끝나면 코치 화면에 보여요", ok: "선정했습니다. 맨 위 👑 선정에서 발행할 수 있어요", none: "취소했습니다"}[state]);
   }catch(e){
+    old.forEach(([id, v]) => { if (v) SL[id] = v; else delete SL[id] }); LAST_HTML = ""; render();
     toast(e.message === "action" || e.message === "shortlist"
       ? "앱스 스크립트를 새 버전으로 교체해야 선별 기능이 켜집니다" : "기록하지 못했습니다: " + (e.message || "연결 오류"));
   }
@@ -1512,7 +1514,7 @@ async function makeMany(ids){
     }catch(e){ toast("일부를 요청하지 못했습니다: " + (e.message || "연결 오류")) }
   }
   LAST_HTML = ""; render();
-  toast(`${n}건 시안 만들기 요청됨. 🎨 시안 탭에서 진행 상황이 보여요. 완성되면 확인하고 코치에게 보내세요.`);
+  toast(`${n}건 시안 만들기 요청됨. 시안 확인 탭에서 진행 상황이 보여요. 완성되면 확인하고 코치에게 보내세요.`);
 }
 
 /* 카드 오른쪽 위 작은 옵션: 수정 요청 반영 결과, 발행 전 확인 (눌러야 펼쳐진다) */
@@ -1667,7 +1669,7 @@ function render(){
   $("#filters").innerHTML = TAB === "pick" ? VIEWS.map(([v, name]) =>
     `<button data-view="${v}" class="${VIEW === v ? "on" : ""}">${name} <span class="c">${cnt[v] || 0}</span></button>`).join("")
       + `<div class="sortdd"><button data-sortdd="1">${SORTS.find(([v]) => v === SORT)[1]} ▾</button>${SORT_OPEN ? `<div class="menu">${SORTS.map(([v, name]) => `<button data-sort="${v}" class="${SORT === v ? "on" : ""}">${name}</button>`).join("")}</div>` : ""}</div>`
-    : TAB === "draft" || TAB === "done" ? [["all", "전체"], ["mail", "📬 뉴스레터, 행사"], ["manual", "🧩 트라이브"]].map(([v, name]) =>
+    : TAB === "draft" || TAB === "done" ? [["all", "전체"], ["mail", "📬 뉴스레터, 행사" + (TAB === "draft" ? " (코치 평가)" : "")], ["manual", "🧩 트라이브" + (TAB === "draft" ? " (바로 발행)" : "")]].map(([v, name]) =>
     `<button data-src="${v}" class="${SRC === v && !KEEP ? "on" : ""}">${name} <span class="c">${srcCnt(v)}</span></button>`).join("")
       + (TAB === "draft" ? `<button data-keepbox="1" class="keepchip ${KEEP ? "on" : ""}">📦 보관함 <span class="c">${by.keep.length}</span></button>` : "") : "";
   const shown = mail.filter(g => VIEW === "all" ? true : viewOf(g) === VIEW);
@@ -1691,7 +1693,7 @@ function render(){
         + (phased(by.draft.filter(g => ["pick", "low"].includes(phaseOf(g))), g => draftHTML(g, warn[g.rep.id])) || `<div class="empty">아직 결과가 없어요. 코치 평가를 마감하면 여기에 순위가 나와요.</div>`)
       : KEEP ? by.keep.map(g => draftHTML(g)).join("") || `<div class="empty">보관한 시안이 없습니다. 시안의 <b>📦 보관</b>을 누르면 여기에 모여요.</div>`
       : split(by.draft, g => draftHTML(g, warn[g.rep.id]), inLane(waitList, SRC).map(waitHTML),
-      {all: "아직 시안이 없습니다. <b>소재 준비</b>에서 시안을 만들면 여기로 옵니다.", mail: "아직 시안이 없습니다. 뉴스레터나 행사 탭에서 <b>시안 만들기</b>를 누르면 여기로 옵니다.", manual: "아직 트라이브 시안이 없습니다. <b>트라이브</b> 탭에서 자료를 올리면 여기로 옵니다."}),
+      {all: "아직 시안이 없습니다. <b>1 시안 만들기</b>에서 만들면 여기로 옵니다.", mail: "아직 시안이 없습니다. 뉴스레터나 행사 탭에서 <b>시안 만들기</b>를 누르면 여기로 옵니다.", manual: "아직 트라이브 시안이 없습니다. <b>트라이브</b> 탭에서 자료를 올리면 여기로 옵니다."}),
     done: split(pub, g => draftHTML(g), [], {all: "아직 발행한 콘텐츠가 없습니다.", mail: "아직 발행한 뉴스레터 콘텐츠가 없습니다.", manual: "아직 발행한 트라이브 콘텐츠가 없습니다."}),
     rules: rulesHTML(),
   };
@@ -1699,7 +1701,7 @@ function render(){
     const ev = TAB === "event";
     const mk = [...waitList.filter(m => /^행사 \//.test(m.title) === ev).map(m => [m.title, "자료 받는 중"]),
       ...DB.items.filter(it => srcOf(it) === (ev ? "event" : "manual") && ["제작", "수정 중"].includes(eff(it))).map(it => [it.title, "시안 그리는 중"])];
-    const h = mk.map(([t, s]) => `<div class="mkwait"><span class="spin"></span><b>${esc(t.replace(/^[^/]+\/\s*/, ""))}</b><span class="tag blue">${s}</span><span class="meta">3~5분 뒤 시안 탭에 저절로 올라와요</span><button type="button" class="btn sm" data-gosrc="${ev ? "event" : "manual"}">시안 탭에서 보기 →</button></div>`).join("");
+    const h = mk.map(([t, s]) => `<div class="mkwait"><span class="spin"></span><b>${esc(t.replace(/^[^/]+\/\s*/, ""))}</b><span class="tag blue">${s}</span><span class="meta">3~5분 뒤 시안 확인 탭에 저절로 올라와요</span><button type="button" class="btn sm" data-gosrc="${ev ? "event" : "manual"}">시안 확인 탭에서 보기 →</button></div>`).join("");
     if ($("#mkWait").innerHTML !== h) $("#mkWait").innerHTML = h;
     return;
   }
@@ -1759,29 +1761,38 @@ async function loadItems(){
 }
 async function loadDecisions(){
   if (!decOn()) return;
+  const w = WRITES;                                    // 읽는 사이에 버튼을 눌렀으면 옛 상태이므로 버린다 (보관한 시안이 잠깐 되살아나지 않게)
   try{
     const r = await (await fetch(`${SITE.decisionsUrl}?key=${encodeURIComponent(PW)}${COACH ? "&who=" + encodeURIComponent(WHO) : ""}`)).json();
-    if (r.ok){ DEC = r.decisions || {}; MANUAL = r.manual || {}; SL = r.shortlist || {}; BEAT = r.heartbeat; VOTES = r.votes || null }
+    if (r.ok && w === WRITES && !WRITING){ DEC = r.decisions || {}; MANUAL = r.manual || {}; SL = r.shortlist || {}; BEAT = r.heartbeat; VOTES = r.votes || null }
   }catch{}
 }
 async function refresh(full){ if (full) await loadItems(); await loadDecisions(); render(); renderLive() }
 
 /* ── 버튼 ── */
 async function record(d){
-  const who = "";
-  try{
-    const r = await (await fetch(SITE.decisionsUrl, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body: JSON.stringify({...d, who, key: PW})})).json();
-    if (!r.ok) throw new Error(r.error);
-    (DEC[d.id] = DEC[d.id] || []).push({at: r.at, action: d.action, note: d.note || "", link: d.link || "", who, files: d.files || []});
-    LAST_HTML = "";
+  const e0 = {at: new Date().toISOString(), action: d.action, note: d.note || "", link: d.link || "", who: "", files: d.files || []};
+  const show = () => {
+    (DEC[d.id] = DEC[d.id] || []).push(e0); LAST_HTML = "";
     if (d.action === "make" || d.action === "redo"){ const it = DB.items.find(x => x.id === d.id); if (it) setSrc(srcOf(it)); showTab("draft"); document.getElementById(d.id)?.scrollIntoView({block:"center"}) }
     else render();
+  };
+  const now = d.action !== "published";                // 발행만 기록된 것을 확인한 뒤에, 나머지는 누르는 즉시 화면에 반영한다
+  if (now) show();
+  try{
+    const r = await post({...d, who: ""});
+    e0.at = r.at;
+    if (!now) show(); else { LAST_HTML = ""; render() }
     toast(d.note === KEPT ? "보관함으로 옮겼습니다. 위쪽 📦 보관함에서 볼 수 있어요." : d.note === UNKEPT ? "시안 목록으로 꺼냈습니다."
         : d.action === "make" ? "시안 만들기 요청됨. 보통 2~4분 뒤 시안이 저절로 올라옵니다."
         : d.action === "redo" ? "수정 요청됨. 2~4분 뒤 미리보기와 내려받기 파일이 저절로 바뀝니다."
         : d.note === DEL ? "목록에서 삭제했습니다." : `'${ACT[d.action]}' 기록됨`);
-  }catch(e){ toast("기록하지 못했습니다: " + (e.message || "연결 오류")) }
+  }catch(e){
+    const i = (DEC[d.id] || []).indexOf(e0);           // 기록에 실패하면 화면도 누르기 전으로 되돌린다
+    if (i >= 0) DEC[d.id].splice(i, 1);
+    LAST_HTML = ""; render();
+    toast("기록하지 못해 원래대로 되돌렸습니다: " + (e.message || "연결 오류"));
+  }
 }
 let PEND = null;
 function ask(act, id, slide = null){
@@ -1877,7 +1888,7 @@ document.addEventListener("click", e => {
   if (SORT_OPEN && !e.target.closest(".sortdd")){ SORT_OPEN = false; LAST_HTML = ""; render() }
   const ml = e.target.closest("[data-mail]");
   if (ml){ e.preventDefault(); openMail(ml.dataset.mail); return }
-  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-copylink],[data-end],[data-endall],[data-preview],[data-cs],[data-cedit],[data-cvote],[data-del],[data-keep],[data-unkeep],[data-keepbox],[data-ver],[data-verzip],[data-fold],[data-more],[data-sdel],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
+  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-copylink],[data-rename],[data-end],[data-endall],[data-preview],[data-cs],[data-cedit],[data-cvote],[data-del],[data-keep],[data-unkeep],[data-keepbox],[data-ver],[data-verzip],[data-fold],[data-more],[data-sdel],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
   if (!t) return;
   if (t.dataset.sl){
     const st = t.dataset.sl, id = t.dataset.id, x = DB.items.find(i => i.id === id);
@@ -1891,6 +1902,7 @@ document.addEventListener("click", e => {
     makeMany(DB.items.filter(it => SL[it.id] && SL[it.id].state !== "reject" && SL_CHECK[it.id] !== false && !it.card && !["제작","수정 중","검수","발행"].includes(eff(it))).map(it => it.id));
     return;
   }
+  if (t.dataset.rename){ if (!PREVIEW) try{ sessionStorage.removeItem(PWK) }catch{} location.reload(); return }
   if (t.dataset.preview){ window.open(pageLink("coach=preview")); return }
   if (t.dataset.end){ setSL([t.dataset.end], "ok", ENDED); return }
   if (t.dataset.endall){
@@ -2091,11 +2103,15 @@ function shrink(file, png = false){
     img.src = URL.createObjectURL(file);
   });
 }
+let WRITES = 0, WRITING = 0;                           // 버튼을 기록하는 중인지: loadDecisions 가 옛 상태로 덮어쓰지 않게
 async function post(body){
-  const r = await (await fetch(SITE.decisionsUrl, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body: JSON.stringify({...body, key: PW})})).json();
-  if (!r.ok) throw new Error(r.error);
-  return r;
+  WRITES++; WRITING++;
+  try{
+    const r = await (await fetch(SITE.decisionsUrl, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify({...body, key: PW})})).json();
+    if (!r.ok) throw new Error(r.error);
+    return r;
+  } finally { WRITING--; WRITES++ }
 }
 const TPL_HINT = {
   new: {desc: "여러 작품을 한 장씩 소개해요. 커버 + 작품마다 1장 + 팔로우 장", text: "작품마다 제목, 종류(영화/시리즈), 공개일, 출연, 감독, 줄거리를 붙여 넣으세요. 트라이브 소개 글 그대로 붙여도 돼요",
@@ -2174,7 +2190,7 @@ $("#mform").onsubmit = async e => {
     e.target.reset(); PHOTOS = []; DOCS = []; showThumbs(); tplChanged(); EV_PICK = null; $("#evSel").hidden = true;
     st.textContent = "링크, 글, 사진, 자료 파일 중 하나 이상 넣어 주세요.";
     LAST_HTML = ""; render(); scrollTo({top: 0, behavior: "smooth"});   // 위에 '만드는 중' 띠가 보이게
-    toast("시안 만들기 요청됨. 보통 3~5분 뒤 '시안 / 발행 대기' 탭에 저절로 올라옵니다.");
+    toast("시안 만들기 요청됨. 보통 3~5분 뒤 '시안 확인' 탭에 저절로 올라옵니다.");
   }catch(err){ st.textContent = "올리지 못했습니다: " + (err.message || "연결 오류"); toast(st.textContent) }
   btnEl.disabled = false;
 };
@@ -2479,6 +2495,7 @@ async function boot(){
 }
 (async () => {
   let saved = ""; try{ saved = sessionStorage.getItem(PWK) || "" }catch{}
+  if (PREVIEW) return;                                 // 이름을 적어야 들어간다
   if (!SITE.passwordHash || (saved && await pwOk(saved) && (!COACH || WHO))){ PW = saved; $("#gate").remove(); boot() }
 })();
 </script>
