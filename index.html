@@ -82,7 +82,8 @@ nav.tabs .grp.on .seg::before{background:#111;border-color:#111}
 nav.tabs .seg button{position:relative;z-index:1;height:30px;padding:0 14px;font-size:13.5px;font-weight:700;line-height:1;border-radius:999px;background:transparent!important;color:#77746e;border:0;box-shadow:none!important;justify-content:center;transition:color .2s}
 nav.tabs .seg button:hover{color:var(--ink)}
 nav.tabs .grp.on .seg button.on{color:#fff}
-nav.tabs .grp:not(.on) .seg button.last{color:var(--ink)}
+nav.tabs .grp:not(.on) .seg::before{opacity:0;transition:none}      /* 다른 단계에 있으면 1번의 선택 표시를 끈다 */
+nav.tabs .grp:not(.on) .seg button{color:#a09c95;transition:none}
 nav.tabs .util:hover{color:var(--ink);background:#fff}
 nav.tabs .util.on{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:none}
 
@@ -332,6 +333,8 @@ body:has(.modal.on), body:has(.light.on){overflow:hidden}
 .drow .dacts .btn.del2:hover{background:#fbe9e7}
 .dnext{width:228px;display:flex;gap:6px;justify-content:flex-end;align-items:center}
 .dnext .btn{flex:1}
+.cwait{flex:1;height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;background:var(--blue-bg);color:var(--blue);font-size:13px;font-weight:700;white-space:nowrap}
+.cwait.low{background:#f1efeb;color:var(--sub)}
 .dnext .btn.po-ok{background:#1f9d55;border:1px solid #1f9d55;color:#fff}
 .dnext .btn.po-ok:hover{background:#188a4a;box-shadow:0 4px 12px rgba(31,157,85,.25)}
 .dnext .btn.po-no{background:#fff;border:1px solid var(--line);color:var(--ink2)}
@@ -1325,14 +1328,15 @@ function voteOf(it){
   const mine = COACH ? v.find(x => nameKey(x.who) === nameKey(WHO)) : null;
   return {n: v.length, avg: mean(v.map(x => mean(x.s))), list: v, mine};
 }
-const embargo = it => (it.card?.checks || []).some(k => k.item === "엠바고" && k.result !== "통과") && !SL[it.id];
+const embargo = it => (it.card?.checks || []).some(k => k.item === "엠바고" && k.result !== "통과");
+const sentTo = it => ["picked", "ok"].includes(SL[it.id]?.state);         // '코치에게 보내기'를 누른 시안만 코치 화면에 나온다
 function phaseIt(it, st){
   if (st !== "검수") return st === "발행" ? "done" : st === "보관" ? "keep" : "busy";
   if (laneOf(it) === "manual") return "ready";
   if (SL[it.id]?.state === "ok") return "pick";                       // 담당자가 바로 선정
   const v = voteOf(it);
   if (v.n >= VMIN) return v.avg >= VPASS ? "pick" : "low";
-  return embargo(it) ? "emb" : "wait";
+  return sentTo(it) ? "wait" : "send";
 }
 let RANK = {};                                         // 선정된 시안의 순위
 const votePop = v => v.list.length ? `<details class="opt green"><summary>코치 평가 ${v.n}명</summary><div class="pop"><div class="vax">${CQ.map(([nm], i) => `<span>${nm} <b>${mean(v.list.map(x => x.s[i])).toFixed(1)}</b></span>`).join("")}</div>
@@ -1351,7 +1355,7 @@ function coachCard(g){
   </article>`;
 }
 function coachHTML(gs){
-  const l = gs.filter(g => g.st === "검수" && laneOf(g.rep) === "mail" && !embargo(g.rep));
+  const l = gs.filter(g => g.st === "검수" && laneOf(g.rep) === "mail" && sentTo(g.rep));
   const todo = l.filter(g => !voteOf(g.rep).mine || CV[g.rep.id]), did = l.filter(g => !todo.includes(g));
   if (!VOTES) return `<div class="empty">아직 평가를 준비하고 있어요. 담당자에게 알려 주세요.</div>`;
   return `<div class="sharebanner coach"><b>${esc(WHO)} 코치님, 인스타그램에 올릴 콘텐츠를 골라 주세요</b><span>기준 4개에 1점(아니다)부터 5점(매우 그렇다)까지 눌러 주세요. 다른 코치의 평균은 평가를 보낸 뒤에 보여요.</span><em>${did.length} / ${l.length} 완료</em></div>`
@@ -1390,15 +1394,18 @@ function draftHTML(g, warn){
     st === "검수" ? btn("redo", it.id, "✏️ 수정 요청", "line") : ""].join("");
   const next = SHARE || st !== "검수" ? ""
     : ph === "pick" || ph === "ready" ? btn("published", it.id, "🚀 발행하기", "ok wide")
-    : ph === "emb" ? `<button class="btn po-ok" data-sl="picked" data-id="${it.id}" ${on}>확인했어요, 코치에게 보내기</button>`
-    : `<button class="btn po-no" data-sl="ok" data-id="${it.id}" title="코치 평가를 기다리지 않고 발행 대기로 올리기" ${on}>✓ 바로 선정</button>`;
+    : ph === "send" ? `<button class="btn po-ok" data-sl="picked" data-id="${it.id}" ${on}>코치에게 보내기</button>`
+    : ph === "wait" ? `<span class="cwait">${VOTES ? `👀 코치 확인 중 <b>${v.n} / ${VMIN}명</b>` : "보냄, 코치 설정 대기"}</span>`
+    : `<span class="cwait low">기준 미달</span>`;
+  // 아래 기록 줄: 코치 평가를 기다리지 않고 올리기, 보낸 것 취소
+  const side = SHARE || !["send", "wait", "low"].includes(ph) ? "" : `${ph === "wait" ? `코치에게 보냄 <span class="decided">${fmt(s.at)}</span>${v.n ? "" : `<button class="btn" data-sl="none" data-id="${it.id}" ${on}>보내기 취소</button>`}` : ""}<button class="btn" data-sl="ok" data-id="${it.id}" title="코치 평가를 기다리지 않고 발행 대기로 올리기" ${on}>평가 없이 바로 선정</button>`;
   const acts = mine + (next ? `<div class="dnext">${next}</div>` : "");
   const undo = own && !SHARE ? `<button class="btn" data-sl="picked" data-id="${it.id}" ${on}>선정 취소</button>` : "";
   const vTag = v.n ? `<span class="tag ${v.n >= VMIN ? ph === "low" ? "red" : "green" : ""}">⭐ ${v.avg.toFixed(1)}, 코치 ${v.n}명</span>` : "";
   const stTag = (laneOf(it) === "mail" && srcOf(it) === "event" && st !== "보관" ? `<span class="tag">🎪 행사</span>` : "") + (st === "검수" ? ({
       pick: `<span class="tag hot">🏆 ${RANK[it.id]}위</span>${vTag}${own ? `<span class="tag green">담당자 선정</span>` : ""}`,
-      ready: `<span class="tag green">발행 대기</span>`, low: vTag, emb: `<span class="tag amber">엠바고 확인 필요, 코치에게 안 보임</span>`,
-      wait: vTag || `<span class="tag amber">코치 평가 대기</span>`}[ph])
+      ready: `<span class="tag green">발행 대기</span>`, low: vTag, send: embargo(it) ? `<span class="tag amber">엠바고 확인 필요</span>` : "",
+      wait: `<span class="tag blue">코치 확인 중</span>${vTag}`}[ph])
     : st === "발행" ? pubTag(it) + (v.n ? vTag : "") : st === "보관" ? `<span class="tag">${SRC_NAME[srcOf(it)]}</span>` : "");
   const olds = SHARE || busyOf(st) ? [] : (it.card_versions || []).slice().reverse();      // 이전 버전: 최근 것부터
   const busy = ["제작","수정 중"].includes(st);
@@ -1420,7 +1427,7 @@ function draftHTML(g, warn){
       <div class="dtools">${c && !busy ? `<button class="btn sm line" data-zip="${it.id}">⬇ 전체 내려받기</button><button class="btn sm line" data-more="${esc(it.id)}">본문 · 댓글 ${more ? "▴" : "▾"}</button>${olds.length ? `<button class="btn sm line" data-ver="${esc(it.id)}">🕘 이전 버전 ${olds.length} ${VER.has(it.id) ? "▴" : "▾"}</button>` : ""}` : ""}${link}</div>
       <div class="dacts">${acts}</div>
     </div>
-    ${!SHARE && (own || decidedLine(it)) ? `<div class="dlog">${own ? `담당자 선정 <span class="decided">${s.who ? esc(s.who) + ", " : ""}${fmt(s.at)}</span>${undo}` : ""}${decidedLine(it)}</div>` : ""}
+    ${!SHARE && (own || side || decidedLine(it)) ? `<div class="dlog">${side}${own ? `담당자 선정 <span class="decided">${s.who ? esc(s.who) + ", " : ""}${fmt(s.at)}</span>${undo}` : ""}${decidedLine(it)}</div>` : ""}
     ${olds.length && VER.has(it.id) ? versHTML(it, olds) : ""}
     ${c && more ? `
       <div class="texttabs" data-tt="${it.id}">
@@ -1455,7 +1462,7 @@ async function setSL(ids, state, note = ""){
     const r = await post({action: "shortlist", ids, state, note, who});
     ids.forEach(id => { if (state === "none") delete SL[id]; else SL[id] = {state, at: r.at, note, who} });
     LAST_HTML = ""; render();
-    toast({picked: "코치 평가로 보냈습니다", ok: "선정했습니다. 이제 발행할 수 있어요", none: "뺐습니다"}[state]);
+    toast({picked: VOTES ? "코치에게 보냈습니다. 코치 화면에 바로 보여요" : "보냈습니다. 코치 평가 설정이 끝나면 코치 화면에 보여요", ok: "선정했습니다. 이제 발행할 수 있어요", none: "보내기를 취소했습니다"}[state]);
   }catch(e){
     toast(e.message === "action" || e.message === "shortlist"
       ? "앱스 스크립트를 새 버전으로 교체해야 선별 기능이 켜집니다" : "기록하지 못했습니다: " + (e.message || "연결 오류"));
@@ -1473,7 +1480,7 @@ async function makeMany(ids){
     }catch(e){ toast("일부를 요청하지 못했습니다: " + (e.message || "연결 오류")) }
   }
   LAST_HTML = ""; render();
-  toast(`${n}건 시안 만들기 요청됨. 🎨 시안 탭에서 진행 상황이 보여요. 완성되면 코치 평가로 넘어가요.`);
+  toast(`${n}건 시안 만들기 요청됨. 🎨 시안 탭에서 진행 상황이 보여요. 완성되면 확인하고 코치에게 보내세요.`);
 }
 
 /* 카드 오른쪽 위 작은 옵션: 수정 요청 반영 결과, 발행 전 확인 (눌러야 펼쳐진다) */
@@ -1563,7 +1570,7 @@ const HELP = {
   rules: "AI가 소재 점수를 매기는 기준이에요.",
 };
 const draftHelp = () => (SRC === "manual" ? "트라이브 시안은 평가 없이 확인하고 바로 발행해요."
-  : `코치 ${VMIN}명 이상이 평가해 평균 ${VPASS}점 이상이면 선정돼요. ${VOTES ? `<button class="btn sm" data-copylink="coach">🔗 코치 평가 링크 복사</button> ` : `<b>코치 평가는 아직 켜기 전이에요.</b> `}<button class="btn sm" data-copylink="po">📊 평가 결과 링크 복사</button>`);
+  : `시안을 확인하고 코치에게 보내 주세요. 코치 ${VMIN}명 이상이 평가해 평균 ${VPASS}점 이상이면 선정돼요. ${VOTES ? `<button class="btn sm" data-copylink="coach">🔗 코치 평가 링크 복사</button> ` : `<b>코치 평가는 아직 켜기 전이에요.</b> `}<button class="btn sm" data-copylink="po">📊 평가 결과 링크 복사</button>`);
 let LAST_HTML = "", VIEW = "all";
 const SORTS = [["new", "최근 받은 순"], ["soon", "개봉·오픈 임박 순"], ["hi", "AI 점수 높은 순"], ["lo", "AI 점수 낮은 순"]];
 let SORT_OPEN = false;
@@ -1582,12 +1589,13 @@ const srcOf = it => it.source === "manual" ? (it.kind === "행사" || /^행사 \
 function setSrc(v){ SRC = v === "manual" ? v : "mail"; try{ localStorage.setItem("pyeonseong_src", SRC) }catch{} }
 // 시안 탭 목록 단계: 만드는 중 → 선정(발행 대기) → 코치 평가 중 → 기준 미달
 const PHASES = [["busy", "만드는 중", "다 되면 아래로 내려가요"], ["pick", "🏆 선정, 발행 대기", "점수 높은 순이에요. 확인하고 발행하세요"], ["ready", "발행 대기", "확인하고 바로 발행하세요"],
-  ["emb", "엠바고 확인 필요", "공개해도 되는지 확인한 뒤 코치에게 보내세요"], ["wait", "코치 평가 중", `${VMIN}명 이상 평가하면 결과가 나와요`],
+  ["wait", "시안 확인, 코치 평가", `확인한 시안을 코치에게 보내세요. ${VMIN}명 이상 평가하면 결과가 나와요`],
   ["low", "기준 미달", `평균 ${VPASS}점이 안 돼요. 고치거나 보관하세요`]];
 const phaseOf = g => phaseIt(g.rep, g.st);
 function phased(gs, fn){
   if (TAB !== "draft") return gs.map(fn).join("");
-  return PHASES.map(([k, name, sub]) => { const l = gs.filter(g => phaseOf(g) === k);
+  return PHASES.map(([k, name, sub]) => { const l = gs.filter(g => (phaseOf(g) === "send" ? "wait" : phaseOf(g)) === k);      // 보내도 같은 자리에 남는다
+   
     return l.length ? `<div class="dsec">${name} <span class="c">${l.length}</span><small>${sub}</small></div>${l.map(fn).join("")}` : "" }).join("");
 }
 function split(list, fn, waiting, empty){
@@ -1612,7 +1620,7 @@ function render(){
   const waitHTML = m => `<div class="item" style="display:flex;align-items:center;gap:10px;padding:14px 18px"><h2 style="font-size:16px;margin:0">${esc(m.title)}</h2><span class="tag blue">자료 받는 중</span><span class="meta" style="margin:0">${fmt(m.at)} 요청, 3~5분 뒤 시안이 저절로 올라옵니다</span></div>`;
   const waiting = {manual: waitList.filter(m => !/^행사 \//.test(m.title)).map(waitHTML).join(""), mail: waitList.filter(m => /^행사 \//.test(m.title)).map(waitHTML).join("")};
   by.keep.sort((a, b) => (effDec(a.rep)?.at || "") < (effDec(b.rep)?.at || "") ? 1 : -1);      // 최근에 보관한 것부터
-  const rankVal = g => { const v = voteOf(g.rep); return v.n >= VMIN ? 10 + v.avg : v.avg };      // 평가 인원이 모자란 시안(바로 선정)은 뒤 순위
+  const rankVal = g => { const v = voteOf(g.rep); return v.n >= VMIN ? 10 + v.avg : phaseOf(g) === "pick" ? v.avg : 0 };      // 평가 인원이 모자란 시안(바로 선정)은 뒤 순위
   by.draft.sort((a, b) => rankVal(b) - rankVal(a) || ((a.rep.key_date || "9999") < (b.rep.key_date || "9999") ? -1 : 1));
   RANK = {}; by.draft.filter(g => phaseOf(g) === "pick").forEach((g, i) => RANK[g.rep.id] = i + 1);
   const nGo = by.draft.filter(g => ["pick", "ready"].includes(phaseOf(g))).length;
@@ -1840,7 +1848,8 @@ document.addEventListener("click", e => {
   const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-copylink],[data-cs],[data-cedit],[data-cvote],[data-del],[data-keep],[data-unkeep],[data-keepbox],[data-ver],[data-verzip],[data-fold],[data-more],[data-sdel],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
   if (!t) return;
   if (t.dataset.sl){
-    const st = t.dataset.sl, id = t.dataset.id;
+    const st = t.dataset.sl, id = t.dataset.id, x = DB.items.find(i => i.id === id);
+    if (st === "picked" && !SL[id] && embargo(x) && !confirm(`'${x.title}'은(는) 엠바고 확인이 필요한 시안이에요.\n공개해도 되는지 확인하셨나요? 확인하셨으면 코치에게 보낼게요.`)) return;
     setSL([id], st);
     return;
   }
