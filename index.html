@@ -1694,6 +1694,15 @@ const HELP = {
   rules: "AI가 소재 점수를 매기는 기준이에요.",
 };
 // 시안 확인 탭 오른쪽 위: 코치 평가에 쓰는 도구만 한 묶음으로 (트라이브, 보관함을 볼 때는 쓸 일이 없어 숨긴다)
+// 코치 화면 미리보기: 탭이 아니라 따로 뜨는 창. 이미 떠 있으면 새로 열지 않고 앞으로 가져온다
+let PVWIN = null;
+function openPreview(){
+  if (PVWIN && !PVWIN.closed){ PVWIN.focus(); return }
+  const w = Math.min(1160, screen.availWidth - 40), h = Math.min(900, screen.availHeight - 60);
+  const x = Math.round(screenX + (outerWidth - w) / 2), y = Math.round(screenY + Math.max(0, (outerHeight - h) / 2));
+  PVWIN = window.open(pageLink("coach=preview"), "pyeonseong_preview", `popup=yes,width=${w},height=${h},left=${x},top=${y},scrollbars=yes,resizable=yes`);
+  if (PVWIN) PVWIN.focus(); else toast("브라우저가 팝업을 막았어요. 주소창 오른쪽에서 팝업을 허용해 주세요.");
+}
 const coachTools = () => SRC === "manual" || KEEP ? "" : `<div class="ctools"><span class="cgrp"><b>코치 평가</b><span class="cseg"><button data-preview="1">👁 미리보기</button>${VOTES ? `<button data-copylink="coach">🔗 링크 복사</button>` : ""}</span></span></div>`;
 let LAST_HTML = "", VIEW = "all";
 const SORTS = [["new", "최근 받은 순"], ["soon", "개봉·오픈 임박 순"], ["hi", "AI 점수 높은 순"], ["lo", "AI 점수 낮은 순"]];
@@ -1994,7 +2003,7 @@ document.addEventListener("click", e => {
     return;
   }
   if (t.dataset.rename){ try{ sessionStorage.removeItem(PREVIEW ? "pyeonseong_prev_in" : PWK) }catch{} location.reload(); return }
-  if (t.dataset.preview){ window.open(pageLink("coach=preview")); return }
+  if (t.dataset.preview){ openPreview(); return }
   if (t.dataset.copylink){
     navigator.clipboard?.writeText(pageLink("coach")).then(() => toast("코치 평가 링크를 복사했습니다. 코치 비밀번호와 함께 보내 주세요."));
     return;
