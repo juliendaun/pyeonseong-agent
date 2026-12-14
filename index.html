@@ -345,7 +345,6 @@ body:has(.modal.on), body:has(.light.on){overflow:hidden}
 .dnext .btn.ok{background:var(--ink);border-color:var(--ink);color:#fff}
 .postat{font-size:12.5px;font-weight:700;color:#1f7a45;text-align:right;line-height:1.35}
 .postat.no{color:#b42318}
-.filters .keepchip{margin-left:auto}
 .vers{margin-top:14px;border-top:1px dashed var(--line2);padding-top:4px}
 .ver{padding:10px 0}
 .ver+.ver{border-top:1px solid var(--line2)}
@@ -406,11 +405,8 @@ body:has(.modal.on), body:has(.light.on){overflow:hidden}
 body.coach .live,body.coach .snowman,body.coach .dogwrap,body.coach .snbubble,body.coach .dogbub,body.coach .paw,body.coach #gen{display:none!important}
 body.coach main{padding-top:18px}
 body.coach img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
-.filters.ft{gap:0 22px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:0;margin-bottom:18px}
-.filters.ft>button,.filters.ft>button.on,.filters.ft>button:hover{background:none;border:0;border-bottom:2.5px solid transparent;border-radius:0!important;box-shadow:none;color:var(--sub);padding:13px 1px 11px;margin:0 0 -1px;height:auto;font-size:14.5px;font-weight:600}
-.filters.ft>button:hover{color:var(--ink)}.filters.ft>button.on{color:var(--ink);border-bottom-color:#111;font-weight:800}
-.filters.ft>button .c{color:inherit;opacity:.6;margin-left:2px}
-.ctools{margin-left:auto;display:flex;align-items:center;gap:10px;padding:6px 0}
+.mform .seg.tplpick{margin-bottom:22px}
+.ctools{margin-left:auto;display:flex;align-items:center;gap:10px}
 .cgrp{display:inline-flex;align-items:center;height:36px;background:var(--blue-bg);border-radius:999px;color:var(--blue);font-size:13px}
 .cgrp b{padding:0 5px 0 16px;font-weight:800}.cgrp button,.filters .cgrp button{border:0;background:none;box-shadow:none;border-radius:11px;height:36px;padding:0 11px;font:inherit;font-weight:600;color:var(--blue);cursor:pointer}
 .cgrp button:hover,.filters .cgrp button:hover{background:#dce6fd}.cgrp button:last-child{padding-right:16px!important}
@@ -535,7 +531,6 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .seg label:hover span{color:var(--ink)}
 .seg input:checked+span{background:var(--ink);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .seg input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
-.seg-desc{font-size:13.5px;color:var(--sub);margin:10px 0 22px}
 .mform .p-only{display:none}      /* 12/10: 세 템플릿 모두 같은 입력 (종류, 날짜 없음) */
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;border-top:1px solid var(--line2);padding-top:20px}
 .mgrid label{display:flex;flex-direction:column;gap:7px;font-size:13.5px;font-weight:700;color:#333}
@@ -869,7 +864,6 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
         <label><input type="radio" name="template" value="expert"><span>🎓 전문가 픽 (수)</span></label>
         <label><input type="radio" name="template" value="new"><span>🎬 신작 소개 (금)</span></label>
       </div>
-      <p class="seg-desc tplpick" id="tplDesc"></p>
       <div class="mgrid">
         <label class="p-only">종류<select name="kind"><option>영화</option><option>시리즈</option><option>전시</option><option>공연</option><option>서적</option><option>애니</option><option>행사</option><option>기타</option></select></label>
         <label class="p-only">날짜 (선택)<span class="pair"><select name="date_type"><option>개봉</option><option>공개</option><option>오픈</option><option>행사</option><option>출간</option></select><input type="date" name="date"></span></label>
@@ -1350,8 +1344,10 @@ function canDrop(it, c, i){
   return i >= 1 && i <= inner && inner > 1;
 }
 /* ── 코치 평가 (12/14, PO 컨펌 대신): 코치가 ?coach 링크에서 기준 4개에 1~5점을 준다.
-   코치에게는 다른 코치의 점수와 순위를 끝까지 보여 주지 않는다. 담당자는 평가 과정(누가 몇 점)을 실시간으로 보되, 순위는 마감한 뒤에 붙는다. 코치가 한 명이라도 평가한 시안을 마감하면 점수가 굳고, 평균 VPASS점 이상이면 왕관과 순위를 달고 시안 탭 맨 위로 올라온다. 트라이브 시안은 평가 없이 바로 발행 ── */
-const VPASS = 3.5, ENDED = "[마감]";       // 마감: 선정 기록에 이 표시를 붙인다
+   완성된 뉴스레터, 행사 시안은 맥 에이전트가 코치 화면에 자동으로 연다 (shortlist 'picked'). 코치에게는 다른 코치의 점수를 보여 주지 않는다.
+   담당자가 점수를 보고 '최종 선정'을 누르면(표시 SELECTED) 왕관을 쓰고 맨 위로 올라온다. 선정해도 평가는 계속 받고, 발행하면 끝난다.
+   자동으로 발행되지는 않는다. 트라이브 시안은 평가 없이 바로 발행 ── */
+const VPASS = 3.5, SELECTED = "[선정]";             // 최종 선정: 코치에게 열린 기록(picked)에 이 표시를 붙인다
 const CQ = [["시의성", "지금 소개하기 좋은 때인가요?"], ["화제성", "사람들이 관심 가질 만한가요?"],
   ["경험 가능", "직접 보러 가거나 즐길 수 있나요?"], ["저장/공유", "저장하거나 친구에게 보내고 싶나요?"]];
 const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
@@ -1365,15 +1361,14 @@ function voteOf(it){
   return {n: v.length, avg: mean(v.map(x => mean(x.s))), list: v, mine};
 }
 const embargo = it => (it.card?.checks || []).some(k => k.item === "엠바고" && k.result !== "통과");
-const sentTo = it => SL[it.id]?.state === "picked";         // '코치에게 보내기'를 누른 시안만 코치 화면에 나온다
+const sentTo = it => SL[it.id]?.state === "picked";         // 코치 화면에 열린 시안
 function phaseIt(it, st){
   if (st !== "검수") return st === "발행" ? "done" : st === "보관" ? "keep" : "busy";
   if (laneOf(it) === "manual") return "ready";
-  if (SL[it.id]?.state === "ok") return SL[it.id].note !== ENDED || voteOf(it).avg >= VPASS ? "pick" : "low";      // 바로 선정이거나 마감
-  return sentTo(it) ? "wait" : "send";
+  return SL[it.id]?.note === SELECTED || SL[it.id]?.state === "ok" ? "pick" : "wait";      // ok: 12/14 이전 방식으로 선정한 것
 }
 let RANK = {};                                         // 선정된 시안의 순위
-// 점수 자세히: 이름을 누르면 펼쳐진다. 마감 전에는 잘못 들어온 평가를 지울 수 있다
+// 점수 자세히: 이름을 누르면 펼쳐진다. 발행 전에는 잘못 들어온 평가를 지울 수 있다
 const votePop = (v, id = "") => v.list.length ? `<details class="opt green"><summary>${v.n < 3 ? v.list.map(x => esc(x.who)).join(", ") : `코치 ${v.n}명`}</summary><div class="pop"><div class="vax">${CQ.map(([nm], i) => `<span>${nm} <b>${mean(v.list.map(x => x.s[i])).toFixed(1)}</b></span>`).join("")}</div>
   <ul>${v.list.slice().sort((a, b) => mean(b.s) - mean(a.s)).map(x => `<li><b>${esc(x.who)}</b> ${mean(x.s).toFixed(1)}점${id && x.k ? ` <button class="vx" data-unvote="${esc(id)}" data-k="${esc(x.k)}" data-who="${esc(x.who)}" title="이 평가 지우기" aria-label="${esc(x.who)} 평가 지우기">✕</button>` : ""}${x.c ? `<span>${esc(x.c)}</span>` : ""}</li>`).join("")}</ul></div></details>` : "";
 // 코치가 매기는 중인 점수와 한마디 {id: {s: [n,n,n,n], c: ""}}. 제출하기 전까지 이 기기에 이름별로 남겨, 새로고침돼도 사라지지 않는다
@@ -1431,7 +1426,7 @@ async function sendVotes(){
   await loadDecisions();
   SENDING = false; LAST_HTML = ""; render();
   if (err) return toast(`${ids.length - ok - closed}개를 제출하지 못했어요. 점수는 남아 있으니 다시 눌러 주세요. (${err})`);
-  $("#cdoneMsg").textContent = `시안 ${ok}개의 평가가 담당자에게 전달됐어요. 이제 창을 닫아도 돼요.` + (closed ? ` (${closed}개는 그사이 평가가 마감돼 제외됐어요.)` : "");
+  $("#cdoneMsg").textContent = `시안 ${ok}개의 평가가 담당자에게 전달됐어요. 이제 창을 닫아도 돼요.` + (closed ? ` (${closed}개는 그사이 평가가 끝나 제외됐어요.)` : "");
   $("#cdone").classList.add("on"); $("#cdone .btn").focus();
 }
 function draftHTML(g, warn){
@@ -1448,7 +1443,7 @@ function draftHTML(g, warn){
     ...(c?.warnings || []).map(esc),
   ];
   const link = d?.action === "published" && d.link ? `<a href="${esc(d.link)}" target="_blank" rel="noopener">게시물 보기</a>` : "";
-  const ph = phaseIt(it, st), v = voteOf(it), own = ph === "pick" && SL[it.id].note !== ENDED, on = decOn() ? "" : "disabled", s = SL[it.id] || {};
+  const ph = phaseIt(it, st), v = voteOf(it), on = decOn() ? "" : "disabled", s = SL[it.id] || {};
   // 버튼: 왼쪽은 보기 도구, 오른쪽은 [삭제][보관][수정 요청] + 고정 폭 '다음 단계' 칸 (평가 중: 바로 선정 → 선정: 발행하기)
   const mine = SHARE || !["검수", "발행", "보관"].includes(st) ? "" : [
     decOn() ? `<button class="btn del2" data-del="${esc(it.id)}" title="이 시안을 목록에서 삭제">🗑 삭제</button>` : "",
@@ -1457,21 +1452,16 @@ function draftHTML(g, warn){
     st === "검수" ? btn("redo", it.id, "✏️ 수정 요청", "line") : ""].join("");
   const next = SHARE || st !== "검수" ? ""
     : ph === "pick" || ph === "ready" ? btn("published", it.id, "🚀 발행하기", "ok wide")
-    : ph === "send" ? `<button class="btn po-ok" data-sl="picked" data-id="${it.id}" ${on}>코치에게 보내기</button>`
-    : ph === "wait" ? v.n ? `<button class="btn ok wide" data-end="${it.id}" title="지금 점수로 평가를 끝내기" ${on}>🏁 이 점수로 마감</button>` : `<span class="cwait">👀 코치 확인 중</span>`
-    : `<button class="btn po-no" data-sl="ok" data-id="${it.id}" title="점수와 상관없이 발행 대기로 올리기" ${on}>그래도 선정</button>`;
-  // 아래 기록 줄: 코치 평가를 기다리지 않고 올리기, 보낸 것 취소
-  const side = SHARE || !["send", "wait"].includes(ph) ? "" : (ph === "wait" && !v.n ? `<button class="txtbtn" data-sl="none" data-id="${it.id}" ${on}>보내기 취소</button>` : "")
-    + (v.n ? "" : `<button class="txtbtn" data-sl="ok" data-id="${it.id}" title="코치 평가를 기다리지 않고 발행 대기로 올리기" ${on}>평가 없이 바로 선정</button>`);
+    : `<button class="btn ok wide" data-sl="picked" data-note="${SELECTED}" data-id="${it.id}" title="맨 위로 올리고 발행 준비하기 (자동으로 발행되지 않아요)" ${on}>👑 최종 선정</button>`;
   const acts = mine + (next ? `<div class="dnext">${next}</div>` : "");
-  const undo = own && !SHARE ? `<button class="txtbtn" data-sl="${v.n ? "picked" : "none"}" data-id="${it.id}" ${on}>선정 취소</button>`
-    : ["pick", "low"].includes(ph) && !SHARE ? `<button class="txtbtn" data-sl="picked" data-id="${it.id}" title="마감을 풀고 코치 평가로 돌려보내기" ${on}>다시 평가받기</button>` : "";
-  const open = ["pick", "low", "wait"].includes(ph) || st === "발행";
-  const vTag = open && v.n && !own ? `<span class="tag ${ph === "low" ? "red" : "green"}">⭐ ${v.avg.toFixed(1)}</span>` : "";
+  const undo = ph === "pick" && !SHARE ? `<button class="txtbtn" data-sl="picked" data-id="${it.id}" ${on}>선정 취소</button>`
+    : ph === "wait" && !SHARE && !SL[it.id] && embargo(it) ? `<button class="txtbtn" data-sl="picked" data-id="${it.id}" ${on}>코치에게 열기</button>` : "";      // 엠바고가 확인 안 된 시안만 자동으로 열지 않는다
+  const open = ["pick", "wait"].includes(ph) || st === "발행";
+  const vTag = !open ? "" : v.n ? `<span class="tag ${v.avg < VPASS ? "red" : "green"}">⭐ ${v.avg.toFixed(1)}</span>` : st === "발행" ? "" : `<span class="tag">⭐ 평가 전</span>`;
   const stTag = (laneOf(it) === "mail" && srcOf(it) === "event" && st !== "보관" ? `<span class="tag">🎪 행사</span>` : "") + (st === "검수" ? ({
-      pick: own ? `<span class="tag gold">담당자 선정</span>` : `<span class="tag hot">${RANK[it.id]}위</span>${vTag}`,
-      ready: `<span class="tag green">발행 대기</span>`, low: vTag, send: embargo(it) ? `<span class="tag amber">엠바고 확인 필요</span>` : "",
-      wait: vTag}[ph])
+      pick: (RANK[it.id] ? `<span class="tag hot">${RANK[it.id]}위</span>` : "") + vTag,
+      ready: `<span class="tag green">발행 대기</span>`, 
+      wait: vTag + (embargo(it) ? `<span class="tag amber">엠바고 확인 필요</span>` : "")}[ph])
     : st === "발행" ? pubTag(it) + (v.n ? vTag : "") : st === "보관" ? `<span class="tag">${SRC_NAME[srcOf(it)]}</span>` : "");
   const olds = SHARE || busyOf(st) ? [] : (it.card_versions || []).slice().reverse();      // 이전 버전: 최근 것부터
   const busy = ["제작","수정 중"].includes(st);
@@ -1485,7 +1475,7 @@ function draftHTML(g, warn){
   return `<article class="draft${ph === "pick" ? " crown" : ""}" id="${esc(it.id)}">
     <div class="head">
       <div class="ttl"><h2>${esc(it.title)}</h2>${rowTag}${dateTag(it)}${warn ? `<span class="tag amber">⚠ ${esc(warn)}</span>` : ""}</div>
-      <div class="opts">${open && !own ? votePop(v, ph === "wait" && !SHARE ? it.id : "") : ""}${SHARE ? "" : optsHTML(c, facts)}${it.source !== "manual" && it.scores ? `<button class="infolink" data-detail="${it.id}">소재 정보 · 점수 보기 <i>›</i></button>` : ""}${["발행", "보관"].includes(st) ? `<button class="fbtn" data-fold="${esc(it.id)}">접기 ▴</button>` : ""}</div>
+      <div class="opts">${open ? votePop(v, st === "검수" && !SHARE ? it.id : "") : ""}${SHARE ? "" : optsHTML(c, facts)}${it.source !== "manual" && it.scores ? `<button class="infolink" data-detail="${it.id}">소재 정보 · 점수 보기 <i>›</i></button>` : ""}${["발행", "보관"].includes(st) ? `<button class="fbtn" data-fold="${esc(it.id)}">접기 ▴</button>` : ""}</div>
     </div>
     <div class="meta">${esc(it.category)}<span class="dot">/</span>발행처 ${esc(it.publisher)}${c ? `<span class="dot">/</span>만든 시각 ${fmt(c.created_at)}` : ""}</div>
     ${body}
@@ -1493,7 +1483,7 @@ function draftHTML(g, warn){
       <div class="dtools">${c && !busy ? `<button class="btn sm line" data-zip="${it.id}">⬇ 전체 내려받기</button><button class="btn sm line" data-more="${esc(it.id)}">본문 · 댓글 ${more ? "▴" : "▾"}</button>${olds.length ? `<button class="btn sm line" data-ver="${esc(it.id)}">🕘 이전 버전 ${olds.length} ${VER.has(it.id) ? "▴" : "▾"}</button>` : ""}` : ""}${link}</div>
       <div class="dacts">${acts}</div>
     </div>
-    ${!SHARE && (undo || side || (st !== "검수" && decidedLine(it))) ? `<div class="dlog">${side}${undo}${st !== "검수" ? decidedLine(it) : ""}</div>` : ""}
+    ${!SHARE && (undo || (st !== "검수" && decidedLine(it))) ? `<div class="dlog">${undo}${st !== "검수" ? decidedLine(it) : ""}</div>` : ""}
     ${olds.length && VER.has(it.id) ? versHTML(it, olds) : ""}
     ${c && more ? `
       <div class="texttabs" data-tt="${it.id}">
@@ -1522,7 +1512,7 @@ async function setSL(ids, state, note = ""){
   put(new Date().toISOString());                       // 누르는 즉시 반영하고, 실패하면 되돌린다
   try{
     put((await post({action: "shortlist", ids, state, note, who})).at);
-    toast(note === ENDED ? "마감했습니다. 선정된 시안이 왕관을 쓰고 맨 위로 올라왔어요" : {picked: VOTES ? "코치에게 보냈습니다. 코치 화면에 바로 보여요" : "보냈습니다. 코치 평가 설정이 끝나면 코치 화면에 보여요", ok: "선정했습니다. 맨 위 👑 선정에서 발행할 수 있어요", none: "취소했습니다"}[state]);
+    toast(note !== SELECTED && !old[0][1] ? "코치 화면에 열었습니다" : note === SELECTED ? "선정했습니다. 맨 위에서 확인하고 발행하세요" : "선정을 취소했습니다");
   }catch(e){
     old.forEach(([id, v]) => { if (v) SL[id] = v; else delete SL[id] }); LAST_HTML = ""; render();
     toast(e.message === "action" || e.message === "shortlist"
@@ -1541,7 +1531,7 @@ async function makeMany(ids){
     }catch(e){ toast("일부를 요청하지 못했습니다: " + (e.message || "연결 오류")) }
   }
   LAST_HTML = ""; render();
-  toast(`${n}건 시안 만들기 요청됨. 시안 확인 탭에서 진행 상황이 보여요. 완성되면 확인하고 코치에게 보내세요.`);
+  toast(`${n}건 시안 만들기 요청됨. 시안 확인 탭에서 진행 상황이 보여요. 완성되면 코치 화면에도 저절로 열려요.`);
 }
 
 /* 카드 오른쪽 위 작은 옵션: 수정 요청 반영 결과, 발행 전 확인 (눌러야 펼쳐진다) */
@@ -1617,7 +1607,7 @@ function rulesHTML(){
     </div>
     <div class="axgrid">${axes}</div>
     <div class="bonus">${R.bonus.map(b => `<span class="bn ${b.points > 0 ? "plus" : "minus"}"><b>${b.points > 0 ? "+" : ""}${b.points}</b>${esc(b.rule.replace(/\s*\(.*\)\s*$/, ""))}</span>`).join("")}</div>
-    <p class="tabhelp" style="margin-top:16px"><b>코치 평가</b>: 완성된 뉴스레터, 행사 시안을 코치가 ${CQ.map(q => q[0]).join(", ")} 네 가지로 1~5점씩 평가해요. 담당자가 마감하면 평균 ${VPASS}점 이상이면 높은 순으로 선정돼요. 평가 과정은 담당자만 볼 수 있고, 코치에게는 다른 코치의 점수와 순위가 보이지 않아요.</p>
+    <p class="tabhelp" style="margin-top:16px"><b>코치 평가</b>: 완성된 뉴스레터, 행사 시안을 코치가 ${CQ.map(q => q[0]).join(", ")} 네 가지로 1~5점씩 평가해요. 담당자가 점수를 보고 최종 선정한 뒤 직접 발행해요. 코치에게는 다른 코치의 점수와 순위가 보이지 않아요.</p>
     <p class="tabhelp" style="margin-top:16px">채점 규칙 v${esc(R.version)}. 각 칸에 마우스를 올리면 자세한 기준이 보여요. 기준을 바꾸고 싶으면 개발 담당에게 말해 주세요.</p>`;
 }
 
@@ -1629,10 +1619,9 @@ const HELP = {
   done: "인스타그램에 올린 콘텐츠예요. 눌러서 펼쳐 보세요.",
   rules: "AI가 소재 점수를 매기는 기준이에요.",
 };
-const inVote = () => groups().filter(g => phaseOf(g) === "wait").map(g => g.rep);
-const canEnd = () => inVote().filter(it => voteOf(it).n);
+const good = () => groups().filter(g => phaseOf(g) === "wait" && voteOf(g.rep).avg >= VPASS && !embargo(g.rep)).map(g => g.rep.id);
 // 시안 확인 탭 오른쪽 위: 코치 평가에 쓰는 도구만 한 묶음으로 (트라이브, 보관함을 볼 때는 쓸 일이 없어 숨긴다)
-const coachTools = () => SRC === "manual" || KEEP ? "" : `<div class="ctools"><span class="cgrp"><b>코치</b>${VOTES ? `<button data-copylink="coach">🔗 평가 링크 복사</button>` : ""}<button data-preview="1">👁 화면 보기</button></span>${canEnd().length ? `<button class="btn ok" data-endall="1">🏁 전체 마감하기 ${canEnd().length}</button>` : ""}</div>`;
+const coachTools = () => SRC === "manual" || KEEP ? "" : `<div class="ctools"><span class="cgrp"><b>코치</b>${VOTES ? `<button data-copylink="coach">🔗 평가 링크 복사</button>` : ""}<button data-preview="1">👁 화면 보기</button></span>${good().length > 1 ? `<button class="btn ok" data-endall="1">👑 ${VPASS}점 이상 모두 선정 ${good().length}</button>` : ""}</div>`;
 let LAST_HTML = "", VIEW = "all";
 const SORTS = [["new", "최근 받은 순"], ["soon", "개봉·오픈 임박 순"], ["hi", "AI 점수 높은 순"], ["lo", "AI 점수 낮은 순"]];
 let SORT_OPEN = false;
@@ -1650,15 +1639,13 @@ const srcOf = it => it.source === "manual" ? (it.kind === "행사" || /^행사 \
 // 한쪽만 보는 중에 다른 쪽 시안으로 옮겨 가면 그쪽으로 바꿔, 찾는 시안이 안 보이는 일이 없게 한다
 function setSrc(v){ if (SRC !== "all") SRC = v === "manual" ? v : "mail" }
 // 시안 탭 목록 단계: 만드는 중 → 선정(발행 대기) → 코치 평가 중 → 기준 미달
-const PHASES = [["pick", "👑 선정", ""], ["busy", "만드는 중", ""], ["ready", "트라이브", ""],
-  ["wait", "코치 평가", ""],
-  ["low", "기준 미달", `평균 ${VPASS}점 미만`]];
+const PHASES = [["pick", ""], ["busy", "만드는 중"], ["wait", "뉴스레터, 행사"], ["ready", "트라이브"]];
 const phaseOf = g => phaseIt(g.rep, g.st);
 function phased(gs, fn, wait = []){                     // wait: 맥이 아직 받지 않은 자료 (만드는 중에 같이 센다)
   if (TAB !== "draft") return gs.map(fn).join("");
-  return PHASES.map(([k, name, sub]) => { const l = gs.filter(g => (phaseOf(g) === "send" ? "wait" : phaseOf(g)) === k);      // 보내도 같은 자리에 남는다
+  return PHASES.map(([k, name]) => { const l = gs.filter(g => phaseOf(g) === k);
     const w = k === "busy" ? wait : [], n = l.length + w.length;
-    return n ? `<div class="dsec">${name} <span class="c">${n}</span><small>${sub}</small></div>${w.join("")}${l.map(fn).join("")}` : "" }).join("");
+    return n ? `${name ? `<div class="dsec">${name} <span class="c">${n}</span></div>` : ""}${w.join("")}${l.map(fn).join("")}` : "" }).join("");
 }
 const inLane = (l, k) => k === "all" ? l : l.filter(x => (x.rep ? laneOf(x.rep) : /^행사 \//.test(x.title) ? "mail" : "manual") === k);      // 묶음, 받는 중인 자료 모두
 function split(list, fn, wait, empty){ return phased(inLane(list, SRC), fn, wait) || `<div class="empty">${empty[SRC]}</div>` }
@@ -1681,9 +1668,9 @@ function render(){
   const waitHTML = m => `<div class="item" style="display:flex;align-items:center;gap:10px;padding:14px 18px"><h2 style="font-size:16px;margin:0">${esc(m.title)}</h2><span class="tag blue">자료 받는 중</span><span class="meta" style="margin:0">${fmt(m.at)} 요청, 3~5분 뒤 시안이 저절로 올라옵니다</span></div>`;
   by.keep.sort((a, b) => (effDec(a.rep)?.at || "") < (effDec(b.rep)?.at || "") ? 1 : -1);      // 최근에 보관한 것부터
   const byDate = (a, b) => (a.rep.key_date || "9999") < (b.rep.key_date || "9999") ? -1 : 1;
-  const ended = g => SL[g.rep.id]?.note === ENDED ? voteOf(g.rep).avg : 0;          // 담당자가 바로 선정한 것은 순위 뒤에
+  const ended = g => phaseOf(g) === "pick" ? 10 + voteOf(g.rep).avg : 0;          // 선정한 것끼리는 점수 높은 순
   by.draft.sort((a, b) => ended(b) - ended(a) || byDate(a, b));
-  RANK = {}; by.draft.filter(g => phaseOf(g) === "pick" && ended(g)).forEach((g, i) => RANK[g.rep.id] = i + 1);
+  RANK = {}; by.draft.filter(g => phaseOf(g) === "pick" && voteOf(g.rep).n).forEach((g, i) => RANK[g.rep.id] = i + 1);
   // 탭 숫자 = 그 탭을 열었을 때 보이는 카드 수
   const total = {draft: by.draft.length + waitList.length, done: by.done.length};
   Object.entries(total).forEach(([k, n]) => $("#n-" + k).textContent = n);
@@ -1692,13 +1679,12 @@ function render(){
   $("#filters").hidden = !["pick", "draft", "done"].includes(TAB);
   const srcList = TAB === "done" ? by.done : by.draft;
   const srcCnt = k => inLane(srcList, k).length + (TAB === "draft" ? inLane(waitList, k).length : 0);
-  $("#filters").classList.toggle("ft", TAB !== "pick");      // 시안 확인, 발행 완료: 목록 고르기는 밑줄 탭 모양
   $("#filters").innerHTML = TAB === "pick" ? VIEWS.map(([v, name]) =>
     `<button data-view="${v}" class="${VIEW === v ? "on" : ""}">${name} <span class="c">${cnt[v] || 0}</span></button>`).join("")
       + `<div class="sortdd"><button data-sortdd="1">${SORTS.find(([v]) => v === SORT)[1]} ▾</button>${SORT_OPEN ? `<div class="menu">${SORTS.map(([v, name]) => `<button data-sort="${v}" class="${SORT === v ? "on" : ""}">${name}</button>`).join("")}</div>` : ""}</div>`
     : TAB === "draft" || TAB === "done" ? [["all", "전체"], ["mail", "📬 뉴스레터, 행사" + (TAB === "draft" ? " (코치 평가)" : "")], ["manual", "🧩 트라이브" + (TAB === "draft" ? " (바로 발행)" : "")]].map(([v, name]) =>
     `<button data-src="${v}" class="${SRC === v && !KEEP ? "on" : ""}">${name} <span class="c">${srcCnt(v)}</span></button>`).join("")
-      + (TAB === "draft" ? `<button data-keepbox="1" class="keepchip ${KEEP ? "on" : ""}">📦 보관함 <span class="c">${by.keep.length}</span></button>` + coachTools() : "") : "";
+      + (TAB === "draft" ? `<button data-keepbox="1" class="${KEEP ? "on" : ""}">📦 보관함 <span class="c">${by.keep.length}</span></button>` + coachTools() : "") : "";
   const shown = mail.filter(g => VIEW === "all" ? true : viewOf(g) === VIEW);
   // 정렬: 최근 받은 순 / 개봉·오픈 임박 순 / AI 점수 순 (같으면 최근 받은 순)
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
@@ -1717,7 +1703,7 @@ function render(){
     pick: shown.map(itemHTML).join("") || `<div class="empty">${VIEW === "rec" ? "AI 추천 소재가 없습니다." : "해당하는 메일이 없습니다."}</div>`,
     draft: COACH ? coachHTML(by.draft)
       : SHARE ? `<div class="sharebanner"><b>📊 코치 평가 결과</b><span>점수가 높은 순이에요.</span><a href="${location.pathname}">전체 페이지 열기</a></div>`
-        + (phased(by.draft.filter(g => ["pick", "low"].includes(phaseOf(g))), g => draftHTML(g, warn[g.rep.id])) || `<div class="empty">아직 결과가 없어요. 코치 평가를 마감하면 여기에 순위가 나와요.</div>`)
+        + (phased(by.draft.filter(g => ["pick", "wait"].includes(phaseOf(g))), g => draftHTML(g, warn[g.rep.id])) || `<div class="empty">아직 시안이 없어요.</div>`)
       : KEEP ? by.keep.map(g => draftHTML(g)).join("") || `<div class="empty">보관한 시안이 없습니다. 시안의 <b>📦 보관</b>을 누르면 여기에 모여요.</div>`
       : split(by.draft, g => draftHTML(g, warn[g.rep.id]), inLane(waitList, SRC).map(waitHTML),
       {all: "아직 시안이 없습니다. <b>1 시안 만들기</b>에서 만들면 여기로 옵니다.", mail: "아직 시안이 없습니다. 뉴스레터나 행사 탭에서 <b>시안 만들기</b>를 누르면 여기로 옵니다.", manual: "아직 트라이브 시안이 없습니다. <b>트라이브</b> 탭에서 자료를 올리면 여기로 옵니다."}),
@@ -1915,13 +1901,12 @@ document.addEventListener("click", e => {
   if (SORT_OPEN && !e.target.closest(".sortdd")){ SORT_OPEN = false; LAST_HTML = ""; render() }
   const ml = e.target.closest("[data-mail]");
   if (ml){ e.preventDefault(); openMail(ml.dataset.mail); return }
-  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-copylink],[data-rename],[data-unvote],[data-end],[data-endall],[data-preview],[data-cs],[data-cedit],[data-csend],[data-cback],[data-del],[data-keep],[data-unkeep],[data-keepbox],[data-ver],[data-verzip],[data-fold],[data-more],[data-sdel],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
+  const t = e.target.closest("[data-sedit],[data-sl],[data-slmake],[data-slmakeall],[data-slchk],[data-copylink],[data-rename],[data-unvote],[data-endall],[data-preview],[data-cs],[data-cedit],[data-csend],[data-cback],[data-del],[data-keep],[data-unkeep],[data-keepbox],[data-ver],[data-verzip],[data-fold],[data-more],[data-sdel],[data-src],[data-tab],[data-goto],[data-cat],[data-view],[data-sort],[data-sortdd],[data-hot],[data-copy],[data-zip],[data-tt-show],[data-act],[data-close],[data-reason],[data-detail],[data-dclose],[data-srcview],[data-srcfold],[data-srcin],img[data-pimg],img[data-id]");
   if (!t) return;
   if (t.dataset.sl){
-    const st = t.dataset.sl, id = t.dataset.id, x = DB.items.find(i => i.id === id);
-    if (st === "picked" && !SL[id] && embargo(x) && !confirm(`'${x.title}'은(는) 엠바고 확인이 필요한 시안이에요.\n공개해도 되는지 확인하셨나요? 확인하셨으면 코치에게 보낼게요.`)) return;
-    setSL([id], st);
-    return;
+    const id = t.dataset.id, x = DB.items.find(i => i.id === id);
+    if (!SL[id] && embargo(x) && !confirm(`'${x.title}'은(는) 엠바고 확인이 필요한 시안이에요.\n계속하면 코치 화면에도 보여요. 계속할까요?`)) return;
+    setSL([id], t.dataset.sl, t.dataset.note || ""); return;
   }
   if (t.dataset.slchk){ SL_CHECK[t.dataset.slchk] = t.checked; LAST_HTML = ""; render(); return }
   if (t.dataset.slmake){ makeMany([t.dataset.slmake]); return }
@@ -1937,11 +1922,10 @@ document.addEventListener("click", e => {
   }
   if (t.dataset.rename){ try{ sessionStorage.removeItem(PREVIEW ? "pyeonseong_prev_in" : PWK) }catch{} location.reload(); return }
   if (t.dataset.preview){ window.open(pageLink("coach=preview")); return }
-  if (t.dataset.end){ setSL([t.dataset.end], "ok", ENDED); return }
   if (t.dataset.endall){
-    const l = canEnd(), rest = inVote().length - l.length;
-    if (confirm(`코치가 평가한 시안 ${l.length}건을 지금 점수로 마감할까요?\n마감하면 코치가 더 평가할 수 없고, 선정된 시안이 왕관을 쓰고 맨 위로 올라와요.${rest ? `\n아직 평가가 없는 ${rest}건은 계속 평가를 받아요.` : ""}`))
-      setSL(l.map(x => x.id), "ok", ENDED).then(() => scrollTo({top: 0, behavior: "smooth"}));
+    const l = good();
+    if (confirm(`코치 평균 ${VPASS}점 이상인 시안 ${l.length}건을 최종 선정할까요?\n맨 위로 올라오고, 발행은 하나씩 확인하고 직접 눌러요.`))
+      setSL(l, "picked", SELECTED).then(() => scrollTo({top: 0, behavior: "smooth"}));
     return;
   }
   if (t.dataset.copylink){
@@ -2147,18 +2131,18 @@ async function post(body){
   } finally { WRITING--; WRITES++ }
 }
 const TPL_HINT = {
-  new: {desc: "여러 작품을 한 장씩 소개해요. 커버 + 작품마다 1장 + 팔로우 장", text: "작품마다 제목, 종류(영화/시리즈), 공개일, 출연, 감독, 줄거리를 붙여 넣으세요. 트라이브 소개 글 그대로 붙여도 돼요",
+  new: {text: "작품마다 제목, 종류(영화/시리즈), 공개일, 출연, 감독, 줄거리를 붙여 넣으세요. 트라이브 소개 글 그대로 붙여도 돼요",
         photo: "작품 순서대로 올려 주세요 (작품마다 1~2장, 세로로 잘라도 괜찮은 장면)"},
-  expert: {desc: "전문가들이 고른 한 인물(주제)의 작품들을 따라가요. 커버 + 해설 3~7장(위 글, 아래 사진과 캡션) + 마지막 필진 소개 장", text: "인물 소개, 작품별 설명(연도, 감독, 배역), 필진 이름과 한 줄 소개(예: 필진: 김동진 영화 평론가, 문산 영화 칼럼니스트)를 붙여 넣으세요",
+  expert: {text: "인물 소개, 작품별 설명(연도, 감독, 배역), 필진 이름과 한 줄 소개(예: 필진: 김동진 영화 평론가, 문산 영화 칼럼니스트)를 붙여 넣으세요",
            photo: "인물 사진(커버, 마지막 장 배경용)과 작품별 스틸을 작품 순서대로 올려 주세요"},
-  person: {desc: "한 작품, 한 인물을 깊게 읽어요. 커버 + 해설 4~6장 + Curated by", text: "소개 글, 보도자료, 칼럼 원고를 붙여 넣으세요",
+  person: {text: "소개 글, 보도자료, 칼럼 원고를 붙여 넣으세요",
            photo: "여러 장 한꺼번에. 스틸 컷 위주로 5장 이상이면 좋아요"},
 };
 function tplChanged(){
   const el = $("#mform").elements, t = el.template.value, h = TPL_HINT[t];
   $("#mform").classList.toggle("is-new", t === "new");
   $("#mform").classList.toggle("is-expert", t === "expert");
-  $("#hText").textContent = h.text; $("#tplDesc").textContent = h.desc + ". 커버 제목은 AI가 지어요"; $("#hPhoto").textContent = h.photo;
+  $("#hText").textContent = h.text; $("#hPhoto").textContent = h.photo;
 }
 $("#mform").addEventListener("change", e => { if (e.target.name === "template") tplChanged() });
 tplChanged();

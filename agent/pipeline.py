@@ -587,6 +587,15 @@ def is_kept(it):
     return d.get("action") == "hold" and d.get("note") == KEEP_NOTE
 
 
+def coach_ready(it):
+    """코치가 평가할 시안: 완성된 뉴스레터, 행사 시안. 엠바고가 확인되지 않은 것은 뺀다."""
+    if not it.get("card") or it.get("status") != "검수":
+        return False
+    if it.get("source") == "manual" and not (it.get("kind") == "행사" or (it.get("title") or "").startswith("행사 /")):
+        return False
+    return not any(k.get("item") == "엠바고" and k.get("result") != "통과" for k in it["card"].get("checks") or [])
+
+
 def apply_decision(it, hist):
     """페이지 버튼 기록 → 상태. 카드를 (다시) 만들어야 하면 (True, 피드백) 을 돌려준다."""
     if not hist and is_kept(it):                 # 버튼 기록은 180일 뒤 정리되지만 보관함은 그대로 둔다
@@ -1031,6 +1040,14 @@ def main():
     if json.dumps(out, ensure_ascii=False, sort_keys=True) != before:
         save(DATA / "items.json", dict({"generated_at": now.isoformat(timespec="minutes")}, **out))
         print(f"완료: 소재 {len(keep)}개, 평가 대기 {len(pending) - len([x for x in pending if x in done])}통, 실패 {failed}통")
+    # 완성된 뉴스레터, 행사 시안은 코치 화면에 자동으로 연다 (트라이브는 평가 없음, 엠바고 확인이 필요한 시안은 담당자가 직접 연다)
+    if dec is not None:
+        try:
+            n = decisions.open_to_coaches([it["id"] for it in items.values() if coach_ready(it)])
+            if n:
+                print(f"코치 화면에 시안 {n}건 열림")
+        except Exception as e:
+            print("코치 화면에 열지 못함(다음에 다시):", e)
     decisions.heartbeat("대기 중" if not failed else f"대기 중 (채점 실패 {failed}통은 다음에 다시)")
     return 1 if failed else 0
 
