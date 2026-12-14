@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T14:11+09:00",
+ "generated_at": "2026-12-14T14:41+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -15067,15 +15067,15 @@
    ],
    "total": 98,
    "ai_status": "후보",
-   "status": "검수",
+   "status": "보류",
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
    "d_day": -5,
    "decision": {
-    "at": "2026-12-10T23:56:26.616Z",
-    "action": "redo",
-    "note": "[6장 수정] - 그 밖에: 사진 눈 아래쪽에 흰색 텍스트가 보이는데 이거 좀 없애줄수있니? 이미지를 좀 아래로 내리던지 해줘",
+    "at": "2026-12-14T05:40:58.741Z",
+    "action": "hold",
+    "note": "[보관]",
     "link": "",
     "who": "",
     "files": []
@@ -15147,7 +15147,8 @@
     "app_end": 5
    },
    "reason_v": "2026-12-11b",
-   "reason_fix": 1
+   "reason_fix": 1,
+   "planner_note": "[보관]"
   },
   {
    "id": "1a2591a8ae7d8302",
