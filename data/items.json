@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T11:30+09:00",
+ "generated_at": "2026-12-14T13:07+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -27739,6 +27739,58 @@
    "decision": null
   },
   {
+   "id": "1a272b652fab8fdf",
+   "source": "gmail",
+   "subject": "<웨어울프> \"모든 악몽에는 시작이 있다\" 메인 포스터 & 메인 예고편 공개! 2027년 1월 13일, 가장 잔혹한 공포 신세계가 열린다!",
+   "sender": "\"유니버설 픽쳐스\" <press@two-rabbit.co.kr>",
+   "received_at": "2026-12-14T13:01:20+09:00",
+   "n_images": 0,
+   "n_web": 28,
+   "scored_at": "2026-12-14T13:07+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "웨어울프",
+   "publisher": "유니버설 픽쳐스",
+   "key_date": "2027-01-13",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "<노스페라투> 로버트 에거스 감독의 고딕 호러 신작 <웨어울프>(애런 존슨, 윌렘 대포, 릴리 로즈 뎁 출연)가 2027년 1월 13일 개봉을 확정하고 메인 포스터와 예고편을 공개함. 북미 첫 반응 호평, 청소년 관람불가, 러닝타임 120분.",
+   "reason": "에거스 감독 신작에 포스터와 예고편까지 나와 프리뷰하기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "개봉까지 30일 남아 D-22~30 구간"
+    },
+    "buzz": {
+     "score": 22,
+     "reason": "노스페라투 감독 신작에 윌렘 대포 출연과 북미 호평"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉 영화"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 사진자료 다운로드 링크가 있으나 사용 조건은 명시 안 됨"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "청불 호러라 장르 팬에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 74,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 30
+  },
+  {
    "id": "1a25d0ef65d023db",
    "source": "gmail",
    "subject": "<쥬만지: 오픈 월드> 1월 13일 개봉 확정! <킬러들의 쇼핑몰> 김민 X <SNL 코리아> 정상훈, 'K-쥬만지' 선보인다! 시리즈 최초 한국어 더빙 캐스트 전격 공개!",
@@ -36642,6 +36694,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a272b5d33d4e62b",
+   "source": "gmail",
+   "subject": "‘(261214) LIFEPLUS_현혹의밤_사전 홍보 운영안’ 문서가 공유됨",
+   "sender": "\"heonhwi Ha (Hunter) (Google Docs에서 공유)\" <drive-shares-dm-noreply@google.com>",
+   "received_at": "2026-12-14T04:00:47+00:00",
+   "n_images": 0,
+   "n_web": 8,
+   "scored_at": "2026-12-14T13:07+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "‘(261214) LIFEPLUS_현혹의밤_사전 홍보 운영안’ 문서가 공유됨",
+   "publisher": "",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "내부 담당자가 '현혹의밤 사전 홍보 운영안' 구글 문서를 공유했다는 Google Docs 알림 메일",
+   "reason": "보도자료가 아닌 내부 업무 문서 공유 알림이라 제외",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
