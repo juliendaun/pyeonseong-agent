@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T08:25+09:00",
+ "generated_at": "2026-12-15T08:32+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -11300,6 +11300,58 @@
    "decision": null
   },
   {
+   "id": "1a276af01bf0247d",
+   "source": "gmail",
+   "subject": "<머지않아, 이별입니다> \"오세이사 감독 눈물 잘 뽑네\" SNS 관람 인증 & 호평 봇물!",
+   "sender": "\"(주)미디어캐슬\" <press@ziness.com>",
+   "received_at": "2026-12-15T07:31:52+09:00",
+   "n_images": 0,
+   "n_web": 66,
+   "scored_at": "2026-12-15T08:32+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "머지않아, 이별입니다",
+   "publisher": "(주)미디어캐슬",
+   "key_date": "2026-12-02",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "오세이사 미키 타카히로 감독의 감성 판타지 드라마가 개봉 3주 차에도 SNS 관람 인증과 호평을 이어가며 전국 극장에서 상영 중",
+   "reason": "입소문은 좋지만 개봉 2주가 지나 소개하기엔 다소 늦은 영화",
+   "scores": {
+    "timeliness": {
+     "score": 10,
+     "reason": "개봉 2주가 지났지만 아직 상영 중"
+    },
+    "buzz": {
+     "score": 18,
+     "reason": "오세이사 감독 신작에 동시기 개봉작 1위 이력과 SNS 호평"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 상영 중"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터와 보도스틸 다운로드 링크 있음 사용 조건은 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "감성 영화 좋아하는 사람에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 70,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -13
+  },
+  {
    "id": "1a23e23b919057f1",
    "source": "gmail",
    "subject": "<베헤모스!> 골든에그 94%! 원소윤·최다은 PD도 반했다! “거대한 야심, 다양한 장르 담은 괴수 같은 영화” 유쾌·유익·귀호강 GV 성료",
@@ -18381,6 +18433,63 @@
    "reason_v": "2026-12-11b"
   },
   {
+   "id": "1a276e4ba19ed8af",
+   "source": "gmail",
+   "subject": "[바로오늘] <어벤져스: 둠스데이> 12/15(화) 오후 3시 CGV용산아이파크몰 13관 언론배급 시사회에 초대합니다!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-15T08:30:31+09:00",
+   "n_images": 0,
+   "n_web": 10,
+   "scored_at": "2026-12-15T08:32+09:00",
+   "rules_version": "0.3",
+   "category": "현장",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-15",
+   "key_date_type": "행사",
+   "end_date": "",
+   "deadline": "2026-12-16",
+   "venue": "CGV 용산아이파크몰 13관",
+   "summary": "'어벤져스: 둠스데이' 언론배급 시사회 12/15 오후 3시 CGV용산. 신청은 12/14 마감, KFMA 등록 매체만 입장. 리뷰 엠바고 12/16 오전 8시. 12/16 전 세계 최초 개봉, 루소 형제 연출, 로버트 다우니 주니어 출연.",
+   "reason": "신청이 이미 마감된 언론 시사라 개봉 소개로 돌릴 소재",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "시사 당일이며 개봉 직전"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "어벤져스 대형 IP 원년 멤버 귀환"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "시사 참석은 어렵지만 전국 개봉으로 관람 가능"
+    },
+    "assets": {
+     "score": 5,
+     "reason": "다운로드 링크 없이 본문 이미지 몇 장뿐"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말 같이 볼 영화로 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 81,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": false,
+   "miss": null,
+   "d_day": 0
+  },
+  {
    "id": "1a23901a19eff432",
    "source": "gmail",
    "subject": "<어벤져스: 둠스데이> 드디어 오늘(3일)부터 예매 오픈! 인피니티 비전부터, 4DX, SCREENX, 돌비 시네마까지 특별관에 대한 관심 집중!",
@@ -19662,6 +19771,120 @@
    "miss": null,
    "d_day": 1,
    "decision": null
+  },
+  {
+   "id": "1a273c80b3dbf7f6",
+   "source": "gmail",
+   "subject": "<어벤져스: 둠스데이> 사전 예매량 133만 장 돌파 & 'DOOM IS COMING' 남산서울타워 '둠스타워'로 탈바꿈!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-14T18:00:19+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-15T08:32+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "사전 예매량 133만 장을 돌파한 <어벤져스: 둠스데이>가 남산서울타워를 '둠스타워'로 꾸민 옥외 프로젝트를 공개. 루소 형제 연출에 로버트 다우니 주니어 등이 출연하며 12월 16일 전 세계 최초 개봉. 포스터·스틸·예고편 다운로드 링크 제공.",
+   "reason": "역대급 예매 질주 중인 마블 대작이 개봉 임박이라 지금 꼭 다룰 소재",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 임박이라 지금이 소개 적기"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "사전 예매 133만 장의 초대형 IP라 화제성 최고"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉이라 누구나 관람 가능"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터와 스틸 다운로드 링크는 있지만 사용 조건 명시는 없음"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말 같이 볼 영화로 저장하고 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 100,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 1
+  },
+  {
+   "id": "1a276ba3ac49481c",
+   "source": "gmail",
+   "subject": "<어벤져스: 둠스데이> 개봉 D-1 사전 예매량 143만 장 돌파 & 세대별 관람 포인트 공개! 전 세계를 아우르는 연말 최고의 엔터테이닝 무비 탄생!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-15T07:44:05+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-15T08:32+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "개봉 하루 전 사전 예매량 143만 장으로 역대 2위를 기록하고 1020부터 4050까지 세대별 관람 포인트를 공개",
+   "reason": "역대급 예매 기록의 연말 최대 화제작이라 놓칠 수 없는 소재",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 바로 직전"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "사전 예매량 역대 2위의 초대형 IP"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전 세계 최초 전국 극장 개봉"
+    },
+    "assets": {
+     "score": 25,
+     "reason": "포스터와 스틸 예고편 프레스킷 다운로드 풍부"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말에 같이 보러 가자고 보낼 1순위 영화"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 100,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 1
   },
   {
    "id": "1a22fc3b4e6178e9",
@@ -22498,6 +22721,110 @@
    "decision": null
   },
   {
+   "id": "1a276aeffe47e215",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> “극장의 존재 이유!” 언론·관객 호평 속 ‘아라키스의 밤’ 폭발적 반응!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-15T07:31:51+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-15T08:32+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "드니 빌뇌브 감독 <듄> 3부작 피날레. 12월 11일 CGV 용산아이파크몰 코스튬 시사회 '아라키스의 밤'과 최초 IMAX 시사회에서 언론·관객 호평. 티모시 샬라메·젠데이아 출연, 12월 16일 전 세계 최초 국내 개봉. 행사 사진·스틸 다운로드 링크와 MEDIA PASS 안내.",
+   "reason": "호평 쏟아진 빌뇌브 3부작 피날레가 개봉 임박이라 바로 소개할 만해요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 임박이라 소개 적기"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "시리즈 최고 예매에 언론 극찬까지 받은 대형 IP"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장과 IMAX로 누구나 관람 가능"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "스틸과 행사 사진 다운로드 링크는 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "IMAX로 같이 보자고 보낼 만한 연말 대작"
+    }
+   },
+   "bonus": [],
+   "total": 96,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 1
+  },
+  {
+   "id": "1a276d102ba6264a",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 거장 한스 짐머부터 '라라랜드' 촬영감독까지! 할리우드 최정예 제작진 총집결!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-15T08:09:01+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-15T08:32+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "드니 빌뇌브 '듄: 파트 3' 12/16 전 세계 최초 국내 개봉. 한스 짐머 70인조 오케스트라, 라라랜드 촬영감독 리누스 산드그렌 합류, 시리즈 최초 IMAX 필름 촬영. 포스터·스틸 다운로드 링크 제공.",
+   "reason": "듄 3부작 피날레가 개봉 임박이라 바로 소개할 소재예요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 직전"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "대형 IP에 티모시 샬라메 젠데이아 출연"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터 스틸 다운로드 링크 있으나 사용 조건 미명시"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "이번 달 같이 볼 영화로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 96,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 1
+  },
+  {
    "id": "1a205db27c626102",
    "source": "gmail",
    "subject": "[포레스트북스/페이지2북스] <괴테는 모든 것을 말했다> 스즈키 유이 신작 소개 및 협업 요청",
@@ -24135,6 +24462,63 @@
    "reason_v": "2026-12-11b"
   },
   {
+   "id": "1a276cc6e637de9c",
+   "source": "gmail",
+   "subject": "<유 캔 씨 에브리씽> 개봉 2주차 굿즈 공개! 엘리자베스 홈즈의 강렬한 눈빛 담은 A3 오리지널 메인 포스터 증정!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-15T07:43:32+09:00",
+   "n_images": 0,
+   "n_web": 69,
+   "scored_at": "2026-12-15T08:32+09:00",
+   "rules_version": "0.3",
+   "category": "알림",
+   "kind": "영화",
+   "title": "유 캔 씨 에브리씽",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2026-12-16",
+   "key_date_type": "행사",
+   "end_date": "",
+   "deadline": "",
+   "venue": "CGV·씨네Q·씨네큐브·아트하우스 모모·필름포럼·라이카 시네마(12/16), 롯데시네마(12/17)",
+   "summary": "A24 다큐 '유 캔 씨 에브리씽'(12/9 개봉) 개봉 2주차 A3 오리지널 메인 포스터 증정. 12/16 CGV·예술영화관, 12/17 롯데시네마부터. 이동진 2026 외국영화 BEST 10 중 5위 및 해외 비평가상 다수.",
+   "reason": "이동진이 꼽은 올해의 문제작이라 굿즈 소식과 함께 권하기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "상영 중이고 굿즈 증정이 곧 시작됨"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "해외 비평가상 휩쓴 A24 다큐지만 대중적 인지도는 중간"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 상영 중이나 굿즈는 일부 극장 한정"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "본문 이미지는 많으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "다큐 팬이라면 굿즈 받으러 같이 갈 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 10,
+     "rule": "3MC·코치가 참여하거나 언급 가능 (예: 이동진이 평한 감독의 신작)"
+    }
+   ],
+   "total": 90,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 1
+  },
+  {
    "id": "1a233d9b90d48647",
    "source": "gmail",
    "subject": "<어벤져스: 둠스데이> 크리스 헴스워스, 친딸과 또 한 번 부녀 호흡! “가장 설레고 감격스러운 순간” 뜻깊은 소감 화제!",
@@ -24955,6 +25339,58 @@
    "miss": null,
    "d_day": 3,
    "reason_v": "2026-12-11b"
+  },
+  {
+   "id": "1a276d11dba580fb",
+   "source": "gmail",
+   "subject": "<가족계획> 시즌2, 1-2화 예고편 & 예고 스틸 공개! “엄마가 가서 해결할게” 영수의 반격 시작!",
+   "sender": "\"쿠팡플레이\" <press@ziness.com>",
+   "received_at": "2026-12-15T08:09:07+09:00",
+   "n_images": 0,
+   "n_web": 68,
+   "scored_at": "2026-12-15T08:32+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "가족계획 시즌2",
+   "publisher": "쿠팡플레이",
+   "key_date": "2026-12-18",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "쿠팡플레이",
+   "summary": "쿠팡플레이 '가족계획' 시즌2 1-2화 예고편·스틸 공개. 12/18(금) 저녁 8시 공개, 쿠팡 회원 무료 시청. 배두나·백윤식·박병은·로몬·이수현 출연, 배두나 12/16 유퀴즈 출연.",
+   "reason": "배두나 주연 화제작 후속이 곧 공개라 반응이 클 소재예요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "공개 직전"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "배두나 주연 인기 시리즈 후속"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "쿠팡 회원 누구나 OTT로 시청 가능"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터 스틸 다운로드 링크 있으나 사용 조건 미명시"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "주말 정주행 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 96,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 3
   },
   {
    "id": "1a1f1009154b8705",
@@ -26381,6 +26817,58 @@
    "miss": null,
    "d_day": 9,
    "decision": null
+  },
+  {
+   "id": "1a276cc4452ab6b8",
+   "source": "gmail",
+   "subject": "<앵그리버드 3: 버드 아일랜드를 지켜라!> 해외 SNS 폭발적 호평! “가족이 함께 즐기기 완벽한 패밀리 블록버스터”",
+   "sender": "\"롯데엔터테인먼트\" <press@lotteent.co.kr>",
+   "received_at": "2026-12-15T07:43:22+09:00",
+   "n_images": 0,
+   "n_web": 62,
+   "scored_at": "2026-12-15T08:32+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "앵그리버드 3: 버드 아일랜드를 지켜라!",
+   "publisher": "롯데엔터테인먼트",
+   "key_date": "2026-12-24",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "해외 프리미어 시사 이후 SNS에서 온 가족이 즐길 패밀리 블록버스터라는 호평이 이어지는 가운데 크리스마스 개봉 예정",
+   "reason": "크리스마스 개봉 가족 영화라 연말 볼거리 리스트에 넣기 좋음",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 임박"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "알려진 IP 속편이나 화제성은 중간"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉 전체관람가"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터와 스틸 링크 있음 사용 조건은 불명"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "아이와 함께 볼 연말 영화로 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 84,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 9
   },
   {
    "id": "1a23a32168849692",
@@ -28067,6 +28555,58 @@
    "miss": "시의성 부족",
    "d_day": 22,
    "reason_v": "2026-12-11b"
+  },
+  {
+   "id": "1a276c95ca3ac957",
+   "source": "gmail",
+   "subject": "<쥬만지: 오픈 월드> 드웨인 존슨 X 카렌 길런, 이번엔 엄마와 아들로 만났다?! 비주얼은 그대로, 플레이어는 180도 체인지! 개성만점 4인방의 예측불허 NEW 케미 예고!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-15T07:55:18+09:00",
+   "n_images": 0,
+   "n_web": 44,
+   "scored_at": "2026-12-15T08:32+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "쥬만지: 오픈 월드",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2027-01-13",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "드웨인 존슨 잭 블랙 케빈 하트 카렌 길런 4인방 캐릭터와 엄마와 아들 등 새 플레이어 조합을 소개 한국어 더빙판도 첫 공개 예정",
+   "reason": "인기 시리즈 신작이지만 개봉까지 한 달 가까이 남아 다음 달 소재로 적합",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "개봉까지 약 4주"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "드웨인 존슨 주연 대형 IP"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉 예정"
+    },
+    "assets": {
+     "score": 18,
+     "reason": "포스터 스틸 링크 있으나 본문에 다른 영화 시놉시스가 섞여 확인 필요"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "새해 가족 관람작으로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 82,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 29
   },
   {
    "id": "1a271a4a97907ecb",
@@ -30038,6 +30578,58 @@
    "d_day": null,
    "decision": null,
    "reason_v": "2026-12-11b"
+  },
+  {
+   "id": "1a276c9186c13357",
+   "source": "gmail",
+   "subject": "안야 테일러 조이부터 제이슨 모모아까지, 12월 극장가 러쉬 배우들의 Apple TV 추천작!",
+   "sender": "Apple TV <press@eye-scream.co.kr>",
+   "received_at": "2026-12-15T08:00:06+09:00",
+   "n_images": 0,
+   "n_web": 25,
+   "scored_at": "2026-12-15T08:32+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "Apple TV 12월 극장가 배우 출연작 모음(럭키 외)",
+   "publisher": "Apple TV",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "Apple TV",
+   "summary": "안야 테일러 조이 제이슨 모모아 하비에르 바르뎀 레베카 퍼거슨이 출연한 Apple TV 시리즈 4편을 묶어 추천",
+   "reason": "스타 출연작이지만 새 공개 시점 없는 묶음 추천이라 시의성이 약함",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "새 공개일 없는 기존 작품 묶음"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "톱 배우들이 출연한 시리즈들"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "OTT로 바로 시청 가능"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "스틸 다운로드 링크 있음 사용 조건은 불명"
+    },
+    "save_share": {
+     "score": 12,
+     "reason": "OTT 볼거리 찾는 사람에게 공유할 정도"
+    }
+   },
+   "bonus": [],
+   "total": 62,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
   },
   {
    "id": "1a252a2de11f58de",
@@ -37230,6 +37822,134 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a27495cd5c25fe0",
+   "source": "gmail",
+   "subject": "ChatGPT에 오신 것을 환영합니다",
+   "sender": "ChatGPT <noreply@email.openai.com>",
+   "received_at": "2026-12-14T12:45:02+00:00",
+   "n_images": 0,
+   "n_web": 28,
+   "scored_at": "2026-12-15T08:32+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "ChatGPT에 오신 것을 환영합니다",
+   "publisher": "OpenAI",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "ChatGPT 가입 환영 및 사용 예시 안내 메일.",
+   "reason": "서비스 가입 안내 메일이라 문화 소재가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a275ec08b8d5b5e",
+   "source": "gmail",
+   "subject": "Your episode is unblocked",
+   "sender": "Spotify for Creators <noreply@creators.spotify.com>",
+   "received_at": "2026-12-14T18:58:51+00:00",
+   "n_images": 0,
+   "n_web": 11,
+   "scored_at": "2026-12-15T08:32+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Your episode is unblocked",
+   "publisher": "Spotify for Creators",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "자사 팟캐스트 '라플위클리 HOT & NEW 9화'(악마는 프라다를 입는다 2 비하인드)가 음원 저작권 차단에서 해제됐다는 Spotify 알림.",
+   "reason": "자사 팟캐스트 차단 해제 업무 알림이라 소재 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a27697fc498de59",
+   "source": "gmail",
+   "subject": "“My Sin Was Saying No”",
+   "sender": "The New Yorker Daily <newyorker@newsletter.newyorker.com>",
+   "received_at": "2026-12-14T22:06:41+00:00",
+   "n_images": 0,
+   "n_web": 51,
+   "scored_at": "2026-12-15T08:32+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "“My Sin Was Saying No”",
+   "publisher": "The New Yorker",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "뉴요커 데일리 뉴스레터. 더그 윌슨 교단의 성폭력 의혹 탐사 기사와 2026 베스트 팟캐스트 등 기사 링크.",
+   "reason": "해외 매체 구독 뉴스레터라 보도자료가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a276cf279a2a695",
+   "source": "gmail",
+   "subject": "2027년 기획 회의, 어떤 키워드를 준비하셨나요?",
+   "sender": "\"폴인 fol:in\" <folin@folin.co>",
+   "received_at": "2026-12-15T08:06:55+09:00",
+   "n_images": 0,
+   "n_web": 4,
+   "scored_at": "2026-12-15T08:32+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "2027년 기획 회의, 어떤 키워드를 준비하셨나요?",
+   "publisher": "폴인 fol:in",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "폴인 유료 온라인 세미나(1/21) 신청 안내 마케팅 메일.",
+   "reason": "비즈니스 세미나 광고 메일이라 문화 소재가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
