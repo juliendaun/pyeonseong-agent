@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T08:35+09:00",
+ "generated_at": "2026-12-15T08:43+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -25835,6 +25835,58 @@
    "d_day": 3,
    "decision": null,
    "reason_v": "2026-12-11b"
+  },
+  {
+   "id": "1a276e4b412475c0",
+   "source": "gmail",
+   "subject": "[보도자료 / 12월 15일(화) 보도] 경기창작캠퍼스, 서울예술대학교와 협력해 뉴폼 아트 프로젝트 ‘OPEN CIRCUITS(열린 회로)’ 개최",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-15T08:30:05+09:00",
+   "n_images": 2,
+   "n_web": 1,
+   "scored_at": "2026-12-15T08:43+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "공연",
+   "title": "OPEN CIRCUITS(열린 회로)",
+   "publisher": "경기문화재단 경기창작캠퍼스",
+   "key_date": "2026-12-19",
+   "key_date_type": "행사",
+   "end_date": "2026-12-27",
+   "deadline": "",
+   "venue": "경기창작캠퍼스 공공갤러리",
+   "summary": "경기창작캠퍼스와 서울예술대학교가 백남준의 '우리는 열린 회로 속에 있다'에서 출발한 뉴폼 아트 프로젝트를 연다. 12/19 오후 2~5시에 미디어·음악·무용을 결합한 퍼포먼스 4편을 3회차로 공연하고(누리집 회차별 사전 신청) 12/22~27에는 기록 영상과 오브제로 꾸민 미디어 전시를 무료로 연다.",
+   "reason": "학생 창작 프로젝트라 화제성이 약해요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "퍼포먼스 D-4에 전시가 이어져 지금 소개하기 좋음"
+    },
+    "buzz": {
+     "score": 8,
+     "reason": "백남준 모티프가 있으나 학생 작품 위주로 소규모"
+    },
+    "experience": {
+     "score": 12,
+     "reason": "경기 한 곳에서 하루 공연과 짧은 전시뿐이고 공연은 사전 신청 필요"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "첨부 이미지 2장과 본문 이미지가 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 7,
+     "reason": "실험 예술 관심층 외에는 지나칠 정보"
+    }
+   },
+   "bonus": [],
+   "total": 54,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "저장/공유 부족",
+   "d_day": 4
   },
   {
    "id": "1a25d2826ce70f3e",
