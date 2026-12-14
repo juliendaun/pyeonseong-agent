@@ -399,6 +399,7 @@ body:has(.modal.on), body:has(.light.on){overflow:hidden}
 .spin.sm{display:inline-block;width:10px;height:10px;border:2px solid #b9cdf3;border-top-color:#2f5fd0;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-1px;margin-right:3px}
 body.share .tabsbar, body.share #tabhelp, body.share #filters, body.share .live, body.share #gen{display:none}
 body.share main{padding-top:30px}
+body.wait main>*{display:none!important}body.wait main::before{content:"불러오는 중…";display:block;padding:120px 0;text-align:center;color:var(--sub);font-size:15px}
 body.share .snowman,body.share .cat,body.share .dogwrap,body.share .snbubble,body.share .dogbub,body.share .paw{display:none!important}
 /* 팀원용 보기: 왼쪽은 인스타그램 화면(밝은 모드), 오른쪽은 소재 정보와 점수 */
 .sim{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:start}
@@ -444,6 +445,16 @@ body.share .snowman,body.share .cat,body.share .dogwrap,body.share .snbubble,bod
 .srow .pt{text-align:right;font-size:20px;font-weight:800}.srow .pt small{display:block;font-size:11.5px;font-weight:500;color:var(--sub)}
 @media(max-width:960px){.simcat.m{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0;padding:12px 16px;background:#fff;border-bottom:1px solid #efefef}.simcat.d{display:none}body.share main{padding-top:0}body.share main.wrap,body.share main{padding-left:0;padding-right:0}.sim{display:block}.ph{position:static;width:100%;height:auto;min-height:0;border:0;border-radius:0;box-shadow:none}.ph::before{display:none}.igar{display:none}
 .sinfo{padding:22px 16px 40px}.sim:not(.post) .sinfo{display:none}.sback{display:none}.sinfo .card{padding:18px}}
+/* 함께 보기 (컴퓨터): 페이지는 움직이지 않고, 넘치는 내용만 그 칸 안에서 넘긴다. 탭은 늘 같은 자리 */
+html:has(body.share){scrollbar-gutter:stable}body.share main{padding-bottom:16px}
+@media(min-width:961px){
+body.share main{padding-top:20px}.sim .ph{position:static;height:calc(100vh - 186px);max-height:820px;min-height:480px;width:clamp(290px,calc((100vh - 186px)*.49),400px)}
+.sim .sinfo{box-sizing:border-box;height:calc(100vh - 186px);max-height:820px;min-height:480px;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:#d5d3cd transparent}
+.igpf .r{gap:16px}.igpf .igav{width:70px;height:70px}.igst{gap:16px;white-space:nowrap}.igst b{font-size:15px}.igst span{font-size:12px}.igpf .nm{white-space:nowrap;font-size:13px}
+.sim:not(.post) .sinfo>.s{margin-bottom:12px;font-size:13px}.sim:not(.post) .sinfo>h2{font-size:20px}.sinfo .simcat{margin-bottom:12px}.sinfo .simcat button{padding:5px 13px;font-size:13px}
+.sinfo .card:has(.srow){padding:10px 16px 4px;border-radius:14px}.sinfo .card:has(.srow)+.card{margin-top:10px}.sinfo .shead{font-size:14px;padding:0 2px 7px}
+.srow{grid-template-columns:26px minmax(0,1fr) auto;gap:12px;padding:5px 2px}.srow img{width:26px;border-radius:5px}.srow>span:nth-child(2){display:flex;align-items:center;gap:9px;min-width:0}.srow b{margin:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srow .tag{flex:none;font-size:11.5px}
+.srow .pt{font-size:16px;white-space:nowrap}.srow .pt small{display:inline;margin-left:5px;font-size:11px}}
 .filters .sharelink{margin-left:auto;color:var(--ink2)}
 .opts{display:flex;align-items:center;gap:6px;flex:none}
 .opt{position:relative}
@@ -774,7 +785,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .dsw{display:flex;gap:22px;margin:0 0 20px;border-bottom:1px solid var(--line)}.dsw button{border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;padding:6px 0 10px;font:inherit;font-size:16px;font-weight:700;color:var(--sub);cursor:pointer}.dsw button.on{color:var(--ink);border-color:#111}
 
 .mh .btn{border-color:transparent;background:none;color:var(--ink2);padding-left:8px;padding-right:8px}.mh .btn:hover{background:rgba(0,0,0,.06)}
-@media(max-width:960px){body.share .dsw{margin:14px 16px}}body.share .pc{cursor:default}body.share .pc[data-sim]{cursor:pointer}body.share.planon main{padding-left:20px;padding-right:20px}
+@media(max-width:960px){body.share .dsw{margin:14px 16px}body.share .dsw.inpost{display:none}body.share .pl{margin:0 12px}}body.share .pc{cursor:default}body.share .pc[data-sim]{cursor:pointer}
 .pc.im{display:flex;gap:6px;align-items:center;padding:2px 6px 2px 5px}.pc.im img{flex:none;display:block;width:16px;height:20px;object-fit:cover;border-radius:3px;pointer-events:none}.pc.im>span{min-width:0}
 /* 시안 확인 맨 위의 작은 편성표 */
 .mini{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 16px 12px;margin:0 0 20px}.mini[hidden]{display:none}
@@ -785,7 +796,7 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .md .n{display:block;font-size:11.5px;font-weight:700;color:var(--ink2);margin:0 2px 3px;line-height:1.3}.md.off .n{opacity:.4}.md.ho .n{color:var(--hot)}.md.now .n b{background:var(--hot);color:#fff;border-radius:999px;padding:0 6px}
 .mc{display:block;background:var(--pb);color:var(--pt);border-radius:5px;box-shadow:inset 3px 0 var(--pc);padding:1px 6px 1px 8px;margin-bottom:2px;font-size:11.5px;font-weight:700;line-height:1.55;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mc.x{background:none;box-shadow:inset 0 0 0 1px var(--pc);opacity:.7}.md .more{font-size:11px;color:var(--sub);margin-left:3px}
 /* 월간 편성표: 왼쪽 시안을 끌어다 달력에 놓는다 */
-body.planon main{max-width:1480px;padding-bottom:12px}body.planon .tabsbar{max-width:1072px;margin:0 auto;padding-bottom:8px}body.planon #tabhelp{margin:0 4px 8px}#plan{clear:both}body.planon .snowman,body.planon .cat,body.planon .dogwrap,body.planon .snbubble,body.planon .dogbub,body.planon .paw{display:none!important}      /* 달력 칸을 가리지 않게 */
+body.planon:not(.share) main{max-width:1480px;padding-bottom:12px}body.planon .tabsbar{max-width:1072px;margin:0 auto;padding-bottom:8px}body.planon #tabhelp{margin:0 4px 8px}#plan{clear:both}body.planon .snowman,body.planon .cat,body.planon .dogwrap,body.planon .snbubble,body.planon .dogbub,body.planon .paw{display:none!important}      /* 달력 칸을 가리지 않게 */
 .pl{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:stretch}
 .ptray{box-sizing:border-box;height:0;min-height:100%;display:flex;flex-direction:column;background:#fff;border:1px solid #e9e9ee;border-radius:20px;box-shadow:0 1px 2px rgba(20,22,40,.03),0 12px 32px -18px rgba(20,22,40,.18);padding:20px 16px 0;overflow:hidden}
 .ptray.over{border-color:var(--blue);box-shadow:0 0 0 3px #dbe6ff}
@@ -865,6 +876,8 @@ body.planon main{max-width:none;padding:0}body.planon .pl{display:block}html,bod
 </style>
 </head>
 <body>
+<script>/* 함께 보기, 편성표 주소로 들어오면 그 화면이 준비될 때까지 기본 화면(시안 만들기)을 비추지 않는다 */
+{ const q = new URLSearchParams(location.search), c = document.body.classList; if (q.has("view") || q.has("po") || location.hash === "#select") c.add("share", "wait"); else if (location.hash === "#plan") c.add("wait") }</script>
 <div id="gate">
   <form id="gateForm">
     <h2>인스타그램 콘텐츠 에이전트</h2>
@@ -1605,7 +1618,7 @@ const IGI = {
 const IGAV = `<span class="igav"><img src="template/assets/logo_stack.png" alt=""></span>`, IGNM = `<span class="igname">lifeplus_h${IGI.ok}</span>`;
 function simHTML(gs){
   const g = gs.find(g => g.rep.id === SIM), src = (it, i = 0) => `${esc(it.card.slides[i])}?v=${esc(it.card.v || it.card.created_at)}`;
-  const sw = `<div class="dsw"><button type="button" data-simback="1" class="${SIM === "plan" ? "" : "on"}">시안</button><button type="button" data-sim="plan" class="${SIM === "plan" ? "on" : ""}">월간 편성표</button></div>`;
+  const sw = `<div class="dsw${g ? " inpost" : ""}"><button type="button" data-simsrc="" class="${SIM === "plan" ? "" : "on"}">시안</button><button type="button" data-sim="plan" class="${SIM === "plan" ? "on" : ""}">월간 편성표</button></div>`;
   document.body.classList.toggle("planon", SIM === "plan");
   if (SIM === "plan") return sw + planHTML([]);
   if (!gs.length) return sw + `<div class="empty">등록된 시안이 없습니다.</div>`;
@@ -1621,7 +1634,7 @@ function simHTML(gs){
       ${["mail", "event", "manual"].map(v => { const k = l.filter(x => srcOf(x.rep) === v); return k.length ? `<div class="card"><div class="shead">${SRC_NAME[v]}<span>${k.length}건</span></div>${k.map(rowOf).join("")}</div>` : "" }).join("") || `<div class="card"><div class="igno0">해당 분류의 시안이 없습니다.</div></div>`}</div></div>`;
   const it = g.rep, c = it.card, n = c.slides.length;
   const cap = esc(postText(c)).replace(/(^|\s)(#[^\s#]+)/g, `$1<span class="h">$2</span>`);
-  return `<div class="sim post"><div class="ph"><div class="igtop"><button type="button" data-simback="1" aria-label="썸네일 화면으로">${IGI.back}</button>게시물</div><div class="igs">
+  return sw + `<div class="sim post"><div class="ph"><div class="igtop"><button type="button" data-simback="1" aria-label="썸네일 화면으로">${IGI.back}</button>게시물</div><div class="igs">
       <div class="igac">${IGAV}${IGNM}</div>
       <div class="igcar"><div class="igsl" id="igsl">${c.slides.map((_, i) => `<img src="${src(it, i)}" data-id="${esc(it.id)}" data-i="${i}" alt="${i + 1}번째 장">`).join("")}</div><span class="igno" id="igno">1/${n}</span>
         <button type="button" class="igar l" data-simgo="-1" aria-label="이전 장">${IGI.l}</button><button type="button" class="igar r" data-simgo="1" aria-label="다음 장">${IGI.r}</button></div>
@@ -2921,9 +2934,9 @@ addEventListener("hashchange", () => { if (location.hash === "#select") location
 })();
 async function boot(){
   $("#noDecisions").hidden = decOn();
-  await refresh(true);
+  const plan = location.hash === "#plan"; try{ await refresh(true) }finally{ document.body.classList.remove("wait") }
   if (SHARE){ document.body.classList.add("share"); showTab("draft") }
-  else if (location.hash === "#plan") showTab("plan");
+  else if (plan) showTab("plan");
   else if (location.hash){
     const id = location.hash.slice(1), it = DB.items.find(x => x.id === id);
     if (it){ showTab(tabOf(eff(it))); document.getElementById(id)?.scrollIntoView() }
