@@ -868,6 +868,8 @@ body.planon:not(.share) main{padding-bottom:12px}#plan{clear:both}body.planon .s
 #pdrawer.on+#pdhandle .chev{opacity:0;transform:rotate(90deg) scale(.6)}
 #pdrawer.on+#pdhandle .xic{opacity:1;transform:none}
 #pdhandle:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* 편성표 등에서 시안으로 바로 갔을 때 그 카드를 잠깐 표시 */
+.goto{animation:gotoflash 1.6s ease}@keyframes gotoflash{0%,35%{box-shadow:0 0 0 3px var(--blue),var(--shadow)}100%{box-shadow:var(--shadow)}}
 /* 시안 크게 보기, 창(모달), 미니게임이 열리면 손잡이를 숨긴다 */
 body:has(#light.on,.modal.on,.gwrap) #pdhandle{visibility:hidden;opacity:0;pointer-events:none}
 body.wait #pdrawer,body.wait #pdback,body.wait #pdhandle,body.planon #pdrawer,body.planon #pdback,body.planon #pdhandle{display:none}
@@ -1703,6 +1705,8 @@ function simSync(){
   $("#igno").textContent = `${i + 1}/${n}`; [...$("#igdots").children].forEach((d, k) => d.classList.toggle("on", k === i));
   $(".igar.l").hidden = !i; $(".igar.r").hidden = i === n - 1;
 }
+// 같은 소재 메일 묶음에서는 대표 메일만 카드로 보인다: 편성표 카드가 묶음의 다른 메일을 가리켜도 대표 시안으로 간다
+function repId(id){ const g = groups().find(g => g.rep.id === id || g.sibs.some(s => s.id === id)); return g ? g.rep.id : id }
 function simOpen(id, push = true){
   SIM = id; LAST_HTML = ""; $("#draft").innerHTML = "";
   if (push) history.pushState(null, "", location.pathname + location.search + (id ? "#" + id : ""));      // 휴대폰의 뒤로 가기로 썸네일 화면에 돌아오게
@@ -2196,7 +2200,8 @@ document.addEventListener("click", e => {
   if (t.dataset.srcin){ e.preventDefault(); loadInline(t.dataset.srcin, t.closest(".srcbody"), true); return }
   if (t.matches("img[data-pimg]")){ const all = [...t.parentElement.querySelectorAll("img[data-pimg]")]; openLight(all.map(x => x.src), all.indexOf(t)); return }
   if (t.dataset.detail){ e.preventDefault(); openDetail(t.dataset.detail) }
-  if (t.dataset.goto){ const it = DB.items.find(x => x.id === t.dataset.goto); setSrc(srcOf(it)); OPEN = it.id; const tb = tabOf(eff(it)); showTab(tb === "keep" ? "draft" : tb); if (tb === "keep"){ KEEP = true; LAST_HTML = ""; render() } document.getElementById(it.id)?.scrollIntoView({block:"center"}) }
+  if (t.dataset.goto){ const it = DB.items.find(x => x.id === repId(t.dataset.goto)); if (!it) return; setSrc(srcOf(it)); OPEN = it.id; const tb = tabOf(eff(it)); showTab(tb === "keep" ? "draft" : tb); if (tb === "keep"){ KEEP = true; LAST_HTML = ""; render() } const el = document.querySelector(`main > section:not([hidden]) [id="${CSS.escape(it.id)}"]`);      // 같은 카드가 숨은 보도자료 목록에도 있어 보이는 탭에서 찾는다
+    if (el){ el.scrollIntoView({block: "center"}); el.classList.remove("goto"); void el.offsetWidth; el.classList.add("goto") } }
   if (t.dataset.dclose !== undefined) $("#dmodal").classList.remove("on");
   if (t.dataset.tab) showTab(t.dataset.tab);
   if (t.dataset.cat !== undefined){ CAT = t.dataset.cat; LAST_HTML = ""; render() }
@@ -2528,7 +2533,7 @@ $("#pdrawer").addEventListener("click", e => {
   const b = e.target.closest("[data-pdclose],[data-pmon],[data-sim],[data-goto],[data-tab]"); if (!b) return;
   if (b.dataset.pmon){ planMon(b.dataset.pmon); return drawRender() }
   if (b.dataset.tab) e.preventDefault();
-  if (b.dataset.sim){ SIM_CAL = true; drawOpen(false); return simOpen(b.dataset.sim) }
+  if (b.dataset.sim){ SIM_CAL = true; drawOpen(false); return simOpen(repId(b.dataset.sim)) }
   drawOpen(false);      // 닫기, 시안으로 가기, 편성표 탭: 나머지는 페이지 쪽 처리에 맡긴다
 });
 addEventListener("keydown", e => { if (e.key === "Escape" && DRAW && !document.querySelector(".modal.on,#light.on")) drawOpen(false) });
