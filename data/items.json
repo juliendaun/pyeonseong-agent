@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T08:22+09:00",
+ "generated_at": "2026-12-16T08:26+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -12293,7 +12293,8 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -14
+   "d_day": -14,
+   "decision": null
   },
   {
    "id": "1a234f74ba7e2cf5",
@@ -15639,7 +15640,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -7
+   "d_day": -7,
+   "decision": null
   },
   {
    "id": "1a257ea5686828e4",
@@ -20255,7 +20257,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 0
+   "d_day": 0,
+   "decision": null
   },
   {
    "id": "1a22fc3b4e6178e9",
@@ -22376,7 +22379,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 0
+   "d_day": 0,
+   "decision": null
   },
   {
    "id": "1a234f825462c806",
@@ -27750,7 +27754,8 @@
    "hot_new": true,
    "miss": null,
    "reason_v": "2026-12-11b",
-   "d_day": 8
+   "d_day": 8,
+   "decision": null
   },
   {
    "id": "1a23a32168849692",
@@ -29700,7 +29705,8 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 28
+   "d_day": 28,
+   "decision": null
   },
   {
    "id": "1a27bf4522ea8d11",
@@ -29757,7 +29763,8 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 28
+   "d_day": 28,
+   "decision": null
   },
   {
    "id": "1a272c5ee968ab13",
@@ -29969,7 +29976,8 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 28
+   "d_day": 28,
+   "decision": null
   },
   {
    "id": "1a271a522b8615f5",
@@ -31447,7 +31455,8 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": null
+   "d_day": null,
+   "decision": null
   },
   {
    "id": "1a25d0b658202448",
@@ -32149,7 +32158,8 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": null
+   "d_day": null,
+   "decision": null
   },
   {
    "id": "1a22fc29ba259d62",
@@ -39465,7 +39475,8 @@
    "hot_new": false,
    "miss": null,
    "not_news": true,
-   "d_day": null
+   "d_day": null,
+   "decision": null
   }
  ]
 }
