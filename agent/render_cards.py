@@ -22,14 +22,15 @@ WHITE, INK = (255, 255, 255), (20, 20, 20)
 # 글자 위치는 '한글 글자 윗선(top)' 기준. size 는 Pretendard 크기.
 S = {
     # 커버 (두 템플릿 공통, 이전 버전 레이아웃: PSD 화제인물_화제작 vol.36 기준, y 는 그리는 기준점)
+    # 12/15 커버 가이드 (담당자 기준 이미지 실측, 1080×1350): 서브 윗선 806 · 제목 윗선 901/1020 · 로고 윗선 1197 너비 238
     # 12/15 커버 순서: 서브카피(위) → 큰 제목 → 로고. last_top = 제목 마지막 줄 글자 윗선, gap = 서브 윗선과 제목 첫 줄 윗선 사이
-    "cover_title": dict(font="Bold", size=110, track=-0.025, last_top=1060, leading=128, width=880),
-    "cover_sub": dict(font="SemiBold", size=42, track=-0.04, gap=88, width=1000),
-    "cover_logo_y": 1221,
+    "cover_title": dict(font="Bold", size=96, track=-0.03, last_top=1020, leading=119, width=880),
+    "cover_sub": dict(font="Medium", size=43, track=-0.04, gap=95, width=1000),
+    "cover_logo_y": 1197,
     "cover_credit": dict(font="Regular", size=20, right=1040, y=1296),
     "badge": dict(x=60, y=60, h=74, size=30, track=-0.017, pad_l=50, pad_r=33),
     # 가로형 로고 LIFEPLUS TV (원본 210x25)
-    "logo_w": 210,
+    "logo_w": 238,
     "inner_logo": dict(x=50, y=56, width=190),
     # 신작 내지
     "new_credit": dict(font="Regular", size=20, right=1040, top=50),
