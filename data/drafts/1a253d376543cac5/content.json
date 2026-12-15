@@ -1,7 +1,7 @@
 {
  "template": "person",
  "credit": "롯데엔터테인먼트",
- "cover_sub_line": "아빠가 된 분노새 《앵그리버드 3: 버드 아일랜드를 지켜라!》",
+ "cover_sub_line": "아빠가 된 레드 《앵그리버드 3》",
  "cover_title": "육아하던 히어로, 다시 출동하다",
  "cover_image": {
   "file": "data/sources/1a253d376543cac5/web_06.jpg",
@@ -11,7 +11,7 @@
   ],
   "zoom": 1.4
  },
- "work_title": "앵그리버드 3: 버드 아일랜드를 지켜라!",
+ "work_title": "앵그리버드 3",
  "pages": [
   {
    "heading": "앵그리 히어로에서 삼남매 아빠로",
