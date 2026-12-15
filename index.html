@@ -795,9 +795,9 @@ body.planon:not(.share) main{padding-bottom:12px}#plan{clear:both}body.planon .s
 .ptray{box-sizing:border-box;display:flex;flex-direction:column;background:#fff;border:1px solid #e9e9ee;border-radius:20px;box-shadow:0 1px 2px rgba(20,22,40,.03),0 12px 32px -18px rgba(20,22,40,.18);padding:16px 18px 0;overflow:hidden}
 .ptray.over{border-color:var(--blue);box-shadow:0 0 0 3px #dbe6ff}
 .ptray h4{margin:2px 2px 12px;font-size:15.5px;letter-spacing:-.03em}.ptray h4 span{font-weight:600;color:var(--sub);margin-left:5px}
-.plist{display:flex;gap:8px;align-items:stretch;overflow-x:auto;overscroll-behavior-x:contain;margin:0 -18px;padding:2px 18px 16px;scrollbar-width:thin}
-.plist>.ps{flex:0 0 232px;margin:0}.plist>.ps>span{flex:1;min-width:0}.plist>.ps b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}.plist>.phint{margin:6px 2px}
-.plist>h4{flex:none;align-self:center;margin:0 6px 0 10px!important;padding-left:14px;border-left:1px solid var(--line);font-size:13px;white-space:nowrap;color:var(--sub)}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;padding:2px 0 16px}
+.plist>.ps{min-width:0;margin:0;overflow:hidden}.plist>.ps>span{flex:1;min-width:0}.plist>.ps b,.plist>.ps small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}.plist>.ps small{display:block}.plist>.ps small::before{display:inline-block;margin-right:5px;vertical-align:1px}.plist>.phint{margin:6px 2px}
+.plist>h4{grid-column:1/-1;margin:10px 2px 0!important;font-size:13px;white-space:nowrap;color:var(--sub)}.plist>.phint{grid-column:1/-1}
 .phint{font-size:12.5px;line-height:1.5;color:var(--sub);margin:0 2px 10px}
 .ps{position:relative;display:block;border-radius:12px;background:#f7f7f9;padding:10px 34px 10px 12px;margin-bottom:8px;cursor:grab;user-select:none;transition:background .12s,box-shadow .12s,transform .12s}
 .ps:hover{background:#fff;box-shadow:0 0 0 1px #dfe0e6,0 8px 20px -8px rgba(20,22,40,.25);transform:translateY(-1px)}.ps b{display:block;font-size:13.5px;line-height:1.35;letter-spacing:-.03em;overflow-wrap:anywhere}.ps small{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--sub);margin-top:4px}.ps small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pc)}
