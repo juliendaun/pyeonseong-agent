@@ -868,6 +868,8 @@ body.planon:not(.share) main{padding-bottom:12px}#plan{clear:both}body.planon .s
 #pdrawer.on+#pdhandle .chev{opacity:0;transform:rotate(90deg) scale(.6)}
 #pdrawer.on+#pdhandle .xic{opacity:1;transform:none}
 #pdhandle:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* 시안 크게 보기, 창(모달), 미니게임이 열리면 손잡이를 숨긴다 */
+body:has(#light.on,.modal.on,.gwrap) #pdhandle{visibility:hidden;opacity:0;pointer-events:none}
 body.wait #pdrawer,body.wait #pdback,body.wait #pdhandle,body.planon #pdrawer,body.planon #pdback,body.planon #pdhandle{display:none}
 #pdrawer[hidden],#pdrawer[hidden]+#pdhandle{display:none}
 @media(max-width:960px){#pdrawer{top:auto;left:0;right:0;bottom:0;width:100vw;height:88vh;max-height:none;border-radius:18px 18px 0 0;transform-origin:50% 100%;transform:translateY(24px)}
