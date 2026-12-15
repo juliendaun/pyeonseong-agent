@@ -92,7 +92,9 @@ nav.tabs .util.on{background:var(--ink);color:#fff;border-color:var(--ink);box-s
 .tabhelp b{color:var(--ink2)}
 
 /* 거르기 */
-.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-height:55px;margin:0 0 42px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+/* 시안 확인: 첫 묶음 제목은 필터 줄 아래 여백 안에 둔다 (첫 상자 윗선이 다른 탭과 같게) */
+#draft>.dsec:first-child{margin:-34px 2px 16px;height:18px;line-height:18px}
 .filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:600;color:var(--sub);transition:all .15s}
 .filters button:hover{border-color:#cfccc6;color:var(--ink)}
 .filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -785,12 +787,14 @@ body.share .pc{cursor:default}body.share .pc[data-sim]{cursor:pointer}
 .pc.im{display:flex;gap:6px;align-items:center;padding:2px 6px 2px 5px}.pc.im img{flex:none;display:block;width:16px;height:20px;object-fit:cover;border-radius:3px;pointer-events:none}.pc.im>span{min-width:0}
 .gh{display:flex;align-items:center;gap:5px;box-sizing:border-box;width:100%;border:0;background:none;margin:0 0 3px;padding:0 4px;text-align:left;font:inherit;font-size:11px;font-weight:500;line-height:16px;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;color:#a3a5ae}.gh::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--pc);opacity:.45}button.gh{cursor:pointer;border-radius:4px}button.gh:hover{color:var(--pt);background:var(--pb)}.off .gh{opacity:.5}@media(max-width:1400px){.pday .gh{font-size:10.5px;letter-spacing:-.06em;gap:4px}}
 /* 월간 편성표: 왼쪽 시안을 끌어다 달력에 놓는다 */
-body.planon:not(.share) main{max-width:1480px;padding-bottom:12px}body.planon .tabsbar{max-width:1072px;margin:0 auto;padding-bottom:8px}body.planon #tabhelp{margin:0 4px 8px}#plan{clear:both}body.planon .snowman,body.planon .cat,body.planon .dogwrap,body.planon .snbubble,body.planon .dogbub,body.planon .paw{display:none!important}      /* 달력 칸을 가리지 않게 */
-.pl{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:stretch}
-.ptray{box-sizing:border-box;height:0;min-height:100%;display:flex;flex-direction:column;background:#fff;border:1px solid #e9e9ee;border-radius:20px;box-shadow:0 1px 2px rgba(20,22,40,.03),0 12px 32px -18px rgba(20,22,40,.18);padding:20px 16px 0;overflow:hidden}
+body.planon:not(.share) main{padding-bottom:12px}#plan{clear:both}body.planon .snowman,body.planon .cat,body.planon .dogwrap,body.planon .snbubble,body.planon .dogbub,body.planon .paw{display:none!important}      /* 달력 칸을 가리지 않게 */
+.pl{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.ptray{box-sizing:border-box;display:flex;flex-direction:column;background:#fff;border:1px solid #e9e9ee;border-radius:20px;box-shadow:0 1px 2px rgba(20,22,40,.03),0 12px 32px -18px rgba(20,22,40,.18);padding:16px 18px 0;overflow:hidden}
 .ptray.over{border-color:var(--blue);box-shadow:0 0 0 3px #dbe6ff}
 .ptray h4{margin:2px 2px 12px;font-size:15.5px;letter-spacing:-.03em}.ptray h4 span{font-weight:600;color:var(--sub);margin-left:5px}
-.plist{flex:1;overflow-y:auto;overscroll-behavior:contain;margin:0 -16px;padding:2px 16px 16px}
+.plist{display:flex;gap:8px;align-items:stretch;overflow-x:auto;overscroll-behavior-x:contain;margin:0 -18px;padding:2px 18px 16px;scrollbar-width:thin}
+.plist>.ps{flex:0 0 232px;margin:0}.plist>.phint{margin:6px 2px}
+.plist>h4{flex:none;align-self:center;margin:0 6px 0 10px!important;padding-left:14px;border-left:1px solid var(--line);font-size:13px;white-space:nowrap;color:var(--sub)}
 .phint{font-size:12.5px;line-height:1.5;color:var(--sub);margin:0 2px 10px}
 .ps{position:relative;display:block;border-radius:12px;background:#f7f7f9;padding:10px 34px 10px 12px;margin-bottom:8px;cursor:grab;user-select:none;transition:background .12s,box-shadow .12s,transform .12s}
 .ps:hover{background:#fff;box-shadow:0 0 0 1px #dfe0e6,0 8px 20px -8px rgba(20,22,40,.25);transform:translateY(-1px)}.ps b{display:block;font-size:13.5px;line-height:1.35;letter-spacing:-.03em;overflow-wrap:anywhere}.ps small{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--sub);margin-top:4px}.ps small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pc)}
@@ -817,7 +821,7 @@ body.planon:not(.share) main{max-width:1480px;padding-bottom:12px}body.planon .t
 .pform input:not([type=checkbox]),.pform textarea{box-sizing:border-box;width:100%;margin-top:6px;font:inherit;font-weight:400;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fcfcfb}
 .pf2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.pfc{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.pfc button{border:1.5px solid transparent;border-radius:999px;background:#f4f4f6;color:#74767f;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.pfc button.on{background:var(--pb);color:var(--pt);border-color:var(--pc)}
 .pform .pfx{display:flex;align-items:center;gap:8px;font-weight:600}.pform .pfx input{width:17px;height:17px}#pfLink .btn{margin-top:14px}.pform .row{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
-@media(max-width:1000px){.pl{grid-template-columns:1fr}.ptray{height:340px;min-height:0}.pcal{overflow-x:auto;padding:18px 16px}.pwd,.pwks{min-width:820px}.phead h2{font-size:22px}}
+@media(max-width:1000px){.pcal{overflow-x:auto;padding:18px 16px}.pwd,.pwks{min-width:820px}.phead h2{font-size:22px}}
 /* 편성표 패널: 첫 카드 오른쪽 위 모서리 옆 손잡이를 누르면, 손잡이에서 왼쪽으로 펼쳐진다 (위치는 placeHandle 이 --pd* 로 정한다) */
 #pdback{position:fixed;inset:0;background:rgba(20,28,40,.16);opacity:0;pointer-events:none;transition:opacity .25s;z-index:79}
 #pdback.on{opacity:1;pointer-events:auto}
@@ -1785,12 +1789,13 @@ function rulesHTML(){
 
 /* ── 그리기 ── */
 const HELP = {
-  plan: "왼쪽 시안을 끌어다 날짜에 놓으세요. 시안을 누르면 어디에 있는지 표시돼요. 카드를 누르면 고치고, ✕를 누르면 달력에서 빠져요. 저절로 저장돼요.",
+  plan: "위의 완성된 시안을 끌어다 날짜에 놓으세요. 시안을 누르면 어디에 있는지 표시돼요. 카드를 누르면 고치고, ✕를 누르면 달력에서 빠져요. 저절로 저장돼요.",
   pick: "AI가 채점한 보도자료 목록이에요. 올릴 소재는 <b>🎨 시안 만들기</b>를 누르세요.",
   manual: "트라이브 콘텐츠 자료(링크, 글, 사진)를 넣으면 같은 형식의 시안을 만들어요.",
   event: "편성 에이전트 자료에서 이번 주에 시작하는 소재를 점수 높은 순으로 보여 줘요. 고르면 글이 채워지고, 사진은 주관사에서 받은 것을 넣어 주세요.",
   done: "인스타그램에 올린 콘텐츠예요. 눌러서 펼쳐 보세요.",
   rules: "AI가 소재 점수를 매기는 기준이에요.",
+  draft: "AI가 만든 시안이에요. 넘겨 보며 확인하고, 고칠 곳은 <b>수정 요청</b>, 다 됐으면 <b>발행하기</b>를 누르세요.",
 };
 let LAST_HTML = "", VIEW = "all";
 const SORTS = [["new", "최근 받은 순"], ["soon", "개봉·오픈 임박 순"], ["hi", "AI 점수 높은 순"], ["lo", "AI 점수 낮은 순"]];
@@ -1844,7 +1849,7 @@ function render(){
   Object.entries(total).forEach(([k, n]) => $("#n-" + k).textContent = n);
 
   $("#tabhelp").innerHTML = KEEP ? "지우기 아까운 시안을 모아 두는 곳이에요. <b>📤 꺼내기</b>를 누르면 시안 목록으로 돌아가요." : HELP[TAB] || ""; $("#tabhelp").hidden = !KEEP && !HELP[TAB];
-  $("#filters").hidden = !["pick", "draft", "done"].includes(TAB);
+  $("#filters").hidden = TAB === "plan";      // 필터가 없는 탭도 빈 줄로 두어, 모든 탭의 첫 상자 윗선을 맞춘다
   drawRender();
   const srcList = TAB === "done" ? by.done : by.draft;
   const srcCnt = k => inLane(srcList, k).length + (TAB === "draft" ? inLane(waitList, k).length : 0);
@@ -2495,8 +2500,11 @@ $("#pdback").addEventListener("click", () => drawOpen(false));
 // 편성표 패널은 손잡이에서 왼쪽으로 펼쳐진다: 오른쪽 끝은 손잡이 옆, 위쪽은 손잡이 높이 (달력이 너무 낮아지면 그만큼 위로 올린다)
 let PDH_RAF = 0;
 function placeHandle(){
-  PDH_RAF = 0; const h = $("#pdhandle"), m = $("main"), d = $("#pdrawer"); if (!h || !m || innerWidth <= 960) return;
-  const sec = m.querySelector(":scope > section:not([hidden])"), box = [...(sec?.querySelectorAll("article, .mform") || [])].find(x => x.offsetParent) || sec || m, r = m.getBoundingClientRect();
+  PDH_RAF = 0; const h = $("#pdhandle"), m = $("main"), d = $("#pdrawer"); if (!h || !m) return;
+  const sim = SHARE ? m.querySelector(".sim:not(.post)") : null, ph = sim?.querySelector(".ph"), c1 = sim?.querySelector(".sinfo .card");      // 공유 화면: 휴대폰 윗선 = 오른쪽 흰 상자 윗선
+  if (ph && c1){ const want = innerWidth > 960 ? Math.round(c1.getBoundingClientRect().top - sim.getBoundingClientRect().top) + "px" : ""; if (ph.style.marginTop !== want) ph.style.marginTop = want }
+  if (innerWidth <= 960) return;
+  const sec = m.querySelector(":scope > section:not([hidden])"), box = [...(sec?.querySelectorAll("article, .mform, .empty, .sinfo .card") || [])].find(x => x.offsetParent) || sec || m, r = m.getBoundingClientRect();
   const right = r.right - parseFloat(getComputedStyle(m).paddingRight);          // 내용 상자의 오른쪽 끝
   const left = Math.min(right + 14, innerWidth - (h.offsetWidth || 50) - 8), top = Math.max(Math.round(box.getBoundingClientRect().top), 16);
   h.style.left = left + "px"; h.style.top = top + "px";
