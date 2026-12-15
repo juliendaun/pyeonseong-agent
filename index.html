@@ -450,8 +450,8 @@ body.share .snowman,body.share .cat,body.share .dogwrap,body.share .snbubble,bod
 /* 함께 보기 (컴퓨터): 시안 칸은 한 화면에 들어오고, 넘치는 내용은 그 칸 안에서 넘긴다. 편성표는 그 아래 */
 html:has(body.share){scrollbar-gutter:stable}body.share main{padding-bottom:16px}
 @media(min-width:961px){
-body.share main{padding-top:20px}.sim .ph{position:static;height:calc(100vh - 186px);max-height:820px;min-height:480px;width:clamp(290px,calc((100vh - 186px)*.49),400px)}
-.sim .sinfo{box-sizing:border-box;height:calc(100vh - 186px);max-height:820px;min-height:480px;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:#d5d3cd transparent}
+body.share main{padding-top:44px}.sim .ph{position:static;height:calc(100vh - 210px);max-height:820px;min-height:480px;width:clamp(290px,calc((100vh - 210px)*.49),400px)}
+.sim .sinfo{box-sizing:border-box;padding-top:16px;height:calc(100vh - 210px);max-height:820px;min-height:480px;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:#d5d3cd transparent}
 .igpf .r{gap:16px}.igpf .igav{width:70px;height:70px}.igst{gap:16px;white-space:nowrap}.igst b{font-size:15px}.igst span{font-size:12px}.igpf .nm{white-space:nowrap;font-size:13px}
 .sim:not(.post) .sinfo>.s{margin-bottom:12px;font-size:13px}.sim:not(.post) .sinfo>h2{font-size:20px}.sinfo .simcat{margin-bottom:12px}.sinfo .simcat button{padding:5px 13px;font-size:13px}
 .sinfo .card:has(.srow){padding:10px 16px 4px;border-radius:14px}.sinfo .card:has(.srow)+.card{margin-top:10px}.sinfo .shead{font-size:14px;padding:0 2px 7px}
@@ -2503,8 +2503,6 @@ $("#pdback").addEventListener("click", () => drawOpen(false));
 let PDH_RAF = 0;
 function placeHandle(){
   PDH_RAF = 0; const h = $("#pdhandle"), m = $("main"), d = $("#pdrawer"); if (!h || !m) return;
-  const sim = SHARE ? m.querySelector(".sim:not(.post)") : null, ph = sim?.querySelector(".ph"), c1 = sim?.querySelector(".sinfo .card");      // 공유 화면: 휴대폰 윗선 = 오른쪽 흰 상자 윗선
-  if (ph && c1){ const want = innerWidth > 960 ? Math.round(c1.getBoundingClientRect().top - sim.getBoundingClientRect().top) + "px" : ""; if (ph.style.marginTop !== want) ph.style.marginTop = want }
   if (innerWidth <= 960) return;
   const sec = m.querySelector(":scope > section:not([hidden])"), box = [...(sec?.querySelectorAll("article, .mform, .empty, .sinfo .card") || [])].find(x => x.offsetParent) || sec || m, r = m.getBoundingClientRect();
   const right = r.right - parseFloat(getComputedStyle(m).paddingRight);          // 내용 상자의 오른쪽 끝
