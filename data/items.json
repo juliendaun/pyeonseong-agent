@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T10:07+09:00",
+ "generated_at": "2026-12-15T11:21+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -29367,6 +29367,58 @@
    "d_day": 66,
    "decision": null,
    "reason_v": "2026-12-11"
+  },
+  {
+   "id": "1a27774a288a0f58",
+   "source": "gmail",
+   "subject": "이드리스 엘바 신작! '볼라' 2027년 2월 26일(금) 공개 확정 & 첫 스틸 공개!",
+   "sender": "Apple TV <press@eye-scream.co.kr>",
+   "received_at": "2026-12-15T11:07:41+09:00",
+   "n_images": 0,
+   "n_web": 13,
+   "scored_at": "2026-12-15T11:21+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "볼라 (Bola)",
+   "publisher": "Apple TV",
+   "key_date": "2027-02-26",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "Apple TV",
+   "summary": "이드리스 엘바가 주연과 연출을 맡은 Apple Original Films 심리 스릴러 '볼라'가 2027년 2월 26일 Apple TV 공개를 확정하고 첫 스틸을 공개함. 운미 모사쿠와 찰리 콕스가 함께 출연하고 닐 라뷰트의 희곡이 원작임.",
+   "reason": "이드리스 엘바 신작이지만 공개가 아직 멀어 나중에 다룰 소재",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "공개까지 두 달 넘게 남아 지금 소개하기엔 이름"
+    },
+    "buzz": {
+     "score": 18,
+     "reason": "이드리스 엘바가 주연과 연출을 맡아 주목도가 높음"
+    },
+    "experience": {
+     "score": 22,
+     "reason": "Apple TV로 공개되는 OTT 작품이지만 구독이 필요함"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸 다운로드 링크는 있으나 사용 조건이 명시되지 않음"
+    },
+    "save_share": {
+     "score": 12,
+     "reason": "스릴러 팬에게는 공유할 만하지만 공개가 멀어 저장 동기가 약함"
+    }
+   },
+   "bonus": [],
+   "total": 58,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": 73
   },
   {
    "id": "1a233d6544c2dfd6",
