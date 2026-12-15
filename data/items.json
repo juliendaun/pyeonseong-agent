@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T08:41+09:00",
+ "generated_at": "2026-12-16T08:53+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -18771,6 +18771,58 @@
    "decision": null
   },
   {
+   "id": "1a27c17c565ace11",
+   "source": "gmail",
+   "subject": "[보도자료 / 12월 16일(수) 보도] 경기도박물관, 문화동호회 작품전, 《우리들의 크리스마스》개최",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-16T08:40:08+09:00",
+   "n_images": 3,
+   "n_web": 1,
+   "scored_at": "2026-12-16T08:53+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "전시",
+   "title": "우리들의 크리스마스",
+   "publisher": "경기도박물관(경기문화재단)",
+   "key_date": "2026-12-15",
+   "key_date_type": "오픈",
+   "end_date": "2026-12-27",
+   "deadline": "",
+   "venue": "경기도박물관 사랑방·전시마루 복도",
+   "summary": "경기도박물관 문화동호회 회원들의 민화·규방공예 작품전. 12/15~12/27 열리며 오전 10시~오후 5시 관람, 월요일 휴관. 교육 운영 성과(5개 반 140회, 만족도 94.55점)와 수료식 소식도 함께 실림.",
+   "reason": "아마추어 동호회 작품전이라 독자에게 소개할 매력이 약함",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "지금 열리고 있는 전시이며 곧 끝남"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "동호회 회원 작품이라 화제 요소가 거의 없음"
+    },
+    "experience": {
+     "score": 10,
+     "reason": "박물관 한 곳에서 2주 남짓만 열리는 소규모 전시"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "첨부 사진 3장과 포스터가 있으나 사용 조건은 불명"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "한 번 보고 지나갈 정보"
+    }
+   },
+   "bonus": [],
+   "total": 48,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "저장/공유 부족",
+   "d_day": -1
+  },
+  {
    "id": "1a23901a19eff432",
    "source": "gmail",
    "subject": "<어벤져스: 둠스데이> 드디어 오늘(3일)부터 예매 오픈! 인피니티 비전부터, 4DX, SCREENX, 돌비 시네마까지 특별관에 대한 관심 집중!",
@@ -26643,6 +26695,58 @@
    "miss": "저장/공유 부족",
    "d_day": 3,
    "decision": null
+  },
+  {
+   "id": "1a27c1d2d6679d4a",
+   "source": "gmail",
+   "subject": "[보도자료 / 12월 16일(수) 보도] [세;간] 12호 용인_독립지사의 친정, 요산골 정선생댁 개관",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-16T08:50:03+09:00",
+   "n_images": 1,
+   "n_web": 1,
+   "scored_at": "2026-12-16T08:53+09:00",
+   "rules_version": "0.3",
+   "category": "현장",
+   "kind": "전시",
+   "title": "[세;간] 12호 요산골 정선생댁",
+   "publisher": "경기문화재단",
+   "key_date": "2026-12-19",
+   "key_date_type": "오픈",
+   "end_date": "",
+   "deadline": "",
+   "venue": "요산골 정선생댁(용인시 처인구 이동읍 화산리 263)",
+   "summary": "경기도형 생활문화전시관 [세;간] 12호로 독립운동가 정현숙 지사의 친정인 용인 요산골 정선생댁이 문을 엶. 12/19(토) 오후 2시 개관 행사가 열리고, 가족의 살림살이와 기록, 옛집 공간을 전시함.",
+   "reason": "독립지사 이야기는 흥미롭지만 시골 작은 전시관이라 찾아가기 어려움",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개관 행사가 임박함"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "지역 소규모 생활사 전시관이라 아는 사람만 앎"
+    },
+    "experience": {
+     "score": 5,
+     "reason": "용인 외곽의 가정집 전시관이라 직접 가기 어려움"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "첨부 사진 1장이 있으나 사용 조건은 불명"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "관심층이 좁아 한 번 보고 지나갈 정보"
+    }
+   },
+   "bonus": [],
+   "total": 44,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물+스토리",
+   "hot_new": false,
+   "miss": null,
+   "d_day": 3
   },
   {
    "id": "1a25d2826ce70f3e",
