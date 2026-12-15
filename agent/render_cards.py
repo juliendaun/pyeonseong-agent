@@ -22,8 +22,9 @@ WHITE, INK = (255, 255, 255), (20, 20, 20)
 # 글자 위치는 '한글 글자 윗선(top)' 기준. size 는 Pretendard 크기.
 S = {
     # 커버 (두 템플릿 공통, 이전 버전 레이아웃: PSD 화제인물_화제작 vol.36 기준, y 는 그리는 기준점)
-    "cover_title": dict(font="Bold", size=110, track=-0.025, y=854, leading=123, width=880),
-    "cover_sub": dict(font="SemiBold", size=44, track=-0.04, y=1124, width=1000),
+    # 12/15 커버 순서: 서브카피(위) → 큰 제목 → 로고. last_top = 제목 마지막 줄 글자 윗선, gap = 서브 윗선과 제목 첫 줄 윗선 사이
+    "cover_title": dict(font="Bold", size=110, track=-0.025, last_top=1060, leading=128, width=880),
+    "cover_sub": dict(font="SemiBold", size=42, track=-0.04, gap=88, width=1000),
     "cover_logo_y": 1221,
     "cover_credit": dict(font="Regular", size=20, right=1040, y=1296),
     "badge": dict(x=60, y=60, h=74, size=30, track=-0.017, pad_l=50, pad_r=33),
@@ -363,13 +364,14 @@ def render_cover(c):
     d = ImageDraw.Draw(cv)
     t, sb = S["cover_title"], S["cover_sub"]
     ft, fs = spec_font(t), spec_font(sb)
-    y = t["y"]
-    for ln in split_title(c["cover_title"], ft, t["track"], t["width"])[:2]:
-        draw_tracked(d, ((W - text_width(ln, ft, t["track"])) / 2, y), ln, ft, t["track"], WHITE)
-        y += t["leading"]
+    # 12/15: 서브카피 → 큰 제목 → 로고 순서. 제목 마지막 줄을 로고 위에 맞추고 위로 쌓는다 (한 줄이면 서브도 함께 내려온다)
+    lines = split_title(c["cover_title"], ft, t["track"], t["width"])[:2]
+    top = t["last_top"] - t["leading"] * (len(lines) - 1)
     sub = c.get("cover_sub_line") or ""
     if sub:
-        draw_tracked(d, ((W - text_width(sub, fs, sb["track"])) / 2, sb["y"]), sub, fs, sb["track"], WHITE)
+        put(d, (W - text_width(sub, fs, sb["track"])) / 2, top - sb["gap"], sub, fs, sb["track"], WHITE)
+    for i, ln in enumerate(lines):
+        put(d, (W - text_width(ln, ft, t["track"])) / 2, top + t["leading"] * i, ln, ft, t["track"], WHITE)
     logo(cv, 0, S["cover_logo_y"], center=True)
     who = (c.get("cover_credit") or "").replace("©", "").strip() or credit_label(c)
     if c.get("template") == "new":                  # 12/10: 신작은 커버도 오른쪽 위 (모든 장 같은 자리)
