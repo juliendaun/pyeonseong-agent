@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T06:54+09:00",
+ "generated_at": "2026-12-16T08:22+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -12244,6 +12244,58 @@
    "decision": null
   },
   {
+   "id": "1a27bd52d40eee13",
+   "source": "gmail",
+   "subject": "<머지않아, 이별입니다> “첫 촬영 날부터 오열하느라 머리 아팠다”는 메구로 렌, 비하인드 공개!",
+   "sender": "\"(주)미디어캐슬\" <press@ziness.com>",
+   "received_at": "2026-12-16T07:31:40+09:00",
+   "n_images": 0,
+   "n_web": 61,
+   "scored_at": "2026-12-16T08:22+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "머지않아, 이별입니다",
+   "publisher": "미디어캐슬",
+   "key_date": "2026-12-02",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "오세이사 미키 타카히로 감독의 감성 판타지 드라마. 하마베 미나미 메구로 렌 주연으로 실제 장례식장 촬영과 메구로 렌의 오열 연기 비하인드 공개. 12/2 개봉 후 상영 중.",
+   "reason": "오세이사 감독 신작이 상영 중이라 지금 권하기 좋은 영화",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개봉 2주 지났지만 아직 상영 중"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "오세이사 감독과 메구로 렌 팬층이 뚜렷하고 동시기 개봉작 1위"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 상영 중이나 상영관이 줄어드는 시기"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 스틸 다운로드 가능하나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "눈물 영화로 관심 있는 사람에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 68,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -14
+  },
+  {
    "id": "1a234f74ba7e2cf5",
    "source": "gmail",
    "subject": "<머지않아, 이별입니다> 오늘 개봉 기념, 세대별 관람 포인트 공개! #2030 오늘의 소중함 #4050 아름다운 이별",
@@ -15531,6 +15583,63 @@
    "d_day": -7,
    "decision": null,
    "reason_v": "2026-12-11b"
+  },
+  {
+   "id": "1a27bf509ab26663",
+   "source": "gmail",
+   "subject": "<유 캔 씨 에브리씽> 아만다 사이프리드 출연 화제! '드롭아웃'에 이어 다시 한번 홈즈로 변신! 파격적인 연기에 이목 집중!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-16T07:45:55+09:00",
+   "n_images": 0,
+   "n_web": 71,
+   "scored_at": "2026-12-16T08:22+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "유 캔 씨 에브리씽",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2026-12-09",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "A24 제작, 네이선 필더 감독의 엘리자베스 홈즈 다큐멘터리로, '드롭아웃'에서 홈즈를 연기한 아만다 사이프리드가 본인으로 출연해 홈즈를 다시 연기함. 각종 비평가상을 받았고 이동진 평론가 2026 외국영화 BEST 10 5위에 오름. 12월 9일 개봉해 상영 중.",
+   "reason": "이동진이 꼽은 올해의 영화로 상영 중이라 지금 바로 권하기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 1주 차로 상영 중"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "해외 연말 리스트 1위와 비평가상 다수 수상"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장에서 상영 중"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "본문 이미지와 포스터는 있으나 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "연말 꼭 볼 영화로 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 10,
+     "rule": "3MC·코치가 참여하거나 언급 가능 (예: 이동진이 평한 감독의 신작)"
+    }
+   ],
+   "total": 98,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -7
   },
   {
    "id": "1a257ea5686828e4",
@@ -20092,6 +20201,63 @@
    "decision": null
   },
   {
+   "id": "1a27bf753cc92611",
+   "source": "gmail",
+   "subject": "오늘 전 세계 최초 개봉 <듄: 파트 3> 압도적 스케일 예고하는 최후의 결전 포스터 공개!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-16T08:08:58+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-16T08:22+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "드니 빌뇌브 감독 듄 3부작 완결편이 북미보다 먼저 한국에서 개봉하며 최후의 결전 포스터를 공개했다. 사전 예매 40만 장을 넘어 전작 기록을 깼고 같은 날 저녁 7시 이동진의 파이아키아 심층 리뷰가 나온다.",
+   "reason": "이동진 리뷰까지 붙은 연말 최대 블록버스터라 바로 다룰 만해요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 당일이라 지금이 소개하기 가장 좋은 때"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "사전 예매 40만 장으로 시리즈 최고 기록을 낸 대형 IP"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장과 IMAX에서 누구나 볼 수 있음"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터와 스틸 다운로드 링크는 있지만 사용 조건이 따로 적혀 있지 않음"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말에 같이 볼 영화로 저장하고 공유하기 좋음"
+    }
+   },
+   "bonus": [
+    {
+     "points": 10,
+     "rule": "3MC·코치가 참여하거나 언급 가능 (예: 이동진이 평한 감독의 신작)"
+    }
+   ],
+   "total": 100,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 0
+  },
+  {
    "id": "1a22fc3b4e6178e9",
    "source": "gmail",
    "subject": "<어벤져스: 둠스데이> 이것만 알면 관람 준비 끝! 모든 세계의 위협 ‘인커전’부터 베일에 싸인 최강 빌런 ‘닥터 둠’, 세대와 세계관을 초월한 히어로들의 만남까지!",
@@ -22154,6 +22320,63 @@
    "miss": null,
    "d_day": 0,
    "decision": null
+  },
+  {
+   "id": "1a27bf49ca5aa2f0",
+   "source": "gmail",
+   "subject": "<어벤져스: 둠스데이> 드디어 오늘 개봉 & 한국 팬만을 위한 로버트 다우니 주니어의 스페셜 그리팅 공개! \"한국 팬분들의 에너지와 열정은 그야말로 독보적!\" 본격적인 흥행 돌풍 시작되다!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-16T08:05:57+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-16T08:22+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "사전 예매량 150만 장을 돌파한 어벤져스: 둠스데이가 전 세계 최초 개봉. 닥터 둠으로 돌아온 로버트 다우니 주니어의 한국 팬 대상 스페셜 그리팅 영상 공개.",
+   "reason": "예매 150만 장 마블 대작이 막 개봉해 지금 꼭 다룰 소재",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 당일"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "사전 예매 150만 장 돌파한 초대형 IP"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장에서 바로 관람 가능"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 스틸 다운로드가 풍부하나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "친구에게 같이 보러 가자고 보낼 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 97,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 0
   },
   {
    "id": "1a234f825462c806",
@@ -27477,6 +27700,59 @@
    "decision": null
   },
   {
+   "id": "1a27bf507c950790",
+   "source": "gmail",
+   "subject": "<앵그리버드 3: 버드 아일랜드를 지켜라!> 지수 OST 챌린지 완벽 마스터한 춤신춤'새'! 12/19(토)·12/20(일) 코스튬 이벤트까지! 개봉 앞두고 열일 행보!",
+   "sender": "\"롯데엔터테인먼트\" <press@lotteent.co.kr>",
+   "received_at": "2026-12-16T07:45:54+09:00",
+   "n_images": 0,
+   "n_web": 67,
+   "scored_at": "2026-12-16T08:22+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "앵그리버드 3: 버드 아일랜드를 지켜라!",
+   "publisher": "롯데엔터테인먼트",
+   "key_date": "2026-12-24",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장 (코스튬 이벤트: 스타필드하남·메가박스 하남스타필드 12/19, 용산아이파크몰·챔피언1250X 용산점 12/20)",
+   "summary": "지수가 작사에 참여한 OST 'Sun Showers' 챌린지 영상 공개. 12/19 하남, 12/20 용산에서 레드·실버 코스튬 이벤트가 열림. 12월 24일 개봉하는 전체관람가 가족 애니메이션.",
+   "reason": "개봉 임박한 크리스마스 가족 영화라 주말 이벤트까지 엮기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 1주일 남짓 남았고 이벤트도 이번 주말"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "익숙한 IP에 지수 OST 참여 화제"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 개봉에 쇼핑몰 코스튬 이벤트까지 열림"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸은 있으나 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "아이 있는 가족이 크리스마스 계획으로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 84,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "reason_v": "2026-12-11b",
+   "d_day": 8
+  },
+  {
    "id": "1a23a32168849692",
    "source": "gmail",
    "subject": "<앵그리버드 3: 버드 아일랜드를 지켜라!>부터 <어벤져스: 둠스데이> <듄: 파트 3>까지! 12월 극장가는 블록버스터가 점령한다!",
@@ -29375,6 +29651,115 @@
    "decision": null
   },
   {
+   "id": "1a27bf4b4430463e",
+   "source": "gmail",
+   "subject": "<쥬만지: 오픈 월드> “지금까지 찍은 영화 중 제일 마음에 든다!” 잭 블랙의 이유 있는 자신감! 배우들의 직접 밝힌 NEW 포인트에 기대감 폭발!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-16T07:45:33+09:00",
+   "n_images": 0,
+   "n_web": 46,
+   "scored_at": "2026-12-16T08:22+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "쥬만지: 오픈 월드",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2027-01-13",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "드웨인 존슨·잭 블랙·케빈 하트·카렌 길런이 다시 모인 쥬만지 시리즈 신작으로, 배우 인터뷰를 통해 현실로 넓어진 무대와 영혼 체인지 등 관람 포인트를 공개. 2027년 1월 13일 개봉. 본문 일부(시놉시스·고질라 안내)는 다른 작품 내용이 잘못 섞여 있음.",
+   "reason": "누구나 아는 대형 IP 신작이라 새해 첫 볼거리로 소개하기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "개봉까지 약 4주 남음"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "글로벌 흥행 20억 달러 시리즈에 톱스타 출연"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터·스틸 다운로드는 있으나 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "새해 가족·친구와 함께 볼 영화 목록에 넣을 만함"
+    }
+   },
+   "bonus": [],
+   "total": 80,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 28
+  },
+  {
+   "id": "1a27bf4522ea8d11",
+   "source": "gmail",
+   "subject": "<더 스팟> 1월 13일 디즈니+ 공개 확정! 하나의 사고, 엇갈리는 진실! A24의 고강도 심리 스릴러 탄생! 메인 포스터&예고편 공개!",
+   "sender": "\"디즈니+\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-16T08:05:39+09:00",
+   "n_images": 0,
+   "n_web": 38,
+   "scored_at": "2026-12-16T08:22+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "더 스팟",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2027-01-13",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "디즈니+",
+   "summary": "A24 제작 심리 스릴러로 클레어 데인즈와 이완 맥그리거 주연. 교통사고 연루 의심 속에 흔들리는 부부 이야기로 2027년 1월 13일 디즈니+ 공개 확정과 함께 메인 포스터와 예고편 공개.",
+   "reason": "A24에 클레어 데인즈와 이완 맥그리거라 OTT로 누구나 볼 수 있어요",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "공개까지 D-28"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "A24 제작에 에미상 배우들 출연"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "디즈니+에서 누구나 시청 가능"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 사진자료 링크는 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "스릴러 좋아하는 사람에게 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 77,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 28
+  },
+  {
    "id": "1a272c5ee968ab13",
    "source": "gmail",
    "subject": "<쥬만지: 오픈 월드> 드웨인 존슨, 엄마가 된 사연은?! 상상 초월 영혼 체인지 & 스펙터클 액션의 완벽 시너지, 보도스틸 전격 공개!",
@@ -29533,6 +29918,58 @@
    "d_day": 28,
    "decision": null,
    "reason_v": "2026-12-11"
+  },
+  {
+   "id": "1a27bf527172a98f",
+   "source": "gmail",
+   "subject": "<웨어울프> \"내가 만들 수 있는 가장 어두운 공포영화에 대한 답\" 호러 거장 로버트 에거스 고백에 국내 호러 팬들 “오히려 좋아” 열광",
+   "sender": "\"유니버설 픽쳐스\" <press@two-rabbit.co.kr>",
+   "received_at": "2026-12-16T08:06:33+09:00",
+   "n_images": 0,
+   "n_web": 24,
+   "scored_at": "2026-12-16T08:22+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "웨어울프",
+   "publisher": "유니버설 픽쳐스",
+   "key_date": "2027-01-13",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "'더 위치'·'노스페라투'를 만든 로버트 에거스 감독의 14세기 늑대인간 고딕 호러. 애런 존슨·윌렘 대포·릴리 로즈 뎁 출연. 청소년 관람불가, 2027년 1월 13일 개봉. 해외 평단 호평과 국내 호러 팬 반응 소개.",
+   "reason": "에거스 감독 신작이라 호러 팬층에는 확실하지만 대중성은 제한적",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "개봉까지 약 4주 남음"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "이름난 호러 감독과 유명 배우진"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉 예정"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진자료·포스터 다운로드는 있으나 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "청불 호러라 장르 팬에게만 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 72,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 28
   },
   {
    "id": "1a271a522b8615f5",
@@ -30961,6 +31398,58 @@
    "reason_v": "2026-12-11b"
   },
   {
+   "id": "1a27bf574b0a4f2f",
+   "source": "gmail",
+   "subject": "<국제시장2>부터 [천천히 강렬하게][현혹]까지! 올겨울 콘텐츠는 ‘1900년대’가 대세!",
+   "sender": "\"CJ ENM/CJ ENM STUDIOS JK FILM\" <press@two-rabbit.co.kr>",
+   "received_at": "2026-12-16T08:06:53+09:00",
+   "n_images": 0,
+   "n_web": 24,
+   "scored_at": "2026-12-16T08:22+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "국제시장2",
+   "publisher": "CJ ENM",
+   "key_date": "",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "윤제균 감독, 이성민·강하늘 주연 '국제시장2'가 2027년 1월(설 연휴 겨냥) 개봉 예정. 넷플릭스 '천천히 강렬하게', 디즈니+ '현혹' 등 1900년대 배경 시대극 열풍과 함께 소개하는 트렌드형 보도자료. 정확한 개봉일은 아직 없음.",
+   "reason": "천만 영화 속편이지만 개봉일이 아직 없어 날짜가 잡히면 다루기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 10,
+     "reason": "1월 개봉이라고만 해 정확한 날이 없음"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "1,427만 전작의 속편에 이성민 강하늘 주연"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉 예정"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "런칭 포스터·예고편은 있으나 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "시대극 트렌드 묶음이라 관심 있는 사람에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 72,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
+  },
+  {
    "id": "1a25d0b658202448",
    "source": "gmail",
    "subject": "<국제시장2> 이성민X강하늘, 새로운 ‘국민부자’ 탄생! 2027년 1월 개봉 확정 & 티저 예고편 공개!",
@@ -31609,6 +32098,58 @@
    "miss": "시의성 부족",
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a27bd52bc32ec69",
+   "source": "gmail",
+   "subject": "<반지의 제왕: 골룸 사냥> \"원정대 이전에 사냥이 있었다\" 2027년 12월 개봉 확정 & 티저 예고편 공개!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-16T07:31:40+09:00",
+   "n_images": 0,
+   "n_web": 36,
+   "scored_at": "2026-12-16T08:22+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "반지의 제왕: 골룸 사냥",
+   "publisher": "워너브러더스코리아",
+   "key_date": "",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "반지의 제왕 프리퀄 실사 영화로 앤디 서키스가 연출과 주연을 맡고 이안 맥켈런 일라이저 우드 등이 귀환. 2027년 12월 국내 개봉 확정과 함께 티저 예고편 공개(북미 2027-12-17).",
+   "reason": "초대형 IP지만 개봉이 1년이나 남아 지금은 이른 소식",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "2027년 12월 개봉이라 D-31 이상"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "반지의 제왕 신작에 원년 배우 귀환"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "전국 개봉 예정이지만 지금은 예고편만 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진자료 링크는 있으나 사용 조건 불명이고 일부는 미디어패스 사이트"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "팬들에게는 공유할 만한 티저"
+    }
+   },
+   "bonus": [],
+   "total": 60,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
   },
   {
    "id": "1a22fc29ba259d62",
@@ -38893,6 +39434,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a27bc09155c06c4",
+   "source": "gmail",
+   "subject": "Your New Favorite Song Might Be A.I.",
+   "sender": "The New Yorker Daily <newyorker@newsletter.newyorker.com>",
+   "received_at": "2026-12-15T22:09:06+00:00",
+   "n_images": 0,
+   "n_web": 52,
+   "scored_at": "2026-12-16T08:22+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Your New Favorite Song Might Be A.I.",
+   "publisher": "The New Yorker",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "뉴요커 데일리 뉴스레터로 AI 작곡이 음악 산업에 미치는 영향을 다룬 존 시브룩의 기사와 연말 결산 링크를 소개.",
+   "reason": "해외 매체 구독 뉴스레터라 보도자료가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
