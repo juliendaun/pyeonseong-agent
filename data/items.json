@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T08:26+09:00",
+ "generated_at": "2026-12-16T08:37+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -33203,6 +33203,58 @@
    "hot_new": false,
    "miss": null,
    "decision": null,
+   "d_day": null
+  },
+  {
+   "id": "1a27c0b17d27c819",
+   "source": "gmail",
+   "subject": "[보도자료 / 12월 16일(수) 보도] 경기도어린이박물관, 느린 학습 어린이를 위한  <박물관 그림책 상자> 키트 제작",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-16T08:30:14+09:00",
+   "n_images": 6,
+   "n_web": 1,
+   "scored_at": "2026-12-16T08:37+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "박물관 그림책 상자",
+   "publisher": "경기문화재단 경기도어린이박물관",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "경기도어린이박물관",
+   "summary": "경기도어린이박물관이 제1회 창작 그림책 공모전 대상작 김중석 작가의 <몬스터 미술관>을 활용해 느린 학습 어린이를 위한 그림책 만들기 키트(노트, 스탬프 4종, 잉크 패드 4종, 펜)를 제작했고 경기도 내 초등학교 특수학급의 신청을 받아 연내 배송할 예정",
+   "reason": "특수학급에만 배송하는 키트라 일반 독자가 경험할 수 없음",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "일반에 공개되는 날짜가 없는 기관 사업 소식"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "공모전 당선작을 활용한 소규모 교육 키트"
+    },
+    "experience": {
+     "score": 0,
+     "reason": "경기도 초등 특수학급에만 배포해 일반 독자는 받을 수 없음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "첨부 사진 6장은 있으나 사용 조건이 적혀 있지 않음"
+    },
+    "save_share": {
+     "score": 0,
+     "reason": "독자가 저장하거나 공유할 이유가 없음"
+    }
+   },
+   "bonus": [],
+   "total": 16,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
    "d_day": null
   },
   {
