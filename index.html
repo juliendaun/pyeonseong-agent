@@ -825,32 +825,47 @@ body.planon:not(.share) main{max-width:1480px;padding-bottom:12px}body.planon .t
   box-shadow:0 0 0 1px var(--line),0 28px 70px rgba(20,28,40,.20),0 4px 14px rgba(20,28,40,.06);transform-origin:var(--pdox,100%) var(--pdoy,24px);
   opacity:0;transform:translateX(10px) scale(.94);visibility:hidden;pointer-events:none;transition:opacity .18s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;z-index:80;display:flex;flex-direction:column}
 #pdrawer.on{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:opacity .16s ease,transform .32s cubic-bezier(.2,.9,.25,1.02),visibility 0s}
-#pdrawer .pdin{flex:1;min-height:0;overflow-y:auto;padding:14px 22px 22px}
+#pdrawer .pdin{flex:1;min-height:0;overflow-y:auto;padding:18px 20px 16px}
 #pdrawer .pdin .pcal{margin:0}
-#pdrawer .pdbar{display:flex;align-items:center;gap:10px;padding:12px 16px 0 22px}
-#pdrawer .pdbar .sp{flex:1}
-#pdrawer .pdbar a,#pdrawer .pdbar button{border:0;background:none;font:inherit;font-size:13px;color:var(--sub);cursor:pointer;padding:6px 8px;border-radius:8px;text-decoration:none}
-#pdrawer .pdbar a:hover,#pdrawer .pdbar button:hover{background:#eceff3;color:#1b2a3a}
-#pdrawer .pdbar .x{font-size:18px;line-height:1}
-#pdhandle{position:fixed;left:auto;right:8px;top:160px;z-index:81;width:50px;padding:8px 0 12px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.92);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink2);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:9px;
-  box-shadow:0 1px 2px rgba(20,28,40,.05),0 8px 22px rgba(20,28,40,.08);letter-spacing:2px;transition:border-color .18s,box-shadow .18s,transform .18s,background .18s}
-#pdhandle .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--blue-bg);color:var(--blue);transition:background .18s,color .18s}
-#pdhandle .ic svg{width:18px;height:18px}
+/* 아래 줄: 왼쪽 안내, 오른쪽 '편성표 탭에서 편집하기' (닫기는 손잡이의 ✕ 가 맡는다) */
+#pdrawer .pdfoot{display:flex;align-items:center;gap:14px;padding:12px 20px 14px;border-top:1px solid var(--line);background:rgba(255,255,255,.75)}
+#pdrawer .pdfoot .hint{flex:1;font-size:12.5px;color:var(--faint)}
+#pdrawer .pdfoot.ro .hint{visibility:hidden}
+#pdrawer .pdgo{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink2);font-size:13px;font-weight:700;text-decoration:none;
+  box-shadow:0 1px 2px rgba(20,28,40,.05);transition:border-color .15s,color .15s,box-shadow .15s,transform .15s}
+#pdrawer .pdgo svg{width:15px;height:15px;color:var(--blue)}
+#pdrawer .pdgo .ar{color:var(--faint);transition:transform .15s,color .15s}
+#pdrawer .pdgo:hover{border-color:#bccbf0;color:var(--blue);box-shadow:0 4px 14px rgba(47,95,208,.14);transform:translateY(-1px)}
+#pdrawer .pdgo:hover .ar{transform:translateX(3px);color:var(--blue)}
+#pdrawer .mclose{display:none;border:0;background:#eceff3;color:var(--ink2);font:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:11px;cursor:pointer}
+/* 편성표 손잡이: 파란 유리 버튼 (반투명, 위쪽 빛 반사, 아래쪽 그림자로 입체감) */
+#pdhandle{position:fixed;left:auto;right:8px;top:160px;z-index:81;width:52px;padding:9px 0 11px;border:1px solid rgba(255,255,255,.38);border-radius:18px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(165deg,rgba(104,146,255,.78) 0%,rgba(58,104,222,.80) 48%,rgba(38,74,178,.86) 100%);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  color:#fff;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:9px;letter-spacing:2px;text-shadow:0 1px 2px rgba(10,30,90,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 6px rgba(10,30,100,.28),0 10px 24px -6px rgba(47,95,208,.55),0 3px 8px rgba(20,28,40,.12);
+  transition:box-shadow .2s,transform .2s cubic-bezier(.2,.8,.2,1),filter .2s}
+#pdhandle::before{content:"";position:absolute;inset:0 0 auto 0;height:52%;border-radius:18px 18px 40% 40%/18px 18px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0));pointer-events:none;z-index:-1}
+#pdhandle .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:rgba(255,255,255,.20);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.18),0 2px 6px rgba(10,30,100,.18);transition:background .2s}
+#pdhandle .ic svg{width:18px;height:18px;filter:drop-shadow(0 1px 1px rgba(10,30,90,.3))}
 #pdhandle .v{writing-mode:vertical-rl;text-orientation:upright}
-#pdhandle .chev{width:14px;height:14px;color:var(--faint);transition:transform .25s,color .18s}
-#pdhandle:hover{border-color:#c9d6f3;transform:translateX(-2px);box-shadow:0 1px 2px rgba(20,28,40,.05),0 12px 28px rgba(47,95,208,.16)}
-#pdhandle:hover .ic,#pdrawer.on+#pdhandle .ic{background:var(--blue);color:#fff}
-#pdhandle:hover .chev{color:var(--blue)}
-#pdrawer.on+#pdhandle{border-color:#c9d6f3;background:#fff;color:var(--blue)}
-#pdrawer.on+#pdhandle .chev{transform:rotate(180deg);color:var(--blue)}
-#pdhandle:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#pdhandle .st{position:relative;display:grid;place-items:center;width:24px;height:24px;border-radius:999px;background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:background .2s}
+#pdhandle .st svg{position:absolute;width:13px;height:13px;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+#pdhandle .xic{opacity:0;transform:rotate(-90deg) scale(.6)}
+#pdhandle:hover{transform:translate(-2px,-1px);filter:brightness(1.07) saturate(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 6px rgba(10,30,100,.28),0 16px 30px -8px rgba(47,95,208,.65),0 4px 10px rgba(20,28,40,.14)}
+#pdhandle:hover .ic{background:rgba(255,255,255,.28)}
+#pdhandle:active{transform:translate(-1px,0) scale(.98)}
+#pdrawer.on+#pdhandle{background:linear-gradient(165deg,rgba(78,118,236,.84),rgba(34,66,168,.90));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 2px 8px rgba(10,30,100,.30),0 6px 16px -6px rgba(47,95,208,.55)}
+#pdrawer.on+#pdhandle .st{background:rgba(255,255,255,.26)}
+#pdrawer.on+#pdhandle .chev{opacity:0;transform:rotate(90deg) scale(.6)}
+#pdrawer.on+#pdhandle .xic{opacity:1;transform:none}
+#pdhandle:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 body.wait #pdrawer,body.wait #pdback,body.wait #pdhandle,body.planon #pdrawer,body.planon #pdback,body.planon #pdhandle{display:none}
 #pdrawer[hidden],#pdrawer[hidden]+#pdhandle{display:none}
 @media(max-width:960px){#pdrawer{top:auto;left:0;right:0;bottom:0;width:100vw;height:88vh;max-height:none;border-radius:18px 18px 0 0;transform-origin:50% 100%;transform:translateY(24px)}
-  #pdrawer .pdin{padding:12px 10px 20px}#pdrawer .pdbar{padding:10px 12px 0}
+  #pdrawer .pdin{padding:12px 10px 12px}#pdrawer .pdfoot{padding:10px 12px 14px}#pdrawer .pdfoot .hint{display:none}#pdrawer .pdfoot .go{flex:1}#pdrawer .mclose{display:block}
   #pdhandle{left:14px!important;right:auto;top:auto!important;bottom:18px;width:auto;flex-direction:row;padding:7px 16px 7px 7px;border-radius:999px;letter-spacing:.5px}#pdhandle .v{writing-mode:horizontal-tb}
-  #pdhandle .ic{width:30px;height:30px;border-radius:999px}#pdhandle .chev{display:none}
+  #pdhandle .ic{width:30px;height:30px;border-radius:999px}#pdhandle::before{border-radius:999px 999px 0 0}#pdhandle .st{display:none}
   #pdrawer.on+#pdhandle{display:none}}
 @media print{#pdrawer,#pdback,#pdhandle{display:none!important}}
 @media print{@page{size:A4 landscape;margin:8mm}body.planon header,body.planon .tabsbar,body.planon #tabhelp,body.planon .ptray,body.planon .mtabs,body.planon #snow,body.planon svg,body.planon .dogwrap,body.planon #toast,body.planon .pday .new{display:none!important}
@@ -1069,8 +1084,8 @@ body.planon main{max-width:none;padding:0}body.planon .pl{display:block}html,bod
   <section id="rules" class="rules" hidden></section>
 </main>
 <div id="pdback"></div>
-<aside id="pdrawer" hidden aria-label="월간 편성표"><div class="pdbar"><span class="sp"></span><button type="button" class="x" data-pdclose title="닫기 (Esc)">✕</button></div><div class="pdin"></div></aside>
-<button type="button" id="pdhandle" title="월간 편성표 보기" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2" stroke-width="2.2"/></svg></span><span class="v">편성표</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<aside id="pdrawer" hidden aria-label="월간 편성표"><div class="pdin"></div><div class="pdfoot"><span class="hint">보기 전용이에요. 카드를 옮기거나 고치려면 편성표 탭에서 할 수 있어요.</span><span class="go"></span><button type="button" class="mclose" data-pdclose>닫기</button></div></aside>
+<button type="button" id="pdhandle" title="월간 편성표 보기" aria-label="월간 편성표 열기" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2" stroke-width="2.2"/></svg></span><span class="v">편성표</span><span class="st"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><svg class="xic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></span></button>
 
 <div class="modal" id="pmodal"><form class="box pform" id="pform">
   <h3 id="pfTitle">카드 고치기</h3>
@@ -2463,12 +2478,13 @@ function drawRender(){
   if (!DRAW || d.hidden) return;
   PRO = true; let h; try { h = calHTML() } finally { PRO = false }
   const box = d.querySelector(".pdin"); if (box._h !== h){ box.innerHTML = box._h = h }
-  const bar = d.querySelector(".pdbar"), go = SHARE ? "" : `<a href="#" data-tab="plan">편성표 탭에서 고치기 →</a>`;
-  if (bar._g !== go){ bar.querySelector(".sp").innerHTML = go; bar._g = go }
+  const foot = d.querySelector(".pdfoot"), go = SHARE ? "" : `<a href="#" class="pdgo" data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>편성표 탭에서 편집하기<span class="ar">→</span></a>`;
+  foot.classList.toggle("ro", !!SHARE);
+  if (foot._g !== go){ foot.querySelector(".go").innerHTML = go; foot._g = go }
 }
 function drawOpen(on){
   DRAW = on; $("#pdrawer").classList.toggle("on", on); $("#pdback").classList.toggle("on", on);
-  $("#pdhandle").setAttribute("aria-expanded", on);
+  $("#pdhandle").setAttribute("aria-expanded", on); $("#pdhandle").setAttribute("aria-label", on ? "월간 편성표 닫기" : "월간 편성표 열기"); $("#pdhandle").title = on ? "닫기 (Esc)" : "월간 편성표 보기";
   if (on) drawRender(); else setTimeout(() => { if (!DRAW){ const x = $("#pdrawer .pdin"); x.innerHTML = x._h = "" } }, 300);      // 닫으면 비워서 편성표 탭 달력과 겹치지 않게
 }
 $("#pdhandle").addEventListener("click", () => drawOpen(!DRAW));
@@ -2482,7 +2498,7 @@ function placeHandle(){
   const right = r.right - parseFloat(getComputedStyle(m).paddingRight);          // 내용 상자의 오른쪽 끝
   const left = Math.min(right + 14, innerWidth - (h.offsetWidth || 50) - 8), top = Math.max(Math.round(box.getBoundingClientRect().top), 16);
   h.style.left = left + "px"; h.style.top = top + "px";
-  const need = d.classList.contains("on") ? (d.querySelector(".pdbar")?.offsetHeight || 0) + (d.querySelector(".pdin")?.scrollHeight || 0) : 560;   // 달력이 다 보이는 높이
+  const need = d.classList.contains("on") ? (d.querySelector(".pdfoot")?.offsetHeight || 0) + (d.querySelector(".pdin")?.scrollHeight || 0) : 560;   // 달력이 다 보이는 높이
   const ptop = Math.max(16, Math.min(top, innerHeight - 16 - need)), pw = Math.min(1080, left - 10 - 16);
   d.style.setProperty("--pdmax", (innerHeight - ptop - 16) + "px");
   d.style.setProperty("--pdtop", ptop + "px"); d.style.setProperty("--pdr", (innerWidth - left + 10) + "px");
