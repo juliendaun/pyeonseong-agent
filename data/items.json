@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T08:52+09:00",
+ "generated_at": "2026-12-15T09:04+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -38071,6 +38071,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a276f581e92616c",
+   "source": "gmail",
+   "subject": " 회원님의 에피소드가 특정 지역에서 차단되었습니다",
+   "sender": "Spotify for Creators <noreply@creators.spotify.com>",
+   "received_at": "2026-12-14T23:48:49+00:00",
+   "n_images": 0,
+   "n_web": 10,
+   "scored_at": "2026-12-15T09:04+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": " 회원님의 에피소드가 특정 지역에서 차단되었습니다",
+   "publisher": "Spotify for Creators",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "라플위클리 딥다이브 ep.23(마도카☆마기카) 에피소드에 Yuki Kajiura의 'Surgam identidem'이 쓰여 권리자 Sony BMG 요청으로 일부 국가에서 차단됨. 음악을 삭제하거나 이의를 제기하지 않으면 차단 상태가 유지됨",
+   "reason": "우리 팟캐스트 저작권 차단 알림이라 소재가 아닌 업무 메일",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
