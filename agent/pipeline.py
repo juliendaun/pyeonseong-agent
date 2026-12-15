@@ -777,6 +777,7 @@ def rerender(item):
         item["card"].update({"template_v": llm.TEMPLATE_VERSION,
                              "slides": [str(Path("data") / p.relative_to(DATA)) for p in slides],
                              "created_at": datetime.now(TZ).isoformat(timespec="seconds")})
+        item["card"].pop("v", None)          # 그림 주소 꼬리표(v)가 옛 값이면 브라우저가 옛 그림을 보여 준다
         print("새 그림 틀로 다시 그림:", item["title"])
     except Exception:
         traceback.print_exc()
@@ -808,6 +809,7 @@ def drop_slide(item, n):
     apply_slide_images(out, slides)
     item["card"].update({"slides": [str(Path("data") / p.relative_to(DATA)) for p in slides],
                          "created_at": datetime.now(TZ).isoformat(timespec="seconds"), "card_error": ""})
+    item["card"].pop("v", None)              # 그림 주소 꼬리표(v)가 옛 값이면 브라우저가 옛 그림을 보여 준다
     item.pop("card_error", None)
     print(f"{n}장 빼고 다시 그림:", item["title"])
     return True
