@@ -2363,7 +2363,7 @@ let PMON = ""; try{ PMON = localStorage.getItem("pyeonseong_plan_month2") || "" 
 if (!/^\d{4}-\d\d$/.test(PMON) || PMON < kst(Date.now()).slice(0, 7)) PMON = kst(Date.now()).slice(0, 7);      // 처음에는 이번 달
 function planLoad(sl){
   PREADY = true; const n = {};
-  for (const [id, v] of Object.entries(sl)) if (id.startsWith("ca1e")) try{ const c = n[id] = JSON.parse(v.note); if (c.c === "rl") c.c = "yt"; if (c.t === "삼프로 릴스") c.t = "유튜브"; c.t = c.t.replace(/^(Vol\.\d+ )SPOTLIGHT$/, "$1화제작/화제인물") }catch{}
+  for (const [id, v] of Object.entries(sl)) if (id.startsWith("ca1e")) try{ const c = n[id] = JSON.parse(v.note); if (c.c === "rl") c.c = "yt"; if (c.t === "삼프로 릴스") c.t = "유튜브"; c.t = c.t.replace(/^(Vol\.\d+ )SPOTLIGHT$/, "$1화제작/화제인물"); if (c.c === "tr" && LANE.some(l => l[0] === "tr" && l[1] === c.t)) c.t = "트라이브 " + c.t }catch{}
   PBASE = {...n};                                        // 기록 장치에 저장된 모습: 저장하지 못하면 여기로 되돌린다
   for (const [id, c] of Object.entries({...PFLY, ...PWAIT})) if (c) n[id] = c; else delete n[id];      // 아직 저장 중인 것은 내 화면이 우선
   PL = n;
@@ -2557,7 +2557,7 @@ addEventListener("keydown", e => { if (e.key === "Escape" && DRAW && !document.q
     if (d.pdel){ if (confirm("이 카드를 지울까요?")) planSave({[d.pdel]: null}); return }
     if (d.pout){ planPut({id: d.pout}, ""); toast("달력에서 뺐어요"); return }
     if (d.pnew) return planEdit(null, d.pnew);
-    if (d.pgh){ const l = slotOf(d.pgh); return planEdit(null, d.pgh, l[0], l[1]) }
+    if (d.pgh){ const l = slotOf(d.pgh); return planEdit(null, d.pgh, l[0], slotTx(l)) }
     if (b.matches(".pc")) return planEdit(d.pc);
     if (d.pfind){                                         // 왼쪽 시안을 누르면 어디에 있는지 보여 주기만 한다. 넣기와 옮기기는 끌어서만
       PSEL = PSEL === d.pfind ? "" : d.pfind; const x = PSRCS.get(PSEL), at = x && Object.values(PL).filter(c => c.d && isSrc(c, x)).map(c => c.d).sort();
