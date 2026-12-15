@@ -818,26 +818,39 @@ body.planon:not(.share) main{max-width:1480px;padding-bottom:12px}body.planon .t
 .pf2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.pfc{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.pfc button{border:1.5px solid transparent;border-radius:999px;background:#f4f4f6;color:#74767f;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.pfc button.on{background:var(--pb);color:var(--pt);border-color:var(--pc)}
 .pform .pfx{display:flex;align-items:center;gap:8px;font-weight:600}.pform .pfx input{width:17px;height:17px}#pfLink .btn{margin-top:14px}.pform .row{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
 @media(max-width:1000px){.pl{grid-template-columns:1fr}.ptray{height:340px;min-height:0}.pcal{overflow-x:auto;padding:18px 16px}.pwd,.pwks{min-width:820px}.phead h2{font-size:22px}}
-/* 편성표 서랍: 왼쪽에 고정된 손잡이를 누르면 시안 위로 펼쳐진다 */
-#pdback{position:fixed;inset:0;background:rgba(20,28,40,.28);opacity:0;pointer-events:none;transition:opacity .25s;z-index:79}
+/* 편성표 패널: 첫 카드 오른쪽 위 모서리 옆 손잡이를 누르면, 손잡이에서 왼쪽으로 펼쳐진다 (위치는 placeHandle 이 --pd* 로 정한다) */
+#pdback{position:fixed;inset:0;background:rgba(20,28,40,.16);opacity:0;pointer-events:none;transition:opacity .25s;z-index:79}
 #pdback.on{opacity:1;pointer-events:auto}
-#pdrawer{position:fixed;top:0;bottom:0;left:0;width:min(1080px,calc(100vw - 64px));background:#f7f8fa;box-shadow:0 0 0 1px #e3e6ea,12px 0 40px rgba(20,28,40,.16);transform:translateX(-100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);z-index:80;display:flex;flex-direction:column}
-#pdrawer.on{transform:none}
-#pdrawer .pdin{flex:1;overflow-y:auto;padding:18px 22px 26px}
+#pdrawer{position:fixed;top:var(--pdtop,96px);right:var(--pdr,72px);max-height:var(--pdmax,calc(100vh - 112px));width:var(--pdw,min(1080px,calc(100vw - 96px)));background:#f7f8fa;border-radius:18px;overflow:hidden;
+  box-shadow:0 0 0 1px var(--line),0 28px 70px rgba(20,28,40,.20),0 4px 14px rgba(20,28,40,.06);transform-origin:var(--pdox,100%) var(--pdoy,24px);
+  opacity:0;transform:translateX(10px) scale(.94);visibility:hidden;pointer-events:none;transition:opacity .18s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;z-index:80;display:flex;flex-direction:column}
+#pdrawer.on{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:opacity .16s ease,transform .32s cubic-bezier(.2,.9,.25,1.02),visibility 0s}
+#pdrawer .pdin{flex:1;min-height:0;overflow-y:auto;padding:14px 22px 22px}
 #pdrawer .pdin .pcal{margin:0}
-#pdrawer .pdbar{display:flex;align-items:center;gap:10px;padding:12px 22px 0}
+#pdrawer .pdbar{display:flex;align-items:center;gap:10px;padding:12px 16px 0 22px}
 #pdrawer .pdbar .sp{flex:1}
 #pdrawer .pdbar a,#pdrawer .pdbar button{border:0;background:none;font:inherit;font-size:13px;color:var(--sub);cursor:pointer;padding:6px 8px;border-radius:8px;text-decoration:none}
 #pdrawer .pdbar a:hover,#pdrawer .pdbar button:hover{background:#eceff3;color:#1b2a3a}
 #pdrawer .pdbar .x{font-size:18px;line-height:1}
-#pdhandle{position:fixed;left:auto;right:8px;top:160px;z-index:81;transition:background .15s;width:40px;padding:14px 0;border:0;border-radius:12px;background:#1b2a3a;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:4px 2px 14px rgba(20,28,40,.22);letter-spacing:.5px}
+#pdhandle{position:fixed;left:auto;right:8px;top:160px;z-index:81;width:50px;padding:8px 0 12px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.92);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink2);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:9px;
+  box-shadow:0 1px 2px rgba(20,28,40,.05),0 8px 22px rgba(20,28,40,.08);letter-spacing:2px;transition:border-color .18s,box-shadow .18s,transform .18s,background .18s}
+#pdhandle .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--blue-bg);color:var(--blue);transition:background .18s,color .18s}
+#pdhandle .ic svg{width:18px;height:18px}
 #pdhandle .v{writing-mode:vertical-rl;text-orientation:upright}
-#pdhandle:hover{background:#2c4058}
-#pdrawer.on+#pdhandle{background:#2c4058}
+#pdhandle .chev{width:14px;height:14px;color:var(--faint);transition:transform .25s,color .18s}
+#pdhandle:hover{border-color:#c9d6f3;transform:translateX(-2px);box-shadow:0 1px 2px rgba(20,28,40,.05),0 12px 28px rgba(47,95,208,.16)}
+#pdhandle:hover .ic,#pdrawer.on+#pdhandle .ic{background:var(--blue);color:#fff}
+#pdhandle:hover .chev{color:var(--blue)}
+#pdrawer.on+#pdhandle{border-color:#c9d6f3;background:#fff;color:var(--blue)}
+#pdrawer.on+#pdhandle .chev{transform:rotate(180deg);color:var(--blue)}
+#pdhandle:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 body.wait #pdrawer,body.wait #pdback,body.wait #pdhandle,body.planon #pdrawer,body.planon #pdback,body.planon #pdhandle{display:none}
 #pdrawer[hidden],#pdrawer[hidden]+#pdhandle{display:none}
-@media(max-width:960px){#pdrawer{width:100vw}#pdrawer .pdin{padding:12px 10px 20px}#pdrawer .pdbar{padding:10px 12px 0}
-  #pdhandle{left:14px!important;right:auto;top:auto!important;bottom:18px;width:auto;flex-direction:row;padding:11px 16px;border-radius:999px}#pdhandle .v{writing-mode:horizontal-tb}
+@media(max-width:960px){#pdrawer{top:auto;left:0;right:0;bottom:0;width:100vw;height:88vh;max-height:none;border-radius:18px 18px 0 0;transform-origin:50% 100%;transform:translateY(24px)}
+  #pdrawer .pdin{padding:12px 10px 20px}#pdrawer .pdbar{padding:10px 12px 0}
+  #pdhandle{left:14px!important;right:auto;top:auto!important;bottom:18px;width:auto;flex-direction:row;padding:7px 16px 7px 7px;border-radius:999px;letter-spacing:.5px}#pdhandle .v{writing-mode:horizontal-tb}
+  #pdhandle .ic{width:30px;height:30px;border-radius:999px}#pdhandle .chev{display:none}
   #pdrawer.on+#pdhandle{display:none}}
 @media print{#pdrawer,#pdback,#pdhandle{display:none!important}}
 @media print{@page{size:A4 landscape;margin:8mm}body.planon header,body.planon .tabsbar,body.planon #tabhelp,body.planon .ptray,body.planon .mtabs,body.planon #snow,body.planon svg,body.planon .dogwrap,body.planon #toast,body.planon .pday .new{display:none!important}
@@ -1057,7 +1070,7 @@ body.planon main{max-width:none;padding:0}body.planon .pl{display:block}html,bod
 </main>
 <div id="pdback"></div>
 <aside id="pdrawer" hidden aria-label="월간 편성표"><div class="pdbar"><span class="sp"></span><button type="button" class="x" data-pdclose title="닫기 (Esc)">✕</button></div><div class="pdin"></div></aside>
-<button type="button" id="pdhandle" title="월간 편성표 보기" aria-expanded="false"><span>🗓</span><span class="v">편성표</span></button>
+<button type="button" id="pdhandle" title="월간 편성표 보기" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2" stroke-width="2.2"/></svg></span><span class="v">편성표</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
 
 <div class="modal" id="pmodal"><form class="box pform" id="pform">
   <h3 id="pfTitle">카드 고치기</h3>
@@ -2460,18 +2473,26 @@ function drawOpen(on){
 }
 $("#pdhandle").addEventListener("click", () => drawOpen(!DRAW));
 $("#pdback").addEventListener("click", () => drawOpen(false));
-// 편성표 손잡이: 보도자료 아래 상자의 오른쪽 위 모서리 바로 바깥에 두고, 스크롤해 상자 위쪽이 화면 밖으로 나가면 화면 위쪽에 고정한다
+// 편성표 손잡이: 첫 카드(보도자료 아래 상자)의 오른쪽 위 모서리 바로 옆, 카드 윗선에 맞춘다. 스크롤해 카드 윗선이 화면 밖으로 나가면 화면 위쪽에 고정한다
+// 편성표 패널은 손잡이에서 왼쪽으로 펼쳐진다: 오른쪽 끝은 손잡이 옆, 위쪽은 손잡이 높이 (달력이 너무 낮아지면 그만큼 위로 올린다)
 let PDH_RAF = 0;
 function placeHandle(){
-  PDH_RAF = 0; const h = $("#pdhandle"), m = $("main"); if (!h || !m || innerWidth <= 960) return;
-  const box = m.querySelector(":scope > section:not([hidden])") || m, r = m.getBoundingClientRect();
+  PDH_RAF = 0; const h = $("#pdhandle"), m = $("main"), d = $("#pdrawer"); if (!h || !m || innerWidth <= 960) return;
+  const sec = m.querySelector(":scope > section:not([hidden])"), box = sec?.querySelector(".item") || sec || m, r = m.getBoundingClientRect();
   const right = r.right - parseFloat(getComputedStyle(m).paddingRight);          // 내용 상자의 오른쪽 끝
-  h.style.left = Math.min(right + 12, innerWidth - h.offsetWidth - 8) + "px";
-  h.style.top = Math.max(box.getBoundingClientRect().top, 16) + "px";
+  const left = Math.min(right + 14, innerWidth - (h.offsetWidth || 50) - 8), top = Math.max(Math.round(box.getBoundingClientRect().top), 16);
+  h.style.left = left + "px"; h.style.top = top + "px";
+  const need = d.classList.contains("on") ? (d.querySelector(".pdbar")?.offsetHeight || 0) + (d.querySelector(".pdin")?.scrollHeight || 0) : 560;   // 달력이 다 보이는 높이
+  const ptop = Math.max(16, Math.min(top, innerHeight - 16 - need)), pw = Math.min(1080, left - 10 - 16);
+  d.style.setProperty("--pdmax", (innerHeight - ptop - 16) + "px");
+  d.style.setProperty("--pdtop", ptop + "px"); d.style.setProperty("--pdr", (innerWidth - left + 10) + "px");
+  d.style.setProperty("--pdw", pw + "px"); d.style.setProperty("--pdoy", (top - ptop + 24) + "px");
 }
 const queueHandle = () => { if (!PDH_RAF) PDH_RAF = requestAnimationFrame(placeHandle) };
 addEventListener("scroll", queueHandle, {passive: true}); addEventListener("resize", queueHandle);
 new MutationObserver(queueHandle).observe($("main"), {childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"]});
+new MutationObserver(queueHandle).observe($("#pdrawer"), {childList: true, subtree: true, attributeFilter: ["class"]});
+new ResizeObserver(queueHandle).observe(document.body);                         // 글꼴, 사진이 늦게 들어와 카드가 밀려도 다시 맞춘다
 queueHandle();
 $("#pdrawer").addEventListener("click", e => {
   const b = e.target.closest("[data-pdclose],[data-pmon],[data-sim],[data-goto],[data-tab]"); if (!b) return;
