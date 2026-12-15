@@ -1851,7 +1851,7 @@ function render(){
   Object.entries(total).forEach(([k, n]) => $("#n-" + k).textContent = n);
 
   $("#tabhelp").innerHTML = KEEP ? "지우기 아까운 시안을 모아 두는 곳이에요. <b>📤 꺼내기</b>를 누르면 시안 목록으로 돌아가요." : HELP[TAB] || ""; $("#tabhelp").hidden = !KEEP && !HELP[TAB];
-  $("#filters").hidden = TAB === "plan";      // 필터가 없는 탭도 빈 줄로 두어, 모든 탭의 첫 상자 윗선을 맞춘다
+  $("#filters").hidden = !["pick", "draft", "done"].includes(TAB);      // 필터가 없는 탭(행사, 트라이브, 채점 기준)은 빈 줄을 두지 않고 상자를 바로 올린다
   drawRender();
   const srcList = TAB === "done" ? by.done : by.draft;
   const srcCnt = k => inLane(srcList, k).length + (TAB === "draft" ? inLane(waitList, k).length : 0);
