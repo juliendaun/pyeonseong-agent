@@ -838,34 +838,36 @@ body.planon:not(.share) main{max-width:1480px;padding-bottom:12px}body.planon .t
 #pdrawer .pdgo:hover{border-color:#bccbf0;color:var(--blue);box-shadow:0 4px 14px rgba(47,95,208,.14);transform:translateY(-1px)}
 #pdrawer .pdgo:hover .ar{transform:translateX(3px);color:var(--blue)}
 #pdrawer .mclose{display:none;border:0;background:#eceff3;color:var(--ink2);font:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:11px;cursor:pointer}
-/* 편성표 손잡이: 파란 유리 버튼 (반투명, 위쪽 빛 반사, 아래쪽 그림자로 입체감) */
-#pdhandle{position:fixed;left:auto;right:8px;top:160px;z-index:81;width:52px;padding:9px 0 11px;border:1px solid rgba(255,255,255,.38);border-radius:18px;overflow:hidden;isolation:isolate;
-  background:linear-gradient(165deg,rgba(104,146,255,.78) 0%,rgba(58,104,222,.80) 48%,rgba(38,74,178,.86) 100%);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
-  color:#fff;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:9px;letter-spacing:2px;text-shadow:0 1px 2px rgba(10,30,90,.35);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 6px rgba(10,30,100,.28),0 10px 24px -6px rgba(47,95,208,.55),0 3px 8px rgba(20,28,40,.12);
-  transition:box-shadow .2s,transform .2s cubic-bezier(.2,.8,.2,1),filter .2s}
-#pdhandle::before{content:"";position:absolute;inset:0 0 auto 0;height:52%;border-radius:18px 18px 40% 40%/18px 18px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0));pointer-events:none;z-index:-1}
-#pdhandle .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:rgba(255,255,255,.20);color:#fff;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.18),0 2px 6px rgba(10,30,100,.18);transition:background .2s}
-#pdhandle .ic svg{width:18px;height:18px;filter:drop-shadow(0 1px 1px rgba(10,30,90,.3))}
-#pdhandle .v{writing-mode:vertical-rl;text-orientation:upright}
-#pdhandle .st{position:relative;display:grid;place-items:center;width:24px;height:24px;border-radius:999px;background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:background .2s}
-#pdhandle .st svg{position:absolute;width:13px;height:13px;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+/* 편성표 손잡이: 오늘 날짜가 적힌 작은 탁상 달력 한 장. 빨간 머리(오늘 표시와 같은 색) + 흰 종이 + 겹친 그림자로 입체감 */
+#pdhandle{position:fixed;left:auto;right:8px;top:160px;z-index:81;width:58px;padding:0 0 8px;border:0;border-radius:16px;background:#fff;color:var(--ink);font:inherit;cursor:pointer;
+  display:flex;flex-direction:column;align-items:stretch;
+  box-shadow:0 0 0 1px rgba(17,17,17,.07),0 1px 1px rgba(17,17,17,.04),0 6px 14px -4px rgba(17,17,17,.12),0 18px 32px -14px rgba(17,17,17,.22);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
+#pdhandle .cal{position:relative;display:flex;flex-direction:column;align-items:center;border-radius:16px 16px 0 0;overflow:hidden}
+#pdhandle .mo{align-self:stretch;text-align:center;padding:7px 0 5px;background:linear-gradient(180deg,#f0574c,#d93a2f);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.5px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.08)}
+#pdhandle .mo::before,#pdhandle .mo::after{content:"";position:absolute;top:-3px;width:4px;height:9px;border-radius:3px;background:linear-gradient(180deg,#d9d9d9,#9b9b9b);box-shadow:0 1px 1px rgba(0,0,0,.25)}
+#pdhandle .mo::before{left:15px}#pdhandle .mo::after{right:15px}
+#pdhandle .dd{margin-top:5px;font-size:23px;line-height:1;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+#pdhandle .wd{margin-top:2px;font-size:10.5px;font-weight:600;color:var(--faint)}
+#pdhandle .lb{margin:8px 9px 0;padding-top:8px;border-top:1px dashed #e4e1dc;font-size:11.5px;font-weight:800;letter-spacing:.3px;text-align:center;color:var(--ink2)}
+#pdhandle .st{position:relative;align-self:center;display:grid;place-items:center;width:22px;height:22px;margin-top:6px;border-radius:999px;background:#f3f2ef;color:var(--sub);transition:background .2s,color .2s}
+#pdhandle .st svg{position:absolute;width:12px;height:12px;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
 #pdhandle .xic{opacity:0;transform:rotate(-90deg) scale(.6)}
-#pdhandle:hover{transform:translate(-2px,-1px);filter:brightness(1.07) saturate(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 6px rgba(10,30,100,.28),0 16px 30px -8px rgba(47,95,208,.65),0 4px 10px rgba(20,28,40,.14)}
-#pdhandle:hover .ic{background:rgba(255,255,255,.28)}
-#pdhandle:active{transform:translate(-1px,0) scale(.98)}
-#pdrawer.on+#pdhandle{background:linear-gradient(165deg,rgba(78,118,236,.84),rgba(34,66,168,.90));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 2px 8px rgba(10,30,100,.30),0 6px 16px -6px rgba(47,95,208,.55)}
-#pdrawer.on+#pdhandle .st{background:rgba(255,255,255,.26)}
+#pdhandle:hover{transform:translate(-2px,-2px) rotate(-1.5deg);box-shadow:0 0 0 1px rgba(17,17,17,.08),0 2px 2px rgba(17,17,17,.04),0 10px 20px -6px rgba(17,17,17,.16),0 26px 40px -16px rgba(17,17,17,.28)}
+#pdhandle:hover .st{background:var(--ink);color:#fff}
+#pdhandle:active{transform:translate(-1px,0) scale(.97)}
+#pdrawer.on+#pdhandle{transform:translateX(-2px)}
+#pdrawer.on+#pdhandle .st{background:var(--ink);color:#fff}
 #pdrawer.on+#pdhandle .chev{opacity:0;transform:rotate(90deg) scale(.6)}
 #pdrawer.on+#pdhandle .xic{opacity:1;transform:none}
-#pdhandle:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#pdhandle:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 body.wait #pdrawer,body.wait #pdback,body.wait #pdhandle,body.planon #pdrawer,body.planon #pdback,body.planon #pdhandle{display:none}
 #pdrawer[hidden],#pdrawer[hidden]+#pdhandle{display:none}
 @media(max-width:960px){#pdrawer{top:auto;left:0;right:0;bottom:0;width:100vw;height:88vh;max-height:none;border-radius:18px 18px 0 0;transform-origin:50% 100%;transform:translateY(24px)}
   #pdrawer .pdin{padding:12px 10px 12px}#pdrawer .pdfoot{padding:10px 12px 14px}#pdrawer .pdfoot .hint{display:none}#pdrawer .pdfoot .go{flex:1}#pdrawer .mclose{display:block}
-  #pdhandle{left:14px!important;right:auto;top:auto!important;bottom:18px;width:auto;flex-direction:row;padding:7px 16px 7px 7px;border-radius:999px;letter-spacing:.5px}#pdhandle .v{writing-mode:horizontal-tb}
-  #pdhandle .ic{width:30px;height:30px;border-radius:999px}#pdhandle::before{border-radius:999px 999px 0 0}#pdhandle .st{display:none}
+  #pdhandle{left:14px!important;right:auto;top:auto!important;bottom:18px;width:auto;flex-direction:row;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px}
+  #pdhandle .cal{flex-direction:row;gap:4px;border-radius:999px;overflow:visible}#pdhandle .mo{padding:5px 8px;border-radius:999px}#pdhandle .mo::before,#pdhandle .mo::after,#pdhandle .wd,#pdhandle .st{display:none}#pdhandle .dd{margin:0;font-size:16px}#pdhandle .lb{margin:0;padding:0;border:0;font-size:13px}
   #pdrawer.on+#pdhandle{display:none}}
 @media print{#pdrawer,#pdback,#pdhandle{display:none!important}}
 @media print{@page{size:A4 landscape;margin:8mm}body.planon header,body.planon .tabsbar,body.planon #tabhelp,body.planon .ptray,body.planon .mtabs,body.planon #snow,body.planon svg,body.planon .dogwrap,body.planon #toast,body.planon .pday .new{display:none!important}
@@ -1085,7 +1087,7 @@ body.planon main{max-width:none;padding:0}body.planon .pl{display:block}html,bod
 </main>
 <div id="pdback"></div>
 <aside id="pdrawer" hidden aria-label="월간 편성표"><div class="pdin"></div><div class="pdfoot"><span class="hint">보기 전용이에요. 카드를 옮기거나 고치려면 편성표 탭에서 할 수 있어요.</span><span class="go"></span><button type="button" class="mclose" data-pdclose>닫기</button></div></aside>
-<button type="button" id="pdhandle" title="월간 편성표 보기" aria-label="월간 편성표 열기" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2" stroke-width="2.2"/></svg></span><span class="v">편성표</span><span class="st"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><svg class="xic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></span></button>
+<button type="button" id="pdhandle" title="월간 편성표 보기" aria-label="월간 편성표 열기" aria-expanded="false"><span class="cal"><span class="mo" id="pdMo">12월</span><span class="dd" id="pdDd">1</span><span class="wd" id="pdWd">월</span></span><span class="lb">편성표</span><span class="st"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><svg class="xic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></span></button>
 
 <div class="modal" id="pmodal"><form class="box pform" id="pform">
   <h3 id="pfTitle">카드 고치기</h3>
@@ -2489,12 +2491,12 @@ function drawOpen(on){
 }
 $("#pdhandle").addEventListener("click", () => drawOpen(!DRAW));
 $("#pdback").addEventListener("click", () => drawOpen(false));
-// 편성표 손잡이: 첫 카드(보도자료 아래 상자)의 오른쪽 위 모서리 바로 옆, 카드 윗선에 맞춘다. 스크롤해 카드 윗선이 화면 밖으로 나가면 화면 위쪽에 고정한다
+// 편성표 손잡이: 지금 탭의 첫 상자(보도자료 카드, 시안 카드, 트라이브 입력 상자)의 오른쪽 위 모서리 바로 옆, 카드 윗선에 맞춘다. 스크롤해 카드 윗선이 화면 밖으로 나가면 화면 위쪽에 고정한다
 // 편성표 패널은 손잡이에서 왼쪽으로 펼쳐진다: 오른쪽 끝은 손잡이 옆, 위쪽은 손잡이 높이 (달력이 너무 낮아지면 그만큼 위로 올린다)
 let PDH_RAF = 0;
 function placeHandle(){
   PDH_RAF = 0; const h = $("#pdhandle"), m = $("main"), d = $("#pdrawer"); if (!h || !m || innerWidth <= 960) return;
-  const sec = m.querySelector(":scope > section:not([hidden])"), box = sec?.querySelector(".item") || sec || m, r = m.getBoundingClientRect();
+  const sec = m.querySelector(":scope > section:not([hidden])"), box = [...(sec?.querySelectorAll("article, .mform") || [])].find(x => x.offsetParent) || sec || m, r = m.getBoundingClientRect();
   const right = r.right - parseFloat(getComputedStyle(m).paddingRight);          // 내용 상자의 오른쪽 끝
   const left = Math.min(right + 14, innerWidth - (h.offsetWidth || 50) - 8), top = Math.max(Math.round(box.getBoundingClientRect().top), 16);
   h.style.left = left + "px"; h.style.top = top + "px";
@@ -2504,6 +2506,8 @@ function placeHandle(){
   d.style.setProperty("--pdtop", ptop + "px"); d.style.setProperty("--pdr", (innerWidth - left + 10) + "px");
   d.style.setProperty("--pdw", pw + "px"); d.style.setProperty("--pdoy", (top - ptop + 24) + "px");
 }
+function handleDate(){ const t = new Date(); $("#pdMo").textContent = (t.getMonth() + 1) + "월"; $("#pdDd").textContent = t.getDate(); $("#pdWd").textContent = "일월화수목금토"[t.getDay()] }
+handleDate(); setInterval(handleDate, 60000);
 const queueHandle = () => { if (!PDH_RAF) PDH_RAF = requestAnimationFrame(placeHandle) };
 addEventListener("scroll", queueHandle, {passive: true}); addEventListener("resize", queueHandle);
 new MutationObserver(queueHandle).observe($("main"), {childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"]});
