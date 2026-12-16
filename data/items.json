@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T01:11+09:00",
+ "generated_at": "2026-12-17T03:12+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -40580,6 +40580,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a27f8973696d13f",
+   "source": "gmail",
+   "subject": "🏆 Announcing the Musicbed Awards winners for 2026",
+   "sender": "Musicbed <hello@musicbed.com>",
+   "received_at": "2026-12-16T09:47:21-06:00",
+   "n_images": 0,
+   "n_web": 24,
+   "scored_at": "2026-12-17T03:12+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "🏆 Announcing the Musicbed Awards winners for 2026",
+   "publisher": "Musicbed",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "음원 라이선스 플랫폼 Musicbed가 큐레이션팀이 뽑은 12개 부문 2026 어워즈 수상곡을 발표하고 라이선스 구매를 권하는 뉴스레터",
+   "reason": "음원 라이선스 판매 뉴스레터라 독자가 경험할 문화 소재가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
