@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T08:37+09:00",
+ "generated_at": "2026-12-17T08:49+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -14377,6 +14377,63 @@
    "miss": "저장/공유 부족",
    "d_day": -14,
    "decision": null
+  },
+  {
+   "id": "1a2813aeaa9fdb5e",
+   "source": "gmail",
+   "subject": "[보도자료 / 12월 17일(목) 보도] 백남준아트센터, 2026 도슨트 문화자원봉사자 활동 성료",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-17T08:40:02+09:00",
+   "n_images": 2,
+   "n_web": 1,
+   "scored_at": "2026-12-17T08:49+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "전시",
+   "title": "백남준아트센터 2026 도슨트 문화자원봉사자 활동",
+   "publisher": "경기문화재단 백남준아트센터",
+   "key_date": "2026-12-03",
+   "key_date_type": "행사",
+   "end_date": "",
+   "deadline": "",
+   "venue": "백남준아트센터",
+   "summary": "12월 3일 자원봉사자 홈커밍 데이를 열어 2026년 도슨트 활동을 마무리함. 도슨트 50명이 760회 해설을 진행해 관람객 6,810명이 참여했고 역량교육 만족도는 98.49점",
+   "reason": "끝난 자원봉사 행사의 성과 보고라 독자가 경험할 게 없음",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "이미 끝난 행사의 결과 보도"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "기관은 알려졌지만 내용은 내부 성과"
+    },
+    "experience": {
+     "score": 0,
+     "reason": "독자가 참여할 행사가 아님"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "첨부 사진은 2장 있지만 사용 조건이 적혀 있지 않음"
+    },
+    "save_share": {
+     "score": 0,
+     "reason": "저장하거나 공유할 이유가 없음"
+    }
+   },
+   "bonus": [
+    {
+     "points": -20,
+     "rule": "이미 끝난 행사의 결과 보도"
+    }
+   ],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": -14
   },
   {
    "id": "1a239a64370919e8",
@@ -41293,6 +41350,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a28136c23e6b3e2",
+   "source": "gmail",
+   "subject": "When Daydreaming Takes Over Your Life",
+   "sender": "The New Yorker Daily <newyorker@newsletter.newyorker.com>",
+   "received_at": "2026-12-16T23:36:19+00:00",
+   "n_images": 0,
+   "n_web": 50,
+   "scored_at": "2026-12-17T08:49+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "When Daydreaming Takes Over Your Life",
+   "publisher": "The New Yorker",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "뉴요커 데일리 구독 뉴스레터로 공상 중독(maladaptive daydreaming) 기사와 어벤져스 둠스데이 리뷰 등 기사 링크를 모아 보냄",
+   "reason": "해외 매체 구독 뉴스레터라 보도자료가 아니라서 제외",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
