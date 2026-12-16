@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T04:31+09:00",
+ "generated_at": "2026-12-17T08:23+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -15707,6 +15707,63 @@
    "decision": null
   },
   {
+   "id": "1a2811bfec1098fa",
+   "source": "gmail",
+   "subject": "<유 캔 씨 에브리씽> 모두의 확신을 뒤흔든 리뷰 화제! 희대의 사기꾼 엘리자베스 홈즈를 향한 엇갈린 실관람객 반응!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-17T07:46:29+09:00",
+   "n_images": 0,
+   "n_web": 73,
+   "scored_at": "2026-12-17T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "유 캔 씨 에브리씽",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2026-12-09",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "A24 제작에 네이선 필더와 랜스 오펜하임이 연출한 엘리자베스 홈즈 다큐멘터리. 12월 9일 개봉해 상영 중이며 관객 반응이 엇갈려 화제. 이동진 평론가 2026 외국영화 BEST 10 5위에 오르고 해외 비평가상을 다수 받음.",
+   "reason": "이동진이 꼽은 올해의 영화가 상영 중이라 지금 소개하기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "현재 전국 극장 상영 중"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "해외 비평가상을 휩쓸고 아카데미 예비후보에 오름"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 상영 중이지만 다큐라 상영관이 제한적일 수 있음"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "본문 이미지와 티저 포스터가 많고 매체 DB 업데이트 요청이 있음"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "보고 나서 이야기하고 싶어지는 논쟁적 다큐"
+    }
+   },
+   "bonus": [
+    {
+     "points": 10,
+     "rule": "3MC·코치가 참여하거나 언급 가능 (예: 이동진이 평한 감독의 신작)"
+    }
+   ],
+   "total": 98,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -8
+  },
+  {
    "id": "1a27d077dd2afbe3",
    "source": "gmail",
    "subject": "<유 캔 씨 에브리씽> \"아만다 사이프리드 출연은 신의 한수!\" 또 한번 홈즈로 변신한 아만다 사이프리드! 다큐멘터리로 여우조연상까지 이례적인 기록!",
@@ -20500,6 +20557,63 @@
    "decision": null
   },
   {
+   "id": "1a28113d67567ee0",
+   "source": "gmail",
+   "subject": "<어벤져스: 둠스데이> 개봉 첫날 압도적 박스오피스 1위! 15일 연속 예매율 1위, 실시간 예매량 140만 장! 언론 호평 속 흥행 돌풍!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-17T07:58:10+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-17T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "<어벤져스: 둠스데이>가 개봉 첫날 67만 명을 모아 박스오피스 1위에 올랐고 15일 연속 예매율 1위, 실시간 예매량 140만 장을 기록했다. 보도스틸과 포스터 다운로드 링크가 있다.",
+   "reason": "흥행 1위로 출발한 디즈니 대작이라 연말 필수 소재예요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 직후 상영 중"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "박스오피스와 예매율 1위의 초대형 IP"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장에서 상영 중"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "보도스틸과 포스터 링크가 있으나 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "친구와 같이 보러 가자고 공유할 만함"
+    }
+   },
+   "bonus": [
+    {
+     "points": 5,
+     "rule": "우리가 이미 다룬 시리즈·기관의 후속 (예: 퐁피두·샤갈, 송은, MMCA, 디즈니)"
+    }
+   ],
+   "total": 100,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -1
+  },
+  {
    "id": "1a22fc3b4e6178e9",
    "source": "gmail",
    "subject": "<어벤져스: 둠스데이> 이것만 알면 관람 준비 끝! 모든 세계의 위협 ‘인커전’부터 베일에 싸인 최강 빌런 ‘닥터 둠’, 세대와 세계관을 초월한 히어로들의 만남까지!",
@@ -23647,6 +23761,58 @@
    "decision": null
   },
   {
+   "id": "1a280fb5bd04612b",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 실관람객 평점 고공행진 & 식지 않는 예매 화력! 연말 극장가 쌍끌이 흥행 견인!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-17T07:31:28+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-17T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "드니 빌뇌브 감독의 <듄: 파트 3>가 12월 16일 개봉해 첫날 10만 5천여 명을 동원했고 CGV 에그지수 95%, 롯데시네마 9.1점을 기록했다. 보도스틸과 포스터 다운로드 링크가 있다.",
+   "reason": "개봉 직후 입소문이 터진 대형 시리즈 피날레라 지금 소개하기 딱이에요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 직후 상영 중"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "티모시 샬라메 주연 대형 IP의 완결편"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장에서 상영 중"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "보도스틸과 포스터 링크가 있으나 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말 극장 데이트로 같이 가자고 보낼 만함"
+    }
+   },
+   "bonus": [],
+   "total": 96,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -1
+  },
+  {
    "id": "1a205db27c626102",
    "source": "gmail",
    "subject": "[포레스트북스/페이지2북스] <괴테는 모든 것을 말했다> 스즈키 유이 신작 소개 및 협업 요청",
@@ -26668,6 +26834,58 @@
    "reason_v": "2026-12-11b"
   },
   {
+   "id": "1a280df8e9415812",
+   "source": "gmail",
+   "subject": "<가족계획> 시즌2, 배두나와 조민수! 숨막히는 ‘엄마 대 엄마’ 연기 차력쇼 예고!",
+   "sender": "\"쿠팡플레이\" <press@ziness.com>",
+   "received_at": "2026-12-17T07:01:06+09:00",
+   "n_images": 0,
+   "n_web": 59,
+   "scored_at": "2026-12-17T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "가족계획 시즌2",
+   "publisher": "쿠팡플레이",
+   "key_date": "2026-12-18",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "쿠팡플레이",
+   "summary": "배두나 주연 쿠팡플레이 시리즈 <가족계획> 시즌2가 12월 18일 저녁 8시 공개되며 조민수의 합류로 '엄마 대 엄마' 대결을 예고했다. 포스터와 스틸 다운로드 링크가 있다.",
+   "reason": "배두나 주연 화제작이 곧 공개라 바로 소개하기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "공개 하루 전이라 지금이 딱 좋은 때"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "배두나와 조민수가 나오는 인기 시즌제 후속"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "쿠팡플레이 OTT라 누구나 바로 볼 수 있음"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터와 스틸 다운로드 링크가 있으나 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "연말 정주행 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 92,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 1
+  },
+  {
    "id": "1a2635db2d3e44df",
    "source": "gmail",
    "subject": "[국립현대미술관] «읽기의 기술» 인플루언서 전시 투어 참석 안내",
@@ -26942,6 +27160,58 @@
    "reason_v": "2026-12-11b"
   },
   {
+   "id": "1a28115c4de766c9",
+   "source": "gmail",
+   "subject": "슈퍼스타 '저스틴 팀버레이크'의 진면목! 쏟아지는 평단 호평 화제!",
+   "sender": "Apple TV <press@eye-scream.co.kr>",
+   "received_at": "2026-12-17T08:00:04+09:00",
+   "n_images": 0,
+   "n_web": 24,
+   "scored_at": "2026-12-17T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "저스틴 팀버레이크",
+   "publisher": "Apple TV",
+   "key_date": "2026-12-18",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "Apple TV",
+   "summary": "저스틴 팀버레이크의 30년 음악 인생을 담은 Apple TV 4부작 다큐멘터리가 해외 평단 호평 속에 12월 18일 에피소드 3을 공개한다. 12월 11일 공개를 시작했고 연출은 피셔 스티븐스.",
+   "reason": "공개 중인 스타 다큐지만 국내 관심층이 한정적이라 중간 순위",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "공개 중이고 새 에피소드가 곧 나옴"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "슈퍼스타 다큐지만 국내 화제성은 보통"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "Apple TV 구독으로 바로 볼 수 있음"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "스틸과 포스터 링크가 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 10,
+     "reason": "팝 팬에게만 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 72,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "저장/공유 부족",
+   "d_day": 1
+  },
+  {
    "id": "1a276e4b412475c0",
    "source": "gmail",
    "subject": "[보도자료 / 12월 15일(화) 보도] 경기창작캠퍼스, 서울예술대학교와 협력해 뉴폼 아트 프로젝트 ‘OPEN CIRCUITS(열린 회로)’ 개최",
@@ -27153,6 +27423,58 @@
    "miss": "저장/공유 부족",
    "d_day": 3,
    "decision": null
+  },
+  {
+   "id": "1a280fa49ab4e10c",
+   "source": "gmail",
+   "subject": "오웬 윌슨의 인생 역전 스윙! '두 번째 스윙' 시즌 3 제작 확정!",
+   "sender": "Apple TV <press@eye-scream.co.kr>",
+   "received_at": "2026-12-17T07:30:03+09:00",
+   "n_images": 0,
+   "n_web": 17,
+   "scored_at": "2026-12-17T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "두 번째 스윙 시즌2",
+   "publisher": "Apple TV",
+   "key_date": "2026-12-23",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "Apple TV",
+   "summary": "오웬 윌슨 주연 Apple TV 코미디 '두 번째 스윙'이 시즌2 로튼토마토 100% 속에 시즌3 제작을 확정했다. 시즌2 에피소드 9는 12월 23일 공개된다.",
+   "reason": "시즌3 제작 확정 소식이라 독자가 당장 경험할 게 적음",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "시즌2는 공개 한 달이 지났고 시즌3은 날짜 없음"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "오웬 윌슨과 로튼토마토 100%지만 국내 인지도는 보통"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "시즌2는 볼 수 있으나 기사 핵심인 시즌3은 볼 수 없음"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "스틸과 포스터 다운로드 링크가 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "제작 확정 소식이라 한 번 보고 지나갈 정보"
+    }
+   },
+   "bonus": [],
+   "total": 56,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "저장/공유 부족",
+   "d_day": 6
   },
   {
    "id": "931abcd31a388baf",
@@ -29026,6 +29348,59 @@
    "decision": null
   },
   {
+   "id": "1a2811ce7a970d23",
+   "source": "gmail",
+   "subject": "<와일드우드> “스톱모션 애니메이션 역사상 최고의 성취!” 국내 최초 시사회 관객들의 폭발적인 반응 속 캐릭터 포스터 14종 공개!",
+   "sender": "\"롯데엔터테인먼트/로커스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-17T07:47:29+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-17T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "와일드우드",
+   "publisher": "로커스",
+   "key_date": "2027-01-06",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "라이카 스튜디오 스톱모션 판타지 와일드우드가 12월 15일 국내 첫 시사회 호평과 함께 캐릭터 포스터 14종을 공개했고 골든글로브 후보와 비평가상 다수 수상 속에 2027년 1월 6일 개봉한다는 보도자료",
+   "reason": "상을 휩쓸고 있는 라이카 신작이라 캐릭터 포스터로 카드 만들기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 임박이라 지금 소개하기 딱 좋음"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "골든글로브 후보와 비평가상 다수 수상으로 주목받는 중"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "롯데엔터 배급 극장 개봉이라 쉽게 관람 가능"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "캐릭터 포스터 14종과 스틸 다운로드 가능하나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "극장에서 꼭 볼 애니로 저장하고 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 84,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "reason_v": "2026-12-11b",
+   "d_day": 20
+  },
+  {
    "id": "1a1ec4ba2bc6fd77",
    "source": "gmail",
    "subject": "<와일드우드> 27년 1월 6일 개봉 확정! '코렐라인' 제작진의 초대형 판타지 대작! 론칭 포스터 공개!",
@@ -30271,6 +30646,58 @@
    "decision": null
   },
   {
+   "id": "1a2811cb9cd33e03",
+   "source": "gmail",
+   "subject": "<쥬만지: 오픈 월드> 시리즈 사상 최고 오프닝 예측! 북미 오프닝 최대 7천만 달러 전망! 20억 달러 흥행 신화 잇는 역대급 어드벤처의 귀환!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-17T07:47:17+09:00",
+   "n_images": 0,
+   "n_web": 68,
+   "scored_at": "2026-12-17T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "쥬만지: 오픈 월드",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2027-01-13",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "드웨인 존슨 잭 블랙 주연 쥬만지 3편이 2027년 1월 13일 국내 개봉하며 북미 오프닝 최대 7천만 달러로 시리즈 최고 기록이 예상되고 김민 정상훈이 참여한 시리즈 첫 한국어 더빙판도 나온다는 뉴스레터",
+   "reason": "누구나 아는 대형 IP 신작이라 새해 볼 영화로 소개하기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "개봉까지 약 4주 남아 조금 이른 편"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "20억 달러 흥행 시리즈에 드웨인 존슨 출연"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉이라 누구나 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 스틸 다운로드 링크는 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "가족 친구와 같이 볼 새해 영화로 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 80,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 27
+  },
+  {
    "id": "1a27bf4522ea8d11",
    "source": "gmail",
    "subject": "<더 스팟> 1월 13일 디즈니+ 공개 확정! 하나의 사고, 엇갈리는 진실! A24의 고강도 심리 스릴러 탄생! 메인 포스터&예고편 공개!",
@@ -30975,6 +31402,58 @@
    "reason_v": "2026-12-11b"
   },
   {
+   "id": "1a2811caabc07260",
+   "source": "gmail",
+   "subject": "<오리샤의 후예: 피와 뼈의 아이들> 전 세계를 열광시킬 판타지 어드벤처의 탄생! 1월 20일 개봉 확정! 2차 포스터 공개!",
+   "sender": "\"롯데엔터테인먼트\" <press@lotteent.co.kr>",
+   "received_at": "2026-12-17T07:47:13+09:00",
+   "n_images": 0,
+   "n_web": 55,
+   "scored_at": "2026-12-17T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "오리샤의 후예: 피와 뼈의 아이들",
+   "publisher": "롯데엔터테인먼트",
+   "key_date": "2027-01-20",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "300만 부 팔린 글로벌 베스트셀러가 원작인 판타지 영화. 지나 프린스바이스우드가 연출하고 이드리스 엘바와 바이올라 데이비스, 신시아 에리보가 출연함. 2027년 1월 20일 개봉을 확정하고 2차 포스터를 공개함.",
+   "reason": "원작 팬층은 있지만 국내 인지도가 낮아 공유력이 약해요",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "개봉까지 한 달 조금 넘게 남음"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "베스트셀러 원작에 출연진이 화려하나 국내에서는 낯선 IP"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "1차와 2차 포스터, 캐릭터 포스터, 다운로드가 있으나 사용 조건은 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "판타지 팬에게는 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 64,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": 34
+  },
+  {
    "id": "1a27e328f8c03b1d",
    "source": "gmail",
    "subject": "[LIFEPLUS TV] 영화 <감옥의 맛> 이선빈 박지환 배현성 배우 출연 제안",
@@ -31080,6 +31559,58 @@
    "d_day": 48,
    "decision": null,
    "reason_v": "2026-12-11"
+  },
+  {
+   "id": "1a28116f330e45e8",
+   "source": "gmail",
+   "subject": "<트와이스: 디스 이즈 포 유> 2027년 2월 10일 개봉 확정! 대규모 월드 투어 'THIS IS FOR' 런던 콘서트 실황 & 독점 비하인드 예고하는 티저 공개!",
+   "sender": "\"유니버설 픽쳐스\" <press@two-rabbit.co.kr>",
+   "received_at": "2026-12-17T08:01:34+09:00",
+   "n_images": 0,
+   "n_web": 9,
+   "scored_at": "2026-12-17T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "트와이스: 디스 이즈 포 유",
+   "publisher": "유니버설 픽쳐스",
+   "key_date": "2027-02-10",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "트와이스 월드투어 'THIS IS FOR' 런던 O2 아레나 공연 실황과 비하인드를 담은 공연 영화가 2027년 2월 10일 개봉을 확정하고 티저를 공개함. 감독은 폴 더그데일과 한나 럭스 데이비스.",
+   "reason": "트와이스 공연 영화라 화제성은 크지만 개봉까지 아직 멀어요",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "개봉까지 50일 넘게 남음"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "트와이스는 누구나 아는 톱 K-POP 그룹"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "극장 개봉 공연 영화"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "본문 이미지와 티저는 있으나 다운로드는 글자료뿐이고 사용 조건이 불명"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "팬덤 안에서는 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 68,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": 55
   },
   {
    "id": "1a20561b189f70dc",
@@ -31786,6 +32317,58 @@
    "miss": "시의성 부족",
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a2811ca4c924d33",
+   "source": "gmail",
+   "subject": "<나니아: 마법사의 조카> 메인 포스터 & 파이널 예고편 공개! 경이로운 비주얼, 압도적 스케일의 새로운 '나니아'를 확인하라!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-17T07:47:12+09:00",
+   "n_images": 0,
+   "n_web": 34,
+   "scored_at": "2026-12-17T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "나니아: 마법사의 조카",
+   "publisher": "소니 픽쳐스",
+   "key_date": "",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "그레타 거윅이 연출한 나니아 연대기의 기원 이야기. 캐리 멀리건과 다니엘 크레이그, 메릴 스트립이 출연하며 메인 포스터와 파이널 예고편을 공개함. 국내 개봉은 2027년 2월(날짜 미정).",
+   "reason": "그레타 거윅의 나니아라 기대가 크지만 개봉은 아직 멀어요",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "2월 개봉이라 40일 넘게 남음"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "대형 IP에 톱 감독과 배우가 함께함"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉 예정"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터와 예고편이 있고 다운로드 섹션이 있으나 사용 조건은 불명"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "기대작 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 76,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
   },
   {
    "id": "1a1f6412220cb3d5",
@@ -40613,6 +41196,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a2811c594ad5969",
+   "source": "gmail",
+   "subject": "새해엔 거창한 변화 말고, 딱 한 뼘만 성장해볼까요?",
+   "sender": "\"폴인 fol:in\" <folin@folin.co>",
+   "received_at": "2026-12-17T08:07:26+09:00",
+   "n_images": 0,
+   "n_web": 39,
+   "scored_at": "2026-12-17T08:23+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "새해엔 거창한 변화 말고, 딱 한 뼘만 성장해볼까요?",
+   "publisher": "폴인 fol:in",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "폴인 구독자 뉴스레터. 커리어 콘텐츠 추천과 연간 구독 이벤트, 소개팅 모집 안내.",
+   "reason": "구독 서비스 홍보 뉴스레터라 문화 소재가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
