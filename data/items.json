@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T17:25+09:00",
+ "generated_at": "2026-12-16T23:08+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -30973,6 +30973,58 @@
    "d_day": 32,
    "decision": null,
    "reason_v": "2026-12-11b"
+  },
+  {
+   "id": "1a27e328f8c03b1d",
+   "source": "gmail",
+   "subject": "[LIFEPLUS TV] 영화 <감옥의 맛> 이선빈 박지환 배현성 배우 출연 제안",
+   "sender": "\"서유진\" <sa@alleycat.kr>",
+   "received_at": "2026-12-16T18:32:49+09:00",
+   "n_images": 0,
+   "n_web": 29,
+   "scored_at": "2026-12-16T23:08+09:00",
+   "rules_version": "0.3",
+   "category": "회신",
+   "kind": "영화",
+   "title": "감옥의 맛",
+   "publisher": "㈜시네마서비스글로벌 (마케팅 대행 앨리캣)",
+   "key_date": "2027-02-03",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "앨리캣이 설 개봉 코미디 <감옥의 맛> 주연 이선빈 박지환 배현성 3인의 라플 위클리 핫&뉴 출연 가능 여부를 문의함. 아래에 개봉 확정과 런칭 포스터 공개 보도자료가 붙어 있음",
+   "reason": "주연 3인 출연 제안이라 소재보다 회신 판단이 먼저예요",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "개봉까지 한 달 넘게 남아 아직 이른 시점"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "이선빈 박지환 배현성 주연이라 팬층은 뚜렷한 설 코미디"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "배우 출연 콘텐츠 촬영이 가능하고 개봉 뒤 전국 극장에서 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터 다운로드 링크는 있으나 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "배우 팬이라면 공유할 만한 설 가족 코미디"
+    }
+   },
+   "bonus": [],
+   "total": 56,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": 49
   },
   {
    "id": "1a25d76c05ff023c",
