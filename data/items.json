@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T15:39+09:00",
+ "generated_at": "2026-12-16T16:38+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -40451,6 +40451,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a27dc7821957ac4",
+   "source": "gmail",
+   "subject": "‘'26년 PLUS 트라이브/TV 콘텐츠 편성안’ 스프레드시트가 공유됨",
+   "sender": "\"이혜진 (Google Sheets에서 공유)\" <drive-shares-dm-noreply@google.com>",
+   "received_at": "2026-12-16T07:35:56+00:00",
+   "n_images": 0,
+   "n_web": 8,
+   "scored_at": "2026-12-16T16:38+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "‘'26년 PLUS 트라이브/TV 콘텐츠 편성안’ 스프레드시트가 공유됨",
+   "publisher": "",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "이혜진 님이 Google Sheets로 ''26년 PLUS 트라이브/TV 콘텐츠 편성안' 스프레드시트를 공유했다는 자동 알림",
+   "reason": "내부 편성안 공유 알림이라 채점할 문화 소재가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
