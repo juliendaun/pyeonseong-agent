@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T10:30+09:00",
+ "generated_at": "2026-12-16T10:59+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -28575,6 +28575,58 @@
    "d_day": 21,
    "decision": null,
    "reason_v": "2026-12-11b"
+  },
+  {
+   "id": "1a27c8f9b827c1a1",
+   "source": "gmail",
+   "subject": "<와일드우드> 제99회 아카데미시상식 4개 부문 예비후보 지목! BBC·엠파이어 등 선정 ‘2026년 최고의 영화’까지!",
+   "sender": "\"롯데엔터테인먼트/로커스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-16T10:34:44+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-16T10:59+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "와일드우드",
+   "publisher": "롯데엔터테인먼트/로커스",
+   "key_date": "2027-01-06",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "라이카 스튜디오 스톱모션 판타지 '와일드우드'가 제99회 아카데미 4개 부문(촬영·음악·주제가·시각효과) 예비후보에 오르고 BBC·엠파이어 등 2026 TOP10에 선정됐다. 2027년 1월 6일 극장 개봉 예정이며 예고편·스틸·포스터 다운로드를 제공한다.",
+   "reason": "오스카 예비후보에 오른 라이카 신작이라 개봉 앞두고 소개하기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉까지 3주라 지금 소개하기 딱 좋은 시점"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "오스카 예비후보에 비평가상 다수라 주목도 높지만 국내 인지도는 아직"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉이라 누구나 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸 포스터 다운로드는 있으나 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "연초 극장 볼거리로 저장해 둘 만한 화제작"
+    }
+   },
+   "bonus": [],
+   "total": 84,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 21
   },
   {
    "id": "1a1ec4ba2bc6fd77",
