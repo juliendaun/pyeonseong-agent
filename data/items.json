@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T14:06+09:00",
+ "generated_at": "2026-12-16T15:37+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -32393,6 +32393,58 @@
    "decision": null
   },
   {
+   "id": "1a27d8bb3964ccea",
+   "source": "gmail",
+   "subject": "<나니아: 마법사의 조카> 메인 포스터 & 파이널 예고편 공개! 경이로운 비주얼, 압도적 스케일의 새로운 '나니아'를 확인하라!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-16T15:10:04+09:00",
+   "n_images": 0,
+   "n_web": 34,
+   "scored_at": "2026-12-16T15:37+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "나니아: 마법사의 조카",
+   "publisher": "소니 픽쳐스 코리아",
+   "key_date": "",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "그레타 거윅 감독의 판타지 어드벤처 <나니아: 마법사의 조카>가 메인 포스터와 파이널 예고편을 공개함. C.S.루이스 원작으로 나니아의 기원을 그리며 다니엘 크레이그와 메릴 스트립 등이 출연. 국내 개봉은 2027년 2월(정확한 날짜 미정), 북미 개봉은 2027년 2월 12일.",
+   "reason": "그레타 거윅의 나니아라 화제성은 크지만 개봉이 아직 멀어요",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "국내 개봉이 2027년 2월이라 한 달 넘게 남음"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "나니아 대형 IP에 그레타 거윅 감독과 톱 배우 출연"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉 예정이라 누구나 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터 다운로드 섹션은 있으나 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "개봉이 멀어 팬들에게 공유할 기대작 정도"
+    }
+   },
+   "bonus": [],
+   "total": 68,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
+  },
+  {
    "id": "1a214f22c7f33ef2",
    "source": "gmail",
    "subject": "<국제시장2> 2027년 설 개봉 확정! \"가장 평범한 가족의 가장 위대한 이야기\" 런칭 포스터·영상 공개!",
@@ -40365,6 +40417,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a27d8b87acc5e89",
+   "source": "gmail",
+   "subject": "보안 알림",
+   "sender": "Google <no-reply@accounts.google.com>",
+   "received_at": "2026-12-16T06:30:23+00:00",
+   "n_images": 0,
+   "n_web": 5,
+   "scored_at": "2026-12-16T15:37+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "보안 알림",
+   "publisher": "Google",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "LIFEPLUS 보도자료 수집 앱에 Google 계정 데이터 접근을 허용했다는 Google 보안 알림 메일",
+   "reason": "계정 보안 알림이라 문화 소재가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
