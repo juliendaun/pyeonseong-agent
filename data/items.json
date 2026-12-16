@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T09:57+09:00",
+ "generated_at": "2026-12-16T10:28+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -39643,6 +39643,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a27c6cfd5c92fc9",
+   "source": "gmail",
+   "subject": "Google 계정 복구가 완료되었습니다",
+   "sender": "Google <no-reply@accounts.google.com>",
+   "received_at": "2026-12-16T01:17:26+00:00",
+   "n_images": 0,
+   "n_web": 3,
+   "scored_at": "2026-12-16T10:28+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Google 계정 복구가 완료되었습니다",
+   "publisher": "Google",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "버킷 계정(master.lpbucket)의 Google 계정 복구가 완료됐다는 보안 알림 메일",
+   "reason": "계정 보안 알림이라 문화 소재가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
