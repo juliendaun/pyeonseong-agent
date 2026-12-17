@@ -1129,6 +1129,16 @@ def main():
                 print("직접 자료 받음:", meta["title"])
             except Exception:
                 traceback.print_exc()
+    # 12/17 (규칙 v0.4): 예전 25점 만점 축 점수를 20점 만점으로 한 번만 바꾼다 (× 0.8). 총점은 축 합 + 가점·감점으로 다시 맞춘다
+    for it in items.values():
+        if it.get("scores") and it.get("axis_max", 25) != SCORING["scale"]["max"]:
+            k = SCORING["scale"]["max"] / it.get("axis_max", 25)
+            for v in it["scores"].values():
+                v["score"] = round(v["score"] * k)
+            if not it.get("not_news"):
+                it["total"] = max(0, min(100, round(sum(v["score"] for v in it["scores"].values()) * SCORING["total_factor"]
+                                                    + sum(b["points"] for b in it.get("bonus") or []))))
+            it["axis_max"] = SCORING["scale"]["max"]
     # 12/3 기준: 추천은 총점만 본다. 이미 채점한 소재도 저장된 총점으로 다시 판정 (AI 재채점 없음)
     for it in items.values():
         if it.get("scores") and not it.get("not_news") and it.get("category") not in ("회신", "제외", "직접"):
@@ -1252,14 +1262,14 @@ def main():
                                       format="", hot_new=False, miss=None, not_news=True)
                 continue
             for v in s["scores"].values():
-                v["score"] = max(0, min(25, int(v["score"])))
+                v["score"] = max(0, min(SCORING["scale"]["max"], int(v["score"])))
             dd = d_day(s["key_date"], today)
             total, status, fmt, hot_new, miss = judge(s["scores"], s["category"], s["bonus"], dd)
             items[m["id"]] = dict(base,
                 category=s["category"], kind=s["kind"], title=s["title"], publisher=s["publisher"],
                 key_date=s["key_date"], key_date_type=s["key_date_type"], end_date=s["end_date"],
                 deadline=s["deadline"], venue=s["venue"], summary=s["summary"], reason=s["reason"],
-                scores=s["scores"], bonus=s["bonus"], total=total, ai_status=status,
+                scores=s["scores"], bonus=s["bonus"], total=total, ai_status=status, axis_max=SCORING["scale"]["max"],
                 status=status, format=fmt, hot_new=hot_new, miss=miss)
         print(f"  평가 {min(i + BATCH, len(pending))}/{len(pending)}")
         scored["ids"] = sorted(done)
