@@ -737,6 +737,8 @@ def finish_card(llm, item, d, images, mail, feedback):
         "created_at": datetime.now(TZ).isoformat(timespec="seconds"),
     }
     selected = mail.get("selected_by") or ", ".join(e["name"] for e in d.get("experts", []) if e.get("name"))
+    llm.polish_caption(d, template, item, mail, slides_text(load(out / "content.json", {})))      # 12/17: GPT 다듬기 (연결돼 있을 때만)
+    save(out / "draft.json", d)
     set_caption(item["card"], d, llm, selected, wants_curator(item))
     fix_curator(item)
     if item.get("source") == "manual":   # 직접 만들기는 제목 칸이 없다: AI가 지은 이름으로 목록 제목을 바꾼다
@@ -1295,7 +1297,7 @@ def main():
     for it in items.values():
         if stop:
             break
-        if it.get("card") and it["card"].get("caption_v") != llm.CAPTION_VERSION:
+        if it.get("card") and it["card"].get("caption_v") != llm.CAPTION_VERSION and it["status"] not in ("발행", "보관"):   # 이미 올린 글은 두기
             print("본문·댓글 다시 쓰기:", it["title"])
             try:
                 refresh_caption(llm, it)
