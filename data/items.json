@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T08:44+09:00",
+ "generated_at": "2026-12-18T08:46+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -28549,7 +28549,8 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": 0
+   "d_day": 0,
+   "decision": null
   },
   {
    "id": "1a27d06fb4402023",
