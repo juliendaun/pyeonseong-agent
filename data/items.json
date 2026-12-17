@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T08:51+09:00",
+ "generated_at": "2026-12-17T09:03+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -26366,6 +26366,58 @@
    "miss": "저장/공유 부족",
    "d_day": -1,
    "decision": null
+  },
+  {
+   "id": "1a281443e414a21c",
+   "source": "gmail",
+   "subject": "[보도자료 / 12월 17일(목) 보도] 경기 문화예술교육 비평웹진 <지지봄봄> 48호 발간 ‘서로에게 물들며 더욱 자기다워지는 힘’",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-17T08:50:05+09:00",
+   "n_images": 1,
+   "n_web": 1,
+   "scored_at": "2026-12-17T09:03+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "지지봄봄 48호",
+   "publisher": "경기문화재단",
+   "key_date": "2026-12-17",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "경기도와 경기문화재단의 문화예술교육 비평웹진 지지봄봄 48호가 '오롯이 서는 힘'을 주제로 공개됐다. 작가 김동식 등의 기사 5편이 실렸다.",
+   "reason": "지역 재단 교육 웹진 발간 소식이라 우리 독자와는 거리가 멀어요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "오늘 공개된 호라 시점은 맞아요"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "김동식 작가 말고는 화제 요소가 없는 전문 웹진"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "온라인 웹진이라 읽을 수는 있지만 링크가 없어요"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "이미지는 첨부돼 있지만 사용 조건이 불명확해요"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "한 번 보고 지나갈 업계 소식"
+    }
+   },
+   "bonus": [],
+   "total": 52,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": 0
   },
   {
    "id": "2c1ea565f2c21b7d",
