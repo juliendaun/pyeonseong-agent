@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T13:10+09:00",
+ "generated_at": "2026-12-17T13:22+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -25654,6 +25654,59 @@
    "decision": null
   },
   {
+   "id": "1a28234444ccd165",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> CGV 에그지수 95%, 개봉 첫날부터 반응 터졌다! 입소문 흥행 본격화!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-17T13:13:12+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-17T13:22+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "'듄: 파트 3'가 12/16 개봉 첫날 관객 10만 5천여 명을 모으며 1편 오프닝을 넘어섬. CGV 골든에그지수 95%에 롯데시네마 9.1점으로 입소문 흥행이 시작됐고 전국 극장에서 상영 중.",
+   "reason": "개봉하자마자 흥행 1위에 오른 대형 IP라 반응이 가장 좋을 소재",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉 직후 상영 중(D+1)"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "사전 예매 40만에 개봉 첫날 10만 관객 대형 IP"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장에서 상영 중"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "본문에 다운로드 링크가 있으나 사용 조건 불명 원본은 미디어패스 사이트에 있음"
+    },
+    "save_share": {
+     "score": 25,
+     "reason": "연말에 같이 볼 영화로 보내기 좋음"
+    }
+   },
+   "bonus": [],
+   "total": 92,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "reason_v": "2026-12-11b",
+   "d_day": -1
+  },
+  {
    "id": "1a254df1d82455da",
    "source": "gmail",
    "subject": "<어벤져스: 둠스데이> 개봉 D-8 사전 예매량 70만 장 돌파! <어벤져스: 인피니티 워>보다 2배 가까이 빠르다! 내한 열기에 예매 질주 가속화!",
@@ -26879,6 +26932,58 @@
    "miss": null,
    "d_day": 1,
    "decision": null
+  },
+  {
+   "id": "1a2823437a61e5ab",
+   "source": "gmail",
+   "subject": "<가족계획> 시즌2, 배두나와 조민수! 숨막히는 ‘엄마 대 엄마’ 연기 차력쇼 예고!",
+   "sender": "\"쿠팡플레이\" <press@ziness.com>",
+   "received_at": "2026-12-17T13:13:09+09:00",
+   "n_images": 0,
+   "n_web": 58,
+   "scored_at": "2026-12-17T13:22+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "가족계획 시즌2",
+   "publisher": "쿠팡플레이",
+   "key_date": "2026-12-18",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "쿠팡플레이",
+   "summary": "쿠팡플레이 '가족계획' 시즌2에 조민수가 영수의 엄마 '소진'으로 합류해 배두나와 '엄마 대 엄마' 대결을 펼침. 12/15 선공개 시사회 발언을 소개했고 12월 18일 저녁 8시 공개.",
+   "reason": "배두나 주연 화제 시리즈가 곧 공개라 디자인할 자료도 풍부해요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "공개 하루 전(D-1)"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "배두나 조민수 출연에 시즌1 팬층이 확실함"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "OTT라 누구나 바로 볼 수 있음"
+    },
+    "assets": {
+     "score": 25,
+     "reason": "사진자료와 포스터 다운로드 링크에 출처 표기 명시"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "연말 몰아볼 시리즈로 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 96,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 1
   },
   {
    "id": "1a1f1009154b8705",
@@ -29557,6 +29662,58 @@
    "miss": null,
    "d_day": 20,
    "decision": null
+  },
+  {
+   "id": "1a2822defb31b09f",
+   "source": "gmail",
+   "subject": "<와일드우드> “극장에서 봐야 할 스케일의 애니메이션!” 국내 최초 시사회 관객들 호평 릴레이 속 캐릭터 포스터 14종 공개!",
+   "sender": "\"롯데엔터테인먼트/로커스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-17T12:45:41+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-17T13:22+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "와일드우드",
+   "publisher": "로커스",
+   "key_date": "2027-01-06",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "라이카 스튜디오 스톱모션 판타지 '와일드우드'가 12/15 국내 첫 시사회 뒤 관객 호평을 소개하고 캐릭터 포스터 14종을 공개. 골든글로브 후보와 다수 비평가상 수상작으로 2027년 1월 6일 개봉.",
+   "reason": "상을 휩쓴 라이카 신작이라 포스터 14종으로 카드 만들기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 25,
+     "reason": "개봉까지 3주가 안 남음(D-20)"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "라이카 신작에 골든글로브 후보와 비평가상 다수 수상"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터와 스틸 다운로드 링크 있음 출처 표기만 안내됨"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "연초 극장 개봉작 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 88,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 20
   },
   {
    "id": "1a210e03ee088bf3",
