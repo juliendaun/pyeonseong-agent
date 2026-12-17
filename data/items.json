@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T08:27+09:00",
+ "generated_at": "2026-12-18T08:29+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -20419,7 +20419,8 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -2
+   "d_day": -2,
+   "decision": null
   },
   {
    "id": "1a2297c0ef29aae1",
@@ -21830,6 +21831,59 @@
      "rule": "3MC·코치가 참여하거나 언급 가능 (예: 이동진이 평한 감독의 신작)"
     }
    ],
+   "total": 94,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -2
+  },
+  {
+   "id": "1a2863f54bf085bd",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 제이슨 모모아 친아들, 티모시 아들 됐다?! 쌍둥이 남매 캐스팅 비하인드 공개!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-18T08:03:49+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-18T08:29+09:00",
+   "rules_version": "0.4",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "12/16 한국 개봉해 상영 중인 드니 빌뇌브 감독의 <듄: 파트 3>가 쌍둥이 남매 역 캐스팅 비하인드를 공개. 제이슨 모모아의 친아들 나코아-울프 모모아와 신예 이다 브룩이 1,000:1 경쟁률을 뚫고 '레토'와 '가니마' 역에 캐스팅됨. 언론 호평도 함께 소개.",
+   "reason": "막 개봉한 3부작 피날레라 지금 극장 추천으로 딱이에요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개봉 직후(D+2)이고 지금 상영 중"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "초대형 IP에 티모시 샬라메·젠데이아 주연, 호평이 이어지는 중"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장·IMAX에서 상영 중"
+    },
+    "assets": {
+     "score": 16,
+     "reason": "사진·포스터 다운로드 링크가 있지만 사용 조건은 불명이고 일부는 미디어패스 사이트에 있음"
+    },
+    "save_share": {
+     "score": 18,
+     "reason": "연말에 같이 보러 가자고 보낼 만한 영화"
+    }
+   },
+   "bonus": [],
    "total": 94,
    "ai_status": "후보",
    "axis_max": 20,
@@ -29893,6 +29947,59 @@
    "d_day": 6
   },
   {
+   "id": "1a2863d7bb62cece",
+   "source": "gmail",
+   "subject": "<앵그리버드 3: 버드 아일랜드를 지켜라!> 개봉주 주말부터 새해 연휴까지 코스튬 무대인사 확정! 올 연말연시는 앵그리 패밀리와 함께!",
+   "sender": "\"롯데엔터테인먼트\" <press@lotteent.co.kr>",
+   "received_at": "2026-12-18T07:41:05+09:00",
+   "n_images": 0,
+   "n_web": 66,
+   "scored_at": "2026-12-18T08:29+09:00",
+   "rules_version": "0.4",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "앵그리버드 3: 버드 아일랜드를 지켜라!",
+   "publisher": "롯데엔터테인먼트",
+   "key_date": "2026-12-24",
+   "key_date_type": "개봉",
+   "end_date": "2027-01-03",
+   "deadline": "",
+   "venue": "CGV·롯데시네마·메가박스 수도권 극장(동탄·인천·노원·고양·하남 등)",
+   "summary": "12/24 개봉하는 가족 애니메이션 <앵그리버드 3>가 12/26·27, 1/1~3 수도권 극장에서 '레드'와 '실버' 코스튬 무대인사를 열기로 확정. 포토타임과 스페셜 굿즈 증정 이벤트를 함께 진행.",
+   "reason": "개봉 임박에 코스튬 무대인사까지 있어 가족 나들이로 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개봉이 21일 안에 있고 무대인사가 연말연시에 이어짐"
+    },
+    "buzz": {
+     "score": 12,
+     "reason": "게임 원작으로 알려진 IP지만 3편이라 크게 화제가 되진 않음"
+    },
+    "experience": {
+     "score": 18,
+     "reason": "전국 개봉에 수도권 극장 무대인사까지 있음"
+    },
+    "assets": {
+     "score": 16,
+     "reason": "포스터·스틸 다운로드는 있지만 사용 조건은 적혀 있지 않음"
+    },
+    "save_share": {
+     "score": 12,
+     "reason": "아이 있는 가족에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 78,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 6
+  },
+  {
    "id": "1a21604676991b29",
    "source": "gmail",
    "subject": "<앵그리버드 3: 버드 아일랜드를 지켜라!> 전직 앵그리 히어로, 현직 삼남매 아빠! 눈코 뜰 ‘새’ 없는 육아 미션 담은 보도스틸 공개!",
@@ -34272,6 +34379,59 @@
    },
    "bonus": [],
    "total": 84,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": null
+  },
+  {
+   "id": "1a2863d71f32ec78",
+   "source": "gmail",
+   "subject": "<국제시장2> “세상에 사연 없는 가족은 없다” 웃음·갈등·세월 담은 보도스틸 12종 공개!",
+   "sender": "\"CJ ENM/CJ ENM STUDIOS JK FILM\" <press@two-rabbit.co.kr>",
+   "received_at": "2026-12-18T08:01:43+09:00",
+   "n_images": 0,
+   "n_web": 71,
+   "scored_at": "2026-12-18T08:29+09:00",
+   "rules_version": "0.4",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "국제시장2",
+   "publisher": "CJ ENM",
+   "key_date": "",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "1,427만 관객 전작의 속편 <국제시장2>(감독 윤제균, 출연 이성민·강하늘·문소리)가 1980~2000년대 부자 갈등과 가족 이야기를 담은 보도스틸 12종을 공개. 2027년 1월 전국 개봉 예정(설 극장가 기대작).",
+   "reason": "천만 영화 속편이라 스틸만으로도 미리 소개할 만해요",
+   "scores": {
+    "timeliness": {
+     "score": 12,
+     "reason": "2027년 1월 개봉이지만 정확한 날짜가 아직 미정"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "1,427만 관객 전작의 속편에 이성민·강하늘·윤제균 감독"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "개봉하면 전국 극장에서 볼 수 있음"
+    },
+    "assets": {
+     "score": 16,
+     "reason": "포스터·보도스틸 다운로드 링크는 있지만 사용 조건은 따로 적혀 있지 않음"
+    },
+    "save_share": {
+     "score": 14,
+     "reason": "설 연휴에 가족과 같이 볼 영화로 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 82,
    "ai_status": "후보",
    "axis_max": 20,
    "status": "후보",
@@ -43222,6 +43382,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a2864601496f1f8",
+   "source": "gmail",
+   "subject": "표현이 고민되나요?",
+   "sender": "ChatGPT <noreply@email.openai.com>",
+   "received_at": "2026-12-17T23:11:02+00:00",
+   "n_images": 0,
+   "n_web": 26,
+   "scored_at": "2026-12-18T08:29+09:00",
+   "rules_version": "0.4",
+   "category": "제외",
+   "kind": "기타",
+   "title": "표현이 고민되나요?",
+   "publisher": "OpenAI",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "ChatGPT를 글쓰기에 활용해 보라는 OpenAI의 홍보 메일.",
+   "reason": "서비스 홍보 메일이라 문화 소재가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
