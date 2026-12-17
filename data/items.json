@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T10:19+09:00",
+ "generated_at": "2026-12-17T10:22+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -19193,7 +19193,11 @@
     "comment": "📌 저장해두고 〈어벤져스: 둠스데이〉가 그려낸 신이 된 빌런 '닥터 둠', 그리고 서로 다른 세계 영웅들의 연대를 함께 만나보세요.",
     "post_text": "이번 주 화제작은? 👀 모든 세계가 무너질 때, 영웅들은 어떻게 다시 하나가 될까요? 〈어벤져스: 둠스데이〉. ⚡\n천재 과학자 '빅터'가 신의 경지에 오른 '닥터 둠'이 되면서 '둠'의 시대가 열립니다. 여기에 맞서 서로 다른 세계의 히어로들이 새로운 '어벤져스'로 다시 모입니다.\n이번엔 원년 멤버뿐 아니라 '판타스틱 4', '엑스맨', '와칸다'의 히어로까지 한 팀이 됩니다. 〈어벤져스: 둠스데이〉는 반가운 귀환을 넘어, 서로 다른 세계가 왜 손을 잡아야 하는지 묻습니다.\n신이 된 빌런, 그리고 흩어진 세계의 연합. 모든 것이 걸린 싸움 앞에서 영웅들은 무엇을 지키려 할까요?\n#어벤져스둠스데이 #월트디즈니컴퍼니코리아 #마블 #액션블록버스터 #라이프플러스TV #plus",
     "caption_v": "2026-12-02",
-    "done_at": "2026-12-17T01:19:04.122Z"
+    "done_at": "2026-12-17T01:19:04.122Z",
+    "no_curator": true,
+    "follow_end": true,
+    "app_end": 5,
+    "v": "2026-12-17T10:23:01+09:00"
    },
    "reason_v": "2026-12-11b",
    "card_versions": [
@@ -41449,6 +41453,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a2818794e26cf85",
+   "source": "gmail",
+   "subject": "ThePlato Inc. 구독이 곧 갱신됩니다",
+   "sender": "\"ThePlato Inc.\" <upcoming-invoice@tiro.ooo>",
+   "received_at": "2026-12-17T01:04:35+00:00",
+   "n_images": 0,
+   "n_web": 4,
+   "scored_at": "2026-12-17T10:22+09:00",
+   "rules_version": "0.3",
+   "category": "제외",
+   "kind": "기타",
+   "title": "ThePlato Inc. 구독이 곧 갱신됩니다",
+   "publisher": "ThePlato Inc.",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "Tiro Pro 구독이 2026-12-24에 자동 갱신되고 등록 카드로 결제된다는 안내",
+   "reason": "문화 소재가 아닌 구독 결제 안내 메일이라 제외",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
