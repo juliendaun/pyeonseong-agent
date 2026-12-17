@@ -1,0 +1,25 @@
+{
+ "id": "1a2818794e26cf85",
+ "subject": "ThePlato Inc. 구독이 곧 갱신됩니다",
+ "sender": "\"ThePlato Inc.\" <upcoming-invoice@tiro.ooo>",
+ "received_at": "2026-12-17T01:04:35+00:00",
+ "text": "ThePlato Inc.  (https://tiro.ooo)\r\n\nThePlato Inc.\r\n\n구독이 곧 갱신됩니다 ThePlato Inc.구독Tiro Pro Subscription 이 2026년 12월 24일에 자동으로 갱신됨을 알려드립니다. 구독 갱신 시 끝자리가 3572인 고객님의 mastercard에 대금이 청구됩니다. 청구 정보가 변경된 경우 지금 결제 세부사항을 업데이트할 수 있습니다. 결제 방식 업데이트 (https://tiro.ooo?referer=upcoming_invoice) 질문이 있으신가요? https://tiro.ooo (https://tiro.ooo)에서 지원 사이트를 방문하거나 hello@theplato.io (hello@theplato.io)에 문의하거나 +1 628-250-5277 (tel:16282505277)(으)로 전화하십시오.\r\n\nPowered by    stripe logo (https://stripe.com)",
+ "images": [],
+ "image_urls": [
+  "https://b.stripecdn.com/billing-email/assets/stripe_logo_light.png"
+ ],
+ "links": [
+  {
+   "url": "https://tiro.ooo",
+   "text": ""
+  },
+  {
+   "url": "https://tiro.ooo?referer=upcoming_invoice",
+   "text": "결제 방식 업데이트"
+  },
+  {
+   "url": "https://59.email.stripe.com/CL0/https:%2F%2Fstripe.com/1/010101a28187929b-ee3dc7db-2e6a-4725-b306-5deb83646343-000000/GHDnJXpXq1bSeB3s_e6XfdvUQbkze5FsCX5VJWW1Psw=452",
+   "text": ""
+  }
+ ]
+}
