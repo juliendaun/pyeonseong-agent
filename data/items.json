@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T08:49+09:00",
+ "generated_at": "2026-12-18T08:51+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -32095,9 +32095,9 @@
    "scored_at": "2026-12-17T15:06+09:00",
    "rules_version": "0.4",
    "decision": {
-    "at": "2026-12-17T23:37:05.457Z",
-    "action": "make",
-    "note": "",
+    "at": "2026-12-17T23:50:30.358Z",
+    "action": "hold",
+    "note": "[삭제]",
     "link": "",
     "who": "",
     "files": []
@@ -32139,7 +32139,7 @@
    "total": 78,
    "ai_status": "후보",
    "axis_max": 20,
-   "status": "검수",
+   "status": "보류",
    "format": "게시물",
    "hot_new": true,
    "miss": null,
@@ -32204,7 +32204,8 @@
     "follow_end": true,
     "app_end": 5,
     "v": "2026-12-18T08:44:41+09:00"
-   }
+   },
+   "planner_note": "[삭제]"
   },
   {
    "id": "1a20fcc7182dada2",
