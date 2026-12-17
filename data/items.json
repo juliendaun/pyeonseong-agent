@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T11:38+09:00",
+ "generated_at": "2026-12-17T13:07+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -16106,6 +16106,63 @@
    "reason_v": "2026-12-11b"
   },
   {
+   "id": "1a2822d750f23d32",
+   "source": "gmail",
+   "subject": "<유 캔 씨 에브리씽> “무엇을 보고 겪었는지 확신할 수 없다!” 감독마저 헷갈리게 만들다! 무엇이 진실인지 혼란에 빠진 실관람객 리뷰 주목!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-17T12:45:10+09:00",
+   "n_images": 0,
+   "n_web": 73,
+   "scored_at": "2026-12-17T13:07+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "유 캔 씨 에브리씽",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2026-12-09",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "A24가 제작하고 네이선 필더가 공동 연출한 엘리자베스 홈즈 다큐멘터리. 12월 9일 개봉해 상영 중이며 엇갈리는 관객 리뷰가 화제다. 이동진 평론가의 2026 외국 영화 베스트 5위에 올랐고 해외 비평가상도 다수 받았다.",
+   "reason": "이동진이 올해의 영화로 꼽은 화제작이라 지금 극장에서 볼 이유가 분명해요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개봉 후 1주가 지났지만 아직 상영 중"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "해외 올해의 영화 1위와 비평가상을 휩쓸었고 이동진 베스트에도 오름"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "상영 중이지만 다큐라 상영관이 제한적일 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "본문 이미지와 포스터는 있지만 다운로드 경로와 사용 조건이 불명확"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "보고 나서 이야기 나누고 싶어지는 영화"
+    }
+   },
+   "bonus": [
+    {
+     "points": 10,
+     "rule": "3MC·코치가 참여하거나 언급 가능 (예: 이동진이 평한 감독의 신작)"
+    }
+   ],
+   "total": 90,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -8
+  },
+  {
    "id": "1a210e080b906653",
    "source": "gmail",
    "subject": "<유 캔 씨 에브리씽> 철통 보안 속 제작된 3년간의 기록! A24 흥행 계보 잇는다!",
@@ -27631,6 +27688,58 @@
    "decision": null
   },
   {
+   "id": "1a28228582983672",
+   "source": "gmail",
+   "subject": "오웬 윌슨의 인생 역전 스윙! '두 번째 스윙' 시즌 3 제작 확정!",
+   "sender": "Apple TV <press@eye-scream.co.kr>",
+   "received_at": "2026-12-17T13:00:09+09:00",
+   "n_images": 0,
+   "n_web": 17,
+   "scored_at": "2026-12-17T13:07+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "두 번째 스윙 시즌 3",
+   "publisher": "Apple TV",
+   "key_date": "2026-12-23",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "Apple TV",
+   "summary": "Apple TV 골프 코미디 시리즈 '두 번째 스윙'이 시즌 2 로튼토마토 100% 호평 속 시즌 3 제작을 확정했다. 시즌 2는 매주 수요일 공개 중이며 에피소드 9는 12월 23일 공개된다. 오웬 윌슨과 레아 시혼 출연.",
+   "reason": "시즌 3는 날짜 없는 제작 소식이라 지금 볼 거리는 방영 중인 시즌 2뿐",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "시즌 2가 방영 중이지만 시즌 3 공개일은 정해지지 않음"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "오웬 윌슨 주연에 로튼토마토 100%지만 국내 인지도는 중간"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "OTT로 바로 정주행할 수 있지만 Apple TV 구독이 필요"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸과 포스터 다운로드 링크는 있지만 사용 조건이 없음"
+    },
+    "save_share": {
+     "score": 10,
+     "reason": "제작 확정 소식이라 저장할 동기가 약함"
+    }
+   },
+   "bonus": [],
+   "total": 60,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "저장/공유 부족",
+   "d_day": 6
+  },
+  {
    "id": "1a280fa49ab4e10c",
    "source": "gmail",
    "subject": "오웬 윌슨의 인생 역전 스윙! '두 번째 스윙' 시즌 3 제작 확정!",
@@ -30642,6 +30751,58 @@
    "reason_v": "2026-12-11b"
   },
   {
+   "id": "1a2822d9a151414b",
+   "source": "gmail",
+   "subject": "<쥬만지: 오픈 월드> 북미 첫 주말 최대 7천만 달러 예측! 시리즈 사상 최고 오프닝 전망! 모든 것이 업그레이드된 새해 첫 블록버스터가 온다!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-17T12:45:20+09:00",
+   "n_images": 0,
+   "n_web": 68,
+   "scored_at": "2026-12-17T13:07+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "쥬만지: 오픈 월드",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2027-01-13",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "'쥬만지' 시리즈 신작으로 2027년 1월 13일 국내 개봉한다. 북미 첫 주말 수익이 최대 7천만 달러로 시리즈 최고 오프닝이 예상된다. 시리즈 최초로 한국어 더빙판이 나오고 김민과 정상훈이 목소리 연기를 맡았다.",
+   "reason": "누구나 아는 대형 IP의 새해 블록버스터라 가족끼리 볼 리스트에 딱이에요",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "개봉까지 4주 정도 남음"
+    },
+    "buzz": {
+     "score": 25,
+     "reason": "드웨인 존슨 주연의 세계적 흥행 시리즈"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉에 더빙판도 나옴"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터와 스틸 다운로드는 있지만 사용 조건 명시가 없음"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "가족이나 친구와 같이 보자고 보내기 좋음"
+    }
+   },
+   "bonus": [],
+   "total": 84,
+   "ai_status": "후보",
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 27
+  },
+  {
    "id": "1a276c95ca3ac957",
    "source": "gmail",
    "subject": "<쥬만지: 오픈 월드> 드웨인 존슨 X 카렌 길런, 이번엔 엄마와 아들로 만났다?! 비주얼은 그대로, 플레이어는 180도 체인지! 개성만점 4인방의 예측불허 NEW 케미 예고!",
@@ -31609,6 +31770,58 @@
    "d_day": 31,
    "decision": null,
    "reason_v": "2026-12-11b"
+  },
+  {
+   "id": "1a2822d3021662f5",
+   "source": "gmail",
+   "subject": "<오리샤의 후예: 피와 뼈의 아이들> 전 세계를 열광시킬 판타지 어드벤처의 탄생! 1월 20일 개봉 확정! 2차 포스터 공개!",
+   "sender": "\"롯데엔터테인먼트\" <press@lotteent.co.kr>",
+   "received_at": "2026-12-17T12:44:53+09:00",
+   "n_images": 0,
+   "n_web": 55,
+   "scored_at": "2026-12-17T13:07+09:00",
+   "rules_version": "0.3",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "오리샤의 후예: 피와 뼈의 아이들",
+   "publisher": "롯데엔터테인먼트",
+   "key_date": "2027-01-20",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "300만 부가 팔린 베스트셀러가 원작인 판타지 어드벤처 영화. 2027년 1월 20일 개봉을 확정하고 2차 포스터를 공개했다. 감독은 지나 프린스바이스우드이고 바이올라 데이비스와 이드리스 엘바 등이 출연한다.",
+   "reason": "화려한 캐스팅의 판타지 대작이지만 개봉까지 아직 한 달 넘게 남음",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "개봉까지 30일 넘게 남음"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "베스트셀러 원작에 아카데미 수상 배우들이 출연"
+    },
+    "experience": {
+     "score": 25,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터와 예고편 다운로드를 제공하고 DB 업데이트를 요청함"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "판타지 팬이라면 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 68,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": 34
   },
   {
    "id": "1a2811caabc07260",
