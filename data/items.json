@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T11:19+09:00",
+ "generated_at": "2026-12-18T13:20+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -23322,6 +23322,59 @@
     "save_share": {
      "score": 20,
      "reason": "특별관에서 같이 보자고 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 92,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -2
+  },
+  {
+   "id": "1a287525784ae430",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 제이슨 모모아 부자(父子) 동반 출연 화제! 오디션 뚫고 폴·챠니 아들로 합류!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-18T13:04:09+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-18T13:20+09:00",
+   "rules_version": "0.4",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "12/16 국내 개봉한 <듄: 파트 3>에서 '폴'과 '챠니'의 쌍둥이 남매 역을 맡은 신예 이다 브룩과 제이슨 모모아의 친아들 나코아-울프 모모아의 캐스팅 비하인드(1,000:1 오디션)를 공개하고 언론·인플루언서 호평을 모았다. 포스터·보도스틸·예고편 다운로드 링크가 있다.",
+   "reason": "막 개봉한 듄 3부작 피날레라 지금 소개하기 딱 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개봉 직후 상영 중"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "드니 빌뇌브와 티모시 샬라메의 대형 IP에 흥행 호평까지"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장에서 상영 중"
+    },
+    "assets": {
+     "score": 12,
+     "reason": "스틸·포스터 다운로드 링크는 있으나 사용 조건이 명시되지 않음"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "연말에 같이 볼 영화로 공유할 만함"
     }
    },
    "bonus": [],
