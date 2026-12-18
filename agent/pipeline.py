@@ -1139,6 +1139,16 @@ def main():
                 it["total"] = max(0, min(100, round(sum(v["score"] for v in it["scores"].values()) * SCORING["total_factor"]
                                                     + sum(b["points"] for b in it.get("bonus") or []))))
             it["axis_max"] = SCORING["scale"]["max"]
+    # 12/18 (규칙 v0.5): 축 점수를 20/15/10/5/0 다섯 칸으로 한 번만 맞춘다 (가장 가까운 칸, 시의성 12·14 = D-22~30 은 15 칸)
+    step = SCORING["scale"].get("step")
+    for it in items.values():
+        if step and it.get("scores") and it.get("axis_step") != step:
+            for k, v in it["scores"].items():
+                v["score"] = 15 if (k == "timeliness" and v["score"] in (12, 14)) else step * round(v["score"] / step)
+            if not it.get("not_news"):
+                it["total"] = max(0, min(100, sum(v["score"] for v in it["scores"].values())
+                                         + sum(b["points"] for b in it.get("bonus") or [])))
+            it["axis_step"] = step
     # 12/3 기준: 추천은 총점만 본다. 이미 채점한 소재도 저장된 총점으로 다시 판정 (AI 재채점 없음)
     for it in items.values():
         if it.get("scores") and not it.get("not_news") and it.get("category") not in ("회신", "제외", "직접"):
@@ -1262,14 +1272,15 @@ def main():
                                       format="", hot_new=False, miss=None, not_news=True)
                 continue
             for v in s["scores"].values():
-                v["score"] = max(0, min(SCORING["scale"]["max"], int(v["score"])))
+                st = SCORING["scale"].get("step") or 1     # 12/18: 5점 단위 칸으로만
+                v["score"] = max(0, min(SCORING["scale"]["max"], st * round(float(v["score"]) / st)))
             dd = d_day(s["key_date"], today)
             total, status, fmt, hot_new, miss = judge(s["scores"], s["category"], s["bonus"], dd)
             items[m["id"]] = dict(base,
                 category=s["category"], kind=s["kind"], title=s["title"], publisher=s["publisher"],
                 key_date=s["key_date"], key_date_type=s["key_date_type"], end_date=s["end_date"],
                 deadline=s["deadline"], venue=s["venue"], summary=s["summary"], reason=s["reason"],
-                scores=s["scores"], bonus=s["bonus"], total=total, ai_status=status, axis_max=SCORING["scale"]["max"],
+                scores=s["scores"], bonus=s["bonus"], total=total, ai_status=status, axis_max=SCORING["scale"]["max"], axis_step=SCORING["scale"].get("step"),
                 status=status, format=fmt, hot_new=hot_new, miss=miss)
         print(f"  평가 {min(i + BATCH, len(pending))}/{len(pending)}")
         scored["ids"] = sorted(done)
