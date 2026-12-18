@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T08:51+09:00",
+ "generated_at": "2026-12-18T09:00+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -28493,6 +28493,59 @@
    "ai_status": "후보",
    "axis_max": 20,
    "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 0
+  },
+  {
+   "id": "1a28664f157a607c",
+   "source": "gmail",
+   "subject": "[보도자료 / 12월 18일(금) 보도] 경기도어린이박물관, 다름이 모여 더 다채로운 세상으로! 신규 상설전시 《깔깔 예술 행성》 12월 18일 개막",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-18T08:40:03+09:00",
+   "n_images": 7,
+   "n_web": 2,
+   "scored_at": "2026-12-18T09:00+09:00",
+   "rules_version": "0.4",
+   "category": "프리뷰",
+   "kind": "전시",
+   "title": "깔깔 예술 행성",
+   "publisher": "경기문화재단 경기도어린이박물관",
+   "key_date": "2026-12-18",
+   "key_date_type": "오픈",
+   "end_date": "",
+   "deadline": "",
+   "venue": "경기도어린이박물관 3층 전시실",
+   "summary": "경기도어린이박물관이 '다름'을 주제로 5~7세 대상 신규 상설전시 《깔깔 예술 행성》을 12월 18일 개막한다. 여섯 예술가 캐릭터와 함께하는 체험 콘텐츠 9종으로 구성됐고 공감각 첼리스트 이정현의 그림 악보와 우와아트랩·리즈닝미디어가 참여했다. 관람 예약은 공식 누리집에서 받는다.",
+   "reason": "막 문을 연 유아 체험 전시라 가족 독자에게만 통할 소재",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개막 당일이고 상설 운영이라 지금 소개하기 좋음"
+    },
+    "buzz": {
+     "score": 4,
+     "reason": "지역 어린이박물관 전시라 화제성이 작음"
+    },
+    "experience": {
+     "score": 12,
+     "reason": "경기 지역 한 곳에서 예약해야 관람 가능"
+    },
+    "assets": {
+     "score": 12,
+     "reason": "첨부 사진 7장이 있으나 사용 조건 불명"
+    },
+    "save_share": {
+     "score": 12,
+     "reason": "미취학 자녀를 둔 가족에게는 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 60,
+   "ai_status": "보류",
+   "axis_max": 20,
+   "status": "보류",
    "format": "게시물",
    "hot_new": true,
    "miss": null,
