@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T11:02+09:00",
+ "generated_at": "2026-12-18T11:17+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -37087,6 +37087,59 @@
     "save_share": {
      "score": 0,
      "reason": "공유할 이유가 없음"
+    }
+   },
+   "bonus": [],
+   "total": 12,
+   "ai_status": "보류",
+   "axis_max": 20,
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": null
+  },
+  {
+   "id": "1a286ebc9ddcd3a7",
+   "source": "gmail",
+   "subject": "[보도자료 / 배포 즉시 보도] 경기문화재단, 공정거래 자율준수프로그램(CP) “A등급“ 획득",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-18T11:11:25+09:00",
+   "n_images": 1,
+   "n_web": 1,
+   "scored_at": "2026-12-18T11:17+09:00",
+   "rules_version": "0.4",
+   "category": "제외",
+   "kind": "기타",
+   "title": "경기문화재단 공정거래 자율준수프로그램(CP) A등급 획득",
+   "publisher": "경기문화재단",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "경기문화재단이 공정거래위원회의 2026년 CP 등급평가에서 경기도 공공기관 최초로 A등급을 받았다는 기관 성과 보도",
+   "reason": "기관 준법 평가 성과 보고라 독자가 경험할 문화 소재가 없음",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "행사 날짜가 없는 지난 평가 결과 보도"
+    },
+    "buzz": {
+     "score": 0,
+     "reason": "문화 독자에게 화제가 될 요소 없음"
+    },
+    "experience": {
+     "score": 0,
+     "reason": "보러 가거나 경험할 방법이 없음"
+    },
+    "assets": {
+     "score": 12,
+     "reason": "첨부 이미지는 1장 있으나 사용 조건이 명시되지 않음"
+    },
+    "save_share": {
+     "score": 0,
+     "reason": "저장하거나 공유할 이유가 없음"
     }
    },
    "bonus": [],
