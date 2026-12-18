@@ -1157,7 +1157,7 @@ def main():
             need, fb = apply_decision(it, dec.get(it["id"], []))
             if need:
                 todo.append((it, fb))
-            elif (it.get("card") and it["status"] == "검수" and not it.get("card_error")
+            elif (it.get("card") and it["status"] in ("검수", "보류") and not it.get("card_error")
                   and it["card"].get("template_v") != llm.TEMPLATE_VERSION):
                 rerender(it)                 # 그림 틀만 바뀌었으면 글과 사진 선택은 그대로 두고 다시 그리기만 한다
             elif (it.get("card") and it["status"] == "검수" and not it.get("card_error")

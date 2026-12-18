@@ -232,7 +232,7 @@ def caption_only(model, mail, item, slides_text, template="person"):
 
 
 # ── 2. 캐러셀 문구: 템플릿 두 가지 (12/3 담당자 샘플 기준) ─────────
-TEMPLATE_VERSION = "2026-12-15c"  # 그림 틀만 바뀌면 올리지 않고 그대로 다시 그린다
+TEMPLATE_VERSION = "2026-12-18a"  # 그림 틀만 바뀌면 올리지 않고 그대로 다시 그린다
 TEMPLATES = {"person": "화제작·화제인물", "new": "신작 소개", "expert": "전문가 픽"}
 
 NEW_CAPTION_GUIDE = """인스타 본문(caption)·해시태그(hashtags)·댓글(comment) 가이드 — 신작 소개(여러 작품 모음)

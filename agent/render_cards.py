@@ -23,8 +23,9 @@ WHITE, INK = (255, 255, 255), (20, 20, 20)
 S = {
     # 커버 (두 템플릿 공통, 이전 버전 레이아웃: PSD 화제인물_화제작 vol.36 기준, y 는 그리는 기준점)
     # 12/15 커버 가이드 (담당자 기준 이미지 실측, 1080×1350): 서브 윗선 806 · 제목 윗선 901/1020 · 로고 윗선 1197 너비 238
+    # 12/18 헤드카피 96 → 104 (담당자 요청). 제목 아래 끝과 로고 사이 여백은 그대로 (마지막 줄 윗선 1012)
     # 12/15 커버 순서: 서브카피(위) → 큰 제목 → 로고. last_top = 제목 마지막 줄 글자 윗선, gap = 서브 윗선과 제목 첫 줄 윗선 사이
-    "cover_title": dict(font="Bold", size=96, track=-0.03, last_top=1020, leading=119, width=880),
+    "cover_title": dict(font="Bold", size=104, track=-0.03, last_top=1012, leading=126, width=900),
     "cover_sub": dict(font="Medium", size=43, track=-0.04, gap=95, width=1000),
     "cover_logo_y": 1197,
     "cover_credit": dict(font="Regular", size=20, right=1040, y=1296),
