@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T09:03+09:00",
+ "generated_at": "2026-12-18T09:47+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -43750,6 +43750,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a28698bffa20d9e",
+   "source": "gmail",
+   "subject": "Howard Lutnick Gets Grilled",
+   "sender": "The New Yorker Daily <newyorker@newsletter.newyorker.com>",
+   "received_at": "2026-12-18T00:41:26+00:00",
+   "n_images": 0,
+   "n_web": 50,
+   "scored_at": "2026-12-18T09:47+09:00",
+   "rules_version": "0.4",
+   "category": "제외",
+   "kind": "기타",
+   "title": "Howard Lutnick Gets Grilled",
+   "publisher": "The New Yorker",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "뉴요커 데일리 뉴스레터로 러트닉 상무장관의 상원 청문회 등 미국 정치 기사를 모아 보냄",
+   "reason": "미국 정치 뉴스레터라 독자가 경험할 문화 소재가 없음",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
