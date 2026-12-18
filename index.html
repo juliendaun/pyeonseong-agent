@@ -1592,7 +1592,7 @@ function draftHTML(g, warn){
   const acts = mine + (next ? `<div class="dnext">${next}</div>` : "");
   const stTag = st === "검수" ? (embargo(it) ? `<span class="tag amber">엠바고 확인 필요</span>` : "")
     : st === "발행" ? (srcOf(it) === "event" ? `<span class="tag">🎪 행사</span>` : "") + pubTag(it) : st === "보관" ? `<span class="tag">${SRC_NAME[srcOf(it)]}</span>` : "";
-  const olds = SHARE || busyOf(st) ? [] : (it.card_versions || []).slice().reverse();      // 이전 버전: 최근 것부터
+  const olds = [];      // 12/18 담당자 요청: 시안의 수정 히스토리(이전 버전)는 화면에 보여 주지 않는다 (파일은 에이전트가 계속 남김)
   const busy = ["제작","수정 중"].includes(st);
   const rowTag = busy ? (failed ? `<span class="tag red">⚠️ 만들지 못함</span>` : `<span class="tag blue"><span class="spin sm"></span> ${st === "수정 중" ? "고치는 중 (1~2분)" : "만드는 중 (2~4분)"}</span>`) : stTag;
   if (isFolded(it, st)) return `<article class="draft folded" id="${esc(it.id)}" data-fold="${esc(it.id)}">
