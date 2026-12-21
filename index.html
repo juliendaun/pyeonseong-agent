@@ -1344,10 +1344,10 @@ function detailHTML(it, sibs){
   const t = it.total >= 85 ? "t1" : it.total >= 70 ? "t2" : "";
   const hero = it.not_news ? "" : `<div class="hero"><div class="tot ${t}">${it.total ?? "–"}<small>/ 100</small></div>
     <div class="hs">${it.ai_status === "후보" ? `<span class="tag hot">⭐ AI 추천</span><br>` : ""}${[esc(it.kind), esc(it.publisher)].filter(Boolean).join(" · ")}${it.key_date ? `<br>${esc(it.key_date_type)} ${md(it.key_date)}${it.end_date ? "~" + md(it.end_date) : ""} · ${dday(ddayOf(it.key_date))}` : ""}${it.deadline ? `<br>마감 ${esc(it.deadline)}` : ""}</div></div>`;
-  const axes = it.not_news || !it.scores ? "" : `<div><div class="lbl">항목별 점수 <span class="hint">총점 = 다섯 항목(각 ${AXMAX()}점) 합 + 가점/감점</span></div><div class="axes">${AX.map(([k, name]) => {
+  const axes = it.not_news || !it.scores ? "" : `<div><div class="lbl">항목별 점수 <span class="hint">총점 = 다섯 항목(각 ${AXMAX()}점) 합</span></div><div class="axes">${AX.map(([k, name]) => {
       const s = it.scores[k] || {score:0, reason:""};
       return `<div class="ax ${s.score <= AXMAX() * 0.4 ? "low" : ""}"><span class="nm">${name}</span><span class="sv">${s.score}<small>/${AXMAX()}</small><span class="tr"><i style="width:${s.score / AXMAX() * 100}%"></i></span></span><span class="rs">${esc(s.reason)}</span></div>`}).join("")}</div>
-    ${(it.bonus || []).length ? `<div class="bonus">${it.bonus.map(b => `<span class="${b.points < 0 ? "minus" : ""}">${b.points > 0 ? "+" : ""}${b.points} ${esc(b.rule)}</span>`).join("")}</div>` : ""}</div>`;
+    ${it.duplicate ? `<div class="bonus"><span class="minus">같은 행사 재발송이라 추천에서 뺐어요</span></div>` : ""}</div>`;
   return `<div class="dv">
     ${hero}
     <div class="judge"><div class="jl">💡 AI 판단 · 이 점수를 준 이유</div><p>${esc(it.reason)}</p></div>
@@ -1791,11 +1791,11 @@ function rulesHTML(){
     </div>`}).join("");
   return `
     <div class="formula">
-      <div><span class="lbl">총점</span>${f === 1 ? `다섯 항목 점수(각 20·15·10·5·0 중 하나)를 더하고 + 가점/감점` : `다섯 항목(각 ${AXMAX()}점) 합 × ${f} + 가점/감점`} <span class="sub">= 100점 만점</span></div>
+      <div><span class="lbl">총점</span>${f === 1 ? `다섯 항목 점수(각 20·15·10·5·0 중 하나)를 더한 값` : `다섯 항목(각 ${AXMAX()}점) 합 × ${f} + 가점/감점`} <span class="sub">= 100점 만점</span></div>
       <div><span class="lbl rec">⭐ AI 추천</span><b>${sel.candidate_total}점 이상</b></div>
     </div>
     <div class="axgrid">${axes}</div>
-    <div class="bonus">${R.bonus.map(b => `<span class="bn ${b.points > 0 ? "plus" : "minus"}"><b>${b.points > 0 ? "+" : ""}${b.points}</b>${esc(b.rule.replace(/\s*\(.*\)\s*$/, ""))}</span>`).join("")}</div>
+    <div class="bonus">${(R.filters || []).map(b => `<span class="bn minus" title="${esc(b.how)}"><b>추천 제외</b>${esc(b.rule)}</span>`).join("")}</div>
     <p class="tabhelp" style="margin-top:16px">채점 규칙 v${esc(R.version)}. 각 칸에 마우스를 올리면 자세한 기준이 보여요. 기준을 바꾸고 싶으면 개발 담당에게 말해 주세요.</p>`;
 }
 

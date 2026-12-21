@@ -37,18 +37,18 @@ def save(path, obj):
 
 
 # ── 판정 (코드에서 결정적으로) ─────────────────────────────────────
-def judge(scores, category, bonus, dday):
+def judge(scores, category, duplicate, dday):
     """채점 규칙 v0.2 → (총점, 상태, 형식, HOT & NEW 발행 후보 여부, 부족한 축)."""
     sel = SCORING["selection"]
     raw = sum(v["score"] for v in scores.values())
-    total = round(raw * SCORING["total_factor"] + sum(b["points"] for b in bonus))
+    total = round(raw * SCORING["total_factor"])          # 12/21 v0.6: 가점·감점 없음
     total = max(0, min(100, total))
     t, s = scores["timeliness"]["score"], scores["save_share"]["score"]
     hot_new = category in ("프리뷰", "알림") and t >= sel["hot_new_pass"] and s >= sel["hot_new_pass"]
     miss = None
     if category in ("프리뷰", "알림") and not hot_new:
         miss = "시의성 부족" if t < sel["hot_new_pass"] else "저장/공유 부족"
-    if category in ("회신", "제외"):
+    if category in ("회신", "제외") or duplicate:       # 12/21: 재발송(중복)은 점수와 상관없이 보류
         status = "보류"
     else:
         status = "후보" if total >= sel["candidate_total"] else "보류"   # 12/3: 총점 70점 이상만 추천 (화제성만 높은 예외 없음)
@@ -1149,10 +1149,23 @@ def main():
                 it["total"] = max(0, min(100, sum(v["score"] for v in it["scores"].values())
                                          + sum(b["points"] for b in it.get("bonus") or [])))
             it["axis_step"] = step
+    # 12/21 (규칙 v0.6): 가점·감점을 없앤다. AI 재채점 없이 한 번만 바꾼다:
+    #   재발송(-10) → 중복 표시, 광고 제안(-15) → 분류 '회신', 끝난 행사 결과(-20) → 분류 '제외', 총점 = 다섯 축 합
+    for it in items.values():
+        if it.get("rules_version") == "0.5" and SCORING["version"] == "0.6":
+            for b in it.get("bonus") or []:
+                if b["points"] == -10: it["duplicate"] = True
+                elif b["points"] == -15 and it.get("category") not in ("제외",): it["category"] = "회신"
+                elif b["points"] == -20: it["category"] = "제외"
+            it["bonus"] = []
+            if it.get("category") in ("회신", "제외"): it["ai_status"] = "보류"
+            if it.get("scores") and not it.get("not_news"):
+                it["total"] = max(0, min(100, sum(v["score"] for v in it["scores"].values())))
+            it["rules_version"] = "0.6"
     # 12/3 기준: 추천은 총점만 본다. 이미 채점한 소재도 저장된 총점으로 다시 판정 (AI 재채점 없음)
     for it in items.values():
         if it.get("scores") and not it.get("not_news") and it.get("category") not in ("회신", "제외", "직접"):
-            it["ai_status"] = "후보" if it["total"] >= SCORING["selection"]["candidate_total"] else "보류"
+            it["ai_status"] = "후보" if it["total"] >= SCORING["selection"]["candidate_total"] and not it.get("duplicate") else "보류"
     holds = [{"title": items[i]["title"], "reason": h[-1]["note"]}
              for i, h in (dec or {}).items() if i in items and h and h[-1]["action"] == "hold" and h[-1]["note"]
              and h[-1]["note"] not in ("[삭제]", KEEP_NOTE)]       # 페이지의 '시안 삭제', '보관'은 보류 사유가 아니다
@@ -1277,12 +1290,12 @@ def main():
                 st = SCORING["scale"].get("step") or 1     # 12/18: 5점 단위 칸으로만
                 v["score"] = max(0, min(SCORING["scale"]["max"], st * round(float(v["score"]) / st)))
             dd = d_day(s["key_date"], today)
-            total, status, fmt, hot_new, miss = judge(s["scores"], s["category"], s["bonus"], dd)
+            total, status, fmt, hot_new, miss = judge(s["scores"], s["category"], s.get("duplicate", False), dd)
             items[m["id"]] = dict(base,
                 category=s["category"], kind=s["kind"], title=s["title"], publisher=s["publisher"],
                 key_date=s["key_date"], key_date_type=s["key_date_type"], end_date=s["end_date"],
                 deadline=s["deadline"], venue=s["venue"], summary=s["summary"], reason=s["reason"],
-                scores=s["scores"], bonus=s["bonus"], total=total, ai_status=status, axis_max=SCORING["scale"]["max"], axis_step=SCORING["scale"].get("step"),
+                scores=s["scores"], bonus=[], duplicate=bool(s.get("duplicate")), total=total, ai_status=status, axis_max=SCORING["scale"]["max"], axis_step=SCORING["scale"].get("step"),
                 status=status, format=fmt, hot_new=hot_new, miss=miss)
         print(f"  평가 {min(i + BATCH, len(pending))}/{len(pending)}")
         scored["ids"] = sorted(done)
@@ -1332,7 +1345,7 @@ def main():
     # 저장 (오래된 항목 정리, 날짜 빠른 순). 내용이 그대로면 파일을 건드리지 않는다.
     keep, out = build_out(items, now, today)
     # 채점 기준 탭용: config/scoring.yaml 을 그대로 내보낸다 (바뀌었을 때만)
-    rules = {k: SCORING[k] for k in ("version", "categories", "scale", "axes", "bonus", "total_factor", "selection")}
+    rules = {k: SCORING[k] for k in ("version", "categories", "scale", "axes", "filters", "total_factor", "selection")}
     if load(DATA / "rules.json", None) != json.loads(json.dumps(rules, ensure_ascii=False)):
         save(DATA / "rules.json", rules)
     if json.dumps(out, ensure_ascii=False, sort_keys=True) != before:

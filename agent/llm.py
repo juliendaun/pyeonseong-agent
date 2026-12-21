@@ -89,13 +89,10 @@ def _score_schema(axes, categories):
                 "required": [a["key"] for a in axes.values()],
                 "additionalProperties": False,
             },
-            "bonus": {"type": "array", "items": {
-                "type": "object",
-                "properties": {"points": {"type": "integer"}, "rule": {"type": "string"}},
-                "required": ["points", "rule"], "additionalProperties": False}},
+            "duplicate": {"type": "boolean"},
         },
         "required": ["id", "is_culture_news", "category", "kind", "title", "publisher", "key_date",
-                     "key_date_type", "end_date", "deadline", "venue", "summary", "reason", "scores", "bonus"],
+                     "key_date_type", "end_date", "deadline", "venue", "summary", "reason", "scores", "duplicate"],
         "additionalProperties": False,
     }
     return {"type": "object", "properties": {"results": {"type": "array", "items": one}},
@@ -104,7 +101,7 @@ def _score_schema(axes, categories):
 
 def score_batch(model, scoring, today, mails, holds):
     axes = scoring["axes"]
-    rubric = yaml.safe_dump({k: scoring[k] for k in ("categories", "scale", "axes", "bonus")},
+    rubric = yaml.safe_dump({k: scoring[k] for k in ("categories", "scale", "axes", "filters")},
                             allow_unicode=True, sort_keys=False)
     held = "\n".join(f"- {h['title']}: {h['reason']}" for h in holds[-15:]) or "(아직 없음)"
     system = f"""당신은 LIFEPLUS TV 인스타그램(@lifeplus_h, 한화생명 문화 채널)의 소재 채점 담당입니다.
@@ -114,7 +111,7 @@ def score_batch(model, scoring, today, mails, holds):
 규칙
 - 오늘 날짜는 {today} 입니다. 시의성은 오늘부터 행사 시작(key_date) 또는 종료(end_date)까지 남은 날로 판단합니다.
 - 분류(category)를 하나 고르고, 다섯 축을 각각 20/15/10/5/0 다섯 칸 중 하나로만 매깁니다(아주 좋음/좋음/보통/약함/없음, 사이 값 없음). 다섯 축을 더하면 100점 만점입니다.
-- 가점·감점(bonus)은 규칙에 해당하는 것만 points 와 rule 을 그대로 적습니다. 없으면 빈 배열.
+- 가점·감점은 없습니다. 총점은 다섯 축의 합입니다. PPL·바이럴·광고 제안은 분류 '회신', 이미 끝난 행사의 결과 보도는 분류 '제외'로 합니다. 이미 알린 같은 행사를 다시 알리는 리마인드 재발송이면 duplicate=true, 아니면 false.
 - reason: 핵심만 짚은 한 문장, 35자 안팎. 쉼표(,)와 가운뎃점(·)을 쓰지 않고 '~라 ~' 처럼 이유와 결론을 한 번에 이어 씁니다. 가장 중요한 포인트 하나(많아야 둘)만 고르고 나머지는 버립니다. 메일 내용 요약은 summary 에 쓰고 reason 에 되풀이하지 않습니다. 날짜(12/16), D-day, '오늘·내일·이번 주' 는 쓰지 않습니다(화면에 따로 나옴). 시점이 핵심이면 '개봉 임박', '곧 공개', '공개 한 달 지남' 처럼 뉘앙스로. 예: '배두나 주연 화제 시리즈라 디자인할 자료도 풍부해요', '공개 한 달이 지나 지금 소개하기엔 늦은 시리즈', '이미 끝난 영화제 결과라 독자가 경험할 게 없음'. 축마다 scores.*.reason 도 한 줄.
 - title: 메일 제목이 아니라 행사 자체의 이름(작품명·전시명·행사명).
 - publisher: 이 보도자료를 낸 곳(수입·배급사, 미술관, 출판사 등 작품의 제공처). 발행처 연속 규칙에 씁니다.
@@ -187,7 +184,7 @@ def polish_caption(d, template, item, mail, slides_text=""):
 
 
 # ── 인스타 본문·댓글 가이드 (12/2 샘플 기준) ─────────────────────
-CAPTION_VERSION = "2026-12-21a"  # 12/21: 트라이브 젠지 에디터 보이스 (12/17 보이스 스킬 + GPT 다듬기). 올리면 발행 전 시안의 본문·댓글을 다시 쓴다
+CAPTION_VERSION = "2026-12-21b"  # 12/21b: 트라이브 에디터 — 정제된 칼럼 + 젠지 시선 (21a 젠지 톤을 덜어냄) (12/17 보이스 스킬 + GPT 다듬기). 올리면 발행 전 시안의 본문·댓글을 다시 쓴다
 CAPTION_GUIDE = """인스타 본문(caption)·해시태그(hashtags)·댓글(comment) 가이드 — 아래 샘플과 같은 구조로 씁니다.
 
 caption: 네 문단, 문단 사이 빈 줄 하나. (Curated by 줄과 해시태그는 자동으로 붙으니 쓰지 않습니다)
