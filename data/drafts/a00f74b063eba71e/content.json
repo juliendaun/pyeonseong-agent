@@ -6,10 +6,10 @@
  "cover_image": {
   "file": "data/sources/a00f74b063eba71e/attach_04.jpg",
   "focus": [
-   0.49,
-   0.2
+   0.52,
+   0.3
   ],
-  "zoom": 1.0
+  "zoom": 1.35
  },
  "works": [
   {
@@ -158,7 +158,7 @@
   },
   {
    "title": "재혼 황후",
-   "kind": "시리즈",
+   "kind": "드라마",
    "date_text": "",
    "platform": "",
    "people": [],
