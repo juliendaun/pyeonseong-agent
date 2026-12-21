@@ -187,7 +187,7 @@ def polish_caption(d, template, item, mail, slides_text=""):
 
 
 # ── 인스타 본문·댓글 가이드 (12/2 샘플 기준) ─────────────────────
-CAPTION_VERSION = "2026-12-17b"  # 12/17: 보이스 스킬 + GPT 다듬기. 올리면 발행 전 시안의 본문·댓글을 다시 쓴다
+CAPTION_VERSION = "2026-12-21a"  # 12/21: 트라이브 젠지 에디터 보이스 (12/17 보이스 스킬 + GPT 다듬기). 올리면 발행 전 시안의 본문·댓글을 다시 쓴다
 CAPTION_GUIDE = """인스타 본문(caption)·해시태그(hashtags)·댓글(comment) 가이드 — 아래 샘플과 같은 구조로 씁니다.
 
 caption: 네 문단, 문단 사이 빈 줄 하나. (Curated by 줄과 해시태그는 자동으로 붙으니 쓰지 않습니다)
