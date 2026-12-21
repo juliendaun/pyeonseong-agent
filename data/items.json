@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T11:58+09:00",
+ "generated_at": "2026-12-21T13:13+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -15775,6 +15775,61 @@
    "decision": null
   },
   {
+   "id": "1a296c97f3f8c320",
+   "source": "gmail",
+   "subject": "<유 캔 씨 에브리씽> 작품상&다큐멘터리상 동시 수상 등 이례적인 기록 화제! 전 세계가 주목하는 다큐멘터리의 새로운 기준!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-21T12:47:42+09:00",
+   "n_images": 0,
+   "n_web": 75,
+   "scored_at": "2026-12-21T13:13+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "유 캔 씨 에브리씽",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2026-12-09",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "A24 다큐멘터리 <유 캔 씨 에브리씽>이 북미 박스오피스 1위와 비평가협회 작품상 수상 행렬을 이어가며 전국 극장에서 상영 중이다.",
+   "reason": "작품상을 휩쓴 화제의 다큐가 상영 중이라 지금 권하기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "현재 상영 중"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "북미 1위에 연말 결산과 시상식 석권"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 상영 중"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "본문 이미지는 많지만 사용 조건이 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "연말에 볼 영화 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 90,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -12
+  },
+  {
    "id": "1a2623182739dea3",
    "source": "gmail",
    "subject": "<유 캔 씨 에브리씽> 관객을 사로잡은 화제의 장면은? 팽팽한 기싸움부터 희대의 사기꾼이 보인 뜻밖의 반응까지!",
@@ -20592,6 +20647,61 @@
    "miss": null,
    "d_day": -5,
    "decision": null
+  },
+  {
+   "id": "1a296c970600a516",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 글로벌 1억 8,100만 달러·CGV 에그지수 96%, 흥행·호평 다 잡았다!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-21T13:08:33+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-21T13:13+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아(주)",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "<듄: 파트 3>가 개봉 첫 주 CGV 에그지수 96% 등 극장 3사 높은 평점과 글로벌 수익 1억 8,100만 달러를 기록하며 전국 극장에서 상영 중이다.",
+   "reason": "흥행과 호평을 다 잡은 상영작이라 같이 보러 가자고 보낼 만해요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개봉 직후 상영 중"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "대형 시리즈 피날레로 흥행과 호평 모두 화제"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 상영 중"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "자료 링크는 풍부하지만 사용 조건이 없음"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "친구와 IMAX로 같이 볼 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 95,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -5
   },
   {
    "id": "1a27bf753cc92611",
@@ -29712,6 +29822,61 @@
    "duplicate": true
   },
   {
+   "id": "1a296c9c6f79f7b6",
+   "source": "gmail",
+   "subject": "<앵그리버드 3: 버드 아일랜드를 지켜라!> 크리스마스 '짹판' 터졌다! 시사 후 쏟아진 뜨거운 반응에 힘입어 극장 3사 티켓 프로모션 오픈!",
+   "sender": "\"롯데엔터테인먼트\" <press@lotteent.co.kr>",
+   "received_at": "2026-12-21T12:48:00+09:00",
+   "n_images": 0,
+   "n_web": 70,
+   "scored_at": "2026-12-21T13:13+09:00",
+   "rules_version": "0.6",
+   "category": "알림",
+   "kind": "애니",
+   "title": "앵그리버드 3: 버드 아일랜드를 지켜라!",
+   "publisher": "롯데엔터테인먼트",
+   "key_date": "2026-12-24",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "크리스마스 개봉하는 가족 애니메이션 <앵그리버드 3>가 CGV 서프라이즈 쿠폰과 메가박스 빵원티켓+(12/21) 그리고 롯데시네마 무비싸다구(12/22) 등 극장 3사 한정 수량 티켓 프로모션을 순차 오픈. 17일 시사회 호평도 함께 소개.",
+   "reason": "개봉 임박에 할인 티켓까지 열려 가족 관람 추천으로 딱이에요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개봉 임박에 프로모션이 지금 진행 중"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "널리 알려진 앵그리버드 IP의 후속작"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉에 전체관람가"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 스틸 다운로드는 있지만 사용 조건 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "연말 가족 영화 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 85,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 3
+  },
+  {
    "id": "1a22ebd1a209e6b6",
    "source": "gmail",
    "subject": "숏드라마 플랫폼 [레진스낵] 12월 라인업 공개! 스테이씨 윤, 크래비티 민희, 조병규&감각적 연출진 만난 기대작 6편 출격",
@@ -31315,6 +31480,61 @@
    "duplicate": true
   },
   {
+   "id": "1a296ca0828e31a6",
+   "source": "gmail",
+   "subject": "<와일드우드> 나무와 풀잎부터 거대한 건축물까지! 100% 휴먼메이드 라이카 스튜디오의 장인정신이 담긴 제작기 2탄 영상 공개!",
+   "sender": "\"롯데엔터테인먼트/로커스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-21T12:48:17+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-21T13:13+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "와일드우드",
+   "publisher": "로커스",
+   "key_date": "2027-01-06",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "라이카 스튜디오의 스톱모션 판타지 <와일드우드>가 숲과 건축물까지 손으로 만든 과정을 담은 제작기 영상 2탄을 공개. 골든글로브 후보와 다수 비평가상 수상 이력 그리고 국내 시사 호평도 소개. 1월 6일 개봉.",
+   "reason": "골든글로브 후보에 오른 라이카 신작이라 비주얼 카드감이 풍부해요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개봉까지 3주가 안 남음"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "코렐라인 라이카 스튜디오 신작에 수상 이력 풍부"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉 예정"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터 스틸 다운로드는 있으나 사용 조건 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "새해 볼 영화 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 85,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 16
+  },
+  {
    "id": "1a1ec4ba2bc6fd77",
    "source": "gmail",
    "subject": "<와일드우드> 27년 1월 6일 개봉 확정! '코렐라인' 제작진의 초대형 판타지 대작! 론칭 포스터 공개!",
@@ -32285,6 +32505,61 @@
    "decision": null
   },
   {
+   "id": "1a296c952fda1ec5",
+   "source": "gmail",
+   "subject": "<쥬만지: 오픈 월드> 압도적 스케일 X 기상천외한 게임 플레이! 파이널 예고편 공개! 전설의 게임, 마지막 플레이를 시작하라!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-21T12:47:30+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-21T13:13+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "쥬만지: 오픈 월드",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2027-01-13",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "드웨인 존슨 잭 블랙 케빈 하트 카렌 길런 주연 <쥬만지: 오픈 월드>가 파이널 예고편을 공개했다. 2027년 1월 13일 개봉, 포스터와 스틸도 함께 공개.",
+   "reason": "누구나 아는 시리즈의 새해 첫 블록버스터라 소개하기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "개봉까지 한 달 가까이 남음"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "누구나 아는 대형 IP에 톱스타 출연"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 스틸은 많지만 사용 조건이 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "새해에 볼 영화 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 85,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 23
+  },
+  {
    "id": "1a27bf4522ea8d11",
    "source": "gmail",
    "subject": "<더 스팟> 1월 13일 디즈니+ 공개 확정! 하나의 사고, 엇갈리는 진실! A24의 고강도 심리 스릴러 탄생! 메인 포스터&예고편 공개!",
@@ -32882,6 +33157,61 @@
     }
    },
    "bonus": [],
+   "total": 80,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 30
+  },
+  {
+   "id": "1a296c97210ef64c",
+   "source": "gmail",
+   "subject": "<오리샤의 후예: 피와 뼈의 아이들> 독창적이고 이국적인 판타지 어드벤처 보도스틸 공개! ",
+   "sender": "\"롯데엔터테인먼트\" <press@lotteent.co.kr>",
+   "received_at": "2026-12-21T12:47:38+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-21T13:13+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "오리샤의 후예: 피와 뼈의 아이들",
+   "publisher": "롯데엔터테인먼트",
+   "key_date": "2027-01-20",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "뉴욕타임스 베스트셀러 원작 판타지 <오리샤의 후예: 피와 뼈의 아이들>이 보도스틸을 공개했다. 바이올라 데이비스 이드리스 엘바 등 출연, 2027년 1월 20일 개봉.",
+   "reason": "이국적인 비주얼의 판타지 스틸이라 카드로 풀기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "개봉까지 한 달쯤 남음"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "베스트셀러 원작에 할리우드 스타 다수 출연"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸과 포스터는 많지만 사용 조건이 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "새해에 볼 영화 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
    "total": 80,
    "ai_status": "후보",
    "axis_max": 20,
@@ -36320,6 +36650,61 @@
    "miss": "시의성 부족",
    "d_day": null,
    "duplicate": true
+  },
+  {
+   "id": "1a296c947bee3edf",
+   "source": "gmail",
+   "subject": "<허깨비> 김종수 캐스팅 확정! 송강호 X 이민호 X 김종수, 범상치 않은 산골 촌부들이 뭉쳤다! ",
+   "sender": "\"(주)하이브미디어코프/오스카10스튜디오\" <press@ziness.com>",
+   "received_at": "2026-12-21T13:08:23+09:00",
+   "n_images": 0,
+   "n_web": 12,
+   "scored_at": "2026-12-21T13:13+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "허깨비",
+   "publisher": "(주)하이브미디어코프",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "송강호 이민호 주연 사극 <허깨비>에 김종수가 심마니 '덕구' 역으로 합류했다는 세 번째 캐스팅 소식. 개봉일은 아직 없다.",
+   "reason": "송강호 이민호 조합은 화제지만 캐스팅 소식뿐이라 볼 게 없음",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "개봉일이 나오지 않음"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "송강호 이민호의 첫 만남이라 화제"
+    },
+    "experience": {
+     "score": 0,
+     "reason": "캐스팅 소식이라 직접 볼 방법이 없음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진자료 다운로드는 있지만 사용 조건이 없음"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "한 번 보고 넘길 소식"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 40,
+   "ai_status": "보류",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
   },
   {
    "id": "1a24db46ae14d7f9",
