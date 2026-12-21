@@ -271,10 +271,15 @@ def refresh_caption(llm, item):
     """본문 가이드가 바뀌면 시안 사진은 그대로 두고 본문·댓글만 다시 쓴다."""
     mail = load(DATA / "sources" / item["id"] / "mail.json", None)
     content = load(DATA / "drafts" / item["id"] / "content.json", {})
-    set_caption(item["card"], llm.caption_only(SETTINGS["model"], mail, item, slides_text(content),
-                                               content.get("template", "person")), llm, (mail or {}).get("selected_by", ""),
-                wants_curator(item))
+    d = llm.caption_only(SETTINGS["model"], mail, item, slides_text(content), content.get("template", "person"))
+    set_caption(item["card"], d, llm, (mail or {}).get("selected_by", ""), wants_curator(item))
     fix_curator(item)
+    # 12/21: draft.json 에도 새 본문을 남긴다. 안 그러면 다음 수정 요청이 옛 본문에서 시작해 옛 글로 되돌아간다 (와일드우드)
+    dj = DATA / "drafts" / item["id"] / "draft.json"
+    draft = load(dj, None)
+    if draft:
+        draft.update({k: d[k] for k in ("caption", "hashtags", "comment") if k in d})
+        save(dj, draft)
 
 
 def save_attachments(item, files):
