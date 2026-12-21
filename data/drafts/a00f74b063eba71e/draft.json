@@ -10,7 +10,12 @@
  "cover_zoom": 1.15,
  "feedback_reply": [
   {
-   "request": "1장: - 그 밖에: 이미지에서 사람 3명을 조금 더 위로 올리고 조금만 확대해줘",
+   "request": "1장 통째로 바꾸기",
+   "done": true,
+   "how": "주신 완성본 이미지를 그대로 넣었습니다."
+  },
+  {
+   "request": "1장: - 그 밖에: 이미지 교체해줘",
    "done": false,
    "how": "완성본 이미지를 통째로 넣은 장이라 글과 사진을 따로 고칠 수 없어요. 고친 이미지로 '장 통째로 바꾸기'를 해 주세요."
   }
@@ -267,7 +272,7 @@
  ],
  "slide_logo": {},
  "slide_images": {
-  "1": "data/sources/a00f74b063eba71e/attach_06.png"
+  "1": "data/sources/a00f74b063eba71e/attach_07.png"
  },
  "images": [
   "data/sources/a00f74b063eba71e/img_01.jpg",
@@ -282,7 +287,8 @@
   "data/sources/a00f74b063eba71e/attach_03.jpg",
   "data/sources/a00f74b063eba71e/attach_04.jpg",
   "data/sources/a00f74b063eba71e/attach_06.jpg",
-  "data/sources/a00f74b063eba71e/attach_06.png"
+  "data/sources/a00f74b063eba71e/attach_06.png",
+  "data/sources/a00f74b063eba71e/attach_07.png"
  ],
  "design": {
   "cover": "collage",
