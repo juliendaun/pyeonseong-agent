@@ -549,6 +549,10 @@ pre.cap{white-space:pre-wrap;font-family:inherit;background:#fafaf8;border-radiu
 .pt.p25{background:var(--green-bg);color:var(--green)}.pt.p15{background:var(--blue-bg);color:var(--blue)}
 .pt.p10{background:#fbf3e0;color:#93670f}.pt.p5{background:#f1efeb;color:var(--sub)}.pt.p0{background:var(--red-bg);color:var(--red)}
 .bonus{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.xcard{margin-top:10px}.xrows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}
+.xrow{display:grid;gap:3px;padding:9px 0 4px;border-top:1px solid var(--line2);font-size:12.5px;line-height:1.4}
+.xrow b{font-size:13.5px;letter-spacing:-.01em}.xrow small{color:var(--sub);font-size:12px}
+@media (max-width:900px){ .xrows{grid-template-columns:1fr} }
 .bn{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-size:13px}
 .bn b{border-radius:999px;padding:0 7px;font-size:12px}
 .bn.plus b{background:var(--green-bg);color:var(--green)}.bn.minus b{background:var(--red-bg);color:var(--red)}
@@ -1795,7 +1799,8 @@ function rulesHTML(){
       <div><span class="lbl rec">⭐ AI 추천</span><b>${sel.candidate_total}점 이상</b></div>
     </div>
     <div class="axgrid">${axes}</div>
-    <div class="bonus">${(R.filters || []).map(b => `<span class="bn minus" title="${esc(b.how)}"><b>추천 제외</b>${esc(b.rule)}</span>`).join("")}</div>
+    ${(R.filters || []).length ? `<div class="axcard xcard"><h4>추천 제외</h4><div class="q">점수와 상관없이 추천에서 빼요</div>
+      <div class="xrows">${R.filters.map(b => `<div class="xrow"><b>${esc(b.rule)}</b><small>${esc(b.how)}</small></div>`).join("")}</div></div>` : ""}
     <p class="tabhelp" style="margin-top:16px">채점 규칙 v${esc(R.version)}. 각 칸에 마우스를 올리면 자세한 기준이 보여요. 기준을 바꾸고 싶으면 개발 담당에게 말해 주세요.</p>`;
 }
 
