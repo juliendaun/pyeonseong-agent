@@ -284,6 +284,74 @@ def refresh_caption(llm, item):
         save(dj, draft)
 
 
+def desk_pass(llm, item, notes=(), avoid=()):
+    """데스크 검수 (12/21c): 카드 안 글(제목·본문·줄거리)과 본문·댓글을 에디터 목소리로 다듬고 다시 그린다.
+    칸을 넘는 글, 금지어가 남은 글은 한 번 더 고치게 하고, 그래도 넘치는 장은 원래 글을 둔다."""
+    rc = render_cards
+    out = DATA / "drafts" / item["id"]
+    content, draft = load(out / "content.json", None), load(out / "draft.json", None)
+    if not content:
+        return False
+    template = content.get("template", "person")
+    key = "works" if template == "new" else "pages"
+    rows = content.get(key) or []
+    fixed = set((draft or {}).get("slide_images") or {})
+    def limit(r):
+        if template == "new":
+            return "줄거리 100~130자, 카드에서 3줄 이내"
+        if template == "expert":
+            return "본문 " + ("230자 이내(8줄)" if len(r.get("images") or []) >= 2 else "260자 이내(10줄)")
+        return "heading 24자 이내 한 줄, body 180~230자(8줄 이내)"
+    def fits(r, heading, text):
+        if template == "new":
+            return rc.n_lines(text, "new_body") <= 3
+        if template == "expert":
+            return len(rc.rich_lines(text, rc.S["ex_body"])) <= (8 if len(r.get("images") or []) >= 2 else 10)
+        return rc.n_lines(heading, "heading") <= 1 and rc.n_lines(text, "body") <= 8
+    slides = [{"n": i + 2, "heading": r.get("heading", ""), "text": r["synopsis"] if template == "new" else r.get("body", ""),
+               "limit": limit(r)} for i, r in enumerate(rows) if str(i + 2) not in fixed]
+    card = {k: item["card"].get(k) for k in ("caption", "hashtags", "comment")}
+    mail = load(DATA / "sources" / item["id"] / "mail.json", None)
+    problems, res = [], None
+    for _ in range(2):
+        res = llm.desk_edit(SETTINGS["model"], mail, item, template, slides, card, avoid, notes, problems)
+        got = {s["n"]: s for s in res["slides"]}
+        problems = [f"{n}장: 칸을 넘습니다 ({limit(rows[n - 2])})" for n, s in got.items()
+                    if 2 <= n <= len(rows) + 1 and not fits(rows[n - 2], s["heading"], s["text"])]
+        problems += llm.lint({"caption": res["caption"], "comment": res["comment"],
+                              **{f"{n}장": s["heading"] + " " + s["text"] for n, s in got.items()}})
+        if not problems:
+            break
+    keep_version(item, "데스크 검수")
+    for n, sl in {s["n"]: s for s in res["slides"]}.items():
+        i = n - 2
+        if not (0 <= i < len(rows)) or str(n) in fixed or not sl["text"].strip() or not fits(rows[i], sl["heading"], sl["text"]):
+            continue
+        tgt = [rows[i]] + ([draft[key][i]] if draft and len(draft.get(key) or []) == len(rows) else [])
+        for t in tgt:
+            if template == "new":
+                t["synopsis"] = sl["text"].strip()
+            else:
+                t["body"] = sl["text"].strip()
+                if template == "person" and sl["heading"].strip():
+                    t["heading"] = sl["heading"].strip()
+    save(out / "content.json", content)
+    d = {k: res[k] for k in ("caption", "hashtags", "comment")}
+    llm.polish_caption(d, template, item, mail, slides_text(content))
+    if draft:
+        draft.update(d)
+        save(out / "draft.json", draft)
+    selected = (mail or {}).get("selected_by", "") or ", ".join(e["name"] for e in (draft or {}).get("experts", []) if e.get("name"))
+    rerender(item)
+    set_caption(item["card"], d, llm, selected, wants_curator(item))
+    fix_curator(item)
+    item["card"]["voice_v"] = llm.VOICE_VERSION
+    item["card"]["v"] = item["card"]["created_at"]
+    item["card"]["desk_review"] = res.get("review", [])[:8]
+    print("데스크 검수 완료:", item["title"], f"(고친 점 {len(res.get('review', []))}개)")
+    return True
+
+
 def save_attachments(item, files):
     """수정 요청에 첨부한 사진을 받아 data/sources/<id>/attach_NN.jpg 로 저장. 이번 요청의 첨부 번호 목록을 돌려준다."""
     import decisions
@@ -754,6 +822,15 @@ def finish_card(llm, item, d, images, mail, feedback):
     save(out / "draft.json", d)
     set_caption(item["card"], d, llm, selected, wants_curator(item))
     fix_curator(item)
+    if feedback:
+        item["card"]["voice_v"] = llm.VOICE_VERSION     # 수정 요청 결과는 담당자 지시 그대로 (데스크가 덮어쓰지 않게)
+    else:
+        try:
+            desk_pass(llm, item)
+        except llm.UsageLimit:
+            raise
+        except Exception:
+            traceback.print_exc()
     if item.get("source") == "manual":   # 직접 만들기는 제목 칸이 없다: AI가 지은 이름으로 목록 제목을 바꾼다
         item["title"] = d.get("work_title") or d["cover_title"].replace(",", "").strip()
     item.pop("card_error", None)
@@ -1354,6 +1431,24 @@ def main():
                 break
             except Exception:
                 traceback.print_exc()
+
+    # 12/21c 데스크 검수: 발행 전 시안을 한 번에 한 건씩 (검수 → 보류 순) 다듬고 바로 올린다
+    todo = [it for it in items.values() if not stop and it.get("card") and it["card"].get("slides")
+            and it["status"] in ("검수", "보류") and it["card"].get("voice_v") != llm.VOICE_VERSION]
+    todo.sort(key=lambda x: (x["status"] != "검수", x["card"].get("created_at", "")), reverse=False)
+    for it in todo[:1]:
+        print("데스크 검수:", it["title"])
+        try:
+            notes = [h["note"] for h in (dec or {}).get(it["id"], []) if h.get("action") == "redo" and h.get("note")]
+            avoid = [(x["card"].get("caption") or "").split("\n")[0][:60] for x in items.values()
+                     if x is not it and x.get("card") and x["card"].get("voice_v") == llm.VOICE_VERSION][:12]
+            if desk_pass(llm, it, notes, avoid):
+                publish_now(items, now, today, f"데스크 검수: {it['title']}")
+        except llm.UsageLimit:
+            break
+        except Exception:
+            traceback.print_exc()
+            it["card"]["voice_v"] = llm.VOICE_VERSION + "-fail"
 
     # 저장 (오래된 항목 정리, 날짜 빠른 순). 내용이 그대로면 파일을 건드리지 않는다.
     keep, out = build_out(items, now, today)
