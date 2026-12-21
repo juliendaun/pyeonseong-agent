@@ -1440,7 +1440,10 @@ def main():
         print("데스크 검수:", it["title"])
         try:
             notes = [h["note"] for h in (dec or {}).get(it["id"], []) if h.get("action") == "redo" and h.get("note")]
-            avoid = [(x["card"].get("caption") or "").split("\n")[0][:60] for x in items.values()
+            def _sig(cap):   # 여는 줄 · 관점 문단 첫머리 · 끝맺음
+                ps = [p for p in (cap or "").split("\n\n") if p.strip()]
+                return " / ".join(x[:55] for x in ([ps[0]] + ([ps[2]] if len(ps) > 3 else []) + [ps[-1]])) if ps else ""
+            avoid = [_sig(x["card"].get("caption")) for x in items.values()
                      if x is not it and x.get("card") and x["card"].get("voice_v") == llm.VOICE_VERSION][:12]
             if desk_pass(llm, it, notes, avoid):
                 publish_now(items, now, today, f"데스크 검수: {it['title']}")
