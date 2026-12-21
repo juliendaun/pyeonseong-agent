@@ -395,137 +395,179 @@ def cover_text(cv, c):
 
 # ── 12/21 디자인 옵션 (draft.json 의 design, 담당자 요청으로 켠 시안만) ────────────────
 # design = {"cover": "cutout", "work": "framed", "summary": {"title": "...", "sub": "..."}}
-def firework(layer, rnd, cx, cy, r, color, rays=44):
-    """벡터 불꽃 한 송이: 가운데서 뻗는 빛줄기 + 끝의 불똥."""
-    d = ImageDraw.Draw(layer)
+def firework(layer, rnd, cx, cy, r, color, rays=36, alpha=150):
+    """가는 선 불꽃 한 송이 (12/21 2차: 스톡 느낌을 덜게 1px 선, 끝으로 갈수록 옅어지게, 불똥 작게)."""
     import math
+    d = ImageDraw.Draw(layer)
     for k in range(rays):
-        a = 2 * math.pi * k / rays + rnd.uniform(-0.05, 0.05)
-        L = r * rnd.uniform(0.55, 1.0)
-        steps = 14
-        for j in range(steps):                         # 안쪽은 옅게, 바깥쪽으로 갈수록 밝게
-            t0, t1 = 0.18 + 0.82 * j / steps, 0.18 + 0.82 * (j + 1) / steps
-            al = round(40 + 180 * (j / steps) ** 1.6)
+        a = 2 * math.pi * k / rays + rnd.uniform(-0.04, 0.04)
+        L = r * rnd.uniform(0.7, 1.0)
+        steps = 12
+        for j in range(steps):
+            t0, t1 = 0.28 + 0.72 * j / steps, 0.28 + 0.72 * (j + 1) / steps
+            al = round(alpha * math.sin(math.pi * (j + 0.5) / steps) ** 1.2)   # 가운데가 가장 밝고 양끝은 사라지게
             d.line((cx + math.cos(a) * L * t0, cy + math.sin(a) * L * t0,
-                    cx + math.cos(a) * L * t1, cy + math.sin(a) * L * t1), fill=color + (al,), width=2)
-        tx, ty = cx + math.cos(a) * L, cy + math.sin(a) * L
-        rr = rnd.uniform(2, 3.6)
-        d.ellipse((tx - rr, ty - rr, tx + rr, ty + rr), fill=(255, 246, 225, 235))
-        if rnd.random() < 0.5:                         # 떨어지는 불똥
-            for q in range(1, 4):
-                yy = ty + q * rnd.uniform(9, 14)
-                d.ellipse((tx - 1.3, yy - 1.3, tx + 1.3, yy + 1.3), fill=color + (200 - q * 50,))
+                    cx + math.cos(a) * L * t1, cy + math.sin(a) * L * t1), fill=color + (al,), width=1)
+        tx, ty = cx + math.cos(a) * L * 1.04, cy + math.sin(a) * L * 1.04
+        d.ellipse((tx - 1.4, ty - 1.4, tx + 1.4, ty + 1.4), fill=(255, 240, 215, round(alpha * 0.9)))
 
 
 def sparkle(layer, x, y, r, alpha=255, color=(255, 240, 205)):
-    """네 갈래 반짝이 별."""
+    """네 갈래 반짝이 별 (가늘게)."""
     d = ImageDraw.Draw(layer)
-    w = r * 0.16
+    w = r * 0.09
     d.polygon([(x, y - r), (x + w, y - w), (x + r, y), (x + w, y + w), (x, y + r), (x - w, y + w), (x - r, y), (x - w, y - w)],
               fill=color + (alpha,))
-    d.ellipse((x - w * 1.4, y - w * 1.4, x + w * 1.4, y + w * 1.4), fill=(255, 255, 255, alpha))
 
 
 def year_end_bg(seed=7, bursts=None):
-    """레드 연말 배경 (12/21 담당자 레퍼런스: 붉은 바탕 + 불꽃 + 반짝이는 별, 금빛 포인트)."""
+    """연말 배경 (12/21 2차): 깊은 버건디 레드 그라데이션 + 가는 금빛 불꽃 몇 송이 + 작은 반짝이. 튀지 않게 채도와 밝기를 낮춤."""
     import random
     rnd = random.Random(seed)
-    cv = Image.new("RGBA", (W, H), (58, 4, 10, 255))
+    cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    g = Image.new("RGBA", (1, H))
+    for y in range(H):                                  # 위 버건디 → 아래 거의 검정
+        t = y / H
+        top, bot = (112, 10, 22), (14, 2, 4)
+        g.putpixel((0, y), tuple(round(a + (b - a) * t ** 1.3) for a, b in zip(top, bot)) + (255,))
+    cv.alpha_composite(g.resize((W, H)))
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow)
-    gd.ellipse((-300, -200, W + 300, 1150), fill=(150, 12, 24, 255))
-    gd.ellipse((60, 40, W - 60, 860), fill=(214, 30, 42, 255))
-    gd.ellipse((300, 120, W - 300, 560), fill=(238, 70, 62, 255))
-    cv.alpha_composite(glow.filter(ImageFilter.GaussianBlur(160)))
-    bokeh = Image.new("RGBA", (W, H), (0, 0, 0, 0))     # 흐린 빛망울
-    bd = ImageDraw.Draw(bokeh)
-    for _ in range(40):
-        x, y, r = rnd.uniform(0, W), rnd.uniform(0, 950), rnd.uniform(6, 26)
-        col = rnd.choice([(255, 200, 150), (255, 110, 100), (255, 235, 210)])
-        bd.ellipse((x - r, y - r, x + r, y + r), fill=col + (rnd.randint(30, 85),))
-    cv.alpha_composite(bokeh.filter(ImageFilter.GaussianBlur(6)))
+    ImageDraw.Draw(glow).ellipse((120, 60, W - 120, 820), fill=(178, 24, 38, 200))
+    cv.alpha_composite(glow.filter(ImageFilter.GaussianBlur(180)))
     fw = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    for cx, cy, r, col in bursts or [(130, 200, 140, (255, 205, 120)), (960, 300, 160, (255, 215, 140)),
-                                     (80, 620, 105, (255, 120, 95)), (1015, 690, 90, (255, 190, 120)),
-                                     (300, 40, 60, (255, 170, 120)), (800, 60, 55, (255, 200, 140))]:
+    for cx, cy, r, col in bursts or [(150, 250, 130, (236, 196, 128)), (935, 330, 150, (236, 196, 128)),
+                                     (80, 640, 85, (220, 150, 120))]:
         firework(fw, rnd, cx, cy, r, col)
-    cv.alpha_composite(fw.filter(ImageFilter.GaussianBlur(7)))   # 빛 번짐
+    cv.alpha_composite(fw.filter(ImageFilter.GaussianBlur(3)))
     cv.alpha_composite(fw)
     st = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    for _ in range(26):
-        sparkle(st, rnd.uniform(20, W - 20), rnd.uniform(20, 980), rnd.uniform(7, 19), rnd.randint(150, 240))
-    for _ in range(110):
+    for _ in range(9):
+        sparkle(st, rnd.uniform(40, W - 40), rnd.uniform(140, 900), rnd.uniform(6, 12), rnd.randint(120, 200))
+    for _ in range(60):
         x, y = rnd.uniform(0, W), rnd.uniform(0, 1000)
-        ImageDraw.Draw(st).ellipse((x - 1.5, y - 1.5, x + 1.5, y + 1.5), fill=(255, 236, 210, rnd.randint(90, 210)))
-    cv.alpha_composite(st.filter(ImageFilter.GaussianBlur(4)))
+        ImageDraw.Draw(st).ellipse((x - 1, y - 1, x + 1, y + 1), fill=(255, 230, 200, rnd.randint(50, 140)))
     cv.alpha_composite(st)
     return cv
 
 
-def year_mark(cv, text="2026", top=66, size=118, track=0.32):
-    """최상단 가운데 '2026': 보도니체(숫자 높이가 고른 Bodoni 72), 자간을 넓게, 금빛 그라데이션 + 은은한 빛."""
-    try:
-        f = ImageFont.truetype("/System/Library/Fonts/Supplemental/Bodoni 72.ttc", size, index=0)
-    except OSError:
-        f = font("Bold", size)
-    gaps = [f.getlength(ch) for ch in text]
+def year_mark(cv, text="2026", top=74, size=46, track=0.62):
+    """최상단 가운데 '2026' (12/21 2차): 고딕(LIFEPLUS 굵은체), 작게, 자간 넓게, 옅은 금색 + 양옆 가는 선."""
+    f = font("Bold", size)
+    gaps = [text_width(ch, f) for ch in text]
     tw = sum(gaps) + size * track * (len(text) - 1)
     x0 = (W - tw) / 2
     mask = Image.new("L", (W, H), 0)
     md = ImageDraw.Draw(mask)
     x = x0
     for ch, g in zip(text, gaps):
-        md.text((x, top), ch, font=f, fill=255)
+        put(md, x, top, ch, f, 0, 255)
         x += g + size * track
     bb = mask.getbbox()
-    gold = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(gold)
-    for y in range(bb[1], bb[3] + 1):                  # 위는 밝은 금색, 아래는 진한 금색
-        t = (y - bb[1]) / max(1, bb[3] - bb[1])
-        c1, c2 = (255, 243, 205), (214, 160, 78)
-        gd.line((0, y, W, y), fill=tuple(round(a + (b - a) * t) for a, b in zip(c1, c2)) + (255,))
-    halo = Image.new("RGBA", (W, H), (255, 190, 110, 0)); halo.putalpha(mask.point(lambda v: v * 0.75))
-    cv.alpha_composite(halo.filter(ImageFilter.GaussianBlur(16)))
+    gold = Image.new("RGBA", (W, H), (240, 212, 160, 0))
     gold.putalpha(mask)
+    halo = Image.new("RGBA", (W, H), (255, 190, 120, 0)); halo.putalpha(mask.point(lambda v: v * 0.35))
+    cv.alpha_composite(halo.filter(ImageFilter.GaussianBlur(10)))
     cv.alpha_composite(gold)
-    lw = 70                                             # 양옆 가는 금빛 선
     ln = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     cy = (bb[1] + bb[3]) / 2
-    ImageDraw.Draw(ln).line((bb[0] - 28 - lw, cy, bb[0] - 28, cy), fill=(240, 205, 140, 200), width=2)
-    ImageDraw.Draw(ln).line((bb[2] + 28, cy, bb[2] + 28 + lw, cy), fill=(240, 205, 140, 200), width=2)
+    ImageDraw.Draw(ln).line((bb[0] - 30 - 56, cy, bb[0] - 30, cy), fill=(236, 204, 150, 170), width=1)
+    ImageDraw.Draw(ln).line((bb[2] + 30, cy, bb[2] + 30 + 56, cy), fill=(236, 204, 150, 170), width=1)
     cv.alpha_composite(ln)
     return bb
 
 
 def cutout_file(src):
-    """사진의 사람 누끼(PNG). 처음 한 번 macOS Vision 으로 만들고 사진 옆에 저장해 다시 쓴다."""
+    """사진의 사람 누끼(PNG). 처음 한 번 macOS Vision 으로 만들고 사진 옆에 저장해 다시 쓴다.
+    12/21 2차: 사람 분할(가장자리 정밀) + 전경 마스크(몸 안쪽 꽉 참)를 합친다. 전경 마스크는 약 45px 안으로 줄여 가장자리를 맡기지 않는다."""
     import subprocess
     src = ROOT / src
-    out = src.with_name("cutout_" + src.stem + ".png")       # attach_ 로 시작하면 첨부 사진으로 잘못 셈
+    out = src.with_name("cutout2_" + src.stem + ".png")       # attach_ 로 시작하면 첨부 사진으로 잘못 셈
     if not out.exists():
-        subprocess.run(["swift", str(ROOT / "agent" / "tools" / "cutout.swift"), str(src), str(out)],
-                       check=True, capture_output=True, timeout=600)
+        person, fgm = src.with_name("mask_person_" + src.stem + ".png"), src.with_name("mask_fg_" + src.stem + ".png")
+        subprocess.run(["swift", str(ROOT / "agent" / "tools" / "cutout.swift"), str(src), str(person), str(fgm)],
+                       check=True, capture_output=True, timeout=900)
+        im = Image.open(src).convert("RGBA")
+        pa = Image.open(person).convert("RGBA").getchannel("A")
+        pa = pa.point(lambda v: 0 if v < 60 else 255 if v > 170 else round((v - 60) * 255 / 110))
+        if fgm.exists():
+            fa = Image.open(fgm).convert("L").resize(im.size)
+            sm = fa.point(lambda v: 255 if v > 128 else 0).resize((im.width // 4, im.height // 4))
+            fa = sm.filter(ImageFilter.MinFilter(23)).resize(im.size, Image.BILINEAR).filter(ImageFilter.GaussianBlur(10))
+            from PIL import ImageChops
+            pa = ImageChops.lighter(pa, fa)
+        pa = key_background(im.convert("RGB"), pa)
+        im.putalpha(pa)
+        im.save(out)
+    return out
+
+
+def key_background(rgb, a, lo=14, hi=40):
+    """가장자리 띠(약 15px)에서 커튼처럼 밝고 무채색이며 주변 배경색과 비슷한 픽셀만 투명하게 (손가락 사이·위에 남던 커튼 조각 제거)."""
+    from PIL import ImageChops, ImageMath
+    small = (rgb.width // 3, rgb.height // 3)
+    sure_bg = a.point(lambda v: 255 if v < 10 else 0)
+    num = Image.composite(rgb, Image.new("RGB", rgb.size), sure_bg).resize(small).filter(ImageFilter.GaussianBlur(10))
+    den = sure_bg.resize(small).filter(ImageFilter.GaussianBlur(10))
+    plate = Image.merge("RGB", [ImageMath.unsafe_eval("convert(float(n) * 255 / (float(d) + 1), 'L')", n=c, d=den)
+                                for c in num.split()]).resize(rgb.size, Image.BILINEAR)
+    d = ImageChops.difference(rgb, plate).split()
+    d = ImageChops.lighter(ImageChops.lighter(d[0], d[1]), d[2])
+    key = d.point(lambda v: 0 if v <= lo else 255 if v >= hi else round((v - lo) * 255 / (hi - lo)))
+    hsv = rgb.convert("HSV").split()
+    curtain = ImageChops.darker(hsv[2].point(lambda v: 255 if v > 110 else 0), hsv[1].point(lambda v: 255 if v < 17 else 0))
+    solid = a.point(lambda v: 255 if v > 128 else 0)
+    inner = solid.resize(small).filter(ImageFilter.MinFilter(11)).resize(rgb.size)        # 약 15px 안쪽
+    band = ImageChops.darker(ImageChops.invert(inner.point(lambda v: 255 if v > 200 else 0)), curtain)
+    band = ImageChops.darker(band, den.resize(rgb.size).point(lambda v: 255 if v > 8 else 0))   # 배경이 가까운 곳만
+    return Image.composite(ImageChops.darker(a, key), a, band.filter(ImageFilter.MedianFilter(3)))
+
+
+def clean_alpha(a):
+    """누끼 가장자리 정리 (12/21 2차: 손 주변이 번진 것처럼 보이던 문제): 반투명 띠를 잘라 또렷하게, 1px 안으로 줄이고 살짝만 부드럽게."""
+    a = a.point(lambda v: 0 if v < 40 else 255 if v > 215 else round((v - 40) * 255 / 175))
+    a = a.filter(ImageFilter.MinFilter(3))            # 1px 안으로: 흰 커튼이 비치던 가장자리 띠를 걷어 낸다
+    return a.filter(ImageFilter.GaussianBlur(0.6))
+
+
+def defringe(im):
+    """누끼 가장자리에 남은 밝은 배경(커튼)색을 걷어 낸다: 가장자리 픽셀 색을 안쪽 사람 색으로 채우고, 알파는 또렷하게."""
+    from PIL import ImageMath
+    a0 = im.getchannel("A")
+    inner = a0.point(lambda v: 255 if v > 250 else 0).filter(ImageFilter.MinFilter(7))
+    rgb = im.convert("RGB")
+    black = Image.new("RGB", rgb.size)
+    num = Image.composite(rgb, black, inner).filter(ImageFilter.GaussianBlur(8))
+    den = inner.filter(ImageFilter.GaussianBlur(8))
+    chans = []
+    for ch in num.split():
+        f = ImageMath.unsafe_eval("convert(float(n) * 255 / (float(d) + 1), 'L')", n=ch, d=den)
+        chans.append(f)
+    fill = Image.merge("RGB", chans)
+    edge = Image.composite(inner.point(lambda v: 255 - v), Image.new("L", a0.size, 0), a0.point(lambda v: 255 if v else 0))
+    rgb = Image.composite(fill, rgb, edge.filter(ImageFilter.GaussianBlur(1)).point(lambda v: round(v * 0.9)))
+    out = rgb.convert("RGBA")
+    out.putalpha(clean_alpha(a0))
     return out
 
 
 def render_cover_cutout(c):
-    """커버 (12/21 3MC 7선 요청): 사람 누끼 + 블랙·레드 연말 배경. 글자 자리와 크기는 기본 커버와 같다."""
+    """커버 (12/21 3MC 7선 요청): 사람 누끼 + 버건디 레드 연말 배경 + 위쪽 작은 2026. 글자 자리와 크기는 기본 커버와 같다."""
     cv = year_end_bg()
     ci = c["cover_image"]
     im = Image.open(cutout_file(ci["file"])).convert("RGBA")
+    im = defringe(im)
     im = im.crop(im.getchannel("A").getbbox())
-    k = W * 0.9 * ci.get("zoom", 1.0) / im.width
+    k = W * 1.06 * ci.get("zoom", 1.0) / im.width       # 2차: 사람을 더 크게
     im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
     x = round((W - im.width) / 2 + (0.5 - ci.get("focus", [0.5])[0]) * 200)
-    y = round(205 - (ci.get("focus", [0.5, 0.5])[1] - 0.5) * 200)
+    y = round(150 - (ci.get("focus", [0.5, 0.5])[1] - 0.5) * 200)
     year_mark(cv)
-    a = im.getchannel("A")
-    rim = Image.new("RGBA", (W, H), (0, 0, 0, 0))     # 사람 뒤 붉은 테두리 빛
-    rc = Image.new("RGBA", im.size, (255, 60, 60, 0)); rc.putalpha(a.point(lambda v: round(v * 0.85)))
-    rim.alpha_composite(rc, (x, y))
-    cv.alpha_composite(rim.filter(ImageFilter.GaussianBlur(26)))
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))       # 사람 뒤 옅은 그림자 (붉은 테두리 빛 대신: 가장자리가 번져 보이지 않게)
+    blk = Image.new("RGBA", im.size, (0, 0, 0, 0)); blk.putalpha(im.getchannel("A").point(lambda v: round(v * 0.55)))
+    sh.alpha_composite(blk, (x + 6, y + 14))
+    cv.alpha_composite(sh.filter(ImageFilter.GaussianBlur(22)))
     cv.alpha_composite(im, (x, y))
-    gradient(cv, 640, 1130, 0.93, color=(10, 2, 4))
+    gradient(cv, 660, 1130, 0.94, color=(8, 1, 3))
     return cover_text(cv, c)
 
 
@@ -561,13 +603,12 @@ def framed_bg(file):
 
 def render_summary(c, conf):
     """한눈에 보기 장 (12/21): 커버와 같은 연말 배경 + 2026, 작품 포스터 4 + 3 격자, 포스터마다 테두리와 작품명."""
-    cv = year_end_bg(seed=11, bursts=[(120, 150, 115, (255, 205, 120)), (960, 175, 110, (255, 215, 140)),
-                                      (110, 1170, 120, (255, 150, 105)), (975, 1160, 125, (255, 205, 130))])
-    bb = year_mark(cv, top=50, size=78)
+    cv = year_end_bg(seed=11, bursts=[(110, 150, 95, (236, 196, 128)), (975, 170, 105, (236, 196, 128))])
+    bb = year_mark(cv, top=62)
     title = conf.get("title") or "한눈에 보기"
     title = title.replace("2026 ", "") if title.startswith("2026 ") else title
     ft = font("Bold", 58)
-    with_shadow(cv, lambda d, fill: put(d, (W - text_width(title, ft, -0.035)) / 2, bb[3] + 34, title, ft, -0.035, fill),
+    with_shadow(cv, lambda d, fill: put(d, (W - text_width(title, ft, -0.035)) / 2, bb[3] + 40, title, ft, -0.035, fill),
                 radius=8, alpha=110)
     works = c["works"]
     pw, ph, gap = 236, 356, 18
@@ -578,7 +619,7 @@ def render_summary(c, conf):
         x = (W - (len(row) * pw + (len(row) - 1) * gap)) / 2
         for w in row:
             poster_frame(cv, w["image"]["file"], (round(x), y, round(x) + pw, y + ph), radius=10,
-                         stroke=(255, 225, 170, 200))
+                         stroke=(236, 204, 150, 150))
             d = ImageDraw.Draw(cv)
             t = w["title"]
             lines = ([t.split(": ", 1)[0] + ":", t.split(": ", 1)[1]] if text_width(t, fn, -0.03) > pw + 16 and ": " in t
