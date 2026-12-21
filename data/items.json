@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T08:47+09:00",
+ "generated_at": "2026-12-22T08:49+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -28537,7 +28537,8 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": 0
+   "d_day": 0,
+   "decision": null
   },
   {
    "id": "1a276e4b412475c0",
@@ -34636,7 +34637,8 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 50
+   "d_day": 50,
+   "decision": null
   },
   {
    "id": "1a20561b189f70dc",
