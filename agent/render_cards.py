@@ -745,10 +745,50 @@ def framed_bg(file):
     return cv
 
 
+def night_bg(seed=5):
+    """밤하늘 배경 (12/21 담당자가 준 3MC 커버 완성본에서 뽑은 색): 위 짙은 남색 → 가운데 은은한 빛 → 아래 거의 검정, 흰 별."""
+    import random
+    rnd = random.Random(seed)
+    cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    g = Image.new("RGBA", (1, H))
+    stops = [(0, (28, 33, 47)), (380, (58, 65, 84)), (760, (34, 38, 52)), (1080, (8, 10, 20)), (H, (4, 6, 16))]
+    for y in range(H):
+        for (y0, c0), (y1, c1) in zip(stops, stops[1:]):
+            if y0 <= y <= y1:
+                t = (y - y0) / max(1, y1 - y0)
+                g.putpixel((0, y), tuple(round(a + (b - a) * t) for a, b in zip(c0, c1)) + (255,))
+                break
+    cv.alpha_composite(g.resize((W, H)))
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse((140, 120, W - 140, 780), fill=(92, 102, 128, 120))
+    cv.alpha_composite(glow.filter(ImageFilter.GaussianBlur(160)))
+    st = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(st)
+    for _ in range(130):
+        x, y, r = rnd.uniform(0, W), rnd.uniform(0, 1150), rnd.choice([1.2, 1.5, 2, 2.5, 3])
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, rnd.randint(70, 220)))
+    bk = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(bk)
+    for _ in range(12):
+        x, y, r = rnd.uniform(0, W), rnd.uniform(0, 1000), rnd.uniform(5, 10)
+        bd.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, rnd.randint(40, 90)))
+    cv.alpha_composite(bk.filter(ImageFilter.GaussianBlur(4)))
+    cv.alpha_composite(st)
+    return cv
+
+
 def render_summary(c, conf):
     """한눈에 보기 장 (12/21): 커버와 같은 연말 배경 + 2026, 작품 포스터 4 + 3 격자, 포스터마다 테두리와 작품명."""
-    cv = year_end_bg(seed=11, bursts=[(110, 150, 95, (236, 196, 128)), (975, 170, 105, (236, 196, 128))])
-    bb = big_year(cv, top=40, size=124)               # 커버와 같은 가는 아이보리 2026 (자간 기본, 양옆 선 없음)
+    night = conf.get("bg") == "night"                 # 12/21: 커버를 담당자 완성본(밤하늘 남색)으로 바꿔 9장도 같은 색
+    if night:
+        cv = night_bg()
+        fy = font("Bold", 58)                         # 2026 은 둘째 줄과 같은 크기 (담당자 요청)
+        y0 = 56
+        with_shadow(cv, lambda d, fill: put(d, (W - text_width("2026", fy, 0.06)) / 2, y0, "2026", fy, 0.06, fill), radius=8, alpha=90)
+        bb = (0, y0, W, y0 + 42)
+    else:
+        cv = year_end_bg(seed=11, bursts=[(110, 150, 95, (236, 196, 128)), (975, 170, 105, (236, 196, 128))])
+        bb = big_year(cv, top=40, size=124)           # 커버와 같은 가는 아이보리 2026 (자간 기본, 양옆 선 없음)
     title = conf.get("title") or "한눈에 보기"
     title = title.replace("2026 ", "") if title.startswith("2026 ") else title
     ft = font("Bold", 58)
@@ -763,7 +803,7 @@ def render_summary(c, conf):
         x = (W - (len(row) * pw + (len(row) - 1) * gap)) / 2
         for w in row:
             poster_frame(cv, w["image"]["file"], (round(x), y, round(x) + pw, y + ph), radius=10,
-                         stroke=(236, 204, 150, 150))
+                         stroke=(255, 255, 255, 120) if night else (236, 204, 150, 150))
             d = ImageDraw.Draw(cv)
             t = w["title"]
             lines = ([t.split(": ", 1)[0] + ":", t.split(": ", 1)[1]] if text_width(t, fn, -0.03) > pw + 16 and ": " in t
@@ -772,7 +812,7 @@ def render_summary(c, conf):
                 put(d, x + (pw - text_width(ln, fn, -0.03)) / 2, y + ph + 14 + i * 30, ln, fn, -0.03, (250, 240, 235))
             x += pw + gap
         y += ph + 14 + 60 + 20
-    gradient(cv, 1190, 1320, 0.45, color=(20, 2, 5))
+    gradient(cv, 1190, 1320, 0.45, color=(4, 6, 16) if night else (20, 2, 5))
     logo(cv, 0, S["cover_logo_y"] + 10, center=True)
     draw_credit(cv, (c["works"][0].get("credit") if c.get("works") else "") or credit_label(c))
     return cv
