@@ -489,18 +489,49 @@ def cutout_file(src):
         subprocess.run(["swift", str(ROOT / "agent" / "tools" / "cutout.swift"), str(src), str(person), str(fgm)],
                        check=True, capture_output=True, timeout=900)
         im = Image.open(src).convert("RGBA")
-        pa = Image.open(person).convert("RGBA").getchannel("A")
-        pa = pa.point(lambda v: 0 if v < 60 else 255 if v > 170 else round((v - 60) * 255 / 110))
+        pa = matte_edges(im.convert("RGB"), Image.open(person).convert("RGBA").getchannel("A"))
         if fgm.exists():
             fa = Image.open(fgm).convert("L").resize(im.size)
             sm = fa.point(lambda v: 255 if v > 128 else 0).resize((im.width // 4, im.height // 4))
             fa = sm.filter(ImageFilter.MinFilter(23)).resize(im.size, Image.BILINEAR).filter(ImageFilter.GaussianBlur(10))
             from PIL import ImageChops
             pa = ImageChops.lighter(pa, fa)
-        pa = key_background(im.convert("RGB"), pa)
         im.putalpha(pa)
         im.save(out)
     return out
+
+
+def matte_edges(rgb, pm, lo=24, hi=58):
+    """사람 분할 마스크의 가장자리 띠(바깥 20px ~ 안쪽 6px)를 색으로 다시 판정한다 (12/21 4차: 손가락 끝이 반투명·흐리게 나오던 문제).
+    띠 안에서는 '그 자리 배경(커튼) 색과 얼마나 다른가'로 알파를 정한다: 배경과 같으면 투명, 충분히 다르면 불투명.
+    배경판은 확실한 배경(마스크<10)의 색을 안쪽으로 번지게 채워 만든다."""
+    from PIL import ImageChops, ImageMath
+    small = (rgb.width // 3, rgb.height // 3)
+    core = pm.point(lambda v: 255 if v > 128 else 0)
+    grown = core.resize(small).filter(ImageFilter.MaxFilter(13)).resize(rgb.size)      # 약 20px 바깥
+    shrunk = core.resize(small).filter(ImageFilter.MinFilter(5)).resize(rgb.size)      # 약 6px 안쪽
+    band = ImageChops.subtract(grown.point(lambda v: 255 if v > 128 else 0), shrunk.point(lambda v: 255 if v > 128 else 0))
+    sure_bg = pm.point(lambda v: 255 if v < 10 else 0)
+    sure_bg = ImageChops.subtract(sure_bg, grown.point(lambda v: 255 if v > 20 else 0))   # 띠와 떨어진 배경만
+    num = Image.composite(rgb, Image.new("RGB", rgb.size), sure_bg).resize(small).filter(ImageFilter.GaussianBlur(12))
+    den = sure_bg.resize(small).filter(ImageFilter.GaussianBlur(12))
+    plate = Image.merge("RGB", [ImageMath.unsafe_eval("convert(float(n) * 255 / (float(d) + 1), 'L')", n=c, d=den)
+                                for c in num.split()]).resize(rgb.size, Image.BILINEAR)
+    d = ImageChops.difference(rgb, plate).split()
+    d = ImageChops.lighter(ImageChops.lighter(d[0], d[1]), d[2]).filter(ImageFilter.MedianFilter(3))
+    key = d.point(lambda v: 0 if v <= lo else 255 if v >= hi else round((v - lo) * 255 / (hi - lo)))
+    hsv = rgb.convert("HSV").split()                   # 커튼(주름 포함): 무채색이고 어둡지 않다
+    curtain = ImageChops.darker(hsv[1].point(lambda v: 255 if v < 14 else 0), hsv[2].point(lambda v: 255 if v > 95 else 0))
+    curtain = ImageChops.subtract(curtain, pm.point(lambda v: 255 if v > 235 else 0))   # 마스크가 확신하는 흰 옷(레이스 소매)은 남긴다
+    key = ImageChops.subtract(key, curtain)
+    key = key.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))     # 가는 줄무늬·점 지우기
+    skin = ImageChops.darker(ImageChops.darker(hsv[0].point(lambda v: 255 if v < 35 or v > 248 else 0),
+                                               hsv[1].point(lambda v: 255 if 30 < v < 200 else 0)),
+                             hsv[2].point(lambda v: 255 if v > 80 else 0)).filter(ImageFilter.MedianFilter(5))
+    key = ImageChops.lighter(key, skin)               # 손가락 끝(살색)은 커튼 앞이어도 또렷하게
+    base = pm.point(lambda v: 0 if v < 60 else 255 if v > 170 else round((v - 60) * 255 / 110))
+    out = Image.composite(key, base, band)
+    return out.filter(ImageFilter.MedianFilter(3))
 
 
 def key_background(rgb, a, lo=14, hi=40):
@@ -564,8 +595,24 @@ def person_cutouts(src):
         subprocess.run(["swift", str(ROOT / "agent" / "tools" / "person_instances.swift"), str(src), str(pre)],
                        check=True, capture_output=True, timeout=900)
     out = []
-    raw = [Image.open(f).convert("L").resize(base.size).point(lambda v: 255 if v > 128 else 0)
-           for f in sorted(glob.glob(str(pre) + "_*.png"))]
+    soft = [Image.open(f).convert("L").resize(base.size) for f in sorted(glob.glob(str(pre) + "_*.png"))]
+    strong = [m.point(lambda v: 255 if v > 128 else 0) for m in soft]
+    raw = [m.point(lambda v: 255 if v > 45 else 0) for m in soft]
+    hsv = base.convert("RGB").convert("HSV").split()          # 살색: 붉은 계열, 채도 중간, 밝음
+    skin = ImageChops.darker(ImageChops.darker(hsv[0].point(lambda v: 255 if v < 40 or v > 245 else 0),
+                                               hsv[1].point(lambda v: 255 if 35 < v < 190 else 0)),
+                             hsv[2].point(lambda v: 255 if v > 90 else 0)).filter(ImageFilter.MedianFilter(5))
+    for j in range(len(raw)):          # 반쯤 걸친 곳(약한 마스크)이 다른 사람과 겹치면 그 사람의 살(손)만 가져간다
+        weak = ImageChops.subtract(raw[j], strong[j])
+        others = strong[0]
+        for k in range(1, len(strong)):
+            others = ImageChops.lighter(others, strong[k]) if k != j else others
+        if j == 0 and len(strong) > 1:
+            others = strong[1]
+            for k in range(2, len(strong)):
+                others = ImageChops.lighter(others, strong[k])
+        drop = ImageChops.darker(ImageChops.darker(weak, others), ImageChops.invert(skin))
+        raw[j] = ImageChops.subtract(raw[j], drop)
     small = (base.width // 4, base.height // 4)
     grow = [r.resize(small).filter(ImageFilter.MaxFilter(9)).resize(base.size, Image.BILINEAR) for r in raw]   # 약 16px 넓혀 손가락까지
     tops = [r.getbbox()[1] if r.getbbox() else 0 for r in raw]
@@ -575,8 +622,20 @@ def person_cutouts(src):
         for k in range(len(raw)):
             if k != j and (j != front):
                 m = ImageChops.subtract(m, grow[k] if k == front else raw[k])
+            elif k != j:                                # 맨 앞 사람도 넓힌 자리에서 다른 사람 몸은 가져가지 않는다
+                m = ImageChops.subtract(m, ImageChops.subtract(strong[k], raw[j]))
+        top = (strong[j].getbbox() or (0, 0, 0, 0))[1]   # 머리 위로 삐져나온 것(커튼 봉 등)은 지운다
+        if top > 20:
+            ImageDraw.Draw(m).rectangle((0, 0, base.width, top - 20), fill=0)
         m = m.filter(ImageFilter.GaussianBlur(1.5))
         a = ImageChops.multiply(base.getchannel("A"), m)
+        a = ImageChops.darker(a, a.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(5)))   # 아주 가는 줄(커튼 주름) 지우기
+        if top > 0:                                     # 머리 윗부분 띠에서는 굵은 막대(커튼 봉)까지 지운다
+            zone = (0, 0, base.width, top + 40)
+            part = a.crop(zone)
+            sm = part.resize((part.width // 3, part.height // 3))
+            sm = sm.filter(ImageFilter.MinFilter(7)).filter(ImageFilter.MaxFilter(7)).resize(part.size, Image.BILINEAR)
+            a.paste(ImageChops.darker(part, sm), zone)
         bb = a.point(lambda v: 255 if v > 60 else 0).getbbox()
         if not bb or (bb[2] - bb[0]) * (bb[3] - bb[1]) < base.width * base.height * 0.02:
             continue
@@ -585,25 +644,18 @@ def person_cutouts(src):
     return out
 
 
-def big_year(cv, text="2026", top=58, size=300):
-    """뒤에 크게 까는 '2026' (12/21 3차): 굵은 고딕, 자간 기본, 금빛 그라데이션. 사람이 아랫부분을 가린다."""
-    f = font("Bold", size)
-    tr = -0.04
+def big_year(cv, text="2026", top=40, size=330, weight="ExtraLight", alpha=235):
+    """뒤에 크게 까는 '2026' (12/21 4차: 금빛·빛번짐이 촌스럽다는 피드백): 아주 가는 고딕, 아이보리 단색, 자간 기본.
+    사람이 아랫부분을 가려 잡지 표지처럼 겹쳐 보인다."""
+    f = font(weight, size)
+    tr = -0.03
     x = (W - text_width(text, f, tr)) / 2
     mask = Image.new("L", (W, H), 0)
-    put(ImageDraw.Draw(mask), x, top, text, f, tr, 255)
-    bb = mask.getbbox()
-    grad = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(grad)
-    for y in range(bb[1], bb[3] + 1):
-        t = (y - bb[1]) / max(1, bb[3] - bb[1])
-        c1, c2 = (255, 232, 190), (196, 128, 70)
-        gd.line((0, y, W, y), fill=tuple(round(a + (b - a) * t) for a, b in zip(c1, c2)) + (255,))
-    glow = Image.new("RGBA", (W, H), (255, 140, 90, 0)); glow.putalpha(mask.point(lambda v: v * 0.45))
-    cv.alpha_composite(glow.filter(ImageFilter.GaussianBlur(30)))
-    grad.putalpha(mask)
-    cv.alpha_composite(grad)
-    return bb
+    put(ImageDraw.Draw(mask), x, top, text, f, tr, alpha)
+    ink = Image.new("RGBA", (W, H), (248, 236, 222, 0))
+    ink.putalpha(mask)
+    cv.alpha_composite(ink)
+    return mask.getbbox()
 
 
 def render_cover_collage(c):
@@ -696,7 +748,7 @@ def framed_bg(file):
 def render_summary(c, conf):
     """한눈에 보기 장 (12/21): 커버와 같은 연말 배경 + 2026, 작품 포스터 4 + 3 격자, 포스터마다 테두리와 작품명."""
     cv = year_end_bg(seed=11, bursts=[(110, 150, 95, (236, 196, 128)), (975, 170, 105, (236, 196, 128))])
-    bb = big_year(cv, top=46, size=120)               # 12/21 3차: 커버와 같은 굵은 2026 (자간 기본, 양옆 선 없음)
+    bb = big_year(cv, top=40, size=124)               # 커버와 같은 가는 아이보리 2026 (자간 기본, 양옆 선 없음)
     title = conf.get("title") or "한눈에 보기"
     title = title.replace("2026 ", "") if title.startswith("2026 ") else title
     ft = font("Bold", 58)
