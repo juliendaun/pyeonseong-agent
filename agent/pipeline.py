@@ -155,6 +155,8 @@ def to_render_content(d, images, template="person", curator=True):
          "cover_title": d["cover_title"], "cover_image": img(d["cover_image"], d["cover_focus"], d.get("cover_zoom"))}
     if d.get("brand_logo"):
         c["brand_logo"] = d["brand_logo"]
+    if d.get("design"):                                  # 12/21: 담당자 요청으로 켠 디자인 (누끼 커버, 작은 포스터, 한눈에 보기 장)
+        c["design"] = d["design"]
     if d.get("cover_credit"):
         c["cover_credit"] = d["cover_credit"]
     if template == "expert":
@@ -347,7 +349,7 @@ def keep_other_slides(d, prev, template, feedback):
         return
     key = "works" if template == "new" else "pages"
     old, new = prev.get(key) or [], d.get(key) or []
-    last = len(old) + 2                                   # 신작 마지막 팔로우 장 (커버 사진을 같이 씀)
+    last = len(old) + 2 + bool((prev.get("design") or {}).get("summary"))   # 신작 마지막 팔로우 장 (커버 사진을 같이 씀)
     cover_hit = 1 in want or (template in ("new", "expert") and last in want)
     if not re.search(r"본문|캡션|댓글|해시태그|태그", feedback):   # 장만 고칠 때 인스타 본문, 댓글도 그대로
         for k in CAPTION_KEYS:
@@ -497,6 +499,10 @@ def edit_card(llm, item, feedback, got, siblings):
     secs, general = split_feedback(feedback)
     inner = len(d[key])
     last = inner + 2
+    if (d.get("design") or {}).get("summary"):          # 한눈에 보기 장(작품 다음 장): 그 장 요청은 전체 요청으로 넘긴다
+        last += 1
+        if inner + 2 in secs:
+            general = "\n".join(x for x in (general, f"[{inner + 2}장 = 한눈에 보기 장] " + secs.pop(inner + 2)) if x)
     if any(n < 1 or n > last for n in secs):
         return None
     path = lambda no: f"data/sources/{item['id']}/{got[no - 1]}" if 0 < no <= len(got) else None
@@ -580,7 +586,7 @@ def edit_card(llm, item, feedback, got, siblings):
     see = sorted(ask) if not general else list(range(1, len(shots) + 1))
     request = "\n\n".join([f"[{n}장 수정]\n{number(t)}" for n, t in sorted(ask.items())]
                           + ([f"[전체 수정]\n{number(general)}"] if general else []))
-    hide = {"images", "feedback_reply", "slide_logo", "slide_images", "brand_logo", "checks", "outside_facts"}
+    hide = {"images", "feedback_reply", "slide_logo", "slide_images", "brand_logo", "checks", "outside_facts", "design"}
     cur = lambda x: {k: v for k, v in x.items() if k not in hide}
     paths = [ROOT / p for p in images]
     allowed = set(ask) if not general else set(range(1, last + 1))
@@ -703,6 +709,8 @@ def make_card(llm, item, feedback=None, siblings=(), files=()):
         d["brand_logo"] = f"data/sources/{item['id']}/{got[int(m.group(1)) - 1]}"
     elif prev and prev.get("brand_logo"):
         d["brand_logo"] = prev["brand_logo"]
+    if prev and prev.get("design"):
+        d["design"] = prev["design"]
     # 장 통째로 바꾸기: 담당자가 완성본 이미지를 주면 그 장은 그리지 않고 그 이미지를 그대로 쓴다. 다음 수정에도 유지
     d["slide_images"] = dict((prev or {}).get("slide_images") or {})
     m = re.search(r"\[(\d+)장 수정\][\s\S]*?\[장 통째로\] 첨부 (\d+)번", feedback or "")

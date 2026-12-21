@@ -360,9 +360,16 @@ def badge(cv, text):
 
 def render_cover(c):
     """커버: 사진 전면 + 아래쪽 어둠 + 큰 제목 2줄 + 부제 한 줄 + 가로형 로고 + 출처 + 배지."""
+    if (c.get("design") or {}).get("cover") == "cutout":
+        return render_cover_cutout(c)
     cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
     place(cv, c["cover_image"], (0, 0, W, H))
     cv.alpha_composite(Image.open(ASSETS / "overlay_cover.png").convert("RGBA").resize((W, H)))
+    return cover_text(cv, c)
+
+
+def cover_text(cv, c):
+    """커버 글자: 서브카피 → 큰 제목 → 로고, 출처."""
     d = ImageDraw.Draw(cv)
     t, sb = S["cover_title"], S["cover_sub"]
     ft, fs = spec_font(t), spec_font(sb)
@@ -384,6 +391,130 @@ def render_cover(c):
         txt = f"© {who}"                     # 12/3: 나머지 장과 같은 '© 제공처' 모양
         draw_tracked(d, (cs["right"] - text_width(txt, fc), cs["y"]), txt, fc, 0, (200, 200, 200))
     return cv                       # 가이드: 커버 배지 없음
+
+
+# ── 12/21 디자인 옵션 (draft.json 의 design, 담당자 요청으로 켠 시안만) ────────────────
+# design = {"cover": "cutout", "work": "framed", "summary": {"title": "...", "sub": "..."}}
+def year_end_bg(seed=7):
+    """블랙 + 레드 연말 배경: 가운데 위쪽 붉은 빛, 가장자리 검정, 은은한 빛망울."""
+    import random
+    cv = Image.new("RGBA", (W, H), (8, 4, 5, 255))
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse((-260, -120, W + 260, 1060), fill=(150, 10, 22, 255))
+    gd.ellipse((140, 80, W - 140, 760), fill=(205, 28, 40, 255))
+    cv.alpha_composite(glow.filter(ImageFilter.GaussianBlur(170)))
+    rnd = random.Random(seed)
+    dots = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    dd = ImageDraw.Draw(dots)
+    for _ in range(46):
+        x, y, r = rnd.uniform(0, W), rnd.uniform(0, 900), rnd.uniform(4, 22)
+        col = rnd.choice([(255, 214, 170), (255, 120, 110), (255, 245, 235)])
+        dd.ellipse((x - r, y - r, x + r, y + r), fill=col + (rnd.randint(25, 80),))
+    cv.alpha_composite(dots.filter(ImageFilter.GaussianBlur(5)))
+    sp = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(sp)
+    for _ in range(70):
+        x, y = rnd.uniform(0, W), rnd.uniform(0, 1000)
+        sd.ellipse((x - 1.6, y - 1.6, x + 1.6, y + 1.6), fill=(255, 236, 210, rnd.randint(90, 200)))
+    cv.alpha_composite(sp.filter(ImageFilter.GaussianBlur(0.6)))
+    return cv
+
+
+def cutout_file(src):
+    """사진의 사람 누끼(PNG). 처음 한 번 macOS Vision 으로 만들고 사진 옆에 저장해 다시 쓴다."""
+    import subprocess
+    src = ROOT / src
+    out = src.with_name(src.stem + "_cutout.png")
+    if not out.exists():
+        subprocess.run(["swift", str(ROOT / "agent" / "tools" / "cutout.swift"), str(src), str(out)],
+                       check=True, capture_output=True, timeout=600)
+    return out
+
+
+def render_cover_cutout(c):
+    """커버 (12/21 3MC 7선 요청): 사람 누끼 + 블랙·레드 연말 배경. 글자 자리와 크기는 기본 커버와 같다."""
+    cv = year_end_bg()
+    ci = c["cover_image"]
+    im = Image.open(cutout_file(ci["file"])).convert("RGBA")
+    im = im.crop(im.getchannel("A").getbbox())
+    k = W * 0.94 * ci.get("zoom", 1.0) / im.width
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    x = round((W - im.width) / 2 + (0.5 - ci.get("focus", [0.5])[0]) * 200)
+    y = round(70 - (ci.get("focus", [0.5, 0.5])[1] - 0.5) * 200)
+    a = im.getchannel("A")
+    rim = Image.new("RGBA", (W, H), (0, 0, 0, 0))     # 사람 뒤 붉은 테두리 빛
+    rc = Image.new("RGBA", im.size, (255, 60, 60, 0)); rc.putalpha(a.point(lambda v: round(v * 0.85)))
+    rim.alpha_composite(rc, (x, y))
+    cv.alpha_composite(rim.filter(ImageFilter.GaussianBlur(26)))
+    cv.alpha_composite(im, (x, y))
+    gradient(cv, 640, 1130, 0.93, color=(10, 2, 4))
+    return cover_text(cv, c)
+
+
+def poster_frame(cv, file, box, radius=14, stroke=(255, 255, 255, 150)):
+    """포스터를 자르지 않고 box 안에 맞춰 넣고, 모서리 둥근 얇은 테두리 + 그림자로 배경과 구분한다."""
+    x0, y0, x1, y1 = box
+    im = Image.open(ROOT / file).convert("RGBA")
+    k = min((x1 - x0) / im.width, (y1 - y0) / im.height)
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    px, py = round(x0 + ((x1 - x0) - im.width) / 2), round(y0 + ((y1 - y0) - im.height) / 2)
+    m = Image.new("L", im.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, im.width - 1, im.height - 1), radius=radius, fill=255)
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle((px, py + 10, px + im.width, py + im.height + 10), radius=radius, fill=(0, 0, 0, 170))
+    cv.alpha_composite(sh.filter(ImageFilter.GaussianBlur(18)))
+    im.putalpha(m)
+    cv.alpha_composite(im, (px, py))
+    ol = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(ol).rounded_rectangle((px, py, px + im.width - 1, py + im.height - 1), radius=radius,
+                                         outline=stroke, width=max(1, round(im.width / 160)))
+    cv.alpha_composite(ol)
+    return px, py, im.width, im.height
+
+
+def framed_bg(file):
+    """작은 포스터 장의 배경: 같은 포스터를 크게 흐리고 어둡게."""
+    cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    place(cv, {"file": file, "focus": [0.5, 0.4], "zoom": 1.15}, (0, 0, W, H))
+    cv = cv.filter(ImageFilter.GaussianBlur(46))
+    shade(cv, 0.5)
+    return cv
+
+
+def render_summary(c, conf):
+    """한눈에 보기 장 (12/21): 작품 포스터를 4 + 3 격자로, 포스터마다 테두리와 작품명."""
+    cv = year_end_bg(seed=11)
+    shade(cv, 0.25)
+    d = ImageDraw.Draw(cv)
+    fs, ft = font("Medium", 34), font("Bold", 66)
+    sub, title = conf.get("sub") or c.get("cover_sub_line") or "", conf.get("title") or "한눈에 보기"
+
+    def head(d, fill):
+        if sub:
+            put(d, (W - text_width(sub, fs, -0.03)) / 2, 118, sub, fs, -0.03, fill if fill != WHITE else (235, 225, 225))
+        put(d, (W - text_width(title, ft, -0.035)) / 2, 178, title, ft, -0.035, fill)
+    with_shadow(cv, head, radius=8, alpha=90)
+    works = c["works"]
+    pw, ph, gap = 212, 318, 28
+    rows = [works[:4], works[4:]] if len(works) > 4 else [works]
+    fn = font("Medium", 24)
+    y = 330
+    for row in rows:
+        x = (W - (len(row) * pw + (len(row) - 1) * gap)) / 2
+        for w in row:
+            poster_frame(cv, w["image"]["file"], (round(x), y, round(x) + pw, y + ph), radius=10)
+            d = ImageDraw.Draw(cv)
+            t = w["title"]
+            lines = ([a + ":", b] if text_width(t, fn, -0.03) > pw + 20 and ": " in t and (a := t.split(": ", 1)[0])
+                     and (b := t.split(": ", 1)[1]) else wrap(t, fn, -0.03, pw + 20))
+            for i, ln in enumerate(lines[:2]):
+                put(d, x + (pw - text_width(ln, fn, -0.03)) / 2, y + ph + 20 + i * 31, ln, fn, -0.03, (240, 240, 240))
+            x += pw + gap
+        y += ph + 20 + 62 + 40
+    logo(cv, 0, S["cover_logo_y"], center=True)
+    draw_credit(cv, (c["works"][0].get("credit") if c.get("works") else "") or credit_label(c))
+    return cv
 
 
 # ── 신작 내지 ────────────────────────────────────────────────
@@ -423,12 +554,17 @@ PLATFORM = {"티빙": "platform_tving.png", "tving": "platform_tving.png",
 
 def render_work(c, w):
     cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
-    if w.get("image2"):                                # 사진 두 장 (위 / 아래)
+    if (c.get("design") or {}).get("work") == "framed":  # 12/21: 포스터를 절반 크기 테두리 칸으로, 제목 위 가운데
+        cv = framed_bg(w["image"]["file"])
+        poster_frame(cv, w["image"]["file"], (300, 92, W - 300, 792))
+        gradient(cv, 760, 1060, 0.92)
+    elif w.get("image2"):                                # 사진 두 장 (위 / 아래)
         place(cv, w["image2"], (0, 0, W, S["split_y"]))
         place(cv, w["image"], (0, S["split_y"], W, H))
     else:
         place(cv, w["image"], (0, 0, W, H))
-    gradient(cv, 520, 1180, 1.0)
+    if (c.get("design") or {}).get("work") != "framed":
+        gradient(cv, 520, 1180, 1.0)
     draw_credit(cv, w.get("credit") or credit_label(c))   # 작품마다 그 사진의 제공처. 가이드: 내지에는 로고 없음
     d = ImageDraw.Draw(cv)
     pf = PLATFORM.get((w.get("platform") or "").strip().lower())
@@ -773,7 +909,10 @@ def render(content_path, out_dir):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     if c.get("template") == "new":
-        slides = [render_cover(c)] + [render_work(c, w) for w in c["works"]] + [render_follow(c)]
+        slides = [render_cover(c)] + [render_work(c, w) for w in c["works"]]
+        if (c.get("design") or {}).get("summary"):     # 12/21: 마지막 작품 다음에 한눈에 보기 장
+            slides.append(render_summary(c, c["design"]["summary"]))
+        slides.append(render_follow(c))
     elif c.get("template") == "expert":                # 전문가 픽: 커버 + 해설 장 + 마지막 고정 장(배경 사진만 바뀜)
         slides = [render_cover(c)] + [render_expert_page(c, p) for p in c["pages"]]
         slides.append(render_experts(c))

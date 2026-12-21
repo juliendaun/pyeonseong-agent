@@ -6,10 +6,18 @@
  "cover_image": {
   "file": "data/sources/a00f74b063eba71e/attach_04.jpg",
   "focus": [
-   0.52,
+   0.5,
    0.5
   ],
-  "zoom": 1.35
+  "zoom": 1.0
+ },
+ "design": {
+  "cover": "cutout",
+  "work": "framed",
+  "summary": {
+   "title": "2026 3MC 추천작 한눈에 보기",
+   "sub": "이동진·궤도·안현모의 픽"
+  }
  },
  "works": [
   {
