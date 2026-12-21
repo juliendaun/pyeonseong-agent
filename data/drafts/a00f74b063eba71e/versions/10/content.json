@@ -1,0 +1,185 @@
+{
+ "template": "new",
+ "credit": "LIFEPLUS TV",
+ "cover_sub_line": "이동진·궤도·안현모의 픽",
+ "cover_title": "3MC가 꼽은, 올해의 작품 7선",
+ "cover_image": {
+  "file": "data/sources/a00f74b063eba71e/attach_04.jpg",
+  "focus": [
+   0.49,
+   0.5
+  ],
+  "zoom": 1.15
+ },
+ "design": {
+  "cover": "cutout",
+  "work": "framed",
+  "summary": {
+   "title": "2026 3MC 추천작 한눈에 보기",
+   "sub": "이동진·궤도·안현모의 픽"
+  }
+ },
+ "works": [
+  {
+   "title": "프로젝트 헤일메리",
+   "kind": "영화",
+   "date_text": "3.18 개봉",
+   "platform": "",
+   "people": [
+    {
+     "label": "감독",
+     "value": "필 로드, 크리스토퍼 밀러"
+    }
+   ],
+   "synopsis": "우주 한가운데에서 홀로 깨어난 중학교 과학교사 그레이스. 죽어 가는 태양으로부터 지구를 살릴 마지막 희망이 자신이라는 사실을 알게 된 그는, 같은 목적으로 온 뜻밖의 존재 로키를 만나 두 행성의 운명을 건 미션에 나선다.",
+   "credit": "TMDB",
+   "image": {
+    "file": "data/sources/a00f74b063eba71e/img_07.jpg",
+    "focus": [
+     0.55,
+     0.3
+    ],
+    "zoom": 1.0
+   }
+  },
+  {
+   "title": "두 검사",
+   "kind": "영화",
+   "date_text": "4.1 개봉",
+   "platform": "",
+   "people": [
+    {
+     "label": "감독",
+     "value": "세르게이 로즈니차"
+    }
+   ],
+   "synopsis": "스탈린 시기의 소련, 자신이 하는 일에 갈등을 느끼는 한 젊은 검사의 이야기다. 게오르기 데미도프의 중편을 각색해 세르게이 로즈니차 감독이 직접 각본을 썼고, 체제 안에서 흔들리는 한 사람의 양심을 따라간다.",
+   "credit": "TMDB",
+   "image": {
+    "file": "data/sources/a00f74b063eba71e/img_02.jpg",
+    "focus": [
+     0.5,
+     0.25
+    ],
+    "zoom": 1.2
+   }
+  },
+  {
+   "title": "스파이더맨: 브랜드 뉴 데이",
+   "kind": "영화",
+   "date_text": "7.29 개봉",
+   "platform": "",
+   "people": [
+    {
+     "label": "감독",
+     "value": "데스틴 대니얼 크레턴"
+    }
+   ],
+   "synopsis": "4년 전 소중한 사람들을 지키려 모두의 기억에서 사라진 피터 파커. 그는 예상치 못한 DNA 변이로 통제할 수 없는 힘에 사로잡히고, 타인의 의식을 조종하는 존재 탓에 모두가 적이 될 수 있는 혼란 속에서 다시 MJ를 지키려 나선다.",
+   "credit": "TMDB",
+   "image": {
+    "file": "data/sources/a00f74b063eba71e/img_06.jpg",
+    "focus": [
+     0.45,
+     0.35
+    ],
+    "zoom": 1.0
+   }
+  },
+  {
+   "title": "오디세이",
+   "kind": "영화",
+   "date_text": "8.5 개봉",
+   "platform": "",
+   "people": [
+    {
+     "label": "출연",
+     "value": "맷 데이먼, 톰 홀랜드, 앤 해서웨이, 로버트 패틴슨, 젠데이아"
+    },
+    {
+     "label": "감독",
+     "value": "크리스토퍼 놀란"
+    }
+   ],
+   "synopsis": "10년간 이어진 트로이 전쟁을 승리로 이끈 영웅 오디세우스는 아내 페넬로페와 아들 텔레마코스가 기다리는 왕국으로 돌아가는 여정에 나선다. 그러나 신들의 분노를 산 그의 귀환길에는 거대한 폭풍과 괴물, 거스를 수 없는 운명의 시련이 기다린다.",
+   "credit": "TMDB",
+   "image": {
+    "file": "data/sources/a00f74b063eba71e/img_05.jpg",
+    "focus": [
+     0.45,
+     0.75
+    ],
+    "zoom": 1.3
+   }
+  },
+  {
+   "title": "가능한 사랑",
+   "kind": "영화",
+   "date_text": "9.23 개봉",
+   "platform": "",
+   "people": [
+    {
+     "label": "출연",
+     "value": "전도연, 설경구, 조인성, 조여정"
+    },
+    {
+     "label": "감독",
+     "value": "이창동"
+    }
+   ],
+   "synopsis": "해고 노동자와 그의 아내가 다큐멘터리 촬영에 응하면서, 카메라를 든 감독 부부와 얽히기 시작한다. 촬영이 이어질수록 두 부부는 서로의 삶 깊숙이 들어가고, 저마다 묻어 둔 트라우마와 숨은 욕망을 마주하게 된다.",
+   "credit": "TMDB",
+   "image": {
+    "file": "data/sources/a00f74b063eba71e/img_03.jpg",
+    "focus": [
+     0.4,
+     0.72
+    ],
+    "zoom": 1.4
+   }
+  },
+  {
+   "title": "룩백",
+   "kind": "영화",
+   "date_text": "10.8 개봉",
+   "platform": "",
+   "people": [
+    {
+     "label": "출연",
+     "value": "데구치 나츠키, 마키타 아쥬, 나나세 후리, 오카다 로카"
+    },
+    {
+     "label": "감독",
+     "value": "고레에다 히로카즈"
+    }
+   ],
+   "synopsis": "학교 신문에 네 컷 만화를 그리는 자신만만한 소녀 후지노와, 그를 동경하지만 세상 밖이 두려워 방 안에 틀어박힌 쿄모토. 만화가 세상의 전부였던 그 시절, 두 소녀의 사계절이 눈부신 색깔로 채워지기 시작한다.",
+   "credit": "TMDB",
+   "image": {
+    "file": "data/sources/a00f74b063eba71e/img_04.jpg",
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "zoom": 1.3
+   }
+  },
+  {
+   "title": "재혼 황후",
+   "kind": "드라마",
+   "date_text": "",
+   "platform": "",
+   "people": [],
+   "synopsis": "동대제국의 황후 나비에는 황제 소비에슈와 함께 완벽한 제국을 이끌어 왔다. 그러나 황제가 도망 노예 출신 라스타를 곁에 두고 다음 황후로 세우겠다고 약속하자, 나비에는 버려지는 대신 스스로 선택하는 황후가 되기 위해 인생을 건 결단을 내린다.",
+   "credit": "TMDB",
+   "image": {
+    "file": "data/sources/a00f74b063eba71e/img_01.jpg",
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "zoom": 1.0
+   }
+  }
+ ]
+}
