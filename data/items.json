@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T10:04+09:00",
+ "generated_at": "2026-12-21T10:11+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -31505,6 +31505,60 @@
    "d_day": 3
   },
   {
+   "id": "1a295ca90aa2b756",
+   "source": "gmail",
+   "subject": "[보도자료 / 12월 21일(월) 보도] 경기도어린이박물관 2026 성탄절 특별 행사  - <안녕! 크리스마스> 개최",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-21T08:30:02+09:00",
+   "n_images": 0,
+   "n_web": 1,
+   "scored_at": "2026-12-21T10:11+09:00",
+   "rules_version": "0.5",
+   "category": "프리뷰",
+   "kind": "행사",
+   "title": "안녕! 크리스마스",
+   "publisher": "경기문화재단 경기도어린이박물관",
+   "key_date": "2026-12-25",
+   "key_date_type": "행사",
+   "end_date": "2026-12-27",
+   "deadline": "",
+   "venue": "경기도어린이박물관",
+   "summary": "경기도어린이박물관이 12월 25~27일 성탄절 무료 행사를 연다. 소원을 적어 붙이는 트리 포토존(포춘쿠키 선물)과 공기정화식물로 만드는 가족 트리 체험(홈페이지 사전 접수)으로 구성된다.",
+   "reason": "성탄 연휴 무료 가족 나들이라 시기는 딱 맞지만 화제성은 약해요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "행사 시작이 코앞이라 지금 소개하기 좋음"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "지역 어린이박물관의 소규모 시즌 행사"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "무료 포토존은 누구나 가능하고 체험만 사전 접수"
+    },
+    "assets": {
+     "score": 10,
+     "reason": "본문 이미지 1장뿐이라 카드 여러 장 채우기 어려움"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "아이 있는 집 성탄 연휴 갈 곳으로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "total": 65,
+   "ai_status": "보류",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 4
+  },
+  {
    "id": "1a2863d7bb62cece",
    "source": "gmail",
    "subject": "<앵그리버드 3: 버드 아일랜드를 지켜라!> 개봉주 주말부터 새해 연휴까지 코스튬 무대인사 확정! 올 연말연시는 앵그리 패밀리와 함께!",
@@ -32583,7 +32637,11 @@
     "comment": "📌 1월 6일 극장에 가기 전에 꺼내 볼 숲의 지도예요. 조류 공국부터 코요테 무리, 피톡 맨션까지 미리 알고 보면 더 깊이 빠져들 거예요.",
     "post_text": "잎사귀 한 장, 머리카락 한 올까지 사람의 손으로 빚은 숲이 이번 겨울 극장에 들어와요. 〈와일드우드〉 🌲\n까마귀 떼에게 남동생을 빼앗긴 프루는 친구 커티스와 함께 인간의 출입이 금지된 숲으로 향하는데요, 그곳에서 아들을 잃은 슬픔을 품은 알렉산드라와 마주하게 돼요.\n에디터가 꽂힌 건 시사회 관객이 남긴 'AI 시대라서 더 빛나는 핸드메이드 작품'이라는 한 줄이었어요. 클릭 한 번이면 그럴듯한 이미지가 쏟아지는 요즘, 한 장면씩 손으로 쌓아 올린 화면이 오히려 가장 새롭게 느껴지거든요.\n잃은 사람과 잃지 않으려는 사람. 사랑하는 이를 되찾기 위해서라면, 여러분은 어디까지 갈 수 있을까요?\n#와일드우드 #라이카스튜디오 #롯데엔터테인먼트 #스톱모션애니메이션 #라이프플러스TV #plus",
     "caption_v": "2026-12-21a",
-    "done_at": "2026-12-21T00:06:47.079Z"
+    "done_at": "2026-12-21T00:06:47.079Z",
+    "no_curator": true,
+    "follow_end": true,
+    "app_end": 5,
+    "v": "2026-12-21T10:11:28+09:00"
    },
    "card_versions": [
     {
@@ -37513,6 +37571,60 @@
    "miss": "시의성 부족",
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a296153557254cc",
+   "source": "gmail",
+   "subject": "보도자료 | 2027년 전시 프로그램",
+   "sender": "Gallery Hyundai <mail@galleryhyundai.com>",
+   "received_at": "2026-12-21T00:51:41+00:00",
+   "n_images": 0,
+   "n_web": 20,
+   "scored_at": "2026-12-21T10:11+09:00",
+   "rules_version": "0.5",
+   "category": "프리뷰",
+   "kind": "전시",
+   "title": "갤러리현대 2027년 전시 프로그램",
+   "publisher": "갤러리현대",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "갤러리현대",
+   "summary": "갤러리현대 2027년 라인업 발표. 2월 송정인 개인전과 전통 자수 기획전 《여성의 손끝, 복을 수놓다》, 4월 유근택·윤중식, 6월 김차섭·이건용, 8월 이승택·이건용·키시오 스가·스스무 고시미즈 기획전과 도윤희, 10월 도상봉 작고 50주년 특별전과 방혜자 개인전. 프레스 킷 다운로드 제공, 일정은 변동 가능.",
+   "reason": "한 해 라인업 예고라 개별 전시 오픈 때 다루는 게 나아요",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "정확한 날짜 없이 대부분 몇 달 뒤 전시"
+    },
+    "buzz": {
+     "score": 10,
+     "reason": "이건용 등 이름난 작가가 있지만 대중 화제성은 보통"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "서울 삼청동 갤러리라 열리면 누구나 방문 가능"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "프레스 킷 링크가 있지만 사용 조건은 없음"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "연간 일정 안내라 한 번 보고 지나갈 정보"
+    }
+   },
+   "bonus": [],
+   "total": 50,
+   "ai_status": "보류",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
   },
   {
    "id": "1a28659aec61f191",
@@ -45409,6 +45521,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a295e90fb5352e1",
+   "source": "gmail",
+   "subject": "보안 알림",
+   "sender": "Google <no-reply@accounts.google.com>",
+   "received_at": "2026-12-21T00:03:27+00:00",
+   "n_images": 0,
+   "n_web": 5,
+   "scored_at": "2026-12-21T10:11+09:00",
+   "rules_version": "0.5",
+   "category": "제외",
+   "kind": "기타",
+   "title": "보안 알림",
+   "publisher": "Google",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "버킷 계정(master.lpbucket)에 Tiro 앱의 Google 계정 데이터 접근이 허용됐다는 Google 보안 알림.",
+   "reason": "계정 보안 알림이라 문화 소재가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
