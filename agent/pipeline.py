@@ -1232,7 +1232,9 @@ def main():
     redo = [i for i, it in items.items() if it.get("rules_version") != SCORING["version"]
             and it.get("source") != "manual"
             and (DATA / "sources" / i / "mail.json").exists() and i not in pending]
-    pending += redo
+    # 12/21: 기준이 바뀌어 수백 통을 다시 채점하면 한 번 실행이 몇 시간 걸려 그동안 들어온 수정 요청을 못 읽는다.
+    #        한 번에 20통씩만 다시 채점하고 끝낸다 (1분마다 실행되므로 요청을 먼저 보고 나머지는 이어서)
+    pending += redo[:BATCH * 4]
     if made or stop:     # 사람이 기다리는 시안을 먼저 페이지에 올리고, 채점은 다음 실행(1분 뒤)에 한다
         pending = []
     if pending:
