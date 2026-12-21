@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T10:50+09:00",
+ "generated_at": "2026-12-21T10:59+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -43721,17 +43721,18 @@
    "bonus": [],
    "total": 0,
    "ai_status": "직접",
-   "status": "제작",
+   "status": "직접",
    "format": "",
    "hot_new": false,
    "miss": null,
    "template": "new",
    "decision": {
-    "at": "2026-12-21T01:50:28.004Z",
-    "action": "make",
+    "at": "2026-12-21T01:59:38.715Z",
+    "action": "undo",
     "note": "",
     "link": "",
-    "who": ""
+    "who": "",
+    "files": []
    },
    "card_error": "메일 첨부, 본문 이미지, 링크된 페이지 어디에서도 쓸 수 있는 사진(가로·세로 600px 이상)을 찾지 못했습니다. 사진이 로그인해야 받는 다운로드 사이트에만 있으면 받아서 메일함에 다시 보내 주세요.",
    "card_error_at": "2026-12-21T10:50:36+09:00",
