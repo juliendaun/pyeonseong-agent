@@ -362,6 +362,8 @@ def render_cover(c):
     """커버: 사진 전면 + 아래쪽 어둠 + 큰 제목 2줄 + 부제 한 줄 + 가로형 로고 + 출처 + 배지."""
     if (c.get("design") or {}).get("cover") == "cutout":
         return render_cover_cutout(c)
+    if (c.get("design") or {}).get("cover") == "collage":
+        return render_cover_collage(c)
     cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
     place(cv, c["cover_image"], (0, 0, W, H))
     cv.alpha_composite(Image.open(ASSETS / "overlay_cover.png").convert("RGBA").resize((W, H)))
@@ -550,6 +552,96 @@ def defringe(im):
     return out
 
 
+def person_cutouts(src):
+    """사람마다 따로 딴 누끼 목록 [(RGBA 이미지, 원본 bbox)] (12/21 3차 콜라주용).
+    사람별 영역(Vision 인스턴스 마스크)과 정밀 누끼 알파를 곱해서, 가장자리는 정밀 누끼를 따른다."""
+    import subprocess, glob
+    from PIL import ImageChops
+    src = ROOT / src
+    base = Image.open(cutout_file(str(src.relative_to(ROOT))))
+    pre = src.with_name("inst_" + src.stem)
+    if not glob.glob(str(pre) + "_*.png"):
+        subprocess.run(["swift", str(ROOT / "agent" / "tools" / "person_instances.swift"), str(src), str(pre)],
+                       check=True, capture_output=True, timeout=900)
+    out = []
+    raw = [Image.open(f).convert("L").resize(base.size).point(lambda v: 255 if v > 128 else 0)
+           for f in sorted(glob.glob(str(pre) + "_*.png"))]
+    small = (base.width // 4, base.height // 4)
+    grow = [r.resize(small).filter(ImageFilter.MaxFilter(9)).resize(base.size, Image.BILINEAR) for r in raw]   # 약 16px 넓혀 손가락까지
+    tops = [r.getbbox()[1] if r.getbbox() else 0 for r in raw]
+    front = max(range(len(raw)), key=lambda i: tops[i])          # 앉은 사람(머리가 가장 낮은 사람)이 맨 앞: 겹친 곳은 먼저 가져간다
+    for j in range(len(raw)):
+        m = grow[j]
+        for k in range(len(raw)):
+            if k != j and (j != front):
+                m = ImageChops.subtract(m, grow[k] if k == front else raw[k])
+        m = m.filter(ImageFilter.GaussianBlur(1.5))
+        a = ImageChops.multiply(base.getchannel("A"), m)
+        bb = a.point(lambda v: 255 if v > 60 else 0).getbbox()
+        if not bb or (bb[2] - bb[0]) * (bb[3] - bb[1]) < base.width * base.height * 0.02:
+            continue
+        im = base.copy(); im.putalpha(a)
+        out.append((im.crop(bb), bb))
+    return out
+
+
+def big_year(cv, text="2026", top=58, size=300):
+    """뒤에 크게 까는 '2026' (12/21 3차): 굵은 고딕, 자간 기본, 금빛 그라데이션. 사람이 아랫부분을 가린다."""
+    f = font("Bold", size)
+    tr = -0.04
+    x = (W - text_width(text, f, tr)) / 2
+    mask = Image.new("L", (W, H), 0)
+    put(ImageDraw.Draw(mask), x, top, text, f, tr, 255)
+    bb = mask.getbbox()
+    grad = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(grad)
+    for y in range(bb[1], bb[3] + 1):
+        t = (y - bb[1]) / max(1, bb[3] - bb[1])
+        c1, c2 = (255, 232, 190), (196, 128, 70)
+        gd.line((0, y, W, y), fill=tuple(round(a + (b - a) * t) for a, b in zip(c1, c2)) + (255,))
+    glow = Image.new("RGBA", (W, H), (255, 140, 90, 0)); glow.putalpha(mask.point(lambda v: v * 0.45))
+    cv.alpha_composite(glow.filter(ImageFilter.GaussianBlur(30)))
+    grad.putalpha(mask)
+    cv.alpha_composite(grad)
+    return bb
+
+
+def render_cover_collage(c):
+    """커버 (12/21 3차 3MC 7선): 사람마다 누끼 → 크게 키워 겹친 콜라주, 뒤에 큰 2026. 글자 자리와 크기는 기본 커버와 같다."""
+    cv = year_end_bg(bursts=[(120, 470, 110, (236, 196, 128)), (970, 520, 120, (236, 196, 128))])
+    big_year(cv)
+    people = person_cutouts(c["cover_image"]["file"])
+    lay = (c.get("design") or {}).get("collage") or {}
+    people.sort(key=lambda p: p[1][0])                 # 왼쪽부터
+    front = max(range(len(people)), key=lambda i: people[i][1][1])   # 머리가 가장 낮은 사람(앉은 사람)이 앞 가운데
+    order = [i for i in range(len(people)) if i != front] + [front]
+    # 자리: (가운데 x, 머리 윗선 y, 배율). 양옆은 같은 배율이라 얼굴 크기가 같다
+    slots = lay.get("slots") or {"left": (270, 262, 1.42), "right": (820, 272, 1.42), "front": (540, 548, 1.52)}
+    sides = iter(["left", "right"])
+    for i in order:
+        im, bb = people[i]
+        name = "front" if i == front else next(sides, "right")
+        cx, y, k = slots[name]
+        w = round(im.width * k)
+        x = round(cx - w / 2)
+        crop_h = round(min(im.height, im.width * 1.45))        # 상반신 위주
+        im = im.crop((0, 0, im.width, crop_h)).resize((w, round(crop_h * k)), Image.LANCZOS)
+        if crop_h < people[i][0].height:              # 잘린 아랫단은 부드럽게 사라지게 (가로 잘림선이 보이지 않게)
+            from PIL import ImageChops
+            fade = Image.new("L", (1, im.height))
+            for yy in range(im.height):
+                t = (yy - im.height * 0.7) / (im.height * 0.3)
+                fade.putpixel((0, yy), 255 if t <= 0 else max(0, round(255 * (1 - t) ** 1.5)))
+            im.putalpha(ImageChops.multiply(im.getchannel("A"), fade.resize(im.size)))
+        sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        blk = Image.new("RGBA", im.size, (0, 0, 0, 0)); blk.putalpha(im.getchannel("A").point(lambda v: round(v * 0.6)))
+        sh.alpha_composite(blk, (x - 10, y + 16))
+        cv.alpha_composite(sh.filter(ImageFilter.GaussianBlur(24)))
+        cv.alpha_composite(im, (x, y))
+    gradient(cv, 700, 1120, 0.95, color=(8, 1, 3))
+    return cover_text(cv, c)
+
+
 def render_cover_cutout(c):
     """커버 (12/21 3MC 7선 요청): 사람 누끼 + 버건디 레드 연말 배경 + 위쪽 작은 2026. 글자 자리와 크기는 기본 커버와 같다."""
     cv = year_end_bg()
@@ -604,17 +696,17 @@ def framed_bg(file):
 def render_summary(c, conf):
     """한눈에 보기 장 (12/21): 커버와 같은 연말 배경 + 2026, 작품 포스터 4 + 3 격자, 포스터마다 테두리와 작품명."""
     cv = year_end_bg(seed=11, bursts=[(110, 150, 95, (236, 196, 128)), (975, 170, 105, (236, 196, 128))])
-    bb = year_mark(cv, top=62)
+    bb = big_year(cv, top=46, size=120)               # 12/21 3차: 커버와 같은 굵은 2026 (자간 기본, 양옆 선 없음)
     title = conf.get("title") or "한눈에 보기"
     title = title.replace("2026 ", "") if title.startswith("2026 ") else title
     ft = font("Bold", 58)
-    with_shadow(cv, lambda d, fill: put(d, (W - text_width(title, ft, -0.035)) / 2, bb[3] + 40, title, ft, -0.035, fill),
+    with_shadow(cv, lambda d, fill: put(d, (W - text_width(title, ft, -0.035)) / 2, bb[3] + 28, title, ft, -0.035, fill),
                 radius=8, alpha=110)
     works = c["works"]
     pw, ph, gap = 236, 356, 18
     rows = [works[:4], works[4:]] if len(works) > 4 else [works]
     fn = font("Medium", 25)
-    y = bb[3] + 130
+    y = bb[3] + 118
     for row in rows:
         x = (W - (len(row) * pw + (len(row) - 1) * gap)) / 2
         for w in row:
