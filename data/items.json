@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T08:30+09:00",
+ "generated_at": "2026-12-22T08:32+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -17748,6 +17748,61 @@
    "duplicate": true
   },
   {
+   "id": "1a29adc13bab9c37",
+   "source": "gmail",
+   "subject": "<유 캔 씨 에브리씽> 뜨거운 호평 이끈 촬영, 편집, 음악 비하인드 공개! 현장의 긴장감마저 생생하게 전달하며 장르적 색채 극대화!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-22T07:46:24+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-22T08:32+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "유 캔 씨 에브리씽",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2026-12-09",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "엘리자베스 홈즈를 다룬 A24 다큐멘터리 '유 캔 씨 에브리씽'이 촬영과 편집 그리고 음악 비하인드를 공개했다. 12월 9일 개봉해 상영 중이다.",
+   "reason": "평단 호평은 크지만 개봉 2주가 지나 지금 소개하기엔 늦은 다큐",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "개봉한 지 13일 지남"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "해외 매체가 뽑은 올해의 영화 1위에 비평가상도 다수 받음"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장에서 상영 중"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "본문 이미지와 포스터는 있지만 사용 조건은 없음"
+    },
+    "save_share": {
+     "score": 10,
+     "reason": "다큐 팬에게는 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 65,
+   "ai_status": "보류",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -13
+  },
+  {
    "id": "1a2298dd4355e763",
    "source": "gmail",
    "subject": "<유 캔 씨 에브리씽> 실리콘밸리 뒤흔든 희대의 사기 사건 주인공의 초대에서 시작! 진실과 의심 넘나드는 일상 포착!",
@@ -25798,6 +25853,61 @@
    "duplicate": true
   },
   {
+   "id": "1a29adf1af7ca87d",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 모래벌레부터 우주 조합 항법사까지 CG가 아니다?! 실물 제작 비하인드 공개!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-22T08:10:45+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-22T08:32+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아(주)",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "'듄: 파트 3'이 91m 실물 모래벌레와 204kg 우주 조합 항법사 모형 등 실물 제작 비하인드를 공개했다. 12월 16일 개봉해 상영 중이다.",
+   "reason": "최대 화제작이지만 개봉한 지 일주일 가까이 돼 신선도가 떨어져요",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "개봉 6일 지남"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "티모시 샬라메 주연 대형 IP 완결편이라 흥행 중"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 상영 중이고 IMAX로도 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸과 포스터 링크가 많지만 사용 조건은 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "연말 극장 리스트로 저장해 둘 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 75,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -6
+  },
+  {
    "id": "1a276cc6e637de9c",
    "source": "gmail",
    "subject": "<유 캔 씨 에브리씽> 개봉 2주차 굿즈 공개! 엘리자베스 홈즈의 강렬한 눈빛 담은 A3 오리지널 메인 포스터 증정!",
@@ -30435,6 +30545,61 @@
    "decision": null
   },
   {
+   "id": "1a29adc1ebd57cef",
+   "source": "gmail",
+   "subject": "<앵그리버드 3: 버드 아일랜드를 지켜라!> 12/26(토) tvN [놀라운 토요일]에서 현실판 앵그리 패밀리 탄생! 김동현 X 넉살 X 문세윤 깜짝 변신!",
+   "sender": "\"롯데엔터테인먼트\" <press@lotteent.co.kr>",
+   "received_at": "2026-12-22T07:46:28+09:00",
+   "n_images": 0,
+   "n_web": 72,
+   "scored_at": "2026-12-22T08:32+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "앵그리버드 3: 버드 아일랜드를 지켜라!",
+   "publisher": "롯데엔터테인먼트",
+   "key_date": "2026-12-24",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "크리스마스 개봉작 '앵그리버드 3'의 캐릭터로 김동현과 넉살 그리고 문세윤이 변신해 12월 26일 tvN '놀라운 토요일'에 출연한다. 영화는 12월 24일 개봉한다.",
+   "reason": "크리스마스 개봉하는 가족 영화라 연말 나들이 소재로 딱이에요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개봉 임박"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "잘 알려진 IP의 후속편에 예능 연계 화제도 있음"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉에 전체관람가"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 스틸 다운로드는 있지만 사용 조건은 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "연말 가족 관람 리스트로 저장해 둘 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 85,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 2
+  },
+  {
    "id": "1a22ebd1a209e6b6",
    "source": "gmail",
    "subject": "숏드라마 플랫폼 [레진스낵] 12월 라인업 공개! 스테이씨 윤, 크래비티 민희, 조병규&감각적 연출진 만난 기대작 6편 출격",
@@ -32137,6 +32302,61 @@
    "decision": null
   },
   {
+   "id": "1a29adbf39a09254",
+   "source": "gmail",
+   "subject": "<와일드우드> “스톱모션의 진짜 답은 정성!” 트래비스 나이트 감독이 직접 밝힌 특별한 연출 의도 & 경이로운 메이킹 스틸 공개!",
+   "sender": "\"롯데엔터테인먼트/로커스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-22T07:46:16+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-22T08:32+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "와일드우드",
+   "publisher": "롯데엔터테인먼트/로커스",
+   "key_date": "2027-01-06",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "라이카 스튜디오 신작 스톱모션 '와일드우드'가 트래비스 나이트 감독의 연출 의도와 메이킹 스틸을 공개했다. 골든글로브 후보에 올랐고 2027년 1월 6일 개봉한다.",
+   "reason": "골든글로브 후보 라이카 신작이 개봉 임박이라 소개하기 딱 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개봉까지 3주가 안 남음"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "코렐라인 제작사 신작이고 시상식 후보에 수상도 많음"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 스틸 다운로드는 있지만 사용 조건은 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "연초에 볼 영화 리스트로 저장해 둘 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 85,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 15
+  },
+  {
    "id": "1a1ec4ba2bc6fd77",
    "source": "gmail",
    "subject": "<와일드우드> 27년 1월 6일 개봉 확정! '코렐라인' 제작진의 초대형 판타지 대작! 론칭 포스터 공개!",
@@ -33253,6 +33473,61 @@
    "decision": null
   },
   {
+   "id": "1a29adb3a30ba6a9",
+   "source": "gmail",
+   "subject": "<쥬만지: 오픈 월드> 할리우드 흥행 치트키 드웨인 존슨, 근육질 액션 히어로에서 잔소리꾼 엄마로 파격 변신? 필모그래피 사상 가장 '러블리한' 연기 선보인다!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-22T07:45:29+09:00",
+   "n_images": 0,
+   "n_web": 77,
+   "scored_at": "2026-12-22T08:32+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "쥬만지: 오픈 월드",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2027-01-13",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "드웨인 존슨이 엄마의 영혼이 깃든 브레이브스톤 박사로 변신하는 쥬만지 시리즈 신작 2027년 1월 13일 개봉 파이널 예고편 포스터 스틸 제공",
+   "reason": "드웨인 존슨의 대형 시리즈 신작이라 자료도 넉넉해요",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "개봉까지 3주 남짓 남음"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "대형 IP에 톱스타 드웨인 존슨 주연"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉작"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터 스틸이 많지만 사용 조건 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "방학 볼 영화 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 85,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 22
+  },
+  {
    "id": "1a27bf4522ea8d11",
    "source": "gmail",
    "subject": "<더 스팟> 1월 13일 디즈니+ 공개 확정! 하나의 사고, 엇갈리는 진실! A24의 고강도 심리 스릴러 탄생! 메인 포스터&예고편 공개!",
@@ -33583,6 +33858,61 @@
    "miss": null,
    "d_day": 22,
    "duplicate": true
+  },
+  {
+   "id": "1a29ad7d2b7177ab",
+   "source": "gmail",
+   "subject": "<웨어울프> 크리스마스 최고 흥행 호러 영화 감독 로버트 에거스, <노스페라투> 잇는 늑대인간 신화로 돌아오다!",
+   "sender": "\"유니버설 픽쳐스\" <press@two-rabbit.co.kr>",
+   "received_at": "2026-12-22T08:02:45+09:00",
+   "n_images": 0,
+   "n_web": 23,
+   "scored_at": "2026-12-22T08:32+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "웨어울프",
+   "publisher": "유니버설 픽쳐스",
+   "key_date": "2027-01-13",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "'노스페라투' 로버트 에거스 감독의 늑대인간 고딕 호러 신작으로 애런 존슨 윌렘 대포 릴리 로즈 뎁 출연 2027년 1월 13일 국내 개봉하며 포스터 예고편 사진자료 제공",
+   "reason": "노스페라투 감독의 신작이라 호러 팬 관심이 확실해요",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "개봉까지 3주 남짓 남음"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "유명 감독 로버트 에거스의 신작"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉작"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 사진자료 링크는 있으나 사용 조건 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "1월 볼 영화 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 80,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 22
   },
   {
    "id": "1a21a9ab0df1a108",
@@ -33970,6 +34300,61 @@
    "miss": "저장/공유 부족",
    "d_day": 29,
    "decision": null
+  },
+  {
+   "id": "1a29ad7fedbfc4af",
+   "source": "gmail",
+   "subject": "<국제시장2> 1월 27일 개봉 확정! '국민부자' 이성민X강하늘, 어부바 티저 포스터 공개!",
+   "sender": "\"CJ ENM/CJ ENM STUDIOS JK FILM\" <press@two-rabbit.co.kr>",
+   "received_at": "2026-12-22T08:02:56+09:00",
+   "n_images": 0,
+   "n_web": 57,
+   "scored_at": "2026-12-22T08:32+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "국제시장2",
+   "publisher": "CJ ENM",
+   "key_date": "2027-01-27",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "1,427만 흥행작 '국제시장' 속편이 1월 27일 개봉을 확정하고 이성민 강하늘 부자의 티저 포스터를 공개 윤제균 감독 연출 설 극장가 가족 영화",
+   "reason": "천만 흥행작의 속편이라 설 연휴 가족 영화로 딱 맞아요",
+   "scores": {
+    "timeliness": {
+     "score": 10,
+     "reason": "개봉까지 한 달 넘게 남음"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "1,427만 흥행작의 후속편"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉작"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터 스틸 영상 링크가 풍부하나 사용 조건 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "설 연휴 볼 영화로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 75,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": 36
   },
   {
    "id": "1a27e328f8c03b1d",
@@ -35680,6 +36065,61 @@
    "miss": "시의성 부족",
    "d_day": null,
    "duplicate": true
+  },
+  {
+   "id": "1a29ad5b5a405967",
+   "source": "gmail",
+   "subject": "Apple TV 연말 결산 특집! 주요 외신이 선정한 최고의 시리즈 공개!",
+   "sender": "Apple TV <press@eye-scream.co.kr>",
+   "received_at": "2026-12-22T08:00:13+09:00",
+   "n_images": 0,
+   "n_web": 21,
+   "scored_at": "2026-12-22T08:32+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "Apple TV 2026 최고의 시리즈 (위도우스 베이의 저주 외)",
+   "publisher": "Apple TV",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "Apple TV",
+   "summary": "에미상 14관왕 '위도우스 베이의 저주'와 '마고가 돈 문제에 대처하는 법' '도파민 최대 보장'이 외신 선정 올해 최고 시리즈에 올랐다는 연말 결산 자료로 세 작품 모두 Apple TV에서 시청 가능",
+   "reason": "에미상 휩쓴 화제작이라 연말 몰아보기 추천으로 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 10,
+     "reason": "연말 결산 시기엔 맞지만 정해진 공개일은 없음"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "에미상 14관왕에 외신 1위 선정작"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "OTT에서 지금 바로 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸 다운로드는 있지만 사용 조건이 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "연말 볼 시리즈 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 80,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
   },
   {
    "id": "1a295b23f8730baa",
@@ -45603,6 +46043,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a29a86f981d84aa",
+   "source": "gmail",
+   "subject": "The Onion’s Takeover of Infowars",
+   "sender": "The New Yorker Daily <newyorker@newsletter.newyorker.com>",
+   "received_at": "2026-12-21T21:34:26+00:00",
+   "n_images": 0,
+   "n_web": 52,
+   "scored_at": "2026-12-22T08:32+09:00",
+   "rules_version": "0.6",
+   "category": "제외",
+   "kind": "기타",
+   "title": "The Onion’s Takeover of Infowars",
+   "publisher": "The New Yorker",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "뉴요커 데일리 구독 뉴스레터로 어니언 CEO 벤 콜린스 인물 기사와 2026 연말 결산 기사 링크를 모은 메일",
+   "reason": "해외 매체 구독 뉴스레터라 보도자료가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
