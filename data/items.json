@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T10:30+09:00",
+ "generated_at": "2026-12-21T10:39+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -32171,6 +32171,61 @@
    "miss": null,
    "d_day": 23,
    "duplicate": true
+  },
+  {
+   "id": "1a2963f844900ec8",
+   "source": "gmail",
+   "subject": "<쥬만지: 오픈 월드> 파이널 예고편 전격 공개! \"온 세상이 쥬만지가 될 것이다!\" 현실마저 집어삼킨 게임의 역습! 두 세계를 구할 마지막 플레이가 시작된다",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-21T10:17:00+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-21T10:39+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "쥬만지: 오픈 월드",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2027-01-13",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "드웨인 존슨·잭 블랙·케빈 하트·카렌 길런 주연, 제이크 캐스단 감독의 <쥬만지: 오픈 월드> 파이널 예고편 공개. 쥬만지가 현실로 넘어와 두 세계를 구하는 마지막 플레이를 그리며 2027년 1월 13일 개봉(12세이상관람가, 120분).",
+   "reason": "드웨인 존슨의 대형 IP 신작이라 새해 볼거리로 딱이에요",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "개봉까지 3주 남짓이라 예고편 소개 타이밍이 좋음"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "누구나 아는 쥬만지 시리즈에 톱스타 총출동"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉이라 누구나 쉽게 관람 가능"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 스틸 다운로드는 넉넉하지만 사용 조건 표기 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "새해 극장 볼 것 리스트로 저장해 둘 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 85,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 23
   },
   {
    "id": "1a27bf4522ea8d11",
