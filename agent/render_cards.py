@@ -395,37 +395,113 @@ def cover_text(cv, c):
 
 # ── 12/21 디자인 옵션 (draft.json 의 design, 담당자 요청으로 켠 시안만) ────────────────
 # design = {"cover": "cutout", "work": "framed", "summary": {"title": "...", "sub": "..."}}
-def year_end_bg(seed=7):
-    """블랙 + 레드 연말 배경: 가운데 위쪽 붉은 빛, 가장자리 검정, 은은한 빛망울."""
+def firework(layer, rnd, cx, cy, r, color, rays=44):
+    """벡터 불꽃 한 송이: 가운데서 뻗는 빛줄기 + 끝의 불똥."""
+    d = ImageDraw.Draw(layer)
+    import math
+    for k in range(rays):
+        a = 2 * math.pi * k / rays + rnd.uniform(-0.05, 0.05)
+        L = r * rnd.uniform(0.55, 1.0)
+        steps = 14
+        for j in range(steps):                         # 안쪽은 옅게, 바깥쪽으로 갈수록 밝게
+            t0, t1 = 0.18 + 0.82 * j / steps, 0.18 + 0.82 * (j + 1) / steps
+            al = round(40 + 180 * (j / steps) ** 1.6)
+            d.line((cx + math.cos(a) * L * t0, cy + math.sin(a) * L * t0,
+                    cx + math.cos(a) * L * t1, cy + math.sin(a) * L * t1), fill=color + (al,), width=2)
+        tx, ty = cx + math.cos(a) * L, cy + math.sin(a) * L
+        rr = rnd.uniform(2, 3.6)
+        d.ellipse((tx - rr, ty - rr, tx + rr, ty + rr), fill=(255, 246, 225, 235))
+        if rnd.random() < 0.5:                         # 떨어지는 불똥
+            for q in range(1, 4):
+                yy = ty + q * rnd.uniform(9, 14)
+                d.ellipse((tx - 1.3, yy - 1.3, tx + 1.3, yy + 1.3), fill=color + (200 - q * 50,))
+
+
+def sparkle(layer, x, y, r, alpha=255, color=(255, 240, 205)):
+    """네 갈래 반짝이 별."""
+    d = ImageDraw.Draw(layer)
+    w = r * 0.16
+    d.polygon([(x, y - r), (x + w, y - w), (x + r, y), (x + w, y + w), (x, y + r), (x - w, y + w), (x - r, y), (x - w, y - w)],
+              fill=color + (alpha,))
+    d.ellipse((x - w * 1.4, y - w * 1.4, x + w * 1.4, y + w * 1.4), fill=(255, 255, 255, alpha))
+
+
+def year_end_bg(seed=7, bursts=None):
+    """레드 연말 배경 (12/21 담당자 레퍼런스: 붉은 바탕 + 불꽃 + 반짝이는 별, 금빛 포인트)."""
     import random
-    cv = Image.new("RGBA", (W, H), (8, 4, 5, 255))
+    rnd = random.Random(seed)
+    cv = Image.new("RGBA", (W, H), (58, 4, 10, 255))
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     gd = ImageDraw.Draw(glow)
-    gd.ellipse((-260, -120, W + 260, 1060), fill=(150, 10, 22, 255))
-    gd.ellipse((140, 80, W - 140, 760), fill=(205, 28, 40, 255))
-    cv.alpha_composite(glow.filter(ImageFilter.GaussianBlur(170)))
-    rnd = random.Random(seed)
-    dots = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    dd = ImageDraw.Draw(dots)
-    for _ in range(46):
-        x, y, r = rnd.uniform(0, W), rnd.uniform(0, 900), rnd.uniform(4, 22)
-        col = rnd.choice([(255, 214, 170), (255, 120, 110), (255, 245, 235)])
-        dd.ellipse((x - r, y - r, x + r, y + r), fill=col + (rnd.randint(25, 80),))
-    cv.alpha_composite(dots.filter(ImageFilter.GaussianBlur(5)))
-    sp = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    sd = ImageDraw.Draw(sp)
-    for _ in range(70):
+    gd.ellipse((-300, -200, W + 300, 1150), fill=(150, 12, 24, 255))
+    gd.ellipse((60, 40, W - 60, 860), fill=(214, 30, 42, 255))
+    gd.ellipse((300, 120, W - 300, 560), fill=(238, 70, 62, 255))
+    cv.alpha_composite(glow.filter(ImageFilter.GaussianBlur(160)))
+    bokeh = Image.new("RGBA", (W, H), (0, 0, 0, 0))     # 흐린 빛망울
+    bd = ImageDraw.Draw(bokeh)
+    for _ in range(40):
+        x, y, r = rnd.uniform(0, W), rnd.uniform(0, 950), rnd.uniform(6, 26)
+        col = rnd.choice([(255, 200, 150), (255, 110, 100), (255, 235, 210)])
+        bd.ellipse((x - r, y - r, x + r, y + r), fill=col + (rnd.randint(30, 85),))
+    cv.alpha_composite(bokeh.filter(ImageFilter.GaussianBlur(6)))
+    fw = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    for cx, cy, r, col in bursts or [(130, 200, 140, (255, 205, 120)), (960, 300, 160, (255, 215, 140)),
+                                     (80, 620, 105, (255, 120, 95)), (1015, 690, 90, (255, 190, 120)),
+                                     (300, 40, 60, (255, 170, 120)), (800, 60, 55, (255, 200, 140))]:
+        firework(fw, rnd, cx, cy, r, col)
+    cv.alpha_composite(fw.filter(ImageFilter.GaussianBlur(7)))   # 빛 번짐
+    cv.alpha_composite(fw)
+    st = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    for _ in range(26):
+        sparkle(st, rnd.uniform(20, W - 20), rnd.uniform(20, 980), rnd.uniform(7, 19), rnd.randint(150, 240))
+    for _ in range(110):
         x, y = rnd.uniform(0, W), rnd.uniform(0, 1000)
-        sd.ellipse((x - 1.6, y - 1.6, x + 1.6, y + 1.6), fill=(255, 236, 210, rnd.randint(90, 200)))
-    cv.alpha_composite(sp.filter(ImageFilter.GaussianBlur(0.6)))
+        ImageDraw.Draw(st).ellipse((x - 1.5, y - 1.5, x + 1.5, y + 1.5), fill=(255, 236, 210, rnd.randint(90, 210)))
+    cv.alpha_composite(st.filter(ImageFilter.GaussianBlur(4)))
+    cv.alpha_composite(st)
     return cv
+
+
+def year_mark(cv, text="2026", top=66, size=118, track=0.32):
+    """최상단 가운데 '2026': 보도니체(숫자 높이가 고른 Bodoni 72), 자간을 넓게, 금빛 그라데이션 + 은은한 빛."""
+    try:
+        f = ImageFont.truetype("/System/Library/Fonts/Supplemental/Bodoni 72.ttc", size, index=0)
+    except OSError:
+        f = font("Bold", size)
+    gaps = [f.getlength(ch) for ch in text]
+    tw = sum(gaps) + size * track * (len(text) - 1)
+    x0 = (W - tw) / 2
+    mask = Image.new("L", (W, H), 0)
+    md = ImageDraw.Draw(mask)
+    x = x0
+    for ch, g in zip(text, gaps):
+        md.text((x, top), ch, font=f, fill=255)
+        x += g + size * track
+    bb = mask.getbbox()
+    gold = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(gold)
+    for y in range(bb[1], bb[3] + 1):                  # 위는 밝은 금색, 아래는 진한 금색
+        t = (y - bb[1]) / max(1, bb[3] - bb[1])
+        c1, c2 = (255, 243, 205), (214, 160, 78)
+        gd.line((0, y, W, y), fill=tuple(round(a + (b - a) * t) for a, b in zip(c1, c2)) + (255,))
+    halo = Image.new("RGBA", (W, H), (255, 190, 110, 0)); halo.putalpha(mask.point(lambda v: v * 0.75))
+    cv.alpha_composite(halo.filter(ImageFilter.GaussianBlur(16)))
+    gold.putalpha(mask)
+    cv.alpha_composite(gold)
+    lw = 70                                             # 양옆 가는 금빛 선
+    ln = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    cy = (bb[1] + bb[3]) / 2
+    ImageDraw.Draw(ln).line((bb[0] - 28 - lw, cy, bb[0] - 28, cy), fill=(240, 205, 140, 200), width=2)
+    ImageDraw.Draw(ln).line((bb[2] + 28, cy, bb[2] + 28 + lw, cy), fill=(240, 205, 140, 200), width=2)
+    cv.alpha_composite(ln)
+    return bb
 
 
 def cutout_file(src):
     """사진의 사람 누끼(PNG). 처음 한 번 macOS Vision 으로 만들고 사진 옆에 저장해 다시 쓴다."""
     import subprocess
     src = ROOT / src
-    out = src.with_name(src.stem + "_cutout.png")
+    out = src.with_name("cutout_" + src.stem + ".png")       # attach_ 로 시작하면 첨부 사진으로 잘못 셈
     if not out.exists():
         subprocess.run(["swift", str(ROOT / "agent" / "tools" / "cutout.swift"), str(src), str(out)],
                        check=True, capture_output=True, timeout=600)
@@ -438,10 +514,11 @@ def render_cover_cutout(c):
     ci = c["cover_image"]
     im = Image.open(cutout_file(ci["file"])).convert("RGBA")
     im = im.crop(im.getchannel("A").getbbox())
-    k = W * 0.94 * ci.get("zoom", 1.0) / im.width
+    k = W * 0.9 * ci.get("zoom", 1.0) / im.width
     im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
     x = round((W - im.width) / 2 + (0.5 - ci.get("focus", [0.5])[0]) * 200)
-    y = round(70 - (ci.get("focus", [0.5, 0.5])[1] - 0.5) * 200)
+    y = round(205 - (ci.get("focus", [0.5, 0.5])[1] - 0.5) * 200)
+    year_mark(cv)
     a = im.getchannel("A")
     rim = Image.new("RGBA", (W, H), (0, 0, 0, 0))     # 사람 뒤 붉은 테두리 빛
     rc = Image.new("RGBA", im.size, (255, 60, 60, 0)); rc.putalpha(a.point(lambda v: round(v * 0.85)))
@@ -483,36 +560,35 @@ def framed_bg(file):
 
 
 def render_summary(c, conf):
-    """한눈에 보기 장 (12/21): 작품 포스터를 4 + 3 격자로, 포스터마다 테두리와 작품명."""
-    cv = year_end_bg(seed=11)
-    shade(cv, 0.25)
-    d = ImageDraw.Draw(cv)
-    fs, ft = font("Medium", 34), font("Bold", 66)
-    sub, title = conf.get("sub") or c.get("cover_sub_line") or "", conf.get("title") or "한눈에 보기"
-
-    def head(d, fill):
-        if sub:
-            put(d, (W - text_width(sub, fs, -0.03)) / 2, 118, sub, fs, -0.03, fill if fill != WHITE else (235, 225, 225))
-        put(d, (W - text_width(title, ft, -0.035)) / 2, 178, title, ft, -0.035, fill)
-    with_shadow(cv, head, radius=8, alpha=90)
+    """한눈에 보기 장 (12/21): 커버와 같은 연말 배경 + 2026, 작품 포스터 4 + 3 격자, 포스터마다 테두리와 작품명."""
+    cv = year_end_bg(seed=11, bursts=[(120, 150, 115, (255, 205, 120)), (960, 175, 110, (255, 215, 140)),
+                                      (110, 1170, 120, (255, 150, 105)), (975, 1160, 125, (255, 205, 130))])
+    bb = year_mark(cv, top=50, size=78)
+    title = conf.get("title") or "한눈에 보기"
+    title = title.replace("2026 ", "") if title.startswith("2026 ") else title
+    ft = font("Bold", 58)
+    with_shadow(cv, lambda d, fill: put(d, (W - text_width(title, ft, -0.035)) / 2, bb[3] + 34, title, ft, -0.035, fill),
+                radius=8, alpha=110)
     works = c["works"]
-    pw, ph, gap = 212, 318, 28
+    pw, ph, gap = 236, 356, 18
     rows = [works[:4], works[4:]] if len(works) > 4 else [works]
-    fn = font("Medium", 24)
-    y = 330
+    fn = font("Medium", 25)
+    y = bb[3] + 130
     for row in rows:
         x = (W - (len(row) * pw + (len(row) - 1) * gap)) / 2
         for w in row:
-            poster_frame(cv, w["image"]["file"], (round(x), y, round(x) + pw, y + ph), radius=10)
+            poster_frame(cv, w["image"]["file"], (round(x), y, round(x) + pw, y + ph), radius=10,
+                         stroke=(255, 225, 170, 200))
             d = ImageDraw.Draw(cv)
             t = w["title"]
-            lines = ([a + ":", b] if text_width(t, fn, -0.03) > pw + 20 and ": " in t and (a := t.split(": ", 1)[0])
-                     and (b := t.split(": ", 1)[1]) else wrap(t, fn, -0.03, pw + 20))
+            lines = ([t.split(": ", 1)[0] + ":", t.split(": ", 1)[1]] if text_width(t, fn, -0.03) > pw + 16 and ": " in t
+                     else wrap(t, fn, -0.03, pw + 16))
             for i, ln in enumerate(lines[:2]):
-                put(d, x + (pw - text_width(ln, fn, -0.03)) / 2, y + ph + 20 + i * 31, ln, fn, -0.03, (240, 240, 240))
+                put(d, x + (pw - text_width(ln, fn, -0.03)) / 2, y + ph + 14 + i * 30, ln, fn, -0.03, (250, 240, 235))
             x += pw + gap
-        y += ph + 20 + 62 + 40
-    logo(cv, 0, S["cover_logo_y"], center=True)
+        y += ph + 14 + 60 + 20
+    gradient(cv, 1190, 1320, 0.45, color=(20, 2, 5))
+    logo(cv, 0, S["cover_logo_y"] + 10, center=True)
     draw_credit(cv, (c["works"][0].get("credit") if c.get("works") else "") or credit_label(c))
     return cv
 

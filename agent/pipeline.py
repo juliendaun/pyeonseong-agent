@@ -230,7 +230,7 @@ def gather(item, siblings):
     else:
         images = sorted(images, key=lambda p: not landscape(p))[:12]
     # 수정 요청에 첨부한 사진(attach_01.jpg ...)은 항상 맨 뒤에 붙인다 (앞 번호가 바뀌지 않게)
-    images += [str(p.relative_to(ROOT)) for p in sorted((DATA / "sources" / item["id"]).glob("attach_*.*"))
+    images += [str(p.relative_to(ROOT)) for p in sorted((DATA / "sources" / item["id"]).glob("attach_*.*")) if "_cutout" not in p.name
                if p.suffix in (".jpg", ".png")]
     if len(mails) > 1:   # 같은 작품의 다른 보도자료 글도 참고로
         link_texts += [f"[같은 작품 다른 메일: {m['subject']}]\n{m['text'][:3000]}" for m in mails[1:3]]
@@ -291,7 +291,7 @@ def save_attachments(item, files):
     from PIL import Image
     src = DATA / "sources" / item["id"]
     src.mkdir(parents=True, exist_ok=True)
-    n = len(list(src.glob("attach_*.*")))
+    n = len([p for p in src.glob("attach_*.*") if "_cutout" not in p.name])
     got = []
     for fid in files:
         for again in (True, False):
@@ -463,7 +463,7 @@ def same_images(prev, content, images, src):
                     fix(x, "image", y)
             else:
                 fix(a, "image", b.get("image"))
-    new = [str(p.relative_to(ROOT)) for p in sorted(src.glob("attach_*.*")) if p.suffix in (".jpg", ".png")]
+    new = [str(p.relative_to(ROOT)) for p in sorted(src.glob("attach_*.*")) if p.suffix in (".jpg", ".png") and "_cutout" not in p.name]
     return images + [p for p in new if p not in images]
 
 
