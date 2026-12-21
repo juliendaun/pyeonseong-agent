@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T08:35+09:00",
+ "generated_at": "2026-12-22T08:47+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -28485,6 +28485,61 @@
    "d_day": -2
   },
   {
+   "id": "1a29af1a18214d76",
+   "source": "gmail",
+   "subject": "[보도자료 / 12월 22일(화) 보도] 가문의 유산, 전시실 넘어 VR·AI로 만나다 실학박물관, 기증유물특별전 《전의이씨》 온라인(VR)전시 공개",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-22T08:30:17+09:00",
+   "n_images": 3,
+   "n_web": 2,
+   "scored_at": "2026-12-22T08:47+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "전시",
+   "title": "전의이씨 全義李氏 - 나라를 섬긴 가문의 삶과 유산 (온라인 VR 전시)",
+   "publisher": "경기문화재단 실학박물관",
+   "key_date": "2026-12-22",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "실학박물관 누리집(온라인)",
+   "summary": "실학박물관 기증유물특별전 《전의이씨》를 VR 온라인 전시로 12월 22일부터 누리집에 공개. 대화형 AI 도슨트 '로봇냥이'로 질문하며 관람할 수 있고 《이십사》 온라인 전시에도 AI 도슨트를 추가함.",
+   "reason": "누구나 집에서 볼 수 있지만 화제성이 약한 기증유물 전시",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "오늘 공개라 지금 소개하기 좋음"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "지역 박물관 기증유물 전시라 아는 사람만 앎"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "PC와 모바일로 누구나 바로 관람 가능"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "첨부 이미지 3장과 본문 이미지가 있으나 사용 조건 없음"
+    },
+    "save_share": {
+     "score": 10,
+     "reason": "AI 도슨트에 관심 있는 사람에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 70,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "저장/공유 부족",
+   "d_day": 0
+  },
+  {
    "id": "1a276e4b412475c0",
    "source": "gmail",
    "subject": "[보도자료 / 12월 15일(화) 보도] 경기창작캠퍼스, 서울예술대학교와 협력해 뉴폼 아트 프로젝트 ‘OPEN CIRCUITS(열린 회로)’ 개최",
@@ -34518,6 +34573,61 @@
     }
    },
    "bonus": [],
+   "total": 80,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": 50
+  },
+  {
+   "id": "1a29af87a9650bd4",
+   "source": "gmail",
+   "subject": "<트와이스: 디스 이즈 포... 유> 포스터 전격 공개! 멤버들의 완벽한 팀워크 & 압도적 퍼포먼스 예고! 전지적 공연장 1열 시점에서 즐겨라!",
+   "sender": "\"유니버설 픽쳐스\" <press@two-rabbit.co.kr>",
+   "received_at": "2026-12-22T08:38:25+09:00",
+   "n_images": 0,
+   "n_web": 18,
+   "scored_at": "2026-12-22T08:47+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "트와이스: 디스 이즈 포... 유",
+   "publisher": "유니버설 픽쳐스",
+   "key_date": "2027-02-10",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "트와이스 월드투어 'THIS IS FOR' 런던 O2 아레나 공연 실황과 독점 비하인드를 담은 공연 영화의 포스터 공개. 2027년 2월 10일 개봉 예정.",
+   "reason": "트와이스 팬덤이 확실한 공연 영화라 개봉 전 포스터로 소개할 만해요",
+   "scores": {
+    "timeliness": {
+     "score": 10,
+     "reason": "개봉까지 한 달 반 넘게 남음"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "누구나 아는 톱 K-POP 그룹 트와이스"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "극장 개봉 영화라 누구나 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 사진자료 다운로드가 있으나 사용 조건 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "팬이라면 볼 것 리스트에 저장해 둘 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
    "total": 80,
    "ai_status": "후보",
    "axis_max": 20,
