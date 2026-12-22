@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T13:00+09:00",
+ "generated_at": "2026-12-22T13:15+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -17804,6 +17804,61 @@
    "decision": null
   },
   {
+   "id": "1a29bee985c9b43c",
+   "source": "gmail",
+   "subject": "<유 캔 씨 에브리씽> 4:3 화면비&와이드 줌 렌즈로 끌어낸 생생함! 리듬감 살린 편집과 긴장감 더한 음악까지 제작 비하인드 공개!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-22T12:46:14+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-22T13:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "유 캔 씨 에브리씽",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2026-12-09",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "A24 제작에 네이선 필더와 랜스 오펜하임이 감독한 엘리자베스 홈즈 다큐멘터리가 개봉 후 4:3 화면비와 와이드 줌 렌즈 촬영, 편집, 음악 비하인드를 공개. 각종 해외 매체가 뽑은 올해의 영화 1위에 올랐고 비평가협회상을 다수 수상했다.",
+   "reason": "수상 이력이 화려한 다큐지만 개봉 뒤 시간이 꽤 지났어요",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "개봉한 지 2주 가까이 지난 상영작"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "해외 평단 1위와 수상이 이어지지만 국내에서는 다큐라 팬층이 한정적"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장에서 상영 중"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "본문 이미지와 링크는 많지만 사용 조건이 적혀 있지 않음"
+    },
+    "save_share": {
+     "score": 10,
+     "reason": "다큐를 좋아하는 사람에게 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 65,
+   "ai_status": "보류",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -13
+  },
+  {
    "id": "1a2298dd4355e763",
    "source": "gmail",
    "subject": "<유 캔 씨 에브리씽> 실리콘밸리 뒤흔든 희대의 사기 사건 주인공의 초대에서 시작! 진실과 의심 넘나드는 일상 포착!",
@@ -24585,6 +24640,61 @@
    "duplicate": true
   },
   {
+   "id": "1a29bf4edea90056",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 직접 올라타는 91m 모래벌레부터 204kg 신스틸러까지! 실물 제작 비화 공개!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-22T13:14:09+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-22T13:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "드니 빌뇌브 감독에 티모시 샬라메와 젠데이아가 주연한 듄 3부작 완결편이 아부다비 사막에 실제로 만든 91m 모래벌레와 204kg 우주 조합 항법사 소품의 제작 비화를 공개. 전국 극장에서 상영 중이며 포스터와 스틸 다운로드 링크를 제공한다.",
+   "reason": "연말 최대 화제작에 실물 제작 비화가 볼거리라 친구에게 보낼 만해요",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "개봉한 지 일주일 가까이 지나 공개 직후는 아님"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "대형 IP 완결편에 톱 배우와 감독"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장에서 상영 중"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 스틸 다운로드 링크는 많지만 사용 조건이 적혀 있지 않음"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "연말에 함께 극장 가자고 보낼 만한 블록버스터"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 80,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": -6
+  },
+  {
    "id": "1a205db27c626102",
    "source": "gmail",
    "subject": "[포레스트북스/페이지2북스] <괴테는 모든 것을 말했다> 스즈키 유이 신작 소개 및 협업 요청",
@@ -30771,6 +30881,61 @@
    "decision": null
   },
   {
+   "id": "1a29bedeab5f8b14",
+   "source": "gmail",
+   "subject": "<앵그리버드 3: 버드 아일랜드를 지켜라!> 12/26(토) tvN [놀라운 토요일] 김동현 '레드' X 넉살 '척' X 문세윤 '밤'으로 깜짝 변신! 역대급 싱크로율로 유쾌한 만남 예고!",
+   "sender": "\"롯데엔터테인먼트\" <press@lotteent.co.kr>",
+   "received_at": "2026-12-22T12:45:30+09:00",
+   "n_images": 0,
+   "n_web": 72,
+   "scored_at": "2026-12-22T13:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "앵그리버드 3: 버드 아일랜드를 지켜라!",
+   "publisher": "롯데엔터테인먼트",
+   "key_date": "2026-12-24",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "크리스마스이브에 개봉하는 가족 애니메이션. 12/26 tvN 놀라운 토요일에서 김동현, 넉살, 문세윤이 캐릭터로 변신함",
+   "reason": "크리스마스 가족 영화로 개봉 임박이라 지금 딱 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개봉이 코앞"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "잘 알려진 IP의 후속편"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉이고 전체관람가"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 스틸이 많지만 사용 조건이 적혀 있지 않음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "연휴에 가족과 볼 영화로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 85,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 2
+  },
+  {
    "id": "1a22ebd1a209e6b6",
    "source": "gmail",
    "subject": "숏드라마 플랫폼 [레진스낵] 12월 라인업 공개! 스테이씨 윤, 크래비티 민희, 조병규&감각적 연출진 만난 기대작 6편 출격",
@@ -32529,6 +32694,61 @@
    "decision": null
   },
   {
+   "id": "1a29bee891417c12",
+   "source": "gmail",
+   "subject": "<와일드우드> 16년의 시간과 수백 명의 손길이 빚어낸 경이로운 세계! 트래비스 나이트 감독의 작품 연출 의도 & 메이킹 스틸 공개!",
+   "sender": "\"롯데엔터테인먼트/로커스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-22T12:46:10+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-22T13:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "와일드우드",
+   "publisher": "로커스",
+   "key_date": "2027-01-06",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "라이카 스튜디오 스톱모션 신작으로 1월 6일 개봉함. 트래비스 나이트 감독의 연출 의도와 메이킹 스틸을 공개했고 골든글로브 후보와 비평가상 다수를 받음",
+   "reason": "메이킹 스틸이 매력적인 라이카 신작이라 카드로 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개봉이 3주 안에 있음"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "코렐라인 스튜디오 신작에 골든글로브 후보"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "메이킹 스틸과 포스터가 많지만 사용 조건은 출처 표기만 있음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "새해 볼 영화 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 85,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 15
+  },
+  {
    "id": "1a1ec4ba2bc6fd77",
    "source": "gmail",
    "subject": "<와일드우드> 27년 1월 6일 개봉 확정! '코렐라인' 제작진의 초대형 판타지 대작! 론칭 포스터 공개!",
@@ -33701,6 +33921,61 @@
    "decision": null
   },
   {
+   "id": "1a29bee224b50bc0",
+   "source": "gmail",
+   "subject": "<쥬만지: 오픈 월드> \"저는 엄마 바라기 같아요\" 드웨인 존슨, 실제 어머니와의 관계에서 영감 받은 특별한 캐릭터 비하인드 화제! 파격 변신으로 기대감 폭발!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-22T12:45:45+09:00",
+   "n_images": 0,
+   "n_web": 77,
+   "scored_at": "2026-12-22T13:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "쥬만지: 오픈 월드",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2027-01-13",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "쥬만지 시리즈 신작으로 1월 13일 개봉함. 드웨인 존슨이 아바타 몸에 엄마 영혼이 들어간 역할을 맡았고 실제 어머니에게서 영감을 받았다는 비하인드를 공개함",
+   "reason": "드웨인 존슨이 엄마로 변신한 대형 IP라 눈길을 끌어요",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "개봉까지 한 달이 조금 안 남음"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "쥬만지 대형 IP에 톱스타 출연"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 스틸이 많지만 사용 조건이 적혀 있지 않음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "1월에 볼 영화 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 85,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 22
+  },
+  {
    "id": "1a27bf4522ea8d11",
    "source": "gmail",
    "subject": "<더 스팟> 1월 13일 디즈니+ 공개 확정! 하나의 사고, 엇갈리는 진실! A24의 고강도 심리 스릴러 탄생! 메인 포스터&예고편 공개!",
@@ -34087,6 +34362,61 @@
    "miss": null,
    "d_day": 22,
    "decision": null
+  },
+  {
+   "id": "1a29be932d17969c",
+   "source": "gmail",
+   "subject": "<웨어울프> 크리스마스 호러 최고 흥행작 <노스페라투> 잇는 늑대인간 신화로 전 세계 겨울 암흑의 공포로 물들인다!",
+   "sender": "\"유니버설 픽쳐스\" <press@two-rabbit.co.kr>",
+   "received_at": "2026-12-22T13:01:21+09:00",
+   "n_images": 0,
+   "n_web": 23,
+   "scored_at": "2026-12-22T13:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "웨어울프",
+   "publisher": "유니버설 픽쳐스",
+   "key_date": "2027-01-13",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "'노스페라투' 로버트 에거스 감독의 고딕 호러 신작. 애런 존슨, 윌렘 대포, 릴리 로즈 뎁이 출연하고 1월 13일 개봉함(청불)",
+   "reason": "노스페라투 감독 신작이라 호러 팬 기대가 큰 영화",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "개봉까지 한 달이 조금 안 남음"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "유명 감독의 신작에 윌렘 대포 출연"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 사진자료 다운로드가 있지만 사용 조건이 적혀 있지 않음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "1월에 볼 영화 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 80,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 22
   },
   {
    "id": "1a21a9ab0df1a108",
@@ -36463,6 +36793,61 @@
    "miss": "시의성 부족",
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a29be854d2b895b",
+   "source": "gmail",
+   "subject": "Apple TV 연말 결산 특집! 주요 외신이 선정한 최고의 시리즈 공개!",
+   "sender": "Apple TV <press@eye-scream.co.kr>",
+   "received_at": "2026-12-22T13:00:21+09:00",
+   "n_images": 0,
+   "n_web": 21,
+   "scored_at": "2026-12-22T13:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "Apple TV 2026 최고의 시리즈 (위도우스 베이의 저주 외)",
+   "publisher": "Apple TV",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "Apple TV",
+   "summary": "외신이 꼽은 2026년 최고의 시리즈로 '위도우스 베이의 저주'(에미상 14관왕)와 '마고가 돈 문제에 대처하는 법', '도파민 최대 보장'을 소개함. 세 작품 모두 Apple TV에서 바로 볼 수 있음",
+   "reason": "에미상 14관왕 시리즈라 연말 정주행 리스트로 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "이미 공개된 작품들이고 새 기점이 될 날짜가 없음"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "에미상 14관왕에 롤링스톤 1위"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "OTT에서 바로 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸 다운로드 링크는 있지만 사용 조건이 적혀 있지 않음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "연말 정주행 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 75,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
   },
   {
    "id": "1a23a92c7d8497f3",
