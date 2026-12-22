@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T14:08+09:00",
+ "generated_at": "2026-12-22T14:16+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -28763,6 +28763,61 @@
    "hot_new": false,
    "miss": "시의성 부족",
    "d_day": -2
+  },
+  {
+   "id": "1a29c25e1b5344d7",
+   "source": "gmail",
+   "subject": "<어벤져스: 둠스데이> 드디어 오늘(22일) 에스파와 '어벤져스'의 '쇠맛' 만남 전격 공개! 유튜브 [존이냐 박이냐]에서 세계관 대통합 예고!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-22T14:07:37+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-22T14:16+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-22",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "유튜브 [존이냐 박이냐] / 전국 극장 상영 중",
+   "summary": "12/16 개봉해 역대 북미 오프닝 흥행 1위에 오른 <어벤져스: 둠스데이>의 크리스 에반스와 크리스 헴스워스가 에스파와 함께한 콜라보 영상이 12/22 유튜브 [존이냐 박이냐]에서 공개됨. 극장 상영 중이고 포스터와 스틸 다운로드 링크가 있음.",
+   "reason": "흥행 1위 마블 신작에 에스파 콜라보까지 붙어 지금 다루기 딱 좋은 소재",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "콜라보 영상이 막 공개됐고 영화도 상영 중이라 지금이 적기"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "북미 오프닝 흥행 1위 대형 IP에 에스파까지 더해져 화제성 최고"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장과 유튜브로 누구나 바로 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 스틸 다운로드 링크는 많지만 사용 조건이 적혀 있지 않음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "연말에 볼 영화 리스트로 저장하고 영상도 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 90,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 0
   },
   {
    "id": "1a29af1a18214d76",
