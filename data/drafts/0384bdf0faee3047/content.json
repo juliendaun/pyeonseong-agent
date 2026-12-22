@@ -49,9 +49,9 @@
     "file": "data/sources/0384bdf0faee3047/img_02.jpg",
     "focus": [
      0.5,
-     0.35
+     0.47
     ],
-    "zoom": 1.4
+    "zoom": 1.0
    },
    "info": [],
    "credit": "워너브러더스코리아"
@@ -63,10 +63,10 @@
    "image": {
     "file": "data/sources/0384bdf0faee3047/img_07.jpg",
     "focus": [
-     0.45,
-     0.2
+     0.5,
+     0
     ],
-    "zoom": 1.2
+    "zoom": 1.0
    },
    "info": []
   },
@@ -78,7 +78,7 @@
     "file": "data/sources/0384bdf0faee3047/img_10.jpg",
     "focus": [
      0.5,
-     0.3
+     0.08
     ],
     "zoom": 1.0
    },
@@ -104,10 +104,10 @@
    "body": "빌뇌브는 《그을린 사랑》으로 세계적인 주목을 받은 뒤 《프리즈너스》, 《시카리오》, 《컨택트》, 《블레이드 러너 2049》를 연출했습니다. 《듄》 2부작에서는 방대한 세계관을 대형 스크린에 구현하며 작품성과 흥행을 함께 이끌었습니다. 이제 두 사람의 다음 행선지로 007이 거론됩니다. 사막에서 맞춘 호흡이 본드의 세계를 어떻게 바꿀지, 그 가능성에 시선이 모입니다.",
    "style": "photo",
    "image": {
-    "file": "data/sources/0384bdf0faee3047/img_11.jpg",
+    "file": "data/sources/0384bdf0faee3047/img_17.jpg",
     "focus": [
      0.5,
-     0.3
+     0.05
     ],
     "zoom": 1.0
    },
