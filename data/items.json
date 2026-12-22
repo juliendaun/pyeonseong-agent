@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T10:31+09:00",
+ "generated_at": "2026-12-22T12:57+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -46364,6 +46364,38 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a29bca639b55946",
+   "source": "gmail",
+   "subject": "[중요] 산돌 사칭 저작권 침해 안내 피싱 메일 주의 및 안전 안내",
+   "sender": "\"(주)산돌\" <hello@sandoll.co.kr>",
+   "received_at": "2026-12-22T12:27:40+09:00",
+   "n_images": 0,
+   "n_web": 13,
+   "scored_at": "2026-12-22T12:57+09:00",
+   "rules_version": "0.6",
+   "category": "제외",
+   "kind": "기타",
+   "title": "[중요] 산돌 사칭 저작권 침해 안내 피싱 메일 주의 및 안전 안내",
+   "publisher": "(주)산돌",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "폰트 회사 산돌이 자사 저작권 관리 대리인을 사칭한 피싱 메일이 돌고 있으니 링크를 누르거나 첨부파일을 열지 말고 지우라고 고객에게 안내함",
+   "reason": "폰트 회사의 보안 공지라 문화 소재가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
