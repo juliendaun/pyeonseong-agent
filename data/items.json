@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T08:32+09:00",
+ "generated_at": "2026-12-23T08:47+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -28930,6 +28930,61 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
+   "d_day": -3
+  },
+  {
+   "id": "1a2a01aaebdacf8c",
+   "source": "gmail",
+   "subject": "[보도자료 / 12월 23일(수) 보도] 경기도어린이박물관, 개관 15주년 기념 학술 세미나 성료 및 발표 자료집 발간",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-23T08:30:02+09:00",
+   "n_images": 4,
+   "n_web": 1,
+   "scored_at": "2026-12-23T08:47+09:00",
+   "rules_version": "0.6",
+   "category": "제외",
+   "kind": "행사",
+   "title": "2026 경기도어린이박물관-경기도박물관협회 학술 세미나(라운드테이블)",
+   "publisher": "경기문화재단 경기도어린이박물관",
+   "key_date": "2026-12-20",
+   "key_date_type": "출간",
+   "end_date": "",
+   "deadline": "",
+   "venue": "경기도어린이박물관",
+   "summary": "경기도어린이박물관이 개관 15주년을 맞아 경기도박물관협회와 공공 어린이박물관의 공익적 가치를 주제로 연 학술 세미나를 마쳤습니다. 발표문과 토론을 담은 국·영문 병기 자료집을 12월 20일 발간했고 홈페이지에 올릴 예정입니다.",
+   "reason": "이미 끝난 학술 세미나 결과라 독자가 경험할 게 없음",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "세미나 날짜 없이 끝난 결과를 알리는 보도"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "실무자 대상 학술 행사라 대중 화제성이 약함"
+    },
+    "experience": {
+     "score": 0,
+     "reason": "세미나가 끝나 독자가 참여할 방법이 없음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "첨부 4장에 본문 이미지도 있지만 사용 조건이 없음"
+    },
+    "save_share": {
+     "score": 0,
+     "reason": "업계용 논의 결과라 저장하거나 공유할 이유가 없음"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 20,
+   "ai_status": "보류",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
    "d_day": -3
   },
   {
