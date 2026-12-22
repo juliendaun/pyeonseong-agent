@@ -909,7 +909,7 @@ def drop_slide(item, n):
 
 def wants_curator(item):
     """기자(Curated by) 장은 트라이브 시안에만. 보도자료, 행사 시안에는 넣지 않는다 (12/11)."""
-    return item.get("source") == "manual" and item.get("kind") != "행사"
+    return item.get("source") == "manual" and item.get("kind") != "행사" and not item.get("no_curator")   # 12/22 담당자가 기자 장을 뺀 시안
 
 
 def strip_curator(item):

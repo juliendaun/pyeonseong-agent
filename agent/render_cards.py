@@ -1030,18 +1030,24 @@ def info_box(cv, info):
 
 
 def render_page(c, page):
+    # 12/22: 담당자가 준 글이 8줄을 넘으면 글씨 크기는 그대로 두고 사진을 줄 수만큼 줄여 글을 위로 올린다 (최대 10줄)
+    bs, hs = dict(S["body"]), dict(S["heading"])
+    extra = max(0, min(2, len(wrap(page["body"], spec_font(bs), bs["track"], bs["width"])) - bs["max_lines"]))
+    dy = extra * bs["leading"]
+    bs.update(top=bs["top"] - dy, max_lines=bs["max_lines"] + extra)
+    hs["top"] -= dy
     if page.get("style") == "fade":                    # 사진이 아래로 흰 바탕에 녹아드는 장
         cv = Image.new("RGBA", (W, H), (255, 255, 255, 255))
-        place(cv, page["image"], (0, 0, W, 700))
-        gradient(cv, 420, 690, 1.0, color=(255, 255, 255))
+        place(cv, page["image"], (0, 0, W, 700 - dy))
+        gradient(cv, 420 - dy, 690 - dy, 1.0, color=(255, 255, 255))
     else:                                              # 위 사진 + 아래 종이 바탕
         cv = paper()
-        place(cv, page["image"], (0, 0, W, S["photo_h"]))
+        place(cv, page["image"], (0, 0, W, S["photo_h"] - dy))
     if page.get("info"):            # 가이드: 내지에는 로고 없음
         info_box(cv, page["info"])
     d = ImageDraw.Draw(cv)
-    block(d, page["heading"], S["heading"], INK)
-    block(d, page["body"], S["body"], (30, 30, 30))
+    block(d, page["heading"], hs, INK)
+    block(d, page["body"], bs, (30, 30, 30))
     who = credit_label(page) or credit_label(c)        # 이 장만 출처가 다를 수 있다
     if who:
         cs = S["credit"]
