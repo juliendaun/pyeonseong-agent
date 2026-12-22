@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T08:49+09:00",
+ "generated_at": "2026-12-22T09:15+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -34971,6 +34971,61 @@
     }
    ],
    "planner_note": "[삭제]"
+  },
+  {
+   "id": "1a29b01c32f011ae",
+   "source": "gmail",
+   "subject": "<더 엑소시스트: 순교자들> 3월 10일 개봉 확정! 스칼렛 요한슨, 생애 첫 오컬트 스릴러에 도전하다! 압도적 긴장감 담은 2차 포스터 & 예고편 공개!",
+   "sender": "\"유니버설 픽쳐스\" <press@two-rabbit.co.kr>",
+   "received_at": "2026-12-22T08:48:33+09:00",
+   "n_images": 0,
+   "n_web": 24,
+   "scored_at": "2026-12-22T09:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "더 엑소시스트: 순교자들",
+   "publisher": "유니버설 픽쳐스",
+   "key_date": "2027-03-10",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "스칼렛 요한슨 주연에 마이크 플래너건이 각본과 연출을 맡은 오컬트 스릴러 <더 엑소시스트: 순교자들>이 2027년 3월 10일 개봉을 확정하고 2차 포스터와 예고편을 공개했다.",
+   "reason": "스칼렛 요한슨 대형 IP라 화제성은 크지만 개봉이 아직 멀어요",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "개봉까지 두 달 넘게 남아 지금은 이른 편"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "엑소시스트 대형 IP에 스칼렛 요한슨 주연이라 화제성이 큼"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉이라 누구나 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진자료와 포스터 다운로드 링크는 있지만 사용 조건은 없음"
+    },
+    "save_share": {
+     "score": 10,
+     "reason": "개봉이 멀어 공포 장르 팬에게 공유할 정도"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 70,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": 78
   },
   {
    "id": "1a282ccd08f9e3b8",
