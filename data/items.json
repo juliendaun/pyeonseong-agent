@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T16:10+09:00",
+ "generated_at": "2026-12-22T16:47+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -47336,6 +47336,38 @@
    },
    "d_day": null,
    "no_curator": true
+  },
+  {
+   "id": "1a29caef75eeff79",
+   "source": "gmail",
+   "subject": "국립중앙박물관 누리집 회원 가입을 축하드립니다.",
+   "sender": "\"국립중앙박물관 관리자\" <webmaster@museum.go.kr>",
+   "received_at": "2026-12-22T16:37:20+09:00",
+   "n_images": 0,
+   "n_web": 4,
+   "scored_at": "2026-12-22T16:47+09:00",
+   "rules_version": "0.6",
+   "category": "제외",
+   "kind": "기타",
+   "title": "국립중앙박물관 누리집 회원 가입을 축하드립니다.",
+   "publisher": "국립중앙박물관",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "국립중앙박물관 누리집 통합회원 가입을 축하하는 자동 발송 안내 메일로 전시나 행사 정보는 없음",
+   "reason": "회원 가입 자동 안내 메일이라 소개할 문화 소재가 없음",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
