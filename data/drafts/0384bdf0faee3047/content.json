@@ -1,7 +1,7 @@
 {
  "template": "person",
  "credit": "TMDB",
- "cover_sub_line": "007의 새 얼굴이 된 배우, 《로버트 패틴슨》",
+ "cover_sub_line": "007의 새 얼굴이 된 배우, 《로버트 패틴슨》 《로버트 패틴슨》",
  "cover_title": "뱀파이어는 어떻게 본드가 되었나",
  "cover_image": {
   "file": "data/sources/0384bdf0faee3047/img_01.jpg",
@@ -62,7 +62,7 @@
     "file": "data/sources/0384bdf0faee3047/img_08.jpg",
     "focus": [
      0.5,
-     0.75
+     0.86
     ],
     "zoom": 1.0
    },
@@ -104,7 +104,7 @@
     "file": "data/sources/0384bdf0faee3047/img_07.jpg",
     "focus": [
      0.55,
-     0.22
+     0.05
     ],
     "zoom": 1.4
    },
