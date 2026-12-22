@@ -1,8 +1,8 @@
 {
  "template": "new",
  "credit": "LIFEPLUS TV",
- "cover_sub_line": "이동진·궤도·안현모의 픽",
- "cover_title": "LIFEPLUS TV가 뽑은, 올해의 작품 7선",
+ "cover_sub_line": "3MC와 이지혜 평론가의 픽",
+ "cover_title": "라플위클리가 꼽은, 올해의 작품 7선",
  "cover_image": {
   "file": "data/sources/a00f74b063eba71e/attach_04.jpg",
   "focus": [
@@ -170,7 +170,12 @@
    "kind": "드라마",
    "date_text": "",
    "platform": "",
-   "people": [],
+   "people": [
+    {
+     "label": "추천",
+     "value": "이지혜 평론가"
+    }
+   ],
    "synopsis": "황제가 다음 황후를 약속했다, 지금의 황후가 버젓이 있는데도. 동대제국을 함께 이끌어 온 소비에슈가 도망 노예 출신 라스타를 택하자, 황후 나비에는 지키는 것만으로는 더 이상 황후일 수 없다는 걸 깨닫는다.",
    "credit": "TMDB",
    "image": {
