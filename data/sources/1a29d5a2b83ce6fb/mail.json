@@ -1,0 +1,33 @@
+{
+ "id": "1a29d5a2b83ce6fb",
+ "subject": "Your show is now available on Apple Podcasts",
+ "sender": "Apple Podcasts Connect <podcastsconnect-noreply@apple.com>",
+ "received_at": "2026-12-22T10:44:20+00:00",
+ "text": "Hello,\r\n\nCongratulations! Your show, 라플위클리 딥다이브, is available on Apple Podcasts.\r\n\nSign In https://podcastsconnect.apple.com/my-podcasts/show/라플위클리-딥다이브/ecc2204e-b025-48f9-88d7-518fa40ab1ec\r\n\nExplore Apple Podcasts for Creators to find helpful articles, best practices, and tools to grow your audience.\r\n___________\r\n\n- The Apple Podcasts Team",
+ "images": [],
+ "image_urls": [
+  "https://is4-ssl.mzstatic.com/image/thumb/Features125/v4/ec/39/b6/ec39b69b-5eca-172b-8768-03ad98463d29/mza_8507894582696790057.png/2467x238bb.png"
+ ],
+ "links": [
+  {
+   "url": "https://podcastsconnect.apple.com/my-podcasts/show/라플위클리-딥다이브/ecc2204e-b025-48f9-88d7-518fa40ab1ec",
+   "text": "라플위클리 딥다이브"
+  },
+  {
+   "url": "https://podcasters.apple.com",
+   "text": "Apple Podcasts for Creators"
+  },
+  {
+   "url": "https://www.apple.com/legal/privacy/",
+   "text": "Privacy Policy"
+  },
+  {
+   "url": "https://www.apple.com/legal/internet-services/itunes/",
+   "text": "Terms of Use"
+  },
+  {
+   "url": "https://podcastsconnect.apple.com/contactus",
+   "text": "Contact Us"
+  }
+ ]
+}
