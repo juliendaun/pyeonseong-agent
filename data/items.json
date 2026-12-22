@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T09:48+09:00",
+ "generated_at": "2026-12-22T10:29+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -28373,6 +28373,61 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
+   "d_day": -3
+  },
+  {
+   "id": "1a29b57259c6008b",
+   "source": "gmail",
+   "subject": "[보도자료 / 배포 즉시 보도] 경기북부어린이박물관 제2기 어린이자문단 성료",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-22T10:20:06+09:00",
+   "n_images": 1,
+   "n_web": 2,
+   "scored_at": "2026-12-22T10:29+09:00",
+   "rules_version": "0.6",
+   "category": "제외",
+   "kind": "행사",
+   "title": "경기북부어린이박물관 제2기 어린이자문단 「어린이 해석 특공대: 우리가 만드는 박물관 이야기」",
+   "publisher": "경기문화재단 경기북부어린이박물관",
+   "key_date": "2026-12-19",
+   "key_date_type": "종료",
+   "end_date": "2026-12-19",
+   "deadline": "",
+   "venue": "경기북부어린이박물관",
+   "summary": "초등학생 10명이 9월 12일부터 12월 19일까지 여섯 번 모여 어린이 레이블과 박물관 사용 설명서를 쓰고 어린이 도슨트로 활동한 제2기 어린이자문단이 12월 19일 수료식으로 마무리됐다는 결과 보도.",
+   "reason": "이미 끝난 어린이 자문단 결과라 독자가 경험할 게 없음",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "수료식까지 마친 프로그램의 결과 보도"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "지역 어린이박물관의 소규모 참여 프로그램"
+    },
+    "experience": {
+     "score": 0,
+     "reason": "선발된 어린이 10명만 참여했고 이미 끝남"
+    },
+    "assets": {
+     "score": 10,
+     "reason": "첨부 1장과 본문 이미지 1개뿐이고 사용 조건 없음"
+    },
+    "save_share": {
+     "score": 0,
+     "reason": "끝난 프로그램이라 저장하거나 공유할 이유가 없음"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 15,
+   "ai_status": "보류",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
    "d_day": -3
   },
   {
