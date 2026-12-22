@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T09:17+09:00",
+ "generated_at": "2026-12-22T09:46+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -21041,6 +21041,61 @@
    "miss": null,
    "d_day": -6,
    "decision": null
+  },
+  {
+   "id": "1a29b2ac59e654c4",
+   "source": "gmail",
+   "subject": "<어벤져스: 둠스데이> 개봉 7일째 300만 관객 돌파 & 20일 연속 예매율 1위! 크리스마스 연휴까지 '어벤져스' 신드롬은 계속된다!",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-22T09:33:20+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-22T09:46+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "<어벤져스: 둠스데이>가 개봉 7일째인 12/22 누적 관객 300만을 넘겼고 20일 연속 예매율 1위를 지키고 있음. 북미 역대 오프닝 1위, 월드와이드 오프닝 역대 2위 기록. 루소 형제 감독, 로버트 다우니 주니어 등 출연, 12세 관람가, 149분. 언론 리뷰 모음과 포스터·스틸·예고편 다운로드 링크 포함.",
+   "reason": "예매율 1위 흥행 신드롬이라 연휴에 같이 보자고 보내기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "전국 극장에서 상영 중이고 크리스마스 연휴 대목을 앞두고 있음"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "초대형 IP에 300만 관객과 예매율 1위 기록"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 어디서나 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터 스틸 다운로드 링크는 풍부하지만 사용 조건이 적혀 있지 않음"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "연휴에 친구와 같이 보러 가자고 보낼 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 95,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -6
   },
   {
    "id": "1a27bf753cc92611",
