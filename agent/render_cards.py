@@ -906,7 +906,24 @@ def render_work(c, w):
         if col:
             put(d, x, p["top"], s, f, 0, col)
         x += text_width(s, f) + extra
+    pick = ((c.get("design") or {}).get("picks") or {}).get(w["title"])
+    if pick:                                           # 12/22: 누가 고른 작품인지 (design.picks {작품명: "안현모 · 궤도"})
+        fk, fn = font("Bold", 24), font("SemiBold", 25)
+        tag, gap = "PICK", 16
+        tw = text_width(tag, fk, 0.08) + gap + text_width(pick, fn)
+        h, padx = 46, 26
+        x0, y0 = round((W - tw) / 2 - padx), 1040
+        ol = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(ol).rounded_rectangle((x0, y0, x0 + tw + 2 * padx, y0 + h), radius=h // 2,
+                                             fill=(255, 255, 255, 26), outline=(255, 255, 255, 120), width=2)
+        cv.alpha_composite(ol)
+        d = ImageDraw.Draw(cv)
+        x = x0 + padx
+        put(d, x, y0 + 11, tag, fk, 0.08, (255, 214, 140))
+        put(d, x + text_width(tag, fk, 0.08) + gap, y0 + 10, pick, fn, 0, (255, 255, 255))
     body = dict(S["new_body"])
+    if pick:
+        body["top"] += 22
     while body["size"] > 27 and len(wrap(w["synopsis"], spec_font(body), body["track"], body["width"])) > 3:
         body["size"] -= 1                              # 3줄을 넘으면 글씨를 조금 줄인다
     block(d, w["synopsis"], body, (242, 242, 242), align="center")
