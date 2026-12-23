@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T10:27+09:00",
+ "generated_at": "2026-12-23T10:48+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -39642,6 +39642,61 @@
     }
    },
    "bonus": [],
+   "total": 25,
+   "ai_status": "보류",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": null
+  },
+  {
+   "id": "1a2a0924b8efbb8c",
+   "source": "gmail",
+   "subject": "RE: [회신요청][협업제안] 영화로 먼저 만나는 알츠하이머 ? 《더 파더》 외 (내 머릿속의 지우개, 로망)",
+   "sender": "<mjkim@iflabcompany.com>",
+   "received_at": "2026-12-23T10:44:20+09:00",
+   "n_images": 1,
+   "n_web": 0,
+   "scored_at": "2026-12-23T10:48+09:00",
+   "rules_version": "0.6",
+   "category": "회신",
+   "kind": "기타",
+   "title": "영화로 먼저 만나는 알츠하이머 (알츠하이머 조기진단 인식개선 캠페인)",
+   "publisher": "㈜이프랩",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "헬스케어 마케팅 에이전시 이프랩이 알츠하이머 조기진단 인식개선 캠페인으로 《더 파더》《내 머리 속의 지우개》《로망》을 소개하는 영화 큐레이션 토크를 라플위클리에 제안했고, 12/11 첫 메일에 답이 없어 다시 보낸 메일. 협업 가능 여부와 일정, 광고 견적 회신을 요청함.",
+   "reason": "광고 견적을 묻는 캠페인 협업 제안이라 소재가 아닌 회신 대상",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "공개일이나 행사일이 없는 제안"
+    },
+    "buzz": {
+     "score": 10,
+     "reason": "더 파더 등 알려진 작품이지만 오래된 영화라 지금 화제는 아님"
+    },
+    "experience": {
+     "score": 0,
+     "reason": "독자가 경험할 행사나 공개 일정이 없음"
+    },
+    "assets": {
+     "score": 10,
+     "reason": "첨부 이미지 1장뿐이고 사용 조건도 없음"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "제작 제안이라 독자가 저장할 정보가 아님"
+    }
+   },
+   "bonus": [],
+   "duplicate": true,
    "total": 25,
    "ai_status": "보류",
    "axis_max": 20,
