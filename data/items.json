@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T14:41+09:00",
+ "generated_at": "2026-12-23T14:45+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -49521,7 +49521,7 @@
    "bonus": [],
    "total": 0,
    "ai_status": "직접",
-   "status": "제작",
+   "status": "검수",
    "format": "",
    "hot_new": false,
    "miss": null,
