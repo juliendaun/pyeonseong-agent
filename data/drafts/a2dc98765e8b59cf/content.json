@@ -7,9 +7,9 @@
   "file": "data/sources/a2dc98765e8b59cf/img_01.jpg",
   "focus": [
    0.55,
-   0.9
+   1.0
   ],
-  "zoom": 1.0
+  "zoom": 1.05
  },
  "work_title": "샤갈, 너머의 여정",
  "pages": [
@@ -21,7 +21,7 @@
     "file": "data/sources/a2dc98765e8b59cf/attach_02.png",
     "focus": [
      0.5,
-     0.28
+     0.39
     ],
     "zoom": 1.0
    },
