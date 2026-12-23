@@ -2,12 +2,12 @@
  "template": "person",
  "credit": "skuukzky",
  "cover_sub_line": "두 배우의 목소리로 듣는 샤갈 《샤갈, 너머의 여정》",
- "cover_title": "샤갈의 하늘 아래, 수지가 섰다",
+ "cover_title": "수지도 다녀감\n〈샤갈, 너머의 여정〉",
  "cover_image": {
   "file": "data/sources/a2dc98765e8b59cf/img_01.jpg",
   "focus": [
    0.55,
-   0.45
+   0.9
   ],
   "zoom": 1.0
  },
