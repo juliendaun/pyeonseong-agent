@@ -1,0 +1,23 @@
+{
+ "id": "1a2a2207e936e1db",
+ "subject": "일정이 휴지통으로 이동되었습니다.",
+ "sender": "Google Calendar <calendar-noreply@google.com>",
+ "received_at": "2026-12-23T08:59:27+00:00",
+ "text": "일정이 휴지통으로 이동되었습니다.\r\n\nmaster.lpbucket@gmail.com님, 안녕하세요.\r\n\n이제 Google Calendar에서는 일정을 휴지통으로 이동하여 삭제합니다. 이 일정은  \r\n캘린더의 휴지통으로 이동되었습니다.\r\n\n[&#53588;&#47112;&#44536;&#47016;] &#51064;&#49828;&#53440;  \r\n&lt;&#50549;&#44536;&#47532;&#48260;&#46300; 3&gt; &#49548;&#51116;  \r\n&#50629;&#47196;&#46300; (&#48120;&#51221;), 2026&#45380; 12&#50900;  \r\n23&#51068; (&#49688;)\r\n\n컴퓨터의 Google Calendar에서 휴지통을 확인할 수 있습니다. 휴지통에서 수행할  \r\n수 있는 작업은 다음과 같습니다.\r\n30일 동안 삭제된 일정 보기\r\n삭제된 일정 복원\r\n일정을 완전히 삭제\r\n\n캘린더에서 &ldquo;변경 및 공유 관리&rdquo; 또는 &ldquo;일정 변경&rdquo;  \r\n권한을 갖는 사용자는 휴지통에 액세스할 수 있습니다.  \r\nhttps://support.google.com/calendar?p=trash_email에서 자세히 알아보세요.\r\n\n감사합니다.\r\n\nGoogle Calendar팀",
+ "images": [],
+ "image_urls": [
+  "https://www.gstatic.com/images/branding/googlelogo/2x/googlelogo_light_color_112x36dp.png",
+  "https://www.gstatic.com/images/branding/productlogos/calendar_2026_round/v1/web-64dp/logo_calendar_2026_round_color_2x_web_64dp.png",
+  "https://www.gstatic.com/images/branding/googlelogo/2x/googlelogo_dark54_color_84x28dp.png"
+ ],
+ "links": [
+  {
+   "url": "https://calendar.google.com/calendar/r/trash/NGY0MGJkNTI5YWJhOGZmMmNmOTI4YzUxMGUzMTYxMzk4YmI1Yzc4NmUwNzg1MGE2NDQ2NTRjZjUyN2QxNjA1MEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t?ctok=bWFzdGVyLmxwYnVja2V0QGdtYWlsLmNvbQ",
+   "text": "휴지통 보기"
+  },
+  {
+   "url": "https://support.google.com/calendar?p=trash_email",
+   "text": "자세히 알아보기"
+  }
+ ]
+}
