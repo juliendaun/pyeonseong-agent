@@ -804,8 +804,16 @@ def finish_card(llm, item, d, images, mail, feedback):
         old.unlink()
     # 12/23: 사람이 손으로 짠 장(사진 여러 장·사진만 있는 장)이 있는 시안에 장 번호 없는 요청(예: 인스타 본문만 고쳐줘)이 오면
     # 그림은 그대로 두고 글(본문·댓글)만 바꾼다. AI 가 장을 새로 짜서 사진이 바뀌지 않게
-    if (feedback and prev_c and any(pg.get("layout") for pg in prev_c.get("pages") or [])
-            and not re.search(r"\[\d+장", feedback)):
+    # 12/23 오후: "[1장 수정] 사진 위로 + [2장 수정] 텍스트" 요청에도 AI 가 장을 새로 짜 사진이 바뀌었다.
+    # 그래서 장 번호가 있어도 구성을 바꾸라는 말(전체 수정·사진 추가/교체/삭제·장 추가·순서)이 없으면
+    # 그림은 이전 그대로 두고, "[N장 수정] - 텍스트: …" 로 준 글만 그 장 본문에 넣는다
+    structural = re.search(r"\[전체 수정\]|장\s*추가|순서|사진\S{0,4}\s*(추가|넣어|바꿔|교체|빼|삭제)", feedback or "")
+    if feedback and prev_c and any(pg.get("layout") for pg in prev_c.get("pages") or []) and not structural:
+        for n, txt in re.findall(r"\[(\d+)장 수정\][^\n]*?\n?-?\s*텍스트:\s*(.+?)(?=\n-\s|\n\[\d+장|\Z)", feedback, re.S):
+            i = int(n) - 2                     # 1장 = 커버, 2장 = pages[0]
+            pages = prev_c.get("pages") or []
+            if 0 <= i < len(pages) and not pages[i].get("layout"):
+                pages[i]["body"] = txt.strip().replace("<", "〈").replace(">", "〉")
         save(out / "content.json", prev_c)
     else:
         save(out / "content.json", to_render_content(d, images, template, wants_curator(item)))
