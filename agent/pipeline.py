@@ -798,10 +798,17 @@ def make_card(llm, item, feedback=None, siblings=(), files=()):
 def finish_card(llm, item, d, images, mail, feedback):
     """초안 → 그림, 카드 정보. 처음 만들 때와 고칠 때 모두 여기서 끝낸다."""
     template, out = item.get("template") or "person", DATA / "drafts" / item["id"]
+    prev_c = load(out / "content.json", None)
     keep_version(item, feedback or "")
     for old in out.glob("slide_*.jpg"):
         old.unlink()
-    save(out / "content.json", to_render_content(d, images, template, wants_curator(item)))
+    # 12/23: 사람이 손으로 짠 장(사진 여러 장·사진만 있는 장)이 있는 시안에 장 번호 없는 요청(예: 인스타 본문만 고쳐줘)이 오면
+    # 그림은 그대로 두고 글(본문·댓글)만 바꾼다. AI 가 장을 새로 짜서 사진이 바뀌지 않게
+    if (feedback and prev_c and any(pg.get("layout") for pg in prev_c.get("pages") or [])
+            and not re.search(r"\[\d+장", feedback)):
+        save(out / "content.json", prev_c)
+    else:
+        save(out / "content.json", to_render_content(d, images, template, wants_curator(item)))
     save(out / "draft.json", d)
     slides = render_cards.render(out / "content.json", out)
     apply_slide_images(out, slides)
