@@ -1,6 +1,6 @@
 {
- "cover_title": "자정의 종소리, 옛 서울의 시간표",
- "cover_sub": "새해 종소리를 기다리는 이유",
+ "cover_title": "자정의 종소리는\n옛 서울의 시간표였다",
+ "cover_sub": "우리는 왜 새해가 시작되는 순간, 보신각의 종소리를 기다릴까요?",
  "credit": "국립중앙박물관 e뮤지엄",
  "cover_image": 0,
  "cover_focus": [
@@ -120,5 +120,6 @@
   "data/sources/41551b3155426e96/img_01.jpg",
   "data/sources/41551b3155426e96/img_02.jpg",
   "data/sources/41551b3155426e96/img_03.jpg"
- ]
+ ],
+ "cover_sub_line": "우리는 왜 새해가 시작되는 순간, 보신각의 종소리를 기다릴까요?"
 }
