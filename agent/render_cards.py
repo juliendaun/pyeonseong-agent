@@ -1239,6 +1239,16 @@ def render_gallery(c, page):
     if lay == "plain":                                 # 12/23: 사진만 1080×1350 으로 꽉 채워 크롭 (글·출처 없음)
         cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
         place(cv, page["images"][0], (0, 0, W, H))
+        who = credit_label(page) or credit_label(c)
+        if who:                                        # 출처는 다른 장과 같은 자리 (밝은 사진에서도 보이게 옅은 그림자)
+            cs = S["credit"]
+            fc = spec_font(cs)
+            t = f"©{who}"
+            x = cs["right"] - text_width(t, fc)
+            sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            put(ImageDraw.Draw(sh), x, cs["top"], t, fc, 0, (0, 0, 0, 200))
+            cv.alpha_composite(sh.filter(ImageFilter.GaussianBlur(3)))
+            put(ImageDraw.Draw(cv), x, cs["top"], t, fc, 0, (245, 245, 245))
         return cv
     hs, bs = dict(S["heading"]), dict(S["body"], max_lines=3)
     if lay == "full":                                  # 사진 한 장을 꽉 차게, 글은 아래 어둡게 깐 자리에 흰 글씨

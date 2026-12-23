@@ -1,6 +1,6 @@
 {
  "template": "person",
- "credit": "수지 인스타그램",
+ "credit": "수지 인스타그램 @skuukzky",
  "cover_sub_line": "여의도 퐁피두센터 한화 전시 《샤갈, 너머의 여정》",
  "cover_title": "수지도 다녀감",
  "cover_image": {
@@ -321,5 +321,6 @@
    "style": "photo",
    "info": []
   }
- ]
+ ],
+ "follow": true
 }
