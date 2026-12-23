@@ -1,0 +1,258 @@
+{
+ "template": "person",
+ "credit": "skuukzky",
+ "cover_sub_line": "수지가 다녀간 퐁피두센터 한화 《샤갈, 너머의 여정》",
+ "cover_title": "수지를 직접\n만나고 싶다면?",
+ "cover_image": {
+  "file": "data/sources/a2dc98765e8b59cf/img_01.jpg",
+  "focus": [
+   0.55,
+   0.9
+  ],
+  "zoom": 1.0
+ },
+ "work_title": "샤갈, 너머의 여정",
+ "pages": [
+  {
+   "heading": "이어폰 속 도슨트, 수지와 김선호",
+   "body": "배우 수지가 여의도 퐁피두센터 한화에서 열리고 있는 〈샤갈, 너머의 여정〉을 찾았습니다. 이번 전시에서는 수지와 김선호가 참여한 오디오 가이드도 만나볼 수 있는데요. 두 배우의 목소리로 샤갈의 삶과 작품에 담긴 이야기를 들어보세요!\n\n수지가 다녀간 퐁피두센터 한화에서 두 배우를 직접 만나고 싶다면? 1월 5일, 수지·김선호와 함께하는 〈현혹〉의 밤에 초대합니다. 참여 방법과 자세한 내용은 링크에서 확인해 주세요!",
+   "style": "fade",
+   "image": {
+    "file": "data/sources/a2dc98765e8b59cf/attach_02.png",
+    "focus": [
+     0.5,
+     0.28
+    ],
+    "zoom": 1.0
+   },
+   "info": [],
+   "credit": "skuukzky"
+  },
+  {
+   "layout": "plain",
+   "images": [
+    {
+     "file": "data/sources/a2dc98765e8b59cf/photo_01.png",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "image": {
+    "file": "data/sources/a2dc98765e8b59cf/photo_01.png",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0
+   },
+   "heading": "",
+   "body": "",
+   "style": "photo",
+   "info": []
+  },
+  {
+   "layout": "plain",
+   "images": [
+    {
+     "file": "data/sources/a2dc98765e8b59cf/photo_02.png",
+     "focus": [
+      0.5,
+      0.3
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "image": {
+    "file": "data/sources/a2dc98765e8b59cf/photo_02.png",
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "zoom": 1.0
+   },
+   "heading": "",
+   "body": "",
+   "style": "photo",
+   "info": []
+  },
+  {
+   "layout": "plain",
+   "images": [
+    {
+     "file": "data/sources/a2dc98765e8b59cf/photo_03.png",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "image": {
+    "file": "data/sources/a2dc98765e8b59cf/photo_03.png",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0
+   },
+   "heading": "",
+   "body": "",
+   "style": "photo",
+   "info": []
+  },
+  {
+   "layout": "plain",
+   "images": [
+    {
+     "file": "data/sources/a2dc98765e8b59cf/photo_04.png",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "image": {
+    "file": "data/sources/a2dc98765e8b59cf/photo_04.png",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0
+   },
+   "heading": "",
+   "body": "",
+   "style": "photo",
+   "info": []
+  },
+  {
+   "layout": "plain",
+   "images": [
+    {
+     "file": "data/sources/a2dc98765e8b59cf/photo_05.png",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "image": {
+    "file": "data/sources/a2dc98765e8b59cf/photo_05.png",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0
+   },
+   "heading": "",
+   "body": "",
+   "style": "photo",
+   "info": []
+  },
+  {
+   "layout": "plain",
+   "images": [
+    {
+     "file": "data/sources/a2dc98765e8b59cf/photo_06.png",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "image": {
+    "file": "data/sources/a2dc98765e8b59cf/photo_06.png",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0
+   },
+   "heading": "",
+   "body": "",
+   "style": "photo",
+   "info": []
+  },
+  {
+   "layout": "plain",
+   "images": [
+    {
+     "file": "data/sources/a2dc98765e8b59cf/photo_07.png",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "image": {
+    "file": "data/sources/a2dc98765e8b59cf/photo_07.png",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0
+   },
+   "heading": "",
+   "body": "",
+   "style": "photo",
+   "info": []
+  },
+  {
+   "layout": "plain",
+   "images": [
+    {
+     "file": "data/sources/a2dc98765e8b59cf/photo_08.png",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "image": {
+    "file": "data/sources/a2dc98765e8b59cf/photo_08.png",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0
+   },
+   "heading": "",
+   "body": "",
+   "style": "photo",
+   "info": []
+  },
+  {
+   "layout": "plain",
+   "images": [
+    {
+     "file": "data/sources/a2dc98765e8b59cf/photo_09.png",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "image": {
+    "file": "data/sources/a2dc98765e8b59cf/photo_09.png",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0
+   },
+   "heading": "",
+   "body": "",
+   "style": "photo",
+   "info": []
+  }
+ ],
+ "follow": true
+}
