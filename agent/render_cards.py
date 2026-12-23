@@ -794,11 +794,15 @@ def render_summary(c, conf):
     ft = font("Bold", 58)
     with_shadow(cv, lambda d, fill: put(d, (W - text_width(title, ft, -0.035)) / 2, bb[3] + 28, title, ft, -0.035, fill),
                 radius=8, alpha=110)
+    if conf.get("note"):                              # 12/23: 제목 아래 한 줄 코멘트 (예: 친구에게 공유해주세요!)
+        fnote, nt = font("Medium", 34), conf["note"]
+        with_shadow(cv, lambda d, fill: put(d, (W - text_width(nt, fnote, -0.02)) / 2, bb[3] + 106, nt, fnote, -0.02, fill),
+                    radius=6, alpha=100)
     works = c["works"]
     pw, ph, gap = 236, 356, 18
     rows = [works[:4], works[4:]] if len(works) > 4 else [works]
     fn = font("Medium", 25)
-    y = bb[3] + 118
+    y = bb[3] + 118 + conf.get("posters_dy", 0)
     for row in rows:
         x = (W - (len(row) * pw + (len(row) - 1) * gap)) / 2
         for w in row:
