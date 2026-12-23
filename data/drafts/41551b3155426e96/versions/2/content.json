@@ -1,0 +1,137 @@
+{
+ "template": "person",
+ "credit": "국립중앙박물관 e뮤지엄",
+ "cover_sub_line": "우리는 왜 보신각 종소리를 기다릴까?",
+ "cover_title": "자정의 종소리는\n옛 서울의 시간표였다",
+ "cover_image": {
+  "file": "data/sources/41551b3155426e96/img_01.jpg",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "zoom": 1.0
+ },
+ "work_title": "보신각종",
+ "follow": true,
+ "pages": [
+  {
+   "heading": "지금 울리는 종은 1985년생",
+   "body": "제야의 종 타종에 쓰이는 보신각종은 1985년에 새로 주조됐습니다. 원래의 보신각종은 보존을 위해 국립중앙박물관으로 옮겨졌죠. 매년 듣는 익숙한 소리에도 서로 다른 시대의 시간이 겹쳐 있습니다.",
+   "style": "photo",
+   "image": {
+    "file": "data/sources/41551b3155426e96/img_02.jpg",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0
+   },
+   "info": []
+  },
+  {
+   "heading": "과거에는 서른세 번 울리면 도성의 문이 열렸습니다",
+   "body": "조선 시대 보신각 종은 도성의 시간을 알렸다고 해요. 새벽에 종이 서른세 번 울리면 성문이 열리고 서울의 하루가 시작됐다고 전해집니다. 서른세 번이라는 횟수는 불교의 ‘삼십삼천’과 연결해 설명된다고 하네요!",
+   "style": "fade",
+   "image": {
+    "file": "data/sources/41551b3155426e96/img_01.jpg",
+    "focus": [
+     0.5,
+     0.0
+    ],
+    "zoom": 1.6
+   },
+   "info": []
+  },
+  {
+   "heading": "성문을 열던 소리에서 한 해를 여는 소리로",
+   "body": "종소리가 성문을 열던 시대는 지났지만, 서른세 번의 울림은 새해의 시작을 알리는 도시의 의식으로 이어졌습니다. 제야의 종은 날짜가 바뀌는 순간을 넘어, 서울의 오래된 시간과 오늘의 시간을 한자리에서 들려주는 소리입니다.",
+   "style": "photo",
+   "image": {
+    "file": "data/sources/41551b3155426e96/img_03.jpg",
+    "focus": [
+     0.6,
+     0.5
+    ],
+    "zoom": 1.0
+   },
+   "info": []
+  },
+  {
+   "heading": "12월 31일 오늘, 종소리의 시간을 따라 서울을 걸어보세요",
+   "body": "보신각 터에서 새해를 여는 종소리를 떠올리고, 국립중앙박물관에서 옛 보신각종을 만나보세요.\n\n한밤의 카운트다운 뒤에 남는 건 서울이 오랫동안 시간을 세어온 방식입니다.",
+   "style": "fade",
+   "image": {
+    "file": "data/sources/41551b3155426e96/img_03.jpg",
+    "focus": [
+     0.62,
+     0.45
+    ],
+    "zoom": 2.2
+   },
+   "info": []
+  },
+  {
+   "layout": "spots",
+   "heading": "2027 카운트다운, 서울은 여기서",
+   "sub": "서울 네 곳에서 함께 0시를 셉니다",
+   "spots": [
+    {
+     "name": "보신각",
+     "desc": "제야의 종 33번",
+     "image": {
+      "file": "data/sources/41551b3155426e96/spot_01.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "zoom": 1.0
+     },
+     "credit": "국립중앙박물관 e뮤지엄"
+    },
+    {
+     "name": "광화문",
+     "desc": "카운트다운 무대",
+     "image": {
+      "file": "data/sources/41551b3155426e96/spot_02.png",
+      "focus": [
+       0.5,
+       0.45
+      ],
+      "zoom": 1.0
+     },
+     "credit": "Unsplash"
+    },
+    {
+     "name": "DDP",
+     "desc": "공연 · 불꽃 행사",
+     "image": {
+      "file": "data/sources/41551b3155426e96/spot_04.png",
+      "focus": [
+       0.5,
+       0.4
+      ],
+      "zoom": 1.0
+     },
+     "credit": "Unsplash"
+    },
+    {
+     "name": "롯데월드타워",
+     "desc": "불꽃 행사",
+     "image": {
+      "file": "data/sources/41551b3155426e96/spot_03.png",
+      "focus": [
+       0.45,
+       0.1
+      ],
+      "zoom": 1.0
+     },
+     "credit": "Unsplash"
+    }
+   ],
+   "images": [],
+   "body": "",
+   "info": []
+  }
+ ],
+ "text_bottom": true
+}
