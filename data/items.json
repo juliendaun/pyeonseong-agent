@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T09:45+09:00",
+ "generated_at": "2026-12-23T09:47+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -48517,9 +48517,9 @@
    "miss": null,
    "template": "person",
    "decision": {
-    "at": "2026-12-23T00:45:54.192Z",
-    "action": "redo",
-    "note": "[2장 삭제]",
+    "at": "2026-12-23T00:46:00.684Z",
+    "action": "undo",
+    "note": "",
     "link": "",
     "who": "",
     "files": []
