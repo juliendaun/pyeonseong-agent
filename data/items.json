@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T13:15+09:00",
+ "generated_at": "2026-12-23T13:19+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -15963,6 +15963,61 @@
    "miss": null,
    "d_day": -14,
    "decision": null
+  },
+  {
+   "id": "1a2a117005f5ee0f",
+   "source": "gmail",
+   "subject": "<유 캔 씨 에브리씽> 깜박임 없는 눈빛부터 파격 샤워 장면, 아만다 사이프리드 출연까지! 알고 보면 더 흥미로운 트리비아 공개!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-23T12:48:24+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-23T13:19+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "유 캔 씨 에브리씽",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2026-12-09",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "엘리자베스 홈즈를 다룬 A24 다큐멘터리 '유 캔 씨 에브리씽'(12월 9일 개봉, 상영 중)의 트리비아 세 가지를 소개한다. 깜박이지 않는 눈빛, 샤워 장면, 비밀리에 출연한 아만다 사이프리드 이야기다. 해외 올해의 영화 1위에 여러 번 뽑혔다.",
+   "reason": "올해의 영화 1위를 휩쓴 화제 다큐라 상영 중에 소개할 만해요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "지금 극장에서 상영 중"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "BBC와 AP 올해의 영화 1위에 비평가상 다수"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 상영 중"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "본문 이미지와 다운로드가 넉넉하지만 사용 조건은 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "연말에 볼 영화로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 90,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -14
   },
   {
    "id": "1a2623182739dea3",
@@ -33283,6 +33338,61 @@
    "decision": null
   },
   {
+   "id": "1a2a11660971955d",
+   "source": "gmail",
+   "subject": "<와일드우드> CG를 넘어 현실로 구현한 판타지 세계! 크리스토퍼 놀란 감독과 트래비스 나이트 감독의 특별한 제작 철학!",
+   "sender": "\"롯데엔터테인먼트/로커스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-23T12:47:43+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-23T13:19+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "와일드우드",
+   "publisher": "로커스",
+   "key_date": "2027-01-06",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "라이카 스튜디오의 스톱모션 판타지 '와일드우드'(감독 트래비스 나이트)가 1월 6일 개봉한다. 크리스토퍼 놀란과 같은 실물 제작 철학을 소개하는 자료로 퍼펫 233개와 실제 세트 132개를 썼다. 골든글로브 후보에 올랐고 비평가상도 여러 개 받았다.",
+   "reason": "골든글로브 후보 스톱모션이라 비주얼 카드로 만들기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개봉이 D-14로 21일 이내"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "골든글로브 후보에 비평가상 다수지만 국내 인지도는 중간"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸과 포스터 다운로드가 있지만 사용 조건은 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "새해 볼 영화 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 85,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 14
+  },
+  {
    "id": "1a1ec4ba2bc6fd77",
    "source": "gmail",
    "subject": "<와일드우드> 27년 1월 6일 개봉 확정! '코렐라인' 제작진의 초대형 판타지 대작! 론칭 포스터 공개!",
@@ -33671,6 +33781,61 @@
    "miss": null,
    "d_day": 21,
    "decision": null
+  },
+  {
+   "id": "1a2a11703db348c9",
+   "source": "gmail",
+   "subject": "<쥬만지: 오픈 월드> '환상의 조합 컴백' 영상 전격 공개! 끊임없는 하이파이브 & 척척 맞는 손발! 주역 4인방의 찰떡 호흡 화제!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-23T12:48:24+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-23T13:19+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "쥬만지: 오픈 월드",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2027-01-13",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "'쥬만지' 시리즈의 마지막 편 '쥬만지: 오픈 월드'가 1월 13일 개봉한다. 드웨인 존슨 잭 블랙 케빈 하트 카렌 길런 4인방의 팀워크를 담은 '환상의 조합 컴백' 영상을 공개했다.",
+   "reason": "원년 4인방이 돌아온 대형 IP라 같이 보러 가자고 보내기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개봉이 D-21로 21일 이내"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "누구나 아는 시리즈에 톱스타 출연"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 스틸이 넉넉하지만 사용 조건은 없음"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "친구나 가족과 같이 볼 새해 블록버스터"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 95,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 21
   },
   {
    "id": "1a27d0754d318a59",
@@ -37724,6 +37889,61 @@
    "decision": null
   },
   {
+   "id": "1a2a1178e08d6fb1",
+   "source": "gmail",
+   "subject": "<젤다의 전설> 2027년 4월 개봉 확정! 40년을 기다린 블록버스터, 수많은 이야기 중 단 하나의 전설! 공식 포스터 & 예고편 전격 공개!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-23T12:49:01+09:00",
+   "n_images": 0,
+   "n_web": 18,
+   "scored_at": "2026-12-23T13:19+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "젤다의 전설",
+   "publisher": "소니 픽쳐스",
+   "key_date": "",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "닌텐도 게임 원작 실사 영화 '젤다의 전설'(감독 웨스 볼)이 2027년 4월 개봉을 확정했다. 첫 공식 포스터와 예고편이 공개됐다. 정확한 개봉일은 아직 없다.",
+   "reason": "초대형 게임 IP 첫 공개지만 개봉이 한참 남아 지금은 이른 편",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "개봉이 4월이라 60일 넘게 남음"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "전 세계 팬층이 두꺼운 닌텐도 대형 IP"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉 예정"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 사진 다운로드가 있지만 사용 조건은 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "기대작 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 75,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
+  },
+  {
    "id": "1a23a92c7d8497f3",
    "source": "gmail",
    "subject": "<스타워즈: 스타파이터> 2027년 5월 개봉 확정! 라이언 고슬링 X 숀 레비 감독의 압도적 블록버스터 탄생! 1차 티저 포스터 & 티저 예고편 전격 공개!",
@@ -39655,6 +39875,61 @@
    "miss": "시의성 부족",
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a2a116a8adfd7e3",
+   "source": "gmail",
+   "subject": "<허깨비> 박지환 캐스팅 확정! 송강호 X 이민호 X 박지환 X 김종수, 네 남자의 기상천외한 동행!",
+   "sender": "\"(주)하이브미디어코프/오스카10스튜디오\" <press@ziness.com>",
+   "received_at": "2026-12-23T13:09:05+09:00",
+   "n_images": 0,
+   "n_web": 12,
+   "scored_at": "2026-12-23T13:19+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "허깨비",
+   "publisher": "하이브미디어코프",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "송강호 이민호 김종수가 출연하는 사극 '허깨비'에 박지환이 탈영병 '구로다' 역으로 합류했다는 캐스팅 소식이다. 개봉일은 나오지 않았다.",
+   "reason": "톱배우 영화지만 캐스팅 소식뿐이라 독자가 경험할 게 없음",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "개봉일 정보 없음"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "송강호와 이민호가 나오는 작품"
+    },
+    "experience": {
+     "score": 0,
+     "reason": "단순 캐스팅 소식"
+    },
+    "assets": {
+     "score": 10,
+     "reason": "배우 사진 몇 장뿐이라 카드를 채우기 어려움"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "한 번 보고 지나갈 정보"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 35,
+   "ai_status": "보류",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
   },
   {
    "id": "1a263398e0c2be24",
