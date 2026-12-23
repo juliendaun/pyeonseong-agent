@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T14:45+09:00",
+ "generated_at": "2026-12-23T18:11+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -49633,6 +49633,38 @@
    "d_day": null,
    "no_curator": true,
    "card_error_at": "2026-12-23T14:43:36+09:00"
+  },
+  {
+   "id": "1a2a2207e936e1db",
+   "source": "gmail",
+   "subject": "일정이 휴지통으로 이동되었습니다.",
+   "sender": "Google Calendar <calendar-noreply@google.com>",
+   "received_at": "2026-12-23T08:59:27+00:00",
+   "n_images": 0,
+   "n_web": 5,
+   "scored_at": "2026-12-23T18:11+09:00",
+   "rules_version": "0.6",
+   "category": "제외",
+   "kind": "기타",
+   "title": "일정이 휴지통으로 이동되었습니다.",
+   "publisher": "Google Calendar",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "Google Calendar 알림 메일로 '[텔레그램] 인스타 <앵그리버드 3> 소재 업로드(미정)' 일정(12월 23일)이 휴지통으로 이동되었다는 내용",
+   "reason": "내부 캘린더 알림이라 보도자료가 아니어서 제외",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
   }
  ]
 }
