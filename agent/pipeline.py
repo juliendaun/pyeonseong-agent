@@ -813,7 +813,10 @@ def finish_card(llm, item, d, images, mail, feedback):
             i = int(n) - 2                     # 1장 = 커버, 2장 = pages[0]
             pages = prev_c.get("pages") or []
             if 0 <= i < len(pages) and not pages[i].get("layout"):
-                pages[i]["body"] = txt.strip().replace("<", "〈").replace(">", "〉")
+                t = txt.strip().replace("<", "〈").replace(">", "〉")
+                # "제목만 이걸로" 처럼 짧은 한 줄 + 제목 언급이면 본문이 아니라 제목(heading)을 바꾼다
+                key = "heading" if ("제목" in feedback and "\n" not in t and len(t) <= 40) else "body"
+                pages[i][key] = t
         save(out / "content.json", prev_c)
     else:
         save(out / "content.json", to_render_content(d, images, template, wants_curator(item)))
