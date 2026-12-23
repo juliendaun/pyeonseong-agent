@@ -1226,6 +1226,45 @@ def render_curator(cur):
 
 
 # ── 전체 ─────────────────────────────────────────────────────
+# 12/23: 사진 여러 장 한 장에 (담당자 요청: 사진 1장, 여러 장을 장마다 리듬감 있게)
+# page = {"layout": "full"|"duo"|"trio", "images": [spec, ...], "heading", "body"}
+GALLERY = {
+    "duo": [(0, 0, 535, 900), (545, 0, W, 900)],
+    "trio": [(0, 0, 640, 900), (650, 0, W, 445), (650, 455, W, 900)],
+}
+
+
+def render_gallery(c, page):
+    lay = page["layout"]
+    hs, bs = dict(S["heading"]), dict(S["body"], max_lines=3)
+    if lay == "full":                                  # 사진 한 장을 꽉 차게, 글은 아래 어둡게 깐 자리에 흰 글씨
+        cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+        place(cv, page["images"][0], (0, 0, W, H))
+        n = len(wrap(page.get("body", ""), spec_font(bs), bs["track"], bs["width"])) if page.get("body") else 0
+        hs["top"] = 1210 - bs["leading"] * n - 30
+        bs["top"] = hs["top"] + 91
+        gradient(cv, hs["top"] - 300, hs["top"] - 20, 0.82)
+        ink, body_ink, credit_ink = WHITE, (235, 235, 235), (210, 210, 210)
+    else:
+        cv = paper()
+        for spec, box in zip(page["images"], GALLERY[lay]):
+            place(cv, spec, box)
+        hs["top"], bs["top"] = 948, 1039
+        ink, body_ink, credit_ink = INK, (30, 30, 30), (140, 140, 140)
+    d = ImageDraw.Draw(cv)
+    if page.get("heading"):
+        block(d, page["heading"], hs, ink)
+    if page.get("body"):
+        block(d, page["body"], bs, body_ink)
+    who = credit_label(page) or credit_label(c)
+    if who:
+        cs = S["credit"]
+        fc = spec_font(cs)
+        t = f"©{who}"
+        put(d, cs["right"] - text_width(t, fc), cs["top"], t, fc, 0, credit_ink)
+    return cv
+
+
 def render(content_path, out_dir):
     global BRAND
     c = json.loads(Path(content_path).read_text(encoding="utf-8"))
@@ -1241,7 +1280,7 @@ def render(content_path, out_dir):
         slides = [render_cover(c)] + [render_expert_page(c, p) for p in c["pages"]]
         slides.append(render_experts(c))
     else:
-        slides = [render_cover(c)] + [render_page(c, p) for p in c["pages"]]
+        slides = [render_cover(c)] + [render_gallery(c, p) if p.get("layout") else render_page(c, p) for p in c["pages"]]
         if c.get("curator"):
             slides.append(render_curator(c["curator"]))
         elif c.get("follow"):                          # 12/11: 보도자료·행사 시안은 PLUS 트라이브 앱 안내 장으로 마무리
