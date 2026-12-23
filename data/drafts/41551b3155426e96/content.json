@@ -69,6 +69,69 @@
     "zoom": 2.2
    },
    "info": []
+  },
+  {
+   "layout": "spots",
+   "heading": "2027 카운트다운, 서울은 여기서",
+   "sub": "서울 네 곳에서 함께 0시를 셉니다",
+   "spots": [
+    {
+     "name": "보신각",
+     "desc": "제야의 종 33번",
+     "image": {
+      "file": "data/sources/41551b3155426e96/spot_01.jpg",
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "zoom": 1.0
+     },
+     "credit": "국립중앙박물관 e뮤지엄"
+    },
+    {
+     "name": "광화문",
+     "desc": "카운트다운 무대",
+     "image": {
+      "file": "data/sources/41551b3155426e96/spot_02.png",
+      "focus": [
+       0.5,
+       0.45
+      ],
+      "zoom": 1.0
+     },
+     "credit": "Unsplash"
+    },
+    {
+     "name": "DDP",
+     "desc": "공연 · 불꽃 행사",
+     "image": {
+      "file": "data/sources/41551b3155426e96/spot_04.png",
+      "focus": [
+       0.5,
+       0.4
+      ],
+      "zoom": 1.0
+     },
+     "credit": "Unsplash"
+    },
+    {
+     "name": "롯데월드타워",
+     "desc": "불꽃 행사",
+     "image": {
+      "file": "data/sources/41551b3155426e96/spot_03.png",
+      "focus": [
+       0.45,
+       0.1
+      ],
+      "zoom": 1.0
+     },
+     "credit": "Unsplash"
+    }
+   ],
+   "images": [],
+   "body": "",
+   "info": []
   }
- ]
+ ],
+ "text_bottom": true
 }

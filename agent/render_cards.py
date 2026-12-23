@@ -1036,6 +1036,13 @@ def render_page(c, page):
     dy = extra * bs["leading"]
     bs.update(top=bs["top"] - dy, max_lines=bs["max_lines"] + extra)
     hs["top"] -= dy
+    if c.get("text_bottom") or page.get("text_bottom"):
+        # 12/23: 글을 아래(마지막 줄 아래끝 1235)에 붙이고, 남는 자리만큼 사진을 아래로 넓힌다 (빈 여백 줄이고 사진 덜 잘리게)
+        n = len(wrap(page["body"], spec_font(bs), bs["track"], bs["width"]))
+        bs["top"] = round(1235 - (n - 1) * bs["leading"] - bs["size"] * 0.75)
+        bs["max_lines"] = max(bs["max_lines"], n)
+        hs["top"] = bs["top"] - (S["body"]["top"] - S["heading"]["top"])
+        dy = S["heading"]["top"] - hs["top"]           # 음수면 사진이 그만큼 길어진다
     if page.get("style") == "fade":                    # 사진이 아래로 흰 바탕에 녹아드는 장
         cv = Image.new("RGBA", (W, H), (255, 255, 255, 255))
         place(cv, page["image"], (0, 0, W, 700 - dy))
@@ -1234,8 +1241,41 @@ GALLERY = {
 }
 
 
+def render_spots(c, page):
+    """12/23 명소 모음 장: 제목 + 2×2 타일 (사진, 번호, 이름, 한 줄 설명, 타일마다 출처)."""
+    cv = paper()
+    d = ImageDraw.Draw(cv)
+    x0, gap, top = 46, 24, 70
+    put(d, x0, top, page["heading"], font("Bold", 56), -0.03, INK)
+    if page.get("sub"):
+        put(d, x0, top + 84, page["sub"], font("Medium", 32), -0.02, (110, 110, 110))
+    tw = (W - 2 * x0 - gap) // 2
+    ih, th, y0 = 372, 118, 238
+    fc, fn, fd, fb = font("Regular", 18), font("Bold", 36), font("Regular", 28), font("Bold", 22)
+    for k, s in enumerate(page["spots"][:4]):
+        x, y = x0 + (k % 2) * (tw + gap), y0 + (k // 2) * (ih + th + 34)
+        place(cv, s["image"], (x, y, x + tw, y + ih))
+        d = ImageDraw.Draw(cv)
+        num = f"{k + 1:02d}"                           # 번호 배지 (왼쪽 위, 검은 바탕 흰 글씨)
+        d.rectangle((x, y, x + 58, y + 44), fill=(20, 20, 20))
+        put(d, x + 29 - text_width(num, fb) // 2, y + 13, num, fb, 0, WHITE)
+        if s.get("credit"):                            # 출처: 사진 오른쪽 아래, 옅은 그림자
+            t = f"©{s['credit']}"
+            tx, ty = x + tw - 14 - text_width(t, fc), y + ih - 30
+            sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            put(ImageDraw.Draw(sh), tx, ty, t, fc, 0, (0, 0, 0, 210))
+            cv.alpha_composite(sh.filter(ImageFilter.GaussianBlur(3)))
+            d = ImageDraw.Draw(cv)
+            put(d, tx, ty, t, fc, 0, (245, 245, 245))
+        put(d, x, y + ih + 26, s["name"], fn, -0.02, INK)
+        put(d, x, y + ih + 76, s.get("desc", ""), fd, -0.02, (70, 70, 70))
+    return cv
+
+
 def render_gallery(c, page):
     lay = page["layout"]
+    if lay == "spots":
+        return render_spots(c, page)
     if lay == "plain":                                 # 12/23: 사진만 1080×1350 으로 꽉 채워 크롭 (글·출처 없음)
         cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
         place(cv, page["images"][0], (0, 0, W, H))
