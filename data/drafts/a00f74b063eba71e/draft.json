@@ -265,7 +265,9 @@
    "zoom2": 1
   }
  ],
- "slide_logo": {},
+ "slide_logo": {
+  "1": "default"
+ },
  "slide_images": {
   "1": "data/sources/a00f74b063eba71e/titlefix_07.png"
  },

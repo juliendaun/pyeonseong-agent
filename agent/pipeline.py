@@ -185,6 +185,7 @@ def to_render_content(d, images, template="person", curator=True):
         c["works"] = works
     else:
         c["work_title"] = d["work_title"]
+        c["text_bottom"] = True                            # 12/23 보도자료 표준(보신각종 시안): 글은 아래에 붙이고 사진을 넓게
         c["pages"] = [{"heading": p["heading"], "body": p["body"], "style": p["style"],
                        "image": img(p["image"], p["focus"], p.get("zoom")), "info": p["info"] if i == 0 else [],
                        **({"credit": p["credit"]} if p.get("credit") else {})}

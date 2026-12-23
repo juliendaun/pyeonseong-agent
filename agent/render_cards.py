@@ -219,6 +219,7 @@ def paper():
     return _paper.copy()
 
 
+LOGO_OPACITY = 0.67   # 12/23: 하단 가운데 LIFEPLUS TV 로고 불투명도 67% (담당자 요청, 모든 장 같은 자리 cover_logo_y)
 BRAND = None   # 수정 요청으로 하단 로고를 바꾼 시안이면 그 파일 (render()가 정한다)
 
 
@@ -234,6 +235,7 @@ def logo(cv, x, y, width=None, dark=False, center=False):
         lg = lg.resize((max(1, round(lg.width * sc)), max(1, round(lg.height * sc))), Image.LANCZOS)
         base_h = round(25 * width / 210)                      # 원래 로고 높이에 맞춰 세로 가운데
         pos = (round((W - lg.width) / 2) if center else x, y + round((base_h - lg.height) / 2))
+        lg.putalpha(lg.getchannel("A").point(lambda v: round(v * LOGO_OPACITY)))
         cv.alpha_composite(lg, pos)
         return
     lg = Image.open(ASSETS / "lifeplus_tv_logo.png").convert("RGBA")
@@ -241,12 +243,12 @@ def logo(cv, x, y, width=None, dark=False, center=False):
         lg = lg.resize((width, round(lg.height * width / lg.width)), Image.LANCZOS)
     a = lg.getchannel("A")
     lg = Image.new("RGBA", lg.size, (17, 17, 17, 255) if dark else (240, 240, 240, 255))
-    lg.putalpha(a)
+    lg.putalpha(a.point(lambda v: round(v * LOGO_OPACITY)))
     pos = (round((W - lg.width) / 2) if center else x, y)
     if not dark:                                       # 밝은 사진 위에서도 보이게 옅은 그림자
         sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         blk = Image.new("RGBA", lg.size, (0, 0, 0, 255))
-        blk.putalpha(a.point(lambda v: round(v * 0.45)))
+        blk.putalpha(a.point(lambda v: round(v * 0.45 * LOGO_OPACITY)))
         sh.alpha_composite(blk, pos)
         cv.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6)))
     cv.alpha_composite(lg, pos)
@@ -276,6 +278,7 @@ def swap_bottom_logo(im, path=None):
         lg = lg.crop(lg.getchannel("A").getbbox() or (0, 0, *lg.size))
         sc = min(S["logo_w"] / lg.width, 64 / lg.height)
         lg = lg.resize((max(1, round(lg.width * sc)), max(1, round(lg.height * sc))), Image.LANCZOS)
+        lg.putalpha(lg.getchannel("A").point(lambda v: round(v * LOGO_OPACITY)))
         cv.alpha_composite(lg, (round((W - lg.width) / 2), S["cover_logo_y"] + round((25 - lg.height) / 2)))
     else:
         global BRAND
@@ -817,7 +820,7 @@ def render_summary(c, conf):
             x += pw + gap
         y += ph + 14 + 60 + 20
     gradient(cv, 1190, 1320, 0.45, color=(4, 6, 16) if night else (20, 2, 5))
-    logo(cv, 0, S["cover_logo_y"] + 10, center=True)
+    logo(cv, 0, S["cover_logo_y"], center=True)
     draw_credit(cv, (c["works"][0].get("credit") if c.get("works") else "") or credit_label(c))
     return cv
 
