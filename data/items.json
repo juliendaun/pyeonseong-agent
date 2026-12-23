@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T18:13+09:00",
+ "generated_at": "2026-12-23T23:29+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -49666,6 +49666,45 @@
    "not_news": true,
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "cf9d6ecc051e6b12",
+   "source": "manual",
+   "subject": "화제작 / 클린트 이스트우드 별세",
+   "sender": "직접 만들기",
+   "received_at": "2026-12-23T14:06:39.486Z",
+   "n_images": 1,
+   "n_web": 0,
+   "scored_at": "2026-12-23T23:29+09:00",
+   "rules_version": "0.6",
+   "category": "직접",
+   "kind": "화제작",
+   "title": "화제작 / 클린트 이스트우드 별세",
+   "publisher": "tmdb",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "타이틀 위치에 2줄로 내용 넣어주고 LIFEPLUS TV 로고 넣고. 이미지는 흑백톤으로 모노톤으로 바꿔서 배경에 깔아줘.",
+   "reason": "직접 넣은 자료",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "직접",
+   "status": "제작",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "template": "person",
+   "decision": {
+    "at": "2026-12-23T14:06:39.486Z",
+    "action": "make",
+    "note": "",
+    "link": "",
+    "who": ""
+   },
+   "d_day": null
   }
  ]
 }
