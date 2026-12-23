@@ -82,31 +82,6 @@
    "layout": "plain",
    "images": [
     {
-     "file": "data/sources/a2dc98765e8b59cf/photo_03.png",
-     "focus": [
-      0.5,
-      0.5
-     ],
-     "zoom": 1.0
-    }
-   ],
-   "image": {
-    "file": "data/sources/a2dc98765e8b59cf/photo_03.png",
-    "focus": [
-     0.5,
-     0.5
-    ],
-    "zoom": 1.0
-   },
-   "heading": "",
-   "body": "",
-   "style": "photo",
-   "info": []
-  },
-  {
-   "layout": "plain",
-   "images": [
-    {
      "file": "data/sources/a2dc98765e8b59cf/photo_04.png",
      "focus": [
       0.5,
