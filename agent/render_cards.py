@@ -1236,6 +1236,10 @@ GALLERY = {
 
 def render_gallery(c, page):
     lay = page["layout"]
+    if lay == "plain":                                 # 12/23: 사진만 1080×1350 으로 꽉 채워 크롭 (글·출처 없음)
+        cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+        place(cv, page["images"][0], (0, 0, W, H))
+        return cv
     hs, bs = dict(S["heading"]), dict(S["body"], max_lines=3)
     if lay == "full":                                  # 사진 한 장을 꽉 차게, 글은 아래 어둡게 깐 자리에 흰 글씨
         cv = Image.new("RGBA", (W, H), (0, 0, 0, 255))
