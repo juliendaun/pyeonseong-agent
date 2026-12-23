@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T09:17+09:00",
+ "generated_at": "2026-12-23T09:24+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -48242,17 +48242,18 @@
    "bonus": [],
    "total": 0,
    "ai_status": "직접",
-   "status": "검수",
+   "status": "보류",
    "format": "",
    "hot_new": false,
    "miss": null,
    "template": "person",
    "decision": {
-    "at": "2026-12-23T00:17:36.517Z",
-    "action": "make",
-    "note": "",
+    "at": "2026-12-23T00:24:30.401Z",
+    "action": "hold",
+    "note": "[삭제]",
     "link": "",
-    "who": ""
+    "who": "",
+    "files": []
    },
    "card_versions": [
     {
@@ -48344,7 +48345,8 @@
      "[모범답안식 마무리, 6장] '사진에서 본 그 공간에서 이번에는 두 배우를 직접 만날 수 있습니다'는 권유문처럼 밋밋합니다. '수지가 휴대폰을 들었던 그 전시장, 이번엔 구독자의 차례입니다'로 장면을 넣어 닫았습니다."
     ]
    },
-   "d_day": null
+   "d_day": null,
+   "planner_note": "[삭제]"
   }
  ]
 }
