@@ -27,18 +27,232 @@
    },
    "info": [],
    "credit": "skuukzky"
+  },
+  {
+   "layout": "plain",
+   "images": [
+    {
+     "file": "data/sources/a2dc98765e8b59cf/photo_01.png",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "image": {
+    "file": "data/sources/a2dc98765e8b59cf/photo_01.png",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0
+   },
+   "heading": "",
+   "body": "",
+   "style": "photo",
+   "info": []
+  },
+  {
+   "layout": "plain",
+   "images": [
+    {
+     "file": "data/sources/a2dc98765e8b59cf/photo_02.png",
+     "focus": [
+      0.5,
+      0.3
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "image": {
+    "file": "data/sources/a2dc98765e8b59cf/photo_02.png",
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "zoom": 1.0
+   },
+   "heading": "",
+   "body": "",
+   "style": "photo",
+   "info": []
+  },
+  {
+   "layout": "plain",
+   "images": [
+    {
+     "file": "data/sources/a2dc98765e8b59cf/photo_03.png",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "image": {
+    "file": "data/sources/a2dc98765e8b59cf/photo_03.png",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0
+   },
+   "heading": "",
+   "body": "",
+   "style": "photo",
+   "info": []
+  },
+  {
+   "layout": "plain",
+   "images": [
+    {
+     "file": "data/sources/a2dc98765e8b59cf/photo_04.png",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "image": {
+    "file": "data/sources/a2dc98765e8b59cf/photo_04.png",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0
+   },
+   "heading": "",
+   "body": "",
+   "style": "photo",
+   "info": []
+  },
+  {
+   "layout": "plain",
+   "images": [
+    {
+     "file": "data/sources/a2dc98765e8b59cf/photo_05.png",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "image": {
+    "file": "data/sources/a2dc98765e8b59cf/photo_05.png",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0
+   },
+   "heading": "",
+   "body": "",
+   "style": "photo",
+   "info": []
+  },
+  {
+   "layout": "plain",
+   "images": [
+    {
+     "file": "data/sources/a2dc98765e8b59cf/photo_06.png",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "image": {
+    "file": "data/sources/a2dc98765e8b59cf/photo_06.png",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0
+   },
+   "heading": "",
+   "body": "",
+   "style": "photo",
+   "info": []
+  },
+  {
+   "layout": "plain",
+   "images": [
+    {
+     "file": "data/sources/a2dc98765e8b59cf/photo_07.png",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "image": {
+    "file": "data/sources/a2dc98765e8b59cf/photo_07.png",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0
+   },
+   "heading": "",
+   "body": "",
+   "style": "photo",
+   "info": []
+  },
+  {
+   "layout": "plain",
+   "images": [
+    {
+     "file": "data/sources/a2dc98765e8b59cf/photo_08.png",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "image": {
+    "file": "data/sources/a2dc98765e8b59cf/photo_08.png",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0
+   },
+   "heading": "",
+   "body": "",
+   "style": "photo",
+   "info": []
+  },
+  {
+   "layout": "plain",
+   "images": [
+    {
+     "file": "data/sources/a2dc98765e8b59cf/photo_09.png",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "image": {
+    "file": "data/sources/a2dc98765e8b59cf/photo_09.png",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.0
+   },
+   "heading": "",
+   "body": "",
+   "style": "photo",
+   "info": []
   }
  ],
- "curator": {
-  "name": "이자연 기자",
-  "photo": {
-   "file": "template/assets/curators/default.png",
-   "focus": [
-    0.5,
-    0.4
-   ]
-  },
-  "bio": "장면에 담긴 대중문화를 탐구하는\n영화 저널리스트\n\n- 前 《씨네21》 영화 기자\n- 한겨레신문 칼럼니스트 공모전 당선 및 칼럼 연재\n- 『어제 그거 봤어?』 저자\n- 영화·시리즈·애니메이션 및 대중문화\n   전문 저널리스트",
-  "notice": "사전 동의 없이 무단 전재, 복제, 배포, 재가공 및 상업적 이용을 금합니다.\n콘텐츠 일부를 인용할 경우 출처를 명확히 표기해야 하며,\n영리 목적의 이용은 별도 사전 동의를 받아야 합니다."
- }
+ "follow": true
 }
