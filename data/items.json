@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T10:05+09:00",
+ "generated_at": "2026-12-23T10:07+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -32119,9 +32119,9 @@
     }
    ],
    "decision": {
-    "at": "2026-12-21T00:06:47.079Z",
-    "action": "redo",
-    "note": "3,4,5,6페이지 사진을 내려줘. 얼굴이 보이도록...",
+    "at": "2026-12-23T01:07:45.997Z",
+    "action": "hold",
+    "note": "[보관]",
     "link": "",
     "who": "",
     "files": []
@@ -32164,12 +32164,13 @@
    "ai_status": "보류",
    "axis_max": 20,
    "axis_step": 5,
-   "status": "검수",
+   "status": "보류",
    "format": "게시물",
    "hot_new": true,
    "miss": null,
    "d_day": 14,
-   "duplicate": true
+   "duplicate": true,
+   "planner_note": "[보관]"
   },
   {
    "id": "1a27d07b7aca7562",
@@ -34121,9 +34122,9 @@
     }
    ],
    "decision": {
-    "at": "2026-12-17T23:36:13.781Z",
-    "action": "make",
-    "note": "",
+    "at": "2026-12-23T01:07:45.268Z",
+    "action": "hold",
+    "note": "[보관]",
     "link": "",
     "who": "",
     "files": []
@@ -34166,12 +34167,13 @@
    "ai_status": "보류",
    "axis_max": 20,
    "axis_step": 5,
-   "status": "검수",
+   "status": "보류",
    "format": "게시물",
    "hot_new": true,
    "miss": null,
    "d_day": 21,
-   "duplicate": true
+   "duplicate": true,
+   "planner_note": "[보관]"
   },
   {
    "id": "1a272c5ee968ab13",
@@ -48355,8 +48357,8 @@
     "no_curator": true
    },
    "d_day": null,
-   "planner_note": "[삭제]",
-   "no_curator": true
+   "no_curator": true,
+   "planner_note": "[삭제]"
   },
   {
    "id": "8abc9348767217f5",
