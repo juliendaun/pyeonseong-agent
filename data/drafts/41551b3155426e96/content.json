@@ -36,9 +36,9 @@
     "file": "data/sources/41551b3155426e96/img_01.jpg",
     "focus": [
      0.5,
-     0.0
+     0.22
     ],
-    "zoom": 1.6
+    "zoom": 1.0
    },
    "info": []
   },
@@ -86,7 +86,8 @@
       ],
       "zoom": 1.0
      },
-     "credit": "국립중앙박물관 e뮤지엄"
+     "credit": "국립중앙박물관 e뮤지엄",
+     "addr": "서울 종로구 종로 54"
     },
     {
      "name": "광화문",
@@ -99,7 +100,8 @@
       ],
       "zoom": 1.0
      },
-     "credit": "Unsplash"
+     "credit": "Unsplash",
+     "addr": "서울 종로구 사직로 161"
     },
     {
      "name": "DDP",
@@ -112,7 +114,8 @@
       ],
       "zoom": 1.0
      },
-     "credit": "Unsplash"
+     "credit": "Unsplash",
+     "addr": "서울 중구 을지로 281"
     },
     {
      "name": "롯데월드타워",
@@ -125,7 +128,8 @@
       ],
       "zoom": 1.0
      },
-     "credit": "Unsplash"
+     "credit": "Unsplash",
+     "addr": "서울 송파구 올림픽로 300"
     }
    ],
    "images": [],

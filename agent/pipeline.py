@@ -104,6 +104,8 @@ def check_lengths(d, template="person"):
     else:
         pages = d["pages"]
         for i, p in enumerate(pages):
+            if p.get("layout") or "heading" not in p:  # 12/23: 손으로 짠 장(명소 타일 등)은 길이 검사 밖
+                continue
             if rc.n_lines(p["heading"], "heading") > 1:
                 problems.append(f"pages[{i}].heading 이 한 줄을 넘습니다. 24자 이내로.")
             if rc.n_lines(p["body"], "body") > 8:
@@ -112,7 +114,7 @@ def check_lengths(d, template="person"):
                 problems.append(f"pages[{i}].info 정보 박스는 첫 장에만 넣습니다.")
         if not 4 <= len(pages) <= 6:
             problems.append(f"pages 는 4~6개여야 합니다 (현재 {len(pages)}개).")
-        used = [p["image"] for p in pages]
+        used = [p["image"] for p in pages if p.get("image")]
         if d["cover_image"] in used:
             problems.append(f"커버 사진({d['cover_image']}번)을 내지에 다시 썼습니다. 내지에는 다른 사진을 쓰세요.")
     if len(set(used)) < len(used) and len(used) <= 12:

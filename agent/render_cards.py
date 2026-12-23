@@ -1250,7 +1250,8 @@ def render_spots(c, page):
     if page.get("sub"):
         put(d, x0, top + 84, page["sub"], font("Medium", 32), -0.02, (110, 110, 110))
     tw = (W - 2 * x0 - gap) // 2
-    ih, th, y0 = 372, 118, 238
+    has_addr = any(s.get("addr") for s in page["spots"])
+    ih, th, y0 = (350, 150, 238) if has_addr else (372, 118, 238)
     fc, fn, fd, fb = font("Regular", 18), font("Bold", 36), font("Regular", 28), font("Bold", 22)
     for k, s in enumerate(page["spots"][:4]):
         x, y = x0 + (k % 2) * (tw + gap), y0 + (k // 2) * (ih + th + 34)
@@ -1269,6 +1270,8 @@ def render_spots(c, page):
             put(d, tx, ty, t, fc, 0, (245, 245, 245))
         put(d, x, y + ih + 26, s["name"], fn, -0.02, INK)
         put(d, x, y + ih + 76, s.get("desc", ""), fd, -0.02, (70, 70, 70))
+        if s.get("addr"):                              # 주소: 설명 아래 작게
+            put(d, x, y + ih + 118, s["addr"], font("Regular", 22), -0.01, (135, 135, 135))
     return cv
 
 
