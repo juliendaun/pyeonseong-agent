@@ -1,0 +1,32 @@
+{
+ "id": "1a2a5ccd4d247d03",
+ "subject": "ThePlato Inc. 영수증 #2590-0227",
+ "sender": "\"ThePlato Inc.\" <invoice+statements@tiro.ooo>",
+ "received_at": "2026-12-24T02:06:33+00:00",
+ "text": "ThePlato Inc.  (https://tiro.ooo)\r\n\nThePlato Inc.\r\n\nThePlato Inc. 영수증 US$13.00 2026년 12월 24일에 다음을 통해 결제됨: - 3572 (청구서 그림 [https://stripe-images.s3.amazonaws.com/emails/invoices_invoice_illustration.png])\r\n\n영수증 #2590-0227 2026. 12. 24.–2027. 1. 24. Tiro Pro Subscription 수량 1 US$13.00 총계 US$13.00 결제된 금액 US$13.00 영수증 다운로드 (https://dashboard.stripe.com/receipts/invoices/CAcQARoXChVhY2N0XzFRaXliSDA4c3hDWW5LNkcooPyx2QYyBrDW4t8HVDovFhpOfcI-JntgSSlnH_XmuXYtW2P53m-3VoZjVq1vgw5d5mbtooHFOCUEuOW69Q8/pdf?s=em) 청구서 다운로드 (https://pay.stripe.com/invoice/acct_1QiybH08sxCYnK6G/live_YWNjdF8xUWl5YkgwOHN4Q1luSzZHLF9Wcmp2OTVkQmIzYjBZaG5HZ1FkWW5rM2Z2ek8wbXZULDE4ODYxODc4NA02003Jdczh0q/pdf?s=em)\r\n\n질문이 있으신가요? https://tiro.ooo (https://tiro.ooo)에서 지원 사이트를 방문하거나 hello@theplato.io (hello@theplato.io)에 문의하거나 +1 628-250-5277 (tel:16282505277)(으)로 전화하십시오.\r\n\nPowered by    stripe logo (https://stripe.com)\n\n[첨부 PDF: Invoice-0PAYUTAB-0002.pdf]\n청구서\n청구서 번호 0PAYUTAB-0002\n발행일 2026년 12월 24일\n만기일 2026년 12월 24일\nThePlato Inc.\n455 Market St Ste 1940\nSan Francisco, California 94105\nUnited States\n+1 628-250-5277\nhello@theplato.io\nUS EIN 36-5129974\n청구지\nTEAM BOLD\nSouth Korea\nmaster.lpbucket@gmail.com\nKR BRN 399-88-01061\nUS$13.00 만기 2026년 12월 24일\n온라인으로 청구서 보기\n설명 수량 단가 금액\nTiro Pro Subscription\n2026. 12. 24.–2027. 1. 24.\n1 US$13.00 US$13.00\n소계 US$13.00\n총계 US$13.00\n결제 대 금 US$13.00\n \n0PAYUTAB-0002 · US$13.00 만기 2026년 12월 24일 1/1페이지\n\n[첨부 PDF: Receipt-2590-0227.pdf]\n영수증\n청구서 번호 0PAYUTAB-0002\n영수증 번호 2590-0227\n결제일 2026년 12월 24일\nThePlato Inc.\n455 Market St Ste 1940\nSan Francisco, California 94105\nUnited States\n+1 628-250-5277\nhello@theplato.io\nUS EIN 36-5129974\n청구지\nTEAM BOLD\nSouth Korea\nmaster.lpbucket@gmail.com\nKR BRN 399-88-01061\n2026년 12월 24일에 US$13.00 결제됨\n설명 수량 단가 금액\nTiro Pro Subscription\n2026. 12. 24.–2027. 1. 24.\n1 US$13.00 US$13.00\n소계 US$13.00\n총계 US$13.00\n결제된 금액 US$13.00\n결제 내역\n결제 방식 날짜 결제된 금액 영수증 번호\nMastercard - 3572 2026년 12월 24일 US$13.00 2590-\n0227\n \n1/1페이지",
+ "images": [],
+ "image_urls": [
+  "https://stripe-images.stripecdn.com/emails/receipt_assets/card/mastercard_v2-dark@2x.png",
+  "https://stripe-images.s3.amazonaws.com/emails/invoices_invoice_illustration.png",
+  "https://b.stripecdn.com/billing-email/assets/invoices_download_icon.png",
+  "https://b.stripecdn.com/billing-email/assets/stripe_logo_light.png"
+ ],
+ "links": [
+  {
+   "url": "https://tiro.ooo",
+   "text": ""
+  },
+  {
+   "url": "https://59.email.stripe.com/CL0/https:%2F%2Fdashboard.stripe.com%2Freceipts%2Finvoices%2FCAcQARoXChVhY2N0XzFRaXliSDA4c3hDWW5LNkcoofyx2QYyBmA_Q2szeTovFgvbzqfsNUvrzgQHHJQMbJEnebhk9VVA9jXk9Q7gWLbKltn9QhAp5UhBMUfoGgE%2Fpdf%3Fs=em/1/010101a2a5ccd185-83d37d04-e261-4851-9585-db5321defb14-000000/F27MYLXtDE6qqdF7NO5jSR0nV361uK86SKAdkzPrLnE=452",
+   "text": "영수증 다운로드"
+  },
+  {
+   "url": "https://59.email.stripe.com/CL0/https:%2F%2Fpay.stripe.com%2Finvoice%2Facct_1QiybH08sxCYnK6G%2Flive_YWNjdF8xUWl5YkgwOHN4Q1luSzZHLF9Wcmp2OTVkQmIzYjBZaG5HZ1FkWW5rM2Z2ek8wbXZULDE4ODYxODc4NQ0200sxdLQmYd%2Fpdf%3Fs=em/1/010101a2a5ccd185-83d37d04-e261-4851-9585-db5321defb14-000000/5X6wQtjpKA5g6TzKAQM6XLOCPWkw3W89CL_YKtbX7M0=452",
+   "text": "청구서 다운로드"
+  },
+  {
+   "url": "https://59.email.stripe.com/CL0/https:%2F%2Fstripe.com/1/010101a2a5ccd185-83d37d04-e261-4851-9585-db5321defb14-000000/zs7-PpaDCszc2kZucHQOz-opg1Ug7A0jqCY1K5ErUxE=452",
+   "text": ""
+  }
+ ]
+}
