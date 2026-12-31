@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T07:43+09:00",
+ "generated_at": "2026-12-29T20:15+09:00",
  "content_type": "취재·소재",
  "scoring": {
   "시의성": {
@@ -134,7 +134,7 @@
      "[출처 확인 필요] 담당자가 '이미지 및 출처 포함'을 요청했지만 받은 자료에 사진 출처(배급사·제공처)와 발행처가 비어 있어요. 발행 전에 각 장 이미지 크레딧(예: '사진 제공: ○○')을 꼭 채워 주세요. 출처는 지어내지 않았어요."
     ]
    },
-   "d_day": -557,
+   "d_day": -558,
    "card_versions": [
     {
      "n": 1,
@@ -222,7 +222,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -285
+   "d_day": -286
   },
   {
    "id": "1a1cd12ce1cc218f",
@@ -277,7 +277,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -257
+   "d_day": -258
   },
   {
    "id": "1a1c97b73a9580dd",
@@ -332,7 +332,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -257
+   "d_day": -258
   },
   {
    "id": "1a1e6beb6b32671d",
@@ -387,7 +387,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -240
+   "d_day": -241
   },
   {
    "id": "1a21676ffd7930ca",
@@ -442,7 +442,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -166
+   "d_day": -167
   },
   {
    "id": "1a250e0f986b54a9",
@@ -497,7 +497,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -145
+   "d_day": -146
   },
   {
    "id": "1a1ebdc358a9024d",
@@ -552,7 +552,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -122
+   "d_day": -123
   },
   {
    "id": "1a250ddff39d0efc",
@@ -607,7 +607,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -117
+   "d_day": -118
   },
   {
    "id": "1a1be83533f16a18",
@@ -662,7 +662,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -81
+   "d_day": -82
   },
   {
    "id": "1a1ccdabb4799d42",
@@ -717,7 +717,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -75
+   "d_day": -76
   },
   {
    "id": "1a1cdecf03642141",
@@ -772,7 +772,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -75
+   "d_day": -76
   },
   {
    "id": "1a1ccd9d96b12bd6",
@@ -827,7 +827,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -61
+   "d_day": -62
   },
   {
    "id": "1a1d1fff1469b6cd",
@@ -882,7 +882,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -61
+   "d_day": -62
   },
   {
    "id": "1a1c7b3df4bdf953",
@@ -937,7 +937,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -61
+   "d_day": -62
   },
   {
    "id": "1a1cdeec56ebdcb9",
@@ -992,7 +992,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -61,
+   "d_day": -62,
    "duplicate": true
   },
   {
@@ -1048,7 +1048,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -61,
+   "d_day": -62,
    "duplicate": true
   },
   {
@@ -1104,7 +1104,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -61
+   "d_day": -62
   },
   {
    "id": "1a1e69a0c99889fd",
@@ -1159,7 +1159,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -61
+   "d_day": -62
   },
   {
    "id": "1a1c8c718e4ae073",
@@ -1214,7 +1214,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -61
+   "d_day": -62
   },
   {
    "id": "1a1c39e997984aa7",
@@ -1269,7 +1269,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -61,
+   "d_day": -62,
    "duplicate": true
   },
   {
@@ -1325,7 +1325,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -61,
+   "d_day": -62,
    "duplicate": true
   },
   {
@@ -1381,7 +1381,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -57
+   "d_day": -58
   },
   {
    "id": "1a1c28ba323b8e77",
@@ -1436,7 +1436,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -54
+   "d_day": -55
   },
   {
    "id": "1a1c39e1c141786d",
@@ -1491,7 +1491,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -54,
+   "d_day": -55,
    "duplicate": true
   },
   {
@@ -1547,7 +1547,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -54
+   "d_day": -55
   },
   {
    "id": "1a1c39d55e1d79b2",
@@ -1602,7 +1602,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -54,
+   "d_day": -55,
    "duplicate": true
   },
   {
@@ -1658,7 +1658,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -52
+   "d_day": -53
   },
   {
    "id": "1a1be82a1e6b9975",
@@ -1713,7 +1713,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -52,
+   "d_day": -53,
    "duplicate": true
   },
   {
@@ -1769,7 +1769,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -52
+   "d_day": -53
   },
   {
    "id": "1a1c7cf909309bcf",
@@ -1824,7 +1824,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -51
+   "d_day": -52
   },
   {
    "id": "1a233f33f4bd6f2f",
@@ -1879,7 +1879,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -51
+   "d_day": -52
   },
   {
    "id": "1a1e1908dfbff0fd",
@@ -1934,7 +1934,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -50
+   "d_day": -51
   },
   {
    "id": "1a1c9033f357773a",
@@ -1989,7 +1989,7 @@
    "format": "스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -47
+   "d_day": -48
   },
   {
    "id": "1a1c3862d9b4ddf1",
@@ -2044,7 +2044,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -47
+   "d_day": -48
   },
   {
    "id": "1a1be81c39b30fa9",
@@ -2099,7 +2099,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -47
+   "d_day": -48
   },
   {
    "id": "1a1cdf654dbe327d",
@@ -2154,7 +2154,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -47
+   "d_day": -48
   },
   {
    "id": "1a1cce0482d1cd47",
@@ -2209,7 +2209,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -47
+   "d_day": -48
   },
   {
    "id": "1a1c29b023eb29b2",
@@ -2264,7 +2264,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -47
+   "d_day": -48
   },
   {
    "id": "1a1c3ad8dd3ef292",
@@ -2319,7 +2319,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -47
+   "d_day": -48
   },
   {
    "id": "1a1ccf4d220ef554",
@@ -2374,7 +2374,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -46
+   "d_day": -47
   },
   {
    "id": "1a24d9624ae63dda",
@@ -2429,7 +2429,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -45
+   "d_day": -46
   },
   {
    "id": "1a1cde9de6ca5c0d",
@@ -2484,7 +2484,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -45
+   "d_day": -46
   },
   {
    "id": "1a24ea8d970c6619",
@@ -2539,7 +2539,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -45
+   "d_day": -46
   },
   {
    "id": "1a1ccd738e6193f4",
@@ -2594,7 +2594,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -45
+   "d_day": -46
   },
   {
    "id": "1a1d219325032694",
@@ -2649,7 +2649,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -45
+   "d_day": -46
   },
   {
    "id": "1a1ccf340cc3e8c9",
@@ -2704,7 +2704,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -45
+   "d_day": -46
   },
   {
    "id": "1a1e2851f9c03672",
@@ -2759,7 +2759,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -45
+   "d_day": -46
   },
   {
    "id": "1a1d311da853a663",
@@ -2814,7 +2814,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -45
+   "d_day": -46
   },
   {
    "id": "1a1cdecbc745a00b",
@@ -2869,7 +2869,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -45,
+   "d_day": -46,
    "duplicate": true
   },
   {
@@ -2925,7 +2925,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -45
+   "d_day": -46
   },
   {
    "id": "1a1e17091c0b43b5",
@@ -2980,7 +2980,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -45
+   "d_day": -46
   },
   {
    "id": "1a21602ce393c800",
@@ -3035,7 +3035,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -45
+   "d_day": -46
   },
   {
    "id": "1a214f07cca70da2",
@@ -3090,7 +3090,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -45
+   "d_day": -46
   },
   {
    "id": "1a1e18dc9494a434",
@@ -3145,7 +3145,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -45,
+   "d_day": -46,
    "duplicate": true
   },
   {
@@ -3201,7 +3201,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -45,
+   "d_day": -46,
    "duplicate": true
   },
   {
@@ -3257,7 +3257,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -45
+   "d_day": -46
   },
   {
    "id": "1a1c2d7925e46bed",
@@ -3312,7 +3312,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -45
+   "d_day": -46
   },
   {
    "id": "1a1c7e9f355f39ea",
@@ -3367,7 +3367,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -45,
+   "d_day": -46,
    "duplicate": true
   },
   {
@@ -3423,7 +3423,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -45,
+   "d_day": -46,
    "duplicate": true
   },
   {
@@ -3479,7 +3479,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -45,
+   "d_day": -46,
    "duplicate": true
   },
   {
@@ -3535,7 +3535,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -45
+   "d_day": -46
   },
   {
    "id": "1a1d4a04fe5ec58d",
@@ -3590,7 +3590,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -44
+   "d_day": -45
   },
   {
    "id": "1a1ccff124e7c19b",
@@ -3645,7 +3645,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -44
+   "d_day": -45
   },
   {
    "id": "1a1f108a86dba92e",
@@ -3700,7 +3700,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -44
+   "d_day": -45
   },
   {
    "id": "1a1c7b414253dd3f",
@@ -3755,7 +3755,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -43
+   "d_day": -44
   },
   {
    "id": "1a1c8c4c0665f6c5",
@@ -3810,7 +3810,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -43,
+   "d_day": -44,
    "duplicate": true
   },
   {
@@ -3866,7 +3866,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -40
+   "d_day": -41
   },
   {
    "id": "1a1ed6e2d2e70c3c",
@@ -3921,7 +3921,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -40
+   "d_day": -41
   },
   {
    "id": "1a1ebc2904594a79",
@@ -3976,7 +3976,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -40
+   "d_day": -41
   },
   {
    "id": "1a25ef7b0775b4e0",
@@ -4031,7 +4031,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -40
+   "d_day": -41
   },
   {
    "id": "1a1ecd12224987f0",
@@ -4086,7 +4086,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -40,
+   "d_day": -41,
    "duplicate": true
   },
   {
@@ -4142,7 +4142,7 @@
    "format": "스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -39
+   "d_day": -40
   },
   {
    "id": "1a1f62f6af0a5293",
@@ -4197,7 +4197,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -39
+   "d_day": -40
   },
   {
    "id": "1a1ed2fcceb95bad",
@@ -4252,7 +4252,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -39
+   "d_day": -40
   },
   {
    "id": "1a205a60b9dc7242",
@@ -4307,7 +4307,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -39
+   "d_day": -40
   },
   {
    "id": "1a21a3609fadfe14",
@@ -4362,7 +4362,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -38
+   "d_day": -39
   },
   {
    "id": "1a1f2105df2f960a",
@@ -4417,7 +4417,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -38
+   "d_day": -39
   },
   {
    "id": "1a1f639c2d76542e",
@@ -4472,7 +4472,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -38
+   "d_day": -39
   },
   {
    "id": "1a1e171539bd2df8",
@@ -4527,7 +4527,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -37
+   "d_day": -38
   },
   {
    "id": "1a1e28dd506b1d77",
@@ -4582,7 +4582,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -37
+   "d_day": -38
   },
   {
    "id": "1a20abf8a1ef91af",
@@ -4637,7 +4637,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -34,
+   "d_day": -35,
    "duplicate": true
   },
   {
@@ -4693,7 +4693,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -34
+   "d_day": -35
   },
   {
    "id": "1a1ccf33229055d1",
@@ -4748,7 +4748,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -34,
+   "d_day": -35,
    "duplicate": true
   },
   {
@@ -4804,7 +4804,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -34
+   "d_day": -35
   },
   {
    "id": "1a1e18d425709d10",
@@ -4859,7 +4859,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -34
+   "d_day": -35
   },
   {
    "id": "1a1f0ff5c3d339b2",
@@ -4914,7 +4914,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -34,
+   "d_day": -35,
    "duplicate": true
   },
   {
@@ -4970,7 +4970,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -34,
+   "d_day": -35,
    "duplicate": true
   },
   {
@@ -5026,7 +5026,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -34
+   "d_day": -35
   },
   {
    "id": "1a1f29bb446a6b59",
@@ -5081,7 +5081,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -34,
+   "d_day": -35,
    "duplicate": true
   },
   {
@@ -5137,7 +5137,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -34,
+   "d_day": -35,
    "duplicate": true
   },
   {
@@ -5193,7 +5193,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a1c39e2778cedd8",
@@ -5248,7 +5248,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a234eb1e0131f53",
@@ -5303,7 +5303,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33,
+   "d_day": -34,
    "duplicate": true
   },
   {
@@ -5359,7 +5359,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33,
+   "d_day": -34,
    "duplicate": true
   },
   {
@@ -5415,7 +5415,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33,
+   "d_day": -34,
    "duplicate": true
   },
   {
@@ -5471,7 +5471,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a2296f55b9f466a",
@@ -5526,7 +5526,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a214e4c4d379af1",
@@ -5581,7 +5581,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a21a177afc92834",
@@ -5636,7 +5636,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a1e1773839c071b",
@@ -5691,7 +5691,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a23a10577c0f3da",
@@ -5746,7 +5746,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a20fca06e670a53",
@@ -5801,7 +5801,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a210dde795d8397",
@@ -5856,7 +5856,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33,
+   "d_day": -34,
    "duplicate": true
   },
   {
@@ -5984,7 +5984,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33,
+   "d_day": -34,
    "duplicate": true,
    "card_versions": [
     {
@@ -6075,7 +6075,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33,
+   "d_day": -34,
    "duplicate": true
   },
   {
@@ -6131,7 +6131,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33,
+   "d_day": -34,
    "duplicate": true
   },
   {
@@ -6187,7 +6187,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a1c28b8d4311b38",
@@ -6242,7 +6242,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a1c7b3d7e217391",
@@ -6297,7 +6297,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a1ebc136197d460",
@@ -6352,7 +6352,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a210dc9b44324b1",
@@ -6407,7 +6407,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a20bb72cd11199d",
@@ -6462,7 +6462,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33,
+   "d_day": -34,
    "duplicate": true
   },
   {
@@ -6518,7 +6518,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33,
+   "d_day": -34,
    "duplicate": true
   },
   {
@@ -6574,7 +6574,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33,
+   "d_day": -34,
    "duplicate": true
   },
   {
@@ -6630,7 +6630,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a1e2853130ace49",
@@ -6685,7 +6685,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a1be7914c174db1",
@@ -6740,7 +6740,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a1ccdaf562a6fd1",
@@ -6795,7 +6795,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a1e7ac1a16a2329",
@@ -6850,7 +6850,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a1c8c49dd987dea",
@@ -6905,7 +6905,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a1ecd0fa014f2d5",
@@ -6960,7 +6960,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33,
+   "d_day": -34,
    "duplicate": true
   },
   {
@@ -7016,7 +7016,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33,
+   "d_day": -34,
    "duplicate": true
   },
   {
@@ -7072,7 +7072,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33,
+   "d_day": -34,
    "duplicate": true
   },
   {
@@ -7128,7 +7128,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a2059ee47228094",
@@ -7183,7 +7183,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a1c7ce5b83de0a7",
@@ -7238,7 +7238,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a20fe66089f36bf",
@@ -7293,7 +7293,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a1ebda0e039300e",
@@ -7348,7 +7348,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a1ecb59aa505675",
@@ -7403,7 +7403,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a1c8a90132d2a27",
@@ -7458,7 +7458,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33,
+   "d_day": -34,
    "duplicate": true
   },
   {
@@ -7514,7 +7514,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33,
+   "d_day": -34,
    "duplicate": true
   },
   {
@@ -7570,7 +7570,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33,
+   "d_day": -34,
    "duplicate": true
   },
   {
@@ -7626,7 +7626,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33,
+   "d_day": -34,
    "duplicate": true
   },
   {
@@ -7682,7 +7682,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a1e6b3a988a87ec",
@@ -7737,7 +7737,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a20c394b895eb5e",
@@ -7792,7 +7792,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a1f0e77af4472f7",
@@ -7847,7 +7847,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a1e6b313b41c945",
@@ -7902,7 +7902,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -33
+   "d_day": -34
   },
   {
    "id": "1a1ed0a96af995a8",
@@ -7957,7 +7957,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -32
+   "d_day": -33
   },
   {
    "id": "1a1c2a6702bcb2ca",
@@ -8012,7 +8012,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -32
+   "d_day": -33
   },
   {
    "id": "1a20fe729d4aa0df",
@@ -8067,7 +8067,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -31
+   "d_day": -32
   },
   {
    "id": "1a20598d2f891479",
@@ -8122,7 +8122,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -31
+   "d_day": -32
   },
   {
    "id": "1a1f100b5f511ca5",
@@ -8177,7 +8177,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -30
+   "d_day": -31
   },
   {
    "id": "1a23e3f9f036dc9a",
@@ -8232,7 +8232,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -29
+   "d_day": -30
   },
   {
    "id": "1a1d40a889d1f62b",
@@ -8287,7 +8287,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -28
+   "d_day": -29
   },
   {
    "id": "1a1e8169c851a75f",
@@ -8342,7 +8342,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -28,
+   "d_day": -29,
    "duplicate": true
   },
   {
@@ -8398,7 +8398,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -28,
+   "d_day": -29,
    "duplicate": true
   },
   {
@@ -8454,7 +8454,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -28
+   "d_day": -29
   },
   {
    "id": "1a2057e58e0ad468",
@@ -8509,7 +8509,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -28,
+   "d_day": -29,
    "duplicate": true
   },
   {
@@ -8620,7 +8620,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -27
+   "d_day": -28
   },
   {
    "id": "1a205992416f3d48",
@@ -8675,7 +8675,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -27
+   "d_day": -28
   },
   {
    "id": "1a2150c226d638a1",
@@ -8730,7 +8730,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -27
+   "d_day": -28
   },
   {
    "id": "1a20fe5a35162f90",
@@ -8785,7 +8785,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -27,
+   "d_day": -28,
    "duplicate": true
   },
   {
@@ -8841,7 +8841,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -27,
+   "d_day": -28,
    "duplicate": true
   },
   {
@@ -8897,7 +8897,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -27,
+   "d_day": -28,
    "duplicate": true
   },
   {
@@ -8953,7 +8953,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -27,
+   "d_day": -28,
    "duplicate": true
   },
   {
@@ -9009,7 +9009,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -27,
+   "d_day": -28,
    "duplicate": true
   },
   {
@@ -9065,7 +9065,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -27
+   "d_day": -28
   },
   {
    "id": "1a277e3d166fbb91",
@@ -9120,7 +9120,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a24ea96281f43ff",
@@ -9175,7 +9175,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a2298aae80252a0",
@@ -9230,7 +9230,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a23e23b919057f1",
@@ -9285,7 +9285,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a23f364ae1386fe",
@@ -9340,7 +9340,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a22fc39fce9a935",
@@ -9395,7 +9395,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "duplicate": true
   },
   {
@@ -9451,7 +9451,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a24e1b5a10e13f8",
@@ -9506,7 +9506,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a233d9eb80b829f",
@@ -9561,7 +9561,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1cdecd0ae40b79",
@@ -9616,7 +9616,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a21a17902c4629c",
@@ -9671,7 +9671,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a214f173742e632",
@@ -9726,7 +9726,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1be78d3b52c4c8",
@@ -9781,7 +9781,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1ebc0ee67b2be3",
@@ -9836,7 +9836,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1f0e71b5a68f15",
@@ -9891,7 +9891,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1ecd0fdad3e776",
@@ -9946,7 +9946,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1e7abc8cacb692",
@@ -10001,7 +10001,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1ccdaa640d37a4",
@@ -10056,7 +10056,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1f1f7a99daeaae",
@@ -10111,7 +10111,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a276af01bf0247d",
@@ -10166,7 +10166,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a234eb0f8731558",
@@ -10371,7 +10371,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "duplicate": true,
    "planner_note": "[보관]"
   },
@@ -10428,7 +10428,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "duplicate": true
   },
   {
@@ -10484,7 +10484,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a27bd52d40eee13",
@@ -10539,7 +10539,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1c8d816d6cf073",
@@ -10594,7 +10594,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1cdf764b489c29",
@@ -10649,7 +10649,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a233bbb15df26a4",
@@ -10704,7 +10704,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a210f14be0ba178",
@@ -10759,7 +10759,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a27d0bed861b6e6",
@@ -10814,7 +10814,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a234f8136d1b1bb",
@@ -10869,7 +10869,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a22aa67afa1a969",
@@ -10924,7 +10924,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a253db41eb79b18",
@@ -10979,7 +10979,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1c7f96f503295b",
@@ -11034,7 +11034,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a22fd144a907b68",
@@ -11089,7 +11089,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1f0c91d2401172",
@@ -11144,7 +11144,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a20a88d9ad8017a",
@@ -11199,7 +11199,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a22a9d269db5af2",
@@ -11254,7 +11254,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "duplicate": true
   },
   {
@@ -11310,7 +11310,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "duplicate": true
   },
   {
@@ -11366,7 +11366,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "duplicate": true
   },
   {
@@ -11422,7 +11422,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "duplicate": true
   },
   {
@@ -11478,7 +11478,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "duplicate": true
   },
   {
@@ -11534,7 +11534,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1e67bc2adcba35",
@@ -11589,7 +11589,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1ccbd286fcee4f",
@@ -11644,7 +11644,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1c3ad912c34e5a",
@@ -11699,7 +11699,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1eba22f0ca83da",
@@ -11754,7 +11754,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a22e95109740aa1",
@@ -11809,7 +11809,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a238e2e387573c6",
@@ -11864,7 +11864,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "duplicate": true
   },
   {
@@ -11920,7 +11920,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "duplicate": true
   },
   {
@@ -11976,7 +11976,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "duplicate": true
   },
   {
@@ -12032,7 +12032,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "duplicate": true
   },
   {
@@ -12088,7 +12088,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a22ad48df0c85a4",
@@ -12143,7 +12143,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a24eb291a010a46",
@@ -12198,7 +12198,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a2723c35d12f320",
@@ -12253,7 +12253,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a216123c2b3c8fe",
@@ -12308,7 +12308,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a2069ad01d53def",
@@ -12363,7 +12363,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1c26f57c74e970",
@@ -12418,7 +12418,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a20faf650e5674e",
@@ -12473,7 +12473,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1f204fffcdf59e",
@@ -12528,7 +12528,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1ecdc89f84fa5d",
@@ -12583,7 +12583,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a239a64370919e8",
@@ -12638,7 +12638,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a20fe007ab99e0f",
@@ -12693,7 +12693,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1e7b8e718a9852",
@@ -12748,7 +12748,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "duplicate": true
   },
   {
@@ -12804,7 +12804,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1c29addd42dfe1",
@@ -12859,7 +12859,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1e7b7e9cb8cb67",
@@ -12914,7 +12914,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1dc4a5d96e7020",
@@ -12969,7 +12969,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1be82d1fa4b980",
@@ -13024,7 +13024,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1d2d9a1fc8c27a",
@@ -13079,7 +13079,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a20fce68ff2aa80",
@@ -13134,7 +13134,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a20cd5a8615408a",
@@ -13189,7 +13189,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a22ebd8cf48b3bc",
@@ -13244,7 +13244,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a272be274b0b3c3",
@@ -13299,7 +13299,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a24da527ac5d3e2",
@@ -13354,7 +13354,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1c3ae3a29d0d12",
@@ -13409,7 +13409,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "duplicate": true
   },
   {
@@ -13465,7 +13465,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "duplicate": true
   },
   {
@@ -13521,7 +13521,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a1f0f03171b106c",
@@ -13576,7 +13576,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a22ebd019e73781",
@@ -13631,7 +13631,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a24eb22f2318d7f",
@@ -13686,7 +13686,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "duplicate": true
   },
   {
@@ -13742,7 +13742,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "duplicate": true
   },
   {
@@ -13798,7 +13798,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "duplicate": true
   },
   {
@@ -13854,7 +13854,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "duplicate": true
   },
   {
@@ -13910,7 +13910,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "duplicate": true
   },
   {
@@ -13966,7 +13966,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a210f1e92db4c36",
@@ -14021,7 +14021,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a214faf6fdf8cab",
@@ -14076,7 +14076,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a214d4e01539f7a",
@@ -14131,7 +14131,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a2161218f5e5bd7",
@@ -14186,7 +14186,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -26,
+   "d_day": -27,
    "duplicate": true
   },
   {
@@ -14242,7 +14242,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a23e489efad7e77",
@@ -14297,7 +14297,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -26
+   "d_day": -27
   },
   {
    "id": "1a20abf8ec49334f",
@@ -14352,7 +14352,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -25
+   "d_day": -26
   },
   {
    "id": "1a1f0ff5df13c3d8",
@@ -14407,7 +14407,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -25
+   "d_day": -26
   },
   {
    "id": "1a229a56d9a24729",
@@ -14462,7 +14462,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -25,
+   "d_day": -26,
    "duplicate": true
   },
   {
@@ -14518,7 +14518,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -25,
+   "d_day": -26,
    "duplicate": true
   },
   {
@@ -14574,7 +14574,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -25,
+   "d_day": -26,
    "duplicate": true
   },
   {
@@ -14630,7 +14630,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -25,
+   "d_day": -26,
    "duplicate": true
   },
   {
@@ -14686,7 +14686,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -25,
+   "d_day": -26,
    "duplicate": true
   },
   {
@@ -14742,7 +14742,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -25
+   "d_day": -26
   },
   {
    "id": "1a24f4d34f016c0a",
@@ -14797,7 +14797,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -25
+   "d_day": -26
   },
   {
    "id": "1a2813aeaa9fdb5e",
@@ -14852,7 +14852,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -25
+   "d_day": -26
   },
   {
    "id": "1a252e3889874029",
@@ -14907,7 +14907,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -24
+   "d_day": -25
   },
   {
    "id": "1a257ff87b3838f4",
@@ -14962,7 +14962,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -24
+   "d_day": -25
   },
   {
    "id": "1a23900fe1620c0e",
@@ -15017,7 +15017,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -23
+   "d_day": -24
   },
   {
    "id": "1a229a57db04c272",
@@ -15072,7 +15072,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -23
+   "d_day": -24
   },
   {
    "id": "1a1e195fdc1f1c65",
@@ -15127,7 +15127,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -23
+   "d_day": -24
   },
   {
    "id": "1a1f5fc8d924495d",
@@ -15183,7 +15183,7 @@
    "hot_new": false,
    "miss": null,
    "reason_v": "2026-12-11b",
-   "d_day": -21
+   "d_day": -22
   },
   {
    "id": "1a20a95fa9771df6",
@@ -15238,7 +15238,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -21
+   "d_day": -22
   },
   {
    "id": "1a23e15be51104e1",
@@ -15293,7 +15293,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -21,
+   "d_day": -22,
    "duplicate": true
   },
   {
@@ -15349,7 +15349,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -21,
+   "d_day": -22,
    "duplicate": true
   },
   {
@@ -15405,7 +15405,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -21,
+   "d_day": -22,
    "duplicate": true
   },
   {
@@ -15461,7 +15461,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -21
+   "d_day": -22
   },
   {
    "id": "1a238ef300f8a953",
@@ -15516,7 +15516,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -21,
+   "d_day": -22,
    "duplicate": true
   },
   {
@@ -15572,7 +15572,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -21
+   "d_day": -22
   },
   {
    "id": "1a1d311d8f805942",
@@ -15627,7 +15627,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -20
+   "d_day": -21
   },
   {
    "id": "1a1d1fe3fe0441a6",
@@ -15682,7 +15682,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -20
+   "d_day": -21
   },
   {
    "id": "1a259964b521fd8e",
@@ -15737,7 +15737,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -20
+   "d_day": -21
   },
   {
    "id": "1a252c031ea37d31",
@@ -15792,7 +15792,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -20
+   "d_day": -21
   },
   {
    "id": "1a253d3c0ba9523c",
@@ -15847,7 +15847,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -20,
+   "d_day": -21,
    "duplicate": true
   },
   {
@@ -15902,7 +15902,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -19,
+   "d_day": -20,
    "decision": null
   },
   {
@@ -15958,7 +15958,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -19,
+   "d_day": -20,
    "decision": null
   },
   {
@@ -16014,7 +16014,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -19,
+   "d_day": -20,
    "decision": null
   },
   {
@@ -16070,7 +16070,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -19
+   "d_day": -20
   },
   {
    "id": "1a27bf509ab26663",
@@ -16125,7 +16125,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -19
+   "d_day": -20
   },
   {
    "id": "1a271874d8e42aa0",
@@ -16180,7 +16180,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -19
+   "d_day": -20
   },
   {
    "id": "1a27d077dd2afbe3",
@@ -16235,7 +16235,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -19,
+   "d_day": -20,
    "duplicate": true
   },
   {
@@ -16291,7 +16291,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -19
+   "d_day": -20
   },
   {
    "id": "1a257ea5686828e4",
@@ -16346,7 +16346,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19
+   "d_day": -20
   },
   {
    "id": "1a258cc3ba03a994",
@@ -16484,7 +16484,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19,
+   "d_day": -20,
    "card_versions": [
     {
      "n": 1,
@@ -16574,7 +16574,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19,
+   "d_day": -20,
    "duplicate": true
   },
   {
@@ -16630,7 +16630,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19,
+   "d_day": -20,
    "duplicate": true
   },
   {
@@ -16686,7 +16686,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19,
+   "d_day": -20,
    "duplicate": true
   },
   {
@@ -16742,7 +16742,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19,
+   "d_day": -20,
    "duplicate": true
   },
   {
@@ -16798,7 +16798,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19,
+   "d_day": -20,
    "duplicate": true
   },
   {
@@ -16854,7 +16854,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19
+   "d_day": -20
   },
   {
    "id": "1a210e080b906653",
@@ -16909,7 +16909,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19
+   "d_day": -20
   },
   {
    "id": "1a2629f6734f6760",
@@ -16964,7 +16964,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -19
+   "d_day": -20
   },
   {
    "id": "1a20580421bfbc52",
@@ -17019,7 +17019,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19
+   "d_day": -20
   },
   {
    "id": "1a23e248fb6896dd",
@@ -17074,7 +17074,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19
+   "d_day": -20
   },
   {
    "id": "1a20695405b1722c",
@@ -17129,7 +17129,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19,
+   "d_day": -20,
    "duplicate": true
   },
   {
@@ -17185,7 +17185,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19,
+   "d_day": -20,
    "duplicate": true
   },
   {
@@ -17241,7 +17241,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19,
+   "d_day": -20,
    "duplicate": true
   },
   {
@@ -17297,7 +17297,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19,
+   "d_day": -20,
    "duplicate": true
   },
   {
@@ -17353,7 +17353,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19,
+   "d_day": -20,
    "decision": null
   },
   {
@@ -17409,7 +17409,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19
+   "d_day": -20
   },
   {
    "id": "1a20fccafbfc883b",
@@ -17464,7 +17464,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19
+   "d_day": -20
   },
   {
    "id": "1a252c0e2540097a",
@@ -17519,7 +17519,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19
+   "d_day": -20
   },
   {
    "id": "1a1e7737d72e609e",
@@ -17574,7 +17574,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19
+   "d_day": -20
   },
   {
    "id": "1a1ebc2b179b55c2",
@@ -17629,7 +17629,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19
+   "d_day": -20
   },
   {
    "id": "1a216048be302263",
@@ -17684,7 +17684,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19,
+   "d_day": -20,
    "duplicate": true
   },
   {
@@ -17740,7 +17740,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19,
+   "d_day": -20,
    "duplicate": true
   },
   {
@@ -17796,7 +17796,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19,
+   "d_day": -20,
    "duplicate": true
   },
   {
@@ -17852,7 +17852,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19,
+   "d_day": -20,
    "duplicate": true
   },
   {
@@ -17908,7 +17908,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19,
+   "d_day": -20,
    "decision": null
   },
   {
@@ -17964,7 +17964,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19,
+   "d_day": -20,
    "decision": null
   },
   {
@@ -18020,7 +18020,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19
+   "d_day": -20
   },
   {
    "id": "1a253d3c6153fa50",
@@ -18075,7 +18075,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19
+   "d_day": -20
   },
   {
    "id": "1a22a9f751287a94",
@@ -18130,7 +18130,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19,
+   "d_day": -20,
    "duplicate": true
   },
   {
@@ -18186,7 +18186,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19
+   "d_day": -20
   },
   {
    "id": "1a24eab197a40095",
@@ -18241,7 +18241,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19,
+   "d_day": -20,
    "duplicate": true
   },
   {
@@ -18297,7 +18297,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -19
+   "d_day": -20
   },
   {
    "id": "1a25900fb552b15d",
@@ -18352,7 +18352,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -19
+   "d_day": -20
   },
   {
    "id": "1a25e8b152d0175e",
@@ -18416,7 +18416,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -18
+   "d_day": -19
   },
   {
    "id": "1a239185e62ed341",
@@ -18471,7 +18471,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -18
+   "d_day": -19
   },
   {
    "id": "1a20aa3c441a8094",
@@ -18526,7 +18526,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -17
+   "d_day": -18
   },
   {
    "id": "1a2622fa2d3a9dfa",
@@ -18581,7 +18581,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -17
+   "d_day": -18
   },
   {
    "id": "1a20bb6404dd0d64",
@@ -18636,7 +18636,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -17,
+   "d_day": -18,
    "duplicate": true
   },
   {
@@ -18692,7 +18692,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -17,
+   "d_day": -18,
    "duplicate": true
   },
   {
@@ -18748,7 +18748,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -17
+   "d_day": -18
   },
   {
    "id": "1a28243cd2f8c37b",
@@ -18803,7 +18803,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -17,
+   "d_day": -18,
    "duplicate": true
   },
   {
@@ -18859,7 +18859,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -17
+   "d_day": -18
   },
   {
    "id": "1a267ef463629fed",
@@ -18914,7 +18914,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -17,
+   "d_day": -18,
    "duplicate": true
   },
   {
@@ -18970,7 +18970,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -17
+   "d_day": -18
   },
   {
    "id": "1a272bd9544166a0",
@@ -19025,7 +19025,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -17
+   "d_day": -18
   },
   {
    "id": "1a276aeffe47e215",
@@ -19080,7 +19080,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -17,
+   "d_day": -18,
    "duplicate": true
   },
   {
@@ -19136,7 +19136,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -17
+   "d_day": -18
   },
   {
    "id": "1a24eb27db288a59",
@@ -19191,7 +19191,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -17
+   "d_day": -18
   },
   {
    "id": "863c9dadb1bc621d",
@@ -19309,7 +19309,7 @@
      "[본문·끝맺음] '광장에서 시작해 한강까지 번지는 겨울밤. 여러분은 ~?'는 금지한 '명사구 + 여러분은' 틀이에요. 행사마다 끝나는 날(12.31 / 1.10 / 1.31 / 2.9)이 다르다는 점을 살려, 어디부터 갈지 순서를 알려 주는 관람 팁으로 바꿨어요. 다른 시안이 쓴 '관람 팁 하나 보태면'이라는 문구는 쓰지 않았어요."
     ]
    },
-   "d_day": -17,
+   "d_day": -18,
    "card_versions": [
     {
      "n": 1,
@@ -19431,7 +19431,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -15
+   "d_day": -16
   },
   {
    "id": "1a252d82b75c00c7",
@@ -19486,7 +19486,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": -13
+   "d_day": -14
   },
   {
    "id": "1a276e4ba19ed8af",
@@ -19541,7 +19541,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -13,
+   "d_day": -14,
    "duplicate": true
   },
   {
@@ -19597,7 +19597,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -13
+   "d_day": -14
   },
   {
    "id": "1a257fea2d4e40c2",
@@ -19652,7 +19652,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -13
+   "d_day": -14
   },
   {
    "id": "1a25d24ec58b2a23",
@@ -19707,7 +19707,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -13
+   "d_day": -14
   },
   {
    "id": "1a271be7499924ef",
@@ -19762,7 +19762,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -13,
+   "d_day": -14,
    "duplicate": true
   },
   {
@@ -19818,7 +19818,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -13
+   "d_day": -14
   },
   {
    "id": "1a28630852a54e86",
@@ -19873,7 +19873,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a276ba3ac49481c",
@@ -19928,7 +19928,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a214f199a5a8cf6",
@@ -19983,7 +19983,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a254df1d82455da",
@@ -20038,7 +20038,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a282f580eec01fe",
@@ -20093,7 +20093,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a271dafa259f8df",
@@ -20148,7 +20148,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a28c2c5209d5802",
@@ -20202,7 +20202,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "decision": null
   },
   {
@@ -20257,7 +20257,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "decision": null
   },
   {
@@ -20313,7 +20313,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a229956c74f2383",
@@ -20368,7 +20368,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a23e2cc3e1a5672",
@@ -20423,7 +20423,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a28234444ccd165",
@@ -20478,7 +20478,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a280fb5bd04612b",
@@ -20533,7 +20533,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a277e3c92475934",
@@ -20588,7 +20588,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a2959f50c147dbd",
@@ -20642,7 +20642,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "decision": null
   },
   {
@@ -20698,7 +20698,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -20754,7 +20754,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -20810,7 +20810,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -20866,7 +20866,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -20922,7 +20922,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -20978,7 +20978,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -21034,7 +21034,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -21090,7 +21090,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "decision": null
   },
   {
@@ -21146,7 +21146,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "decision": null
   },
   {
@@ -21202,7 +21202,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "decision": null
   },
   {
@@ -21258,7 +21258,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "decision": null
   },
   {
@@ -21314,7 +21314,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "decision": null
   },
   {
@@ -21370,7 +21370,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "decision": null
   },
   {
@@ -21426,8 +21426,118 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "decision": null
+  },
+  {
+   "id": "1a2a63dc3432ae4c",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 120차례 폭발·분당 8,000리터의 폭우! 역대급 스케일 오프닝 전투씬 화제!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-24T13:09:54+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "상영 중인 '듄: 파트 3'가 16분 오프닝 '엔페일 전투' 제작 비하인드를 공개했다. 112m LED 스크린과 분당 8,000리터 폭우와 120여 차례 실제 폭발로 촬영했고 IMAX 필름으로 담았다.",
+   "reason": "연말 극장가 최대 화제작의 비하인드라 같이 보러 가자고 보낼 만해요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "전국 극장에서 상영 중"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "티모시 샬라메와 드니 빌뇌브의 대형 IP 완결편"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장과 IMAX에서 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸과 포스터 다운로드는 있지만 사용 조건 표기 없음"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "친구와 IMAX로 같이 보러 가자고 보낼 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 95,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -13
+  },
+  {
+   "id": "1a2beebdc29c7219",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 오직 '듄'을 위한 렌즈 제작부터 노화 분장 보형물만 2천개! 제작 비하인드 공개!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-29T08:11:00+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아(주)",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "상영 중인 <듄: 파트 3>가 예매율 1위를 다시 차지한 가운데 제작 비하인드를 숫자로 공개했다. 커스텀 렌즈 8종, 필름 약 244km, 의상 2,000벌, 노화 분장 보형물 약 2,000개가 쓰였다.",
+   "reason": "예매율 1위로 흥행 중인 대작에 숫자 비하인드라 카드로 만들기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "지금 전국에서 상영 중"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "예매율 1위를 다시 차지한 대형 IP"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장과 IMAX에서 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸과 포스터 다운로드 링크가 많지만 사용 조건이 없음"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "IMAX로 같이 보러 가자고 보낼 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 95,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -13
   },
   {
    "id": "1a27bf753cc92611",
@@ -21482,7 +21592,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a27d0bc9170563a",
@@ -21537,7 +21647,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a1e698ac31ff119",
@@ -21592,7 +21702,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a1e1711efd7bbed",
@@ -21647,7 +21757,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a21a177b5a62b46",
@@ -21702,7 +21812,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a1ebc10f4e74c35",
@@ -21757,7 +21867,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a1c7b3f45abc459",
@@ -21813,7 +21923,7 @@
    "hot_new": true,
    "miss": null,
    "reason_v": "2026-12-11b",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a2161e94e331c15",
@@ -21868,7 +21978,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a23b8e02c184b7d",
@@ -21923,7 +22033,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a20699d1a6e5daa",
@@ -21978,7 +22088,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a20aaffbc98820d",
@@ -22033,7 +22143,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a1ecdcad4fc4911",
@@ -22088,7 +22198,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a1e7b9019053738",
@@ -22143,7 +22253,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a23901a19eff432",
@@ -22425,7 +22535,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true,
    "planner_note": "[보관]"
   },
@@ -22482,7 +22592,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -22538,7 +22648,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -22594,7 +22704,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -22650,7 +22760,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -22706,7 +22816,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -22762,7 +22872,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -22818,7 +22928,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -22874,7 +22984,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -22930,7 +23040,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -22986,7 +23096,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -23042,7 +23152,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -23098,7 +23208,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -23154,7 +23264,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -23210,7 +23320,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -23266,7 +23376,7 @@
    "format": "스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -23322,7 +23432,172 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
+  },
+  {
+   "id": "1a2a52b136d352a0",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 원작엔 딱 ‘한 줄’, 영화에선 16분간 전투?! 화제의 오프닝 시퀀스 비하인드 공개!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-24T08:09:55+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "상영 중인 듄: 파트 3가 원작 한 줄을 16분 오프닝으로 구현한 엔페일 전투 제작 비하인드를 공개함. 보도스틸과 포스터 다운로드 및 미디어패스 안내",
+   "reason": "상영 중인 흥행 화제작이라 비하인드 카드로 반응이 좋을 소재",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "지금 상영 중"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "티모시 샬라메 젠데이아 주연 대형 IP"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 상영 중"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸 다운로드가 있지만 사용 조건 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "비하인드 정보라 저장해 둘 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 90,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -13
+  },
+  {
+   "id": "1a2b9a332ef9f69c",
+   "source": "gmail",
+   "subject": "<듄: 파트 3> 전체 예매율 1위 탈환! 좌석판매율 1위! 호평 릴레이 속 흥행 뒷심 발휘!",
+   "sender": "\"워너브러더스코리아(주)\" <press@ziness.com>",
+   "received_at": "2026-12-28T07:33:32+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "듄: 파트 3",
+   "publisher": "워너브러더스코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "드니 빌뇌브 감독 3부작 완결편이 예매율 1위를 되찾았고 개봉 2주차에 누적 117만 명을 넘겼다. 특별관 관람과 N차 관람 열기가 이어지고 있다.",
+   "reason": "예매율 1위 되찾은 대작이라 지금 극장 추천하기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "전국 극장에서 상영 중"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "예매율 1위에 톱 배우가 나오는 대형 IP"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장과 특별관에서 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 스틸 다운로드 링크는 있지만 사용 조건이 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "연말에 볼 영화 리스트로 저장해 둘 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 90,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -13
+  },
+  {
+   "id": "1a2b9b9836dfc1d6",
+   "source": "gmail",
+   "subject": "<어벤져스: 둠스데이> 개봉 2주차 주말 전체 박스오피스 1위! 크리스마스 연휴 장악하며 3주차에도 흥행 질주 이어간다",
+   "sender": "\"월트디즈니 컴퍼니 코리아\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-28T07:57:51+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "어벤져스: 둠스데이",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2026-12-16",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "개봉 2주차 주말에 108만 명이 더 보며 2주 연속 주말 박스오피스 1위를 지켰고 누적 458만 명을 기록했다. 가족·연인 관객의 호평이 이어지고 있다.",
+   "reason": "박스오피스 1위를 지키는 마블 대작이라 연말 추천작으로 딱",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "전국 극장에서 상영 중"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "박스오피스 1위를 지키는 초대형 IP"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 어디서나 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 스틸 다운로드는 있지만 사용 조건이 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "연말 극장 리스트로 저장해 둘 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 90,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -13
   },
   {
    "id": "1a20690c2d07abb7",
@@ -23377,7 +23652,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a1ecd0dd73feffc",
@@ -23432,7 +23707,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a1ccda9ca410345",
@@ -23487,7 +23762,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a2863f54bf085bd",
@@ -23542,7 +23817,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a287525784ae430",
@@ -23597,7 +23872,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a234f825462c806",
@@ -23801,7 +24076,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "planner_note": "[보관]"
   },
   {
@@ -23857,7 +24132,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a20bd0d75f6c3fb",
@@ -23912,7 +24187,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a23904a3ee60c7b",
@@ -23967,7 +24242,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a253ebee8ecf139",
@@ -24022,7 +24297,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -24078,7 +24353,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -24134,7 +24409,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -24190,7 +24465,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -24246,7 +24521,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -24302,7 +24577,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -24358,7 +24633,7 @@
    "format": "스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -24414,7 +24689,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a267784dc01d62a",
@@ -24469,7 +24744,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a25e1cda22d37d7",
@@ -24524,7 +24799,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a234eb39fc02b5b",
@@ -24579,7 +24854,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a252bd22e0ddd2c",
@@ -24634,7 +24909,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a2402a94861a491",
@@ -24689,7 +24964,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a257f143da6f19e",
@@ -24744,7 +25019,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a234a980ce992d2",
@@ -24799,7 +25074,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a25e266836db1d2",
@@ -24854,7 +25129,7 @@
    "format": "스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a25a68330258209",
@@ -24909,7 +25184,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -24965,7 +25240,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -25021,7 +25296,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12,
+   "d_day": -13,
    "decision": null
   },
   {
@@ -25077,7 +25352,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a233d9b90d48647",
@@ -25132,7 +25407,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a2298a9fdbe96cf",
@@ -25187,7 +25462,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a21b2a52578c06d",
@@ -25242,7 +25517,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a1be79174b35347",
@@ -25297,7 +25572,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a1c8c4f528e47b5",
@@ -25352,7 +25627,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a239c35161a6cd0",
@@ -25407,7 +25682,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a1f0f16c0e12c59",
@@ -25462,7 +25737,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a1ebd0dba0d3704",
@@ -25517,7 +25792,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a1ccdf0df548418",
@@ -25572,7 +25847,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a20583898288aa2",
@@ -25627,7 +25902,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a1f20518ef4befb",
@@ -25682,7 +25957,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a1e6a4596e60861",
@@ -25737,7 +26012,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a23a18319494d5b",
@@ -25792,7 +26067,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a20ff3d847db5be",
@@ -25847,7 +26122,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a21b2cc0513f578",
@@ -25902,7 +26177,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a1cdf5a370e3469",
@@ -25957,7 +26232,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a233e2cd5a3d5ff",
@@ -26012,7 +26287,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a271a92387e7397",
@@ -26067,7 +26342,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a23e1608ea5d6c8",
@@ -26122,7 +26397,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -26178,7 +26453,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -26234,7 +26509,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -26290,7 +26565,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -26346,7 +26621,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -26402,7 +26677,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12,
+   "d_day": -13,
    "decision": null
   },
   {
@@ -26458,7 +26733,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a21142c0abda332",
@@ -26513,7 +26788,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a20fcdf8dd40ef5",
@@ -26568,7 +26843,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a1f1f7cee0ecc9f",
@@ -26623,7 +26898,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a1e1876e0c44014",
@@ -26678,7 +26953,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a1c7c1d0ad4121b",
@@ -26733,7 +27008,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a22aa6a8a7aff7e",
@@ -26788,7 +27063,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a25cef2e1cc1210",
@@ -26843,7 +27118,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a1e28db98f5fe87",
@@ -26898,7 +27173,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -26954,7 +27229,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -27010,7 +27285,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -27066,7 +27341,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -27122,7 +27397,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a1f2818a1d4b537",
@@ -27177,7 +27452,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a2788da45508d42",
@@ -27232,7 +27507,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a27d2362b7246ac",
@@ -27287,7 +27562,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a25a04ed4f3eb7e",
@@ -27342,7 +27617,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -12,
+   "d_day": -13,
    "duplicate": true
   },
   {
@@ -27398,7 +27673,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a276f15f69b6341",
@@ -27453,7 +27728,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -12
+   "d_day": -13
   },
   {
    "id": "1a2829b344e8414a",
@@ -27508,7 +27783,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -11
+   "d_day": -12
   },
   {
    "id": "1a281443e414a21c",
@@ -27563,7 +27838,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -11
+   "d_day": -12
   },
   {
    "id": "2c1ea565f2c21b7d",
@@ -27681,7 +27956,7 @@
      "[사실] 날짜(12/17~31), 222m, 'K-Iconic Light', 참여 다섯 팀, 31일 카운트다운쇼, DDP 365라이트(정각·30분), 가을편 70만 명은 자료와 기존 카드 글 그대로 두었습니다. 자료에 없는 관람 경험은 넣지 않았습니다."
     ]
    },
-   "d_day": -11,
+   "d_day": -12,
    "card_versions": [
     {
      "n": 1,
@@ -27787,7 +28062,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -10
+   "d_day": -11
   },
   {
    "id": "1a1ebd058f1a739a",
@@ -27842,7 +28117,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -10
+   "d_day": -11
   },
   {
    "id": "1a233f7988fd047d",
@@ -27897,7 +28172,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -10
+   "d_day": -11
   },
   {
    "id": "1a23e2d7d3a18fa3",
@@ -27952,7 +28227,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -10
+   "d_day": -11
   },
   {
    "id": "1a276d11dba580fb",
@@ -28007,7 +28282,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -10,
+   "d_day": -11,
    "duplicate": true
   },
   {
@@ -28063,7 +28338,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -10,
+   "d_day": -11,
    "duplicate": true
   },
   {
@@ -28119,7 +28394,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -10,
+   "d_day": -11,
    "duplicate": true
   },
   {
@@ -28175,7 +28450,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -10,
+   "d_day": -11,
    "duplicate": true
   },
   {
@@ -28231,7 +28506,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -10
+   "d_day": -11
   },
   {
    "id": "1a21a1baab698d20",
@@ -28286,7 +28561,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -10,
+   "d_day": -11,
    "duplicate": true
   },
   {
@@ -28342,7 +28617,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -10,
+   "d_day": -11,
    "duplicate": true
   },
   {
@@ -28398,7 +28673,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -10,
+   "d_day": -11,
    "duplicate": true
   },
   {
@@ -28589,7 +28864,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -10,
+   "d_day": -11,
    "duplicate": true,
    "planner_note": "[보관]"
   },
@@ -28646,7 +28921,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -10,
+   "d_day": -11,
    "decision": null
   },
   {
@@ -28702,7 +28977,62 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -10
+   "d_day": -11
+  },
+  {
+   "id": "1a2a63d205ee8f9e",
+   "source": "gmail",
+   "subject": "<가족계획> 시즌2, 3-4화 크리스마스 당일 오전 10시 공개 확정! 크리스마스 아침부터 쫄깃한 재미와 통쾌한 카타르시스",
+   "sender": "\"쿠팡플레이\" <press@ziness.com>",
+   "received_at": "2026-12-24T13:09:12+09:00",
+   "n_images": 0,
+   "n_web": 58,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "가족계획 시즌2",
+   "publisher": "쿠팡플레이",
+   "key_date": "2026-12-18",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "쿠팡플레이",
+   "summary": "배두나 주연 쿠팡플레이 '가족계획' 시즌2가 시즌1 대비 시청 시간 1.5배를 기록했고 3~4화를 12월 25일 오전 10시에 앞당겨 공개했다. 이후 회차는 매주 금요일 저녁 8시 공개.",
+   "reason": "배두나 주연 흥행 시리즈가 매주 공개 중이라 지금 소개하기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "매주 금요일 새 회차가 나오는 공개 진행 중 시리즈"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "배두나 주연에 시즌1 대비 시청 시간 1.5배 흥행"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "OTT라 누구나 바로 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸과 포스터 다운로드는 충분하지만 사용 조건 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "연말 정주행 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 90,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": -11
   },
   {
    "id": "1a28664f157a607c",
@@ -28757,7 +29087,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -10
+   "d_day": -11
   },
   {
    "id": "1a2635db2d3e44df",
@@ -28812,7 +29142,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -10
+   "d_day": -11
   },
   {
    "id": "1a28131a914bb637",
@@ -28867,7 +29197,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -9
+   "d_day": -10
   },
   {
    "id": "1a27c1d2d6679d4a",
@@ -28922,7 +29252,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -9
+   "d_day": -10
   },
   {
    "id": "1a29b57259c6008b",
@@ -28977,7 +29307,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -9,
+   "d_day": -10,
    "decision": null
   },
   {
@@ -29032,7 +29362,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -8,
+   "d_day": -9,
    "decision": null
   },
   {
@@ -29088,7 +29418,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": -8
+   "d_day": -9
   },
   {
    "id": "1a20abf0e6a99fb7",
@@ -29143,7 +29473,7 @@
    "format": "스토리",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": -8
+   "d_day": -9
   },
   {
    "id": "1a2a01aaebdacf8c",
@@ -29198,7 +29528,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": -8,
+   "d_day": -9,
    "decision": null
   },
   {
@@ -29254,7 +29584,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -6,
+   "d_day": -7,
    "decision": null
   },
   {
@@ -29310,7 +29640,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -6,
+   "d_day": -7,
    "decision": null
   },
   {
@@ -29366,7 +29696,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -6
+   "d_day": -7
   },
   {
    "id": "1a280fa49ab4e10c",
@@ -29421,7 +29751,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -5
+   "d_day": -6
   },
   {
    "id": "1a28228582983672",
@@ -29476,7 +29806,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -5,
+   "d_day": -6,
    "duplicate": true
   },
   {
@@ -29599,7 +29929,7 @@
      "[사실·스포일러] 5장의 예배당·오르간 장면은 영화 후반부라서 본문에는 쓰지 않았어요. 클라우스 이야기도 카드 4장에 나온 범위(사망 시점을 바꾼 각색)까지만 썼어요."
     ]
    },
-   "d_day": -5,
+   "d_day": -6,
    "card_versions": [
     {
      "n": 1,
@@ -29808,7 +30138,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -4
+   "d_day": -5
   },
   {
    "id": "1a27d06fb4402023",
@@ -29863,7 +30193,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -4,
+   "d_day": -5,
    "duplicate": true
   },
   {
@@ -30176,7 +30506,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -4,
+   "d_day": -5,
    "planner_note": "[보관]"
   },
   {
@@ -30232,7 +30562,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -4
+   "d_day": -5
   },
   {
    "id": "1a20aa538a251671",
@@ -30287,7 +30617,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -4
+   "d_day": -5
   },
   {
    "id": "1a22fc762c3df879",
@@ -30342,7 +30672,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -4
+   "d_day": -5
   },
   {
    "id": "1a2298d41e83cf15",
@@ -30397,7 +30727,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -4
+   "d_day": -5
   },
   {
    "id": "1a2591a1c9c0f099",
@@ -30452,7 +30782,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -4
+   "d_day": -5
   },
   {
    "id": "1a22eb4c729698b1",
@@ -30507,7 +30837,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -4
+   "d_day": -5
   },
   {
    "id": "1a234ec2f5200d20",
@@ -30562,7 +30892,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -4
+   "d_day": -5
   },
   {
    "id": "1a21604676991b29",
@@ -30617,7 +30947,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -4
+   "d_day": -5
   },
   {
    "id": "1a25d0f38e00998c",
@@ -30672,7 +31002,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -4
+   "d_day": -5
   },
   {
    "id": "1a252c0a4f9ea23a",
@@ -30727,7 +31057,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -4
+   "d_day": -5
   },
   {
    "id": "1a233dac090c4c10",
@@ -30782,7 +31112,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -4
+   "d_day": -5
   },
   {
    "id": "1a23a32168849692",
@@ -30837,7 +31167,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -4
+   "d_day": -5
   },
   {
    "id": "1a295b57b8a4f53c",
@@ -30891,7 +31221,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -4,
+   "d_day": -5,
    "decision": null
   },
   {
@@ -30947,7 +31277,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -4,
+   "d_day": -5,
    "duplicate": true
   },
   {
@@ -31003,7 +31333,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -4,
+   "d_day": -5,
    "duplicate": true
   },
   {
@@ -31059,7 +31389,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -4,
+   "d_day": -5,
    "duplicate": true
   },
   {
@@ -31115,7 +31445,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -4,
+   "d_day": -5,
    "duplicate": true
   },
   {
@@ -31171,7 +31501,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -4,
+   "d_day": -5,
    "duplicate": true
   },
   {
@@ -31227,7 +31557,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -4,
+   "d_day": -5,
    "duplicate": true
   },
   {
@@ -31283,7 +31613,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -4,
+   "d_day": -5,
    "duplicate": true
   },
   {
@@ -31339,7 +31669,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -4,
+   "d_day": -5,
    "duplicate": true
   },
   {
@@ -31395,7 +31725,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -4,
+   "d_day": -5,
    "duplicate": true
   },
   {
@@ -31451,7 +31781,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -4,
+   "d_day": -5,
    "decision": null
   },
   {
@@ -31507,7 +31837,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -4,
+   "d_day": -5,
    "decision": null
   },
   {
@@ -31563,7 +31893,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": -4,
+   "d_day": -5,
    "decision": null
   },
   {
@@ -31619,7 +31949,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -4
+   "d_day": -5
   },
   {
    "id": "1a22fd1d33845d00",
@@ -31674,7 +32004,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -4,
+   "d_day": -5,
    "duplicate": true
   },
   {
@@ -31729,7 +32059,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": -3,
+   "d_day": -4,
    "decision": null
   },
   {
@@ -31785,7 +32115,7 @@
    "format": "게시물+스토리",
    "hot_new": false,
    "miss": null,
-   "d_day": -2
+   "d_day": -3
   },
   {
    "id": "1a20d22fe4257183",
@@ -31840,7 +32170,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": -1
+   "d_day": -2
   },
   {
    "id": "1a1c8c6bf0c640e8",
@@ -31950,7 +32280,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9
+   "d_day": 8
   },
   {
    "id": "1a25e1f0b20b1492",
@@ -32005,7 +32335,62 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9
+   "d_day": 8
+  },
+  {
+   "id": "1a2bad3a6f6094b5",
+   "source": "gmail",
+   "subject": "<와일드우드> “사랑은 선이 될 수도 악이 될 수도 있다” 프루와 알렉산드라를 통해 전하는 사랑의 양면성! 트래비스 나이트 감독 & 배우진 인터뷰 담은 제작기 영상 3탄 공개!",
+   "sender": "\"롯데엔터테인먼트/로커스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-28T12:44:34+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "와일드우드",
+   "publisher": "롯데엔터테인먼트/로커스",
+   "key_date": "2027-01-06",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "라이카 스튜디오의 스톱모션 판타지 <와일드우드>가 2027년 1월 6일 개봉한다. 감독과 배우 인터뷰를 담은 제작기 영상 3탄을 공개했고, 골든글로브 후보 지명과 비평가상 수상 이력, 포스터와 스틸을 함께 보냈다.",
+   "reason": "골든글로브 후보에 오른 라이카 신작이라 개봉 임박한 지금 소개할 만해요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개봉까지 열흘이 안 남음"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "골든글로브 후보와 비평가상 수상이 이어짐"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장에서 개봉하고 더빙판도 있음"
+    },
+    "assets": {
+     "score": 20,
+     "reason": "포스터와 스틸 다운로드가 있고 출처 표기도 명시됨"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "새해 볼 영화 리스트에 저장해 둘 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 95,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 8
   },
   {
    "id": "1a2811ce7a970d23",
@@ -32060,7 +32445,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9
+   "d_day": 8
   },
   {
    "id": "1a27c8f9b827c1a1",
@@ -32115,7 +32500,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9
+   "d_day": 8
   },
   {
    "id": "1a2298d9ec7019b5",
@@ -32170,7 +32555,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9
+   "d_day": 8
   },
   {
    "id": "1a2822defb31b09f",
@@ -32378,7 +32763,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 9,
+   "d_day": 8,
    "duplicate": true,
    "planner_note": "[보관]"
   },
@@ -32435,7 +32820,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 9,
+   "d_day": 8,
    "duplicate": true
   },
   {
@@ -32491,7 +32876,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 9,
+   "d_day": 8,
    "duplicate": true
   },
   {
@@ -32547,7 +32932,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9
+   "d_day": 8
   },
   {
    "id": "1a262317821da3df",
@@ -32602,7 +32987,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9
+   "d_day": 8
   },
   {
    "id": "1a272c6283281aca",
@@ -32657,7 +33042,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9
+   "d_day": 8
   },
   {
    "id": "1a271a4b78d8c783",
@@ -32712,7 +33097,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9
+   "d_day": 8
   },
   {
    "id": "1a24d99cdb34bbf3",
@@ -32767,7 +33152,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9
+   "d_day": 8
   },
   {
    "id": "1a233dad03645a3b",
@@ -32822,7 +33207,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9
+   "d_day": 8
   },
   {
    "id": "1a210e03ee088bf3",
@@ -32877,7 +33262,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9
+   "d_day": 8
   },
   {
    "id": "1a26343c7166b656",
@@ -32932,7 +33317,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9
+   "d_day": 8
   },
   {
    "id": "1a20fcc7182dada2",
@@ -32987,7 +33372,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9
+   "d_day": 8
   },
   {
    "id": "1a295b591d49c7bb",
@@ -33041,7 +33426,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9,
+   "d_day": 8,
    "decision": null
   },
   {
@@ -33097,7 +33482,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 9,
+   "d_day": 8,
    "duplicate": true
   },
   {
@@ -33153,7 +33538,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 9,
+   "d_day": 8,
    "duplicate": true
   },
   {
@@ -33209,7 +33594,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 9,
+   "d_day": 8,
    "duplicate": true
   },
   {
@@ -33265,7 +33650,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9,
+   "d_day": 8,
    "decision": null
   },
   {
@@ -33321,7 +33706,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9,
+   "d_day": 8,
    "decision": null
   },
   {
@@ -33377,7 +33762,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9,
+   "d_day": 8,
    "decision": null
   },
   {
@@ -33433,7 +33818,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9,
+   "d_day": 8,
    "decision": null
   },
   {
@@ -33489,8 +33874,173 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 9,
+   "d_day": 8,
    "decision": null
+  },
+  {
+   "id": "1a2a526ea5f11f39",
+   "source": "gmail",
+   "subject": "<와일드우드> 더빙 VIP 시사회 성황리 개최! 관객들의 뜨거운 반응 속 김서영, 여민정, 강수진, 이용신 등 대한민국 대표 성우진 깜짝 무대인사 화제!",
+   "sender": "\"롯데엔터테인먼트/로커스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-24T07:44:12+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "와일드우드",
+   "publisher": "롯데엔터테인먼트/로커스",
+   "key_date": "2027-01-06",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "극장",
+   "summary": "라이카 스튜디오 스톱모션 판타지 와일드우드가 12월 22일 더빙 VIP 시사회에서 성우진 무대인사를 열었고 1월 6일 개봉함. 골든글로브 후보 등 수상 이력과 포스터 스틸 다운로드 제공",
+   "reason": "골든글로브 후보 스톱모션이라 개봉 임박 소개로 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개봉 임박"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "수상 이력은 화려하지만 대중 인지도는 중간"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "극장 개봉으로 누구나 관람 가능"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터 스틸 다수지만 사용 조건 명시 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "볼 영화 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 85,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 8
+  },
+  {
+   "id": "1a2a637ed9c365a1",
+   "source": "gmail",
+   "subject": "<와일드우드> 개봉 전부터 이어지는 국내외 관객들의 뜨거운 관심! 더빙 VIP 시사회 개최 & 더빙 캐스트 깜짝 무대인사 화제!",
+   "sender": "\"롯데엔터테인먼트/로커스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-24T12:42:23+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "와일드우드",
+   "publisher": "로커스",
+   "key_date": "2027-01-06",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "라이카 스튜디오 스톱모션 판타지 '와일드우드'가 12월 22일 CGV 용산아이파크몰에서 더빙 VIP 시사회를 열었고 성우진이 깜짝 무대인사를 했다. 골든글로브 후보와 해외 비평가상 다수 수상작으로 1월 6일 개봉.",
+   "reason": "해외 상을 휩쓴 라이카 신작이 개봉 임박이라 소개하기 딱 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개봉까지 3주가 안 남음"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "골든글로브 후보에 비평가상 다수지만 국내 대중 인지도는 아직"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉이라 누구나 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸과 포스터 다운로드는 있지만 사용 조건 표기 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "연초 볼 영화 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 85,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 8
+  },
+  {
+   "id": "1a2b9bf2afad9f72",
+   "source": "gmail",
+   "subject": "<와일드우드> 2027년 첫 블록버스터! 오리건주의 그림 같은 풍경에 마법을 더한 금단의 숲! 거대한 판타지 세계 담은 제작기 영상 3탄 공개!",
+   "sender": "\"롯데엔터테인먼트/로커스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-28T07:42:36+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "애니",
+   "title": "와일드우드",
+   "publisher": "로커스",
+   "key_date": "2027-01-06",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "라이카 스튜디오의 스톱모션 판타지 <와일드우드>가 트래비스 나이트 감독과 배우 인터뷰를 담은 제작기 영상 3탄을 공개했다. 골든글로브 후보와 여러 비평가상 수상작이며 2027년 1월 6일 개봉한다.",
+   "reason": "골든글로브 후보작에 비주얼이 강한 스톱모션이라 카드 만들기 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개봉 임박"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "라이카 신작으로 골든글로브 후보와 비평가상을 여럿 받음"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "롯데엔터 배급으로 전국 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터 여러 종과 스틸이 있지만 사용 조건은 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "연초 볼 영화 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 85,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 8
   },
   {
    "id": "1a1ec4ba2bc6fd77",
@@ -33545,7 +34095,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 9
+   "d_day": 8
   },
   {
    "id": "1a1ecd095b41558e",
@@ -33600,7 +34150,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 9
+   "d_day": 8
   },
   {
    "id": "1a25d095fe1f2c53",
@@ -33766,7 +34316,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": 9,
+   "d_day": 8,
    "planner_note": "[삭제]"
   },
   {
@@ -33822,8 +34372,118 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": 9,
+   "d_day": 8,
    "duplicate": true
+  },
+  {
+   "id": "1a2bad6ec3d06e0a",
+   "source": "gmail",
+   "subject": "숏드라마 플랫폼 [레진스낵] 새해 첫 라인업 공개! 재벌집 외동딸과의 하룻밤부터 원작 웹툰 누적 조회수 2천만 BL까지, 신작 4편 예고!",
+   "sender": "\"(주)레진엔터테인먼트\" <press@ziness.com>",
+   "received_at": "2026-12-28T13:09:36+09:00",
+   "n_images": 0,
+   "n_web": 26,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "레진스낵 1월 신작 라인업",
+   "publisher": "(주)레진엔터테인먼트",
+   "key_date": "2027-01-07",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "레진스낵",
+   "summary": "숏드라마 플랫폼 레진스낵이 웹툰과 웹소설 원작 1월 신작 4편을 공개했다. 1월 7일 공개하는 [재벌집 외동딸과 하룻밤을 보냈다]부터 매주 목요일 오후 5시에 전 회차가 공개된다.",
+   "reason": "원작 팬층은 있지만 출연진이 소규모라 관심층에게만 닿을 숏드라마 라인업",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "첫 작품 공개까지 열흘이 안 남음"
+    },
+    "buzz": {
+     "score": 10,
+     "reason": "조회수 2천만 웹툰 원작이라 팬층은 뚜렷함"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "앱으로 볼 수 있지만 숏드라마 플랫폼에 가입해야 함"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진자료를 받을 수 있지만 사용 조건은 없음"
+    },
+    "save_share": {
+     "score": 10,
+     "reason": "웹툰 원작 팬에게는 공유할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 70,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "저장/공유 부족",
+   "d_day": 9
+  },
+  {
+   "id": "1a2b9c202b6fd39c",
+   "source": "gmail",
+   "subject": "숏드라마 플랫폼 [레진스낵] 1월 라인업 공개! [체크메이트] 유희운 감독 신작 BL [걷지 않는 다리] 등 로맨스 4편 연속 공개",
+   "sender": "\"(주)레진엔터테인먼트\" <press@ziness.com>",
+   "received_at": "2026-12-28T08:07:12+09:00",
+   "n_images": 0,
+   "n_web": 26,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "레진스낵 1월 라인업",
+   "publisher": "레진엔터테인먼트",
+   "key_date": "2027-01-07",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "레진스낵 앱",
+   "summary": "숏드라마 플랫폼 레진스낵이 1월 신작 4편을 공개했다. [재벌집 외동딸과 하룻밤을 보냈다](1/7), [걷지 않는 다리](1/14), [금비서가 너무해](1/21), [내 남편을 복제했습니다](1/28)가 매주 목요일 오후 5시에 전 회차 공개된다.",
+   "reason": "아는 사람만 아는 숏드라마 플랫폼 라인업이라 공유할 힘이 약함",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "첫 작품 공개가 3주 안"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "웹툰 원작이지만 배우와 플랫폼 인지도가 낮음"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "앱으로 볼 수 있지만 전용 플랫폼이라 진입장벽이 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진자료 다운로드가 있지만 사용 조건은 없음"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "한 번 보고 지나갈 라인업 정보"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 60,
+   "ai_status": "보류",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "저장/공유 부족",
+   "d_day": 9
   },
   {
    "id": "1a2a00468db67b3d",
@@ -33878,7 +34538,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 16,
+   "d_day": 15,
    "decision": null
   },
   {
@@ -33934,7 +34594,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 16,
+   "d_day": 15,
    "decision": null
   },
   {
@@ -33990,7 +34650,117 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 16
+   "d_day": 15
+  },
+  {
+   "id": "1a2b9befc94491a7",
+   "source": "gmail",
+   "subject": "<쥬만지: 오픈 월드> [속보] 서울에 야생동물들이 출몰했다! 남산타워부터 한옥마을 점령한 기상천외한 소동! '쥬만지 서울 습격' 영상 공개!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-28T07:42:24+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "쥬만지: 오픈 월드",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2027-01-13",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "드웨인 존슨과 잭 블랙 등이 출연하는 <쥬만지: 오픈 월드>가 낙산공원과 북촌한옥마을과 남산타워에 야생동물이 나타나는 '쥬만지 서울 습격' VFX 영상을 공개했다. 2027년 1월 13일 개봉한다.",
+   "reason": "서울 명소가 나오는 대형 IP 신작이라 공유각이 확실해요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개봉까지 3주가 안 남음"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "누구나 아는 쥬만지 시리즈와 톱 배우진"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 스틸과 다운로드가 풍부하지만 사용 조건은 없음"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "서울 랜드마크 영상이라 친구에게 보내고 같이 볼 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 95,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 15
+  },
+  {
+   "id": "1a2bad409f390267",
+   "source": "gmail",
+   "subject": "<쥬만지: 오픈 월드> <듄: 파트 3> 넘었다! 북미 주말 박스오피스 2위 등극! 17년 만에 크리스마스 당일 개봉작 최고 오프닝 데이 기록 경신까지!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-28T12:44:59+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "쥬만지: 오픈 월드",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2027-01-13",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "<쥬만지: 오픈 월드>가 북미 크리스마스 당일 개봉작 가운데 역대 최고 오프닝 데이 기록을 세우고 주말 박스오피스 2위에 올랐다. 국내에는 2027년 1월 13일 개봉한다.",
+   "reason": "북미에서 흥행 기록을 세운 대형 시리즈라 가족과 같이 볼 개봉작",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "국내 개봉까지 3주가 안 남음"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "대형 IP에 북미 흥행 기록까지 세움"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉 12세 관람가"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 스틸을 받을 수 있지만 사용 조건은 없음"
+    },
+    "save_share": {
+     "score": 20,
+     "reason": "친구나 가족에게 같이 보자고 보낼 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 95,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 15
   },
   {
    "id": "1a27d0754d318a59",
@@ -34046,7 +34816,7 @@
    "hot_new": true,
    "miss": null,
    "reason_v": "2026-12-11b",
-   "d_day": 16
+   "d_day": 15
   },
   {
    "id": "1a277dbe02f7bde2",
@@ -34101,7 +34871,62 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 16
+   "d_day": 15
+  },
+  {
+   "id": "1a2a526b424feb02",
+   "source": "gmail",
+   "subject": "<쥬만지: 오픈 월드> “모든 것이 더 거대하고 화려해졌다!” 글로벌 호평 터졌다! 액션 X 스케일 X 코미디 다 잡은 새해 첫 액션 코믹 블록버스터 출격!",
+   "sender": "\"소니 픽쳐스\" <press@base-camp.co.kr>",
+   "received_at": "2026-12-24T07:43:58+09:00",
+   "n_images": 0,
+   "n_web": 80,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "쥬만지: 오픈 월드",
+   "publisher": "소니 픽쳐스",
+   "key_date": "2027-01-13",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "드웨인 존슨 잭 블랙 케빈 하트 카렌 길런 주연 쥬만지 신작이 1월 13일 개봉을 앞두고 해외 호평을 공개함. 파이널 예고편과 포스터 스틸 다운로드 제공",
+   "reason": "새해 첫 가족 블록버스터라 개봉 전 소개하기 딱 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "개봉까지 3주 안쪽"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "드웨인 존슨 주연 대형 시리즈 IP"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터 스틸 다운로드는 있지만 사용 조건 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "겨울방학 볼 영화 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 90,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 15
   },
   {
    "id": "1a271a4a97907ecb",
@@ -34156,7 +34981,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 16
+   "d_day": 15
   },
   {
    "id": "1a27bf4b4430463e",
@@ -34211,7 +35036,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 16
+   "d_day": 15
   },
   {
    "id": "1a2811cb9cd33e03",
@@ -34267,7 +35092,7 @@
    "hot_new": true,
    "miss": null,
    "reason_v": "2026-12-11b",
-   "d_day": 16
+   "d_day": 15
   },
   {
    "id": "1a276c95ca3ac957",
@@ -34322,7 +35147,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 16
+   "d_day": 15
   },
   {
    "id": "1a25d0ef65d023db",
@@ -34377,7 +35202,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 16
+   "d_day": 15
   },
   {
    "id": "1a2822d9a151414b",
@@ -34546,7 +35371,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 16,
+   "d_day": 15,
    "duplicate": true,
    "planner_note": "[보관]"
   },
@@ -34603,7 +35428,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 16,
+   "d_day": 15,
    "duplicate": true
   },
   {
@@ -34659,7 +35484,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 16,
+   "d_day": 15,
    "duplicate": true
   },
   {
@@ -34715,7 +35540,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 16,
+   "d_day": 15,
    "decision": null
   },
   {
@@ -34771,7 +35596,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 16,
+   "d_day": 15,
    "decision": null
   },
   {
@@ -34827,7 +35652,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 16,
+   "d_day": 15,
    "decision": null
   },
   {
@@ -34883,7 +35708,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 16,
+   "d_day": 15,
    "decision": null
   },
   {
@@ -34939,7 +35764,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 16,
+   "d_day": 15,
    "decision": null
   },
   {
@@ -34995,8 +35820,118 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 16,
+   "d_day": 15,
    "decision": null
+  },
+  {
+   "id": "1a2b9be239e69235",
+   "source": "gmail",
+   "subject": "디즈니+ <더 스팟> 2027년 가장 도발적인 화제작이 온다! <에에올>, <백룸> 잇는 A24의 웰메이드 작품 탄생 예고!",
+   "sender": "\"디즈니+\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-28T08:02:55+09:00",
+   "n_images": 0,
+   "n_web": 23,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "더 스팟",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2027-01-13",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "디즈니+",
+   "summary": "A24가 제작하고 클레어 데인즈와 이완 맥그리거가 출연한 심리 스릴러 시리즈가 2027년 1월 13일 디즈니+에서 공개된다.",
+   "reason": "A24에 클레어 데인즈 조합이라 곧 공개될 기대작으로 좋아요",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "공개가 3주 안으로 다가옴"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "A24 제작에 유명 배우들이 출연"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "디즈니+에서 누구나 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 사진 다운로드는 있지만 사용 조건이 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "새해 볼 시리즈 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 85,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 15
+  },
+  {
+   "id": "1a2bacf1443ef0a3",
+   "source": "gmail",
+   "subject": "디즈니+ <더 스팟> \"그냥 믿고 보면 됨\" 독창성과 완성도 모두 갖춘 글로벌 콘텐츠 명가 A24의 신작! ‘고강도 심리 스릴러’에 대한 기대감 폭발!",
+   "sender": "\"디즈니+\" <press@premcompany.co.kr>",
+   "received_at": "2026-12-28T13:01:03+09:00",
+   "n_images": 0,
+   "n_web": 23,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "시리즈",
+   "title": "더 스팟",
+   "publisher": "월트디즈니 컴퍼니 코리아",
+   "key_date": "2027-01-13",
+   "key_date_type": "공개",
+   "end_date": "",
+   "deadline": "",
+   "venue": "디즈니+",
+   "summary": "A24가 제작하고 클레어 데인즈와 이완 맥그리거가 출연하는 심리 스릴러 시리즈 <더 스팟>이 2027년 1월 13일 디즈니+에서 공개된다. 예고편과 포스터, 사진자료를 함께 보냈다.",
+   "reason": "A24 제작에 클레어 데인즈 주연이라 곧 공개될 OTT 기대작",
+   "scores": {
+    "timeliness": {
+     "score": 20,
+     "reason": "공개까지 3주가 안 남음"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "A24와 유명 배우들이 만났지만 아직 흥행 지표는 없음"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "디즈니+에서 누구나 볼 수 있음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진자료와 포스터를 받을 수 있지만 사용 조건은 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "새해 볼 시리즈 리스트에 저장해 둘 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 85,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물+스토리",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 15
   },
   {
    "id": "1a27bf4522ea8d11",
@@ -35051,7 +35986,7 @@
    "format": "게시물+스토리",
    "hot_new": true,
    "miss": null,
-   "d_day": 16
+   "d_day": 15
   },
   {
    "id": "1a27bf527172a98f",
@@ -35106,7 +36041,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 16
+   "d_day": 15
   },
   {
    "id": "1a271a522b8615f5",
@@ -35161,7 +36096,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 16
+   "d_day": 15
   },
   {
    "id": "1a272b652fab8fdf",
@@ -35216,7 +36151,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 16
+   "d_day": 15
   },
   {
    "id": "1a27d0380f831145",
@@ -35271,7 +36206,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 16,
+   "d_day": 15,
    "duplicate": true
   },
   {
@@ -35327,7 +36262,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 16,
+   "d_day": 15,
    "duplicate": true
   },
   {
@@ -35383,7 +36318,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 16,
+   "d_day": 15,
    "decision": null
   },
   {
@@ -35439,7 +36374,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 16,
+   "d_day": 15,
    "decision": null
   },
   {
@@ -35495,7 +36430,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": 17,
+   "d_day": 16,
    "decision": null
   },
   {
@@ -35551,7 +36486,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": 19
+   "d_day": 18
   },
   {
    "id": "1a21bb2dc0be0b5e",
@@ -35606,7 +36541,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": 19,
+   "d_day": 18,
    "duplicate": true
   },
   {
@@ -35662,7 +36597,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": 20
+   "d_day": 19
   },
   {
    "id": "1a2811caabc07260",
@@ -35717,7 +36652,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 23
+   "d_day": 22
   },
   {
    "id": "1a2822d3021662f5",
@@ -35772,7 +36707,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 23
+   "d_day": 22
   },
   {
    "id": "1a296c97210ef64c",
@@ -35827,7 +36762,7 @@
    "format": "게시물",
    "hot_new": true,
    "miss": null,
-   "d_day": 23,
+   "d_day": 22,
    "decision": null
   },
   {
@@ -35882,7 +36817,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "저장/공유 부족",
-   "d_day": 23,
+   "d_day": 22,
    "decision": null
   },
   {
@@ -35938,7 +36873,62 @@
    "format": "게시물",
    "hot_new": false,
    "miss": null,
-   "d_day": 30
+   "d_day": 29
+  },
+  {
+   "id": "1a2b9bea4e07d44e",
+   "source": "gmail",
+   "subject": "<국제시장2> '쌍천만' 윤제균 감독의 귀환! 자전적 스토리 녹여낸 진정성 있는 서사 예고!",
+   "sender": "\"CJ ENM/CJ ENM STUDIOS JK FILM\" <press@two-rabbit.co.kr>",
+   "received_at": "2026-12-28T08:03:28+09:00",
+   "n_images": 0,
+   "n_web": 59,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "국제시장2",
+   "publisher": "CJ ENM",
+   "key_date": "2027-01-27",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "쌍천만 감독 윤제균이 자기 가족 이야기를 담은 국제시장 후속편으로 이성민·강하늘이 주연을 맡았고 2027년 1월 27일 개봉한다.",
+   "reason": "쌍천만 감독의 흥행작 후속이라 설 극장 기대작으로 미리 소개할 만해요",
+   "scores": {
+    "timeliness": {
+     "score": 15,
+     "reason": "개봉까지 한 달쯤 남음"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "천만 흥행작의 후속에 유명 감독"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "스틸과 포스터 다운로드는 있지만 사용 조건이 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "설 연휴 볼 영화로 저장해 둘 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 80,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": true,
+   "miss": null,
+   "d_day": 29
   },
   {
    "id": "1a29ad7fedbfc4af",
@@ -35993,7 +36983,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 30,
+   "d_day": 29,
    "decision": null
   },
   {
@@ -36049,7 +37039,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": 37
+   "d_day": 36
   },
   {
    "id": "1a25d76c05ff023c",
@@ -36104,7 +37094,7 @@
    "format": "",
    "hot_new": false,
    "miss": null,
-   "d_day": 37
+   "d_day": 36
   },
   {
    "id": "1a28116f330e45e8",
@@ -36159,7 +37149,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 44
+   "d_day": 43
   },
   {
    "id": "1a29af87a9650bd4",
@@ -36214,7 +37204,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 44,
+   "d_day": 43,
    "decision": null
   },
   {
@@ -36270,7 +37260,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 53
+   "d_day": 52
   },
   {
    "id": "1a2068fe5e5f9f7c",
@@ -36325,7 +37315,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 53,
+   "d_day": 52,
    "duplicate": true
   },
   {
@@ -36381,7 +37371,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 60
+   "d_day": 59
   },
   {
    "id": "1a2581221832cbb6",
@@ -36601,7 +37591,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 72,
+   "d_day": 71,
    "decision": null
   },
   {
@@ -36657,7 +37647,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 72
+   "d_day": 71
   },
   {
    "id": "1a2a6355ced595f7",
@@ -36712,7 +37702,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 72
+   "d_day": 71
   },
   {
    "id": "1a282ccd08f9e3b8",
@@ -36767,7 +37757,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 78
+   "d_day": 77
   },
   {
    "id": "1a233d6544c2dfd6",
@@ -36822,7 +37812,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 79
+   "d_day": 78
   },
   {
    "id": "1a234e8fadf34e03",
@@ -36877,7 +37867,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 79,
+   "d_day": 78,
    "duplicate": true
   },
   {
@@ -36933,7 +37923,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 86
+   "d_day": 85
   },
   {
    "id": "1a23e2341e55e203",
@@ -36988,7 +37978,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 93
+   "d_day": 92
   },
   {
    "id": "1a23f35b16b8b17e",
@@ -37043,7 +38033,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 93,
+   "d_day": 92,
    "duplicate": true
   },
   {
@@ -37099,7 +38089,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 101
+   "d_day": 100
   },
   {
    "id": "1a1f7decf9442067",
@@ -37154,7 +38144,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 109
+   "d_day": 108
   },
   {
    "id": "1a25d16ee8c0a2b3",
@@ -37209,7 +38199,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 128
+   "d_day": 127
   },
   {
    "id": "1a2a51573859d575",
@@ -37264,7 +38254,7 @@
    "format": "게시물",
    "hot_new": false,
    "miss": "시의성 부족",
-   "d_day": 142
+   "d_day": 141
   },
   {
    "id": "1a252a2de11f58de",
@@ -38151,6 +39141,61 @@
    "decision": null
   },
   {
+   "id": "1a2beeb7213d4db7",
+   "source": "gmail",
+   "subject": "올해 칸영화제 황금종려상 <피오르> 27년 2월 개봉 확정! 메인 포스터&극찬 런칭 예고편 공개",
+   "sender": "\"(주)안다미로\" <press@ziness.com>",
+   "received_at": "2026-12-29T08:10:33+09:00",
+   "n_images": 0,
+   "n_web": 42,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "피오르",
+   "publisher": "(주)안다미로",
+   "key_date": "",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "전국 극장",
+   "summary": "제79회 칸영화제 황금종려상 수상작으로 크리스티안 문쥬 감독이 만들고 세바스찬 스탠과 레나테 레인스베가 주연했다. 2027년 2월 국내 개봉을 확정하며 메인 포스터와 런칭 예고편을 공개했고, 골든글로브 4개 부문 후보에 올라 있다.",
+   "reason": "황금종려상에 세바스찬 스탠 주연이라 개봉 전 미리 소개할 만해요",
+   "scores": {
+    "timeliness": {
+     "score": 10,
+     "reason": "2월 개봉이라 한두 달 남음(정확한 날짜는 미정)"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "칸 황금종려상 수상에 골든글로브 후보작"
+    },
+    "experience": {
+     "score": 20,
+     "reason": "전국 극장 개봉 예정"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터 사진자료 다운로드 링크는 있지만 사용 조건이 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "개봉 기대작 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 80,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
+  },
+  {
    "id": "1a295b23f8730baa",
    "source": "gmail",
    "subject": "<국제시장2> '믿보배' 이성민, 험난한 세월을 버텨낸 아버지 '진만'으로 인생 캐릭터 경신!",
@@ -38316,6 +39361,61 @@
    "miss": "시의성 부족",
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a2b9c1e520de0f8",
+   "source": "gmail",
+   "subject": "올해 칸영화제 황금종려상 <피오르> 27년 2월 개봉 확정! 메인 포스터&극찬 런칭 예고편 공개",
+   "sender": "\"(주)안다미로\" <press@ziness.com>",
+   "received_at": "2026-12-28T08:07:04+09:00",
+   "n_images": 0,
+   "n_web": 42,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "피오르",
+   "publisher": "안다미로",
+   "key_date": "",
+   "key_date_type": "개봉",
+   "end_date": "",
+   "deadline": "",
+   "venue": "극장",
+   "summary": "제79회 칸영화제 황금종려상 수상작인 크리스티안 문쥬 감독의 <피오르>(세바스찬 스탠과 레나테 레인스베 주연)가 2027년 2월 개봉을 확정하고 메인 포스터와 런칭 예고편을 공개했다. 정확한 개봉일은 아직 없다.",
+   "reason": "황금종려상 수상작이지만 개봉일이 아직 정해지지 않아 소개는 나중에",
+   "scores": {
+    "timeliness": {
+     "score": 10,
+     "reason": "2월 개봉이라 한두 달 남음"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "황금종려상 수상과 골든글로브 후보에 세바스찬 스탠 주연"
+    },
+    "experience": {
+     "score": 15,
+     "reason": "극장 개봉 예정이지만 상영 규모는 나오지 않음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "포스터와 사진자료 다운로드가 있지만 사용 조건은 없음"
+    },
+    "save_share": {
+     "score": 15,
+     "reason": "새해 볼 영화 리스트로 저장할 만함"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 75,
+   "ai_status": "후보",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "후보",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
   },
   {
    "id": "1a23a92c7d8497f3",
@@ -40085,6 +41185,61 @@
    "decision": null
   },
   {
+   "id": "1a2beebe3d46670d",
+   "source": "gmail",
+   "subject": "<남벌> 마침내 한자리에 모인 압도적 라인업! 하드보일드 무협 액션의 서막! 12월 23일(수) 크랭크인 & 대본 리딩 스틸 공개!",
+   "sender": "\"CJ ENM, (주)하이브미디어코프\" <press@ziness.com>",
+   "received_at": "2026-12-29T08:11:02+09:00",
+   "n_images": 0,
+   "n_web": 39,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "남벌",
+   "publisher": "CJ ENM, (주)하이브미디어코프",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "이모개 촬영감독이 처음 연출하는 무협 액션 영화로 이병헌, 이동욱, 고윤정, 이도현, 박해준 등이 출연한다. 12월 23일 크랭크인하며 전체 캐스팅과 대본 리딩 스틸을 공개했다.",
+   "reason": "출연진은 화려하지만 이제 막 촬영을 시작해 독자가 볼 게 없음",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "개봉 시기가 정해지지 않음"
+    },
+    "buzz": {
+     "score": 20,
+     "reason": "이병헌과 고윤정 등 톱 배우가 모임"
+    },
+    "experience": {
+     "score": 0,
+     "reason": "크랭크인 소식이라 경험할 방법 없음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "리딩 스틸 다운로드 링크는 있지만 사용 조건이 없음"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "한 번 보고 지나갈 캐스팅 소식"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 40,
+   "ai_status": "보류",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
+  },
+  {
    "id": "1a24db46ae14d7f9",
    "source": "gmail",
    "subject": "[보도자료 / 12월 7일(월) 보도] 경기문화재단 지뮤지엄숍, 경기도 무형유산 보유자의 작품 선보인다",
@@ -40305,6 +41460,171 @@
    "miss": "시의성 부족",
    "d_day": null,
    "decision": null
+  },
+  {
+   "id": "1a2a53df96c4d803",
+   "source": "gmail",
+   "subject": "[보도자료 / 12월 24일(목) 보도] 경기도박물관, 전시·학술 연구의 결실을 담은 간행물 3종 발간",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-24T08:30:11+09:00",
+   "n_images": 2,
+   "n_web": 1,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "제외",
+   "kind": "서적",
+   "title": "경기도박물관 간행물 3종",
+   "publisher": "경기문화재단 경기도박물관",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "경기도박물관",
+   "summary": "경기도박물관이 여운형 특별전 도록과 기증특별전 혼자 보긴 아까워서 도록 그리고 기계유씨 기증유물 보고서를 발간함. 개관 30주년 아카이브 특별전에서 열람 가능",
+   "reason": "박물관 학술 간행물 발간 성과라 독자 소재로는 약함",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "발간일이 특정되지 않은 성과 보도"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "전문 학술 간행물이라 관심층이 좁음"
+    },
+    "experience": {
+     "score": 10,
+     "reason": "경기도박물관 전시장에서만 열람 가능"
+    },
+    "assets": {
+     "score": 10,
+     "reason": "첨부 사진 2장뿐"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "한 번 보고 지나갈 정보"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 35,
+   "ai_status": "보류",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": null
+  },
+  {
+   "id": "1a2b9beb53aceca5",
+   "source": "gmail",
+   "subject": "<투피스> 염정아 X 문가영, 강렬한 연기 시너지! 크랭크인 & 리딩 스틸 공개!",
+   "sender": "\"CJ ENM / 컨텐츠맵\" <press@two-rabbit.co.kr>",
+   "received_at": "2026-12-28T08:03:32+09:00",
+   "n_images": 0,
+   "n_web": 15,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "프리뷰",
+   "kind": "영화",
+   "title": "투피스",
+   "publisher": "CJ ENM",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "염정아와 문가영이 주연을 맡고 민용근 감독이 연출하는 스릴러 영화 <투피스>가 12월 20일 크랭크인해 리딩 스틸을 공개했다. 개봉일은 나오지 않았다.",
+   "reason": "이제 막 촬영을 시작한 단계라 독자가 볼 수 있는 게 아직 없음",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "개봉일이 정해지지 않은 촬영 시작 소식"
+    },
+    "buzz": {
+     "score": 15,
+     "reason": "염정아와 문가영 조합에 백상 수상 이력이 있어 널리 알려짐"
+    },
+    "experience": {
+     "score": 0,
+     "reason": "촬영 소식이라 독자가 경험할 방법이 없음"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진자료 다운로드 링크와 본문 스틸이 있지만 사용 조건은 없음"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "한 번 보고 지나갈 캐스팅 소식"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 35,
+   "ai_status": "보류",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
+   "d_day": null
+  },
+  {
+   "id": "1a2b9d9dbbd3e3e7",
+   "source": "gmail",
+   "subject": "[보도자료 / 12월 28일(월) 보도] 개관 20주년 경기도미술관,  ‘26년 관람객 27만 명·공립미술관 평가 경기도 1위로 모두를 위한 미술관 입증",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-28T08:30:13+09:00",
+   "n_images": 2,
+   "n_web": 4,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "제외",
+   "kind": "전시",
+   "title": "경기도미술관 개관 20주년 2026년 운영 성과",
+   "publisher": "경기문화재단 경기도미술관",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "경기도미술관",
+   "summary": "경기도미술관이 개관 20주년인 2026년에 관람객 26만 9천 명(목표 대비 147%)을 맞았고 문체부 공립미술관 평가에서 도내 1위를 했다는 성과 보도. 특별전 《사랑노동아시아하기》는 2027-02-14까지 열린다.",
+   "reason": "미술관 한 해 성과를 정리한 보도라 독자가 경험할 소재로 보기 어려움",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "한 해를 마무리하는 성과 보도라 시점 기준이 없음"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "공립미술관 평가 1위지만 대중 화제성은 약함"
+    },
+    "experience": {
+     "score": 10,
+     "reason": "진행 중인 특별전은 있지만 이 보도의 주제는 아님"
+    },
+    "assets": {
+     "score": 15,
+     "reason": "사진 zip 다운로드가 있지만 사용 조건은 없음"
+    },
+    "save_share": {
+     "score": 5,
+     "reason": "한 번 읽고 넘길 기관 소식"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 35,
+   "ai_status": "보류",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": null
   },
   {
    "id": "1a263398e0c2be24",
@@ -40635,6 +41955,61 @@
    "format": "",
    "hot_new": false,
    "miss": null,
+   "d_day": null
+  },
+  {
+   "id": "1a2a74616c10d4a3",
+   "source": "gmail",
+   "subject": "Closing | Park Minjoon: IMAGINATIO",
+   "sender": "Gallery Hyundai <mail@galleryhyundai.com>",
+   "received_at": "2026-12-24T08:58:37+00:00",
+   "n_images": 0,
+   "n_web": 25,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "알림",
+   "kind": "전시",
+   "title": "박민준: IMAGINATIO",
+   "publisher": "갤러리현대",
+   "key_date": "",
+   "key_date_type": "종료",
+   "end_date": "2026-12-27",
+   "deadline": "",
+   "venue": "갤러리현대 (삼청로 8)",
+   "summary": "갤러리현대 박민준 개인전 'IMAGINATIO' 폐막 안내. 수채와 아크릴과 금박을 쓴 종이 회화 35점과 상상 속 존재를 입체로 만든 샹들리에 조각 1점을 선보였고 12월 27일 종료.",
+   "reason": "이미 막을 내린 전시라 독자가 보러 갈 방법이 없음",
+   "scores": {
+    "timeliness": {
+     "score": 5,
+     "reason": "전시가 이미 종료됨"
+    },
+    "buzz": {
+     "score": 5,
+     "reason": "미술 애호가 중심의 갤러리 개인전"
+    },
+    "experience": {
+     "score": 0,
+     "reason": "종료되어 관람할 수 없음"
+    },
+    "assets": {
+     "score": 10,
+     "reason": "본문 이미지와 e-카탈로그뿐이고 보도 자료는 없음"
+    },
+    "save_share": {
+     "score": 0,
+     "reason": "끝난 전시라 저장할 이유가 없음"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 20,
+   "ai_status": "보류",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "보류",
+   "format": "게시물",
+   "hot_new": false,
+   "miss": "시의성 부족",
    "d_day": null
   },
   {
@@ -41008,6 +42383,61 @@
     "save_share": {
      "score": 0,
      "reason": "저장하거나 공유할 이유가 없음"
+    }
+   },
+   "bonus": [],
+   "duplicate": false,
+   "total": 15,
+   "ai_status": "보류",
+   "axis_max": 20,
+   "axis_step": 5,
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "d_day": null
+  },
+  {
+   "id": "1a2befdc754ea58a",
+   "source": "gmail",
+   "subject": "[보도자료 / 12월 29일(화) 보도] 실학박물관 다산정원, 마을이 함께 가꾼다 실학박물관, 남양주시 - 주민협의체와 ‘조안 다산정원’ 업무협약 체결",
+   "sender": "\"경기문화재단 언론\" <ggcfpress@daum.net>",
+   "received_at": "2026-12-29T08:30:14+09:00",
+   "n_images": 0,
+   "n_web": 1,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "제외",
+   "kind": "기타",
+   "title": "조안 다산정원 업무협약",
+   "publisher": "경기문화재단 실학박물관",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "실학박물관(남양주 조안면)",
+   "summary": "실학박물관과 남양주시, 주민협의체가 다산정원 마을정원을 함께 운영하기로 3자 업무협약을 맺고, 양성과정을 마친 22명을 마을정원사로 임명했다.",
+   "reason": "지역 기관끼리 맺은 협약 소식이라 독자가 즐길 거리가 없음",
+   "scores": {
+    "timeliness": {
+     "score": 0,
+     "reason": "이미 끝난 협약식을 알리는 보도"
+    },
+    "buzz": {
+     "score": 0,
+     "reason": "화제 요소 없음"
+    },
+    "experience": {
+     "score": 5,
+     "reason": "정원은 있지만 지역 소규모 공간"
+    },
+    "assets": {
+     "score": 10,
+     "reason": "본문 사진 1장뿐"
+    },
+    "save_share": {
+     "score": 0,
+     "reason": "저장하거나 공유할 이유 없음"
     }
    },
    "bonus": [],
@@ -50331,6 +51761,134 @@
    "venue": "",
    "summary": "뉴요커 1년 구독을 주당 1달러에 주는 기간 한정 할인 광고 메일",
    "reason": "해외 매체 구독 광고라 소재로 쓸 수 없음",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a2a5257a6dcec36",
+   "source": "gmail",
+   "subject": "꿈꾸던 어른이 되었나요? 27살 인턴의 답은",
+   "sender": "\"폴인 fol:in\" <folin@folin.co>",
+   "received_at": "2026-12-24T08:03:44+09:00",
+   "n_images": 0,
+   "n_web": 37,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "제외",
+   "kind": "기타",
+   "title": "꿈꾸던 어른이 되었나요? 27살 인턴의 답은",
+   "publisher": "폴인 fol:in",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "폴인 뉴스레터로 커리어 인터뷰 3편과 연간 구독 할인 그리고 세미나와 소개팅 모집 안내를 담음",
+   "reason": "커리어 플랫폼 구독 뉴스레터라 문화 소재가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a2a878fa9b8f2f1",
+   "source": "gmail",
+   "subject": "How the Grinch Really Stole Christmas",
+   "sender": "The New Yorker Daily <newyorker@newsletter.newyorker.com>",
+   "received_at": "2026-12-24T14:33:50+00:00",
+   "n_images": 0,
+   "n_web": 42,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "제외",
+   "kind": "기타",
+   "title": "How the Grinch Really Stole Christmas",
+   "publisher": "The New Yorker",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "뉴요커 데일리 뉴스레터로 그린치가 크리스마스 아이콘이 된 이유를 다룬 에세이와 2026 음악 결산 글을 소개한다.",
+   "reason": "해외 매체 구독 뉴스레터라 보도자료가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a2b9bbc40375022",
+   "source": "gmail",
+   "subject": "링커 100명에게 물었습니다. 2026년 어땠나요?",
+   "sender": "\"폴인 fol:in\" <folin@folin.co>",
+   "received_at": "2026-12-28T08:00:18+09:00",
+   "n_images": 0,
+   "n_web": 46,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "제외",
+   "kind": "기타",
+   "title": "링커 100명에게 물었습니다. 2026년 어땠나요?",
+   "publisher": "폴인",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "폴인이 구독자에게 보내는 뉴스레터로 2026 링커 설문 리포트와 구독 할인·세미나 안내를 담았다.",
+   "reason": "커리어 뉴스레터와 구독 홍보라 문화 소재가 아님",
+   "scores": {},
+   "bonus": [],
+   "total": 0,
+   "ai_status": "보류",
+   "status": "보류",
+   "format": "",
+   "hot_new": false,
+   "miss": null,
+   "not_news": true,
+   "d_day": null
+  },
+  {
+   "id": "1a2bee7e7cb73bb2",
+   "source": "gmail",
+   "subject": "안녕하세요, 커리어 액셀러레이터 김나이입니다.",
+   "sender": "\"폴인 fol:in\" <folin@folin.co>",
+   "received_at": "2026-12-29T08:06:36+09:00",
+   "n_images": 0,
+   "n_web": 12,
+   "scored_at": "2026-12-29T20:15+09:00",
+   "rules_version": "0.6",
+   "category": "제외",
+   "kind": "기타",
+   "title": "안녕하세요, 커리어 액셀러레이터 김나이입니다.",
+   "publisher": "폴인 fol:in",
+   "key_date": "",
+   "key_date_type": "없음",
+   "end_date": "",
+   "deadline": "",
+   "venue": "",
+   "summary": "폴인 2027 연간 구독자 중 추첨으로 김나이 커리어 액셀러레이터의 1:1 컨설팅(15명)과 오프라인 워크숍(40명, 1/22)을 제공하는 구독 프로모션 메일. 신청은 1/10까지.",
+   "reason": "구독을 권하는 마케팅 메일이라 문화 소재가 아님",
    "scores": {},
    "bonus": [],
    "total": 0,
